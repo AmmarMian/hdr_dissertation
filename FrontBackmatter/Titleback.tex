@@ -1,25 +1,44 @@
+%*******************************************************
+% Verso de la page de titre (porte depuis design/sandbox/titlepage)
+%*******************************************************
+\begingroup
+\shorthandoff{;:!?}
+\tikzexternaldisable
 \thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,
+    every node/.style={inner sep=0pt,outer sep=0pt}]
+  \coordinate (O) at (current page.north west);
+  \def\L{48}\def\R{180}
+  % --- exergue : la premiere phrase de Flatland, en echo a l'illustration
+  \node[anchor=north east,text width=86mm,align=right,text=black!80] at ($(O)+(\R,82)$)
+    {\fontsize{11.5}{16}\selectfont\itshape \foreignlanguage{english}{``I call our world Flatland, not because we
+     call it so, but to make its nature clearer to you, my happy readers,
+     who are privileged to live in Space.''}};
+  \draw[line width=1pt,ctaccent] ($(O)+(\R,112)$) -- ++(-14,0);
+  \node[anchor=base east,text=black!55] at ($(O)+(\R,119)$)
+    {\footnotesize E.\,A. Abbott, \textit{Flatland}, 1884};
+  % --- notice : cadre, citation, droits
+  \node[anchor=south west,text=black!75] at ($(O)+(\L,262)$) {%
+    \begin{minipage}{\R mm-\L mm}\footnotesize\raggedright
+      \setlength{\parskip}{1.1ex}%
+      {\textls[60]{\scshape habilitation à diriger des recherches}}\\
+      Université Savoie Mont Blanc, École doctorale SIE\\
+      Laboratoire d'informatique, systèmes, traitement de l'information
+      et de la connaissance (LISTIC), Annecy
 
-\hfill
+      {\textls[60]{\scshape pour citer ce mémoire}}\\
+      Ammar Mian, \textit{Matrices de covariance : des statistiques multivariées
+      à l'apprentissage profond}, mémoire d'habilitation à diriger des
+      recherches, Université Savoie Mont Blanc, 2026.
 
-\vfill
-
-\noindent\myName: \textit{\myTitle,} \mySubtitle, %\myDegree,
-\textcopyright\ \myTime
-
-\bigskip
-
-% \noindent\spacedlowsmallcaps{Supervisors}: \\
-% \myProf \\
-% \myOtherProf \\
-% \mySupervisor
-
-\medskip
-
-\noindent\spacedlowsmallcaps{Location}: \\
-\myLocation
-
-\medskip
-
-\noindent\spacedlowsmallcaps{Time Frame}: \\
-\myTime
+      {\textls[60]{\scshape simulations}}\\
+      Chaque figure issue d'une expérience porte sa provenance (commit, graine,
+      paramètres) et un code QR vers son dépôt :
+      \texttt{ammarmian.fr/simulations\_hdr}.
+    \end{minipage}};
+  \draw[line width=.4pt,black!75] ($(O)+(\L,268)$) -- ($(O)+(\R,268)$);
+  \node[anchor=base west,text=black!60] at ($(O)+(\L,274)$)
+    {\footnotesize\textcopyright\ \lfstyle 2026 Ammar Mian};
+\end{tikzpicture}
+\null
+\endgroup
