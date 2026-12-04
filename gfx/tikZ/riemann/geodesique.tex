@@ -1,29 +1,18 @@
-% Geodesique entre deux points et distance geodesique, comparees a une autre
-% courbe tracee sur la variete.
-% Utilise dans la \cref{sec:context-riemann-notion}.
-\input{gfx/tikZ/riemann/style.tex}
-\begin{tikzpicture}[riemann]
-  \coordinate (P) at (-1.95,1.05);
-  \coordinate (Q) at ( 1.85,1.35);
-
-  \path (0,0) pic {rsurface};
-  \node[rmanifold!85] at (2.65,0.55) {$\Manifold$};
-
-  % une courbe quelconque joignant les deux points
-  \draw[rmanifold!60, thick, dashed]
-    (P) .. controls (-1.20,-0.15) and (1.05,-0.05) .. (Q);
-  \node[rmanifold, anchor=north, font=\scriptsize] at (-0.15,0.05)
-    {$L(\geod')>\geodist(\param_0,\param_1)$};
-
+\figprepare
+% Geodesique entre deux points, comparee a une autre courbe de la variete.
+\begin{tikzpicture}[fig, scale=1.2]
+  \figsurface
+  \node[fig label, anchor=south west] at ({sx(3,1)},{sy(3,1)}) {$\Manifold$};
+  \def\ua{-2.2}\def\va{0.15}\def\ub{2.2}\def\vb{0.35}
+  % une autre courbe, qui s'ecarte vers l'avant
+  \figcurve[fig guide, line width=.6pt, draw=figink!70]{\t}{(\va+(\vb-\va)*(\t-\ua)/(\ub-\ua)-1.1*(1-((\t)/2.2)^2)*0.8)}{\ua}{\ub}
   % la geodesique
-  \draw[rgeodesic, very thick]
-    (P) .. controls (-0.85,2.05) and (0.75,2.15) .. (Q);
-  \node[rgeodesic, anchor=east, inner sep=3pt] at (-1.35,1.72) {$\geod$};
-  \node[rgeodesic!85, anchor=south, font=\scriptsize] at (0.05,2.06)
-    {$L(\geod)=\geodist(\param_0,\param_1)$};
-
-  \fill (P) circle (1.7pt);
-  \node[anchor=east, inner sep=3pt] at (P) {$\param_0$};
-  \fill (Q) circle (1.7pt);
-  \node[anchor=west, inner sep=3pt] at (Q) {$\param_1$};
+  \figcurve[fig curve]{\t}{(\va+(\vb-\va)*(\t-\ua)/(\ub-\ua)+0.12*(1-((\t)/2.2)^2))}{\ua}{\ub}
+  \figpt{P}{\ua}{\va}\figpt{Q}{\ub}{\vb}
+  \figpt{G}{-1.25}{0.3}\figpt{G2}{0.1}{0.25}\figpt{H}{0.2}{-0.62}
+  \node[fig labelA, anchor=south east, inner sep=2pt] at (G) {$\geod$};
+  \node[fig note, text=figA, anchor=north, inner sep=4pt] at (G2) {$L(\geod)=\geodist(\param_0,\param_1)$};
+  \node[fig note, anchor=north] at (H) {$L(\geod')>\geodist(\param_0,\param_1)$};
+  \node[fig point] at (P) {}; \node[fig label, anchor=east] at (P) {$\param_0$};
+  \node[fig point] at (Q) {}; \node[fig label, anchor=west] at (Q) {$\param_1$};
 \end{tikzpicture}

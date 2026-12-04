@@ -1,29 +1,21 @@
+\figprepare
 % Projection orthogonale d'un vecteur de l'espace ambiant sur l'espace tangent.
-% Utilise dans la \cref{sec:context-riemann-notion}.
-\input{gfx/tikZ/riemann/style.tex}
-\begin{tikzpicture}[riemann]
-  \coordinate (P) at (-0.45,1.35);
-
-  \path (0,0) pic {rsurface};
-  \node[rmanifold!85] at (2.55,1.80) {$\Manifold$};
-
-  \path (P) pic {rplane};
-  \node[rtangent!90, anchor=east] at ($(P)+(-1.30,0.50)$)
-    {$\Tangent{\param}{\Manifold}$};
-
-  % vecteur ambiant, hors du plan tangent
-  \draw[rmanifold!85, very thick, ->] (P) -- ($(P)+(1.10,1.15)$);
-  \node[rmanifold, anchor=south west, inner sep=1pt] at ($(P)+(1.08,1.13)$)
-    {$\mat{Z}\in\ambient$};
-
-  % sa projection
-  \draw[rvector, very thick, ->] (P) -- ($(P)+(1.32,-0.18)$);
-  \node[rvector, anchor=north, inner sep=2pt] at ($(P)+(1.05,-0.22)$)
-    {$\projman_{\param}(\mat{Z})$};
-
-  % trait de projection
-  \draw[rmanifold!60, dashed] ($(P)+(1.10,1.15)$) -- ($(P)+(1.32,-0.18)$);
-
-  \fill (P) circle (1.7pt);
-  \node[anchor=north east, inner sep=2pt] at (P) {$\param$};
+\begin{tikzpicture}[fig, scale=1.2]
+  \def\uo{-0.4}\def\vo{-0.1}
+  \figsurface
+  \node[fig label, anchor=south west] at ({sx(3,1)},{sy(3,1)}) {$\Manifold$};
+  \figplane{\uo}{\vo}{1.25}{0.8}
+  \node[fig labelB, anchor=south east, inner sep=1pt] at (planeTL) {$\Tangent{\param}{\Manifold}$};
+  \figpt{P}{\uo}{\vo}
+  \coordinate (Pz) at ($(P)+0.95*(Tu)+0.25*(Tv)$);   % projection
+  \coordinate (Z)  at ($(Pz)+(0,1.25)$);              % vecteur ambiant
+  \draw[fig guide] (Z) -- (Pz);
+  % angle droit au pied de la projection
+  \draw[figline, line width=.35pt] ($(Pz)+(0,0.16)$) -- ++($0.16*(Tu)$) -- ($(Pz)+0.16*(Tu)$);
+  \draw[fig ambient] (P) -- (Z);
+  \draw[fig vector] (P) -- (Pz);
+  \node[fig label, anchor=south west, inner sep=2pt] at (Z) {$\mat{Z}\in\ambient$};
+  \node[fig labelB, anchor=north west, inner sep=2pt] at (Pz) {$\projman_{\param}(\mat{Z})$};
+  \node[fig point] at (P) {};
+  \node[fig label, anchor=north east] at (P) {$\param$};
 \end{tikzpicture}

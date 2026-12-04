@@ -1,41 +1,32 @@
-% Transport parallele : deux vecteurs tangents deplaces le long d'une
-% geodesique, l'angle qu'ils forment etant conserve.
-% Utilise dans la \cref{sec:context-riemann-notion}.
-\input{gfx/tikZ/riemann/style.tex}
-\begin{tikzpicture}[riemann]
-  \coordinate (P) at (-1.85,1.05);
-  \coordinate (Q) at ( 1.65,1.50);
-
-  \path (0,0) pic {rsurface};
-  \node[rmanifold!85] at (2.75,0.75) {$\Manifold$};
-
-  % la geodesique support
-  \draw[rgeodesic, very thick]
-    (P) .. controls (-0.75,1.90) and (0.60,2.05) .. (Q);
-  \node[rgeodesic!85, anchor=north, inner sep=3pt] at (-0.15,1.55)
-    {$\transport_{\param_0\to\param_1}$};
-
-  % le couple de vecteurs en theta_0
-  \draw[rvector, very thick, ->] (P) -- ++(0.95,-0.20);
-  \node[rvector, anchor=north, inner sep=1pt] at ($(P)+(0.95,-0.22)$) {$\tvec$};
-  \draw[rvector, very thick, ->] (P) -- ++(0.42,0.52);
-  \node[rvector, anchor=east, inner sep=1pt] at ($(P)+(0.42,0.52)$) {$\tvecbis$};
-  \draw[rtangent!85] ($(P)+(0.52,-0.11)$) arc[start angle=-12, end angle=51, radius=0.53];
-  \node[rtangent!90, font=\scriptsize, anchor=west, inner sep=1pt] at ($(P)+(0.60,0.24)$) {$\phi$};
-
-  % le couple transporte en theta_1 : meme ecart angulaire, tourne dans le
-  % meme sens que la geodesique (qui vire vers le bas a droite)
-  \draw[rvector, very thick, ->] (Q) -- ++(0.82,-0.51);
-  \node[rvector, anchor=north, inner sep=1pt] at ($(Q)+(0.82,-0.51)$)
-    {$\transport(\tvec)$};
-  \draw[rvector, very thick, ->] (Q) -- ++(0.57,0.34);
-  \node[rvector, anchor=south west, inner sep=1pt] at ($(Q)+(0.57,0.34)$)
-    {$\transport(\tvecbis)$};
-  \draw[rtangent!85] ($(Q)+(0.46,-0.29)$) arc[start angle=-32, end angle=31, radius=0.54];
-  \node[rtangent!90, font=\scriptsize, anchor=west, inner sep=1pt] at ($(Q)+(0.75,-0.01)$) {$\phi$};
-
-  \fill (P) circle (1.7pt);
-  \node[anchor=north east, inner sep=2pt] at (P) {$\param_0$};
-  \fill (Q) circle (1.7pt);
-  \node[anchor=north west, inner sep=2pt] at (Q) {$\param_1$};
+\figprepare
+% Transport parallele : deux vecteurs deplaces le long d'une geodesique,
+% normes et angle conserves.
+\begin{tikzpicture}[fig, scale=1.2]
+  \figsurface
+  \node[fig label, anchor=south west] at ({sx(3,1)},{sy(3,1)}) {$\Manifold$};
+  \def\ua{-2.0}\def\va{-0.3}\def\ub{1.8}\def\vb{0.3}
+  \def\gv{(\va+(\vb-\va)*(\t-\ua)/(\ub-\ua)+0.2*(1-(\t/1.9)^2))}
+  \figcurve[fig curve]{\t}{\gv}{\ua}{\ub}
+  \figpt{G}{-0.1}{0.2}
+  \node[fig labelA, anchor=south] at (G) {$\transport_{\param_0\to\param_1}$};
+  % en theta_0
+  \figplane{\ua}{\va}{0.75}{0.55}
+  \figpt{P}{\ua}{\va}
+  \figcurve[fig curve]{\t}{\gv}{\ua}{\ua+0.35}
+  \draw[fig vector] (P) -- ($(P)+0.62*(Tu)-0.15*(Tv)$) coordinate (X0);
+  \draw[fig vector] (P) -- ($(P)+0.1*(Tu)+0.5*(Tv)$) coordinate (Y0);
+  \pic[fig angle, angle radius=10pt, "$\phi$", angle eccentricity=1.7, font=\footnotesize, text=figB] {angle=X0--P--Y0};
+  \node[fig labelB, anchor=north, inner sep=2pt] at (X0) {$\tvec$};
+  \node[fig labelB, anchor=south, inner sep=2pt] at (Y0) {$\tvecbis$};
+  % en theta_1 : memes coefficients dans le repere local transporte
+  \figplane{\ub}{\vb}{0.75}{0.55}
+  \figpt{Q}{\ub}{\vb}
+  \figcurve[fig curve]{\t}{\gv}{\ub-0.35}{\ub}
+  \draw[fig vector] (Q) -- ($(Q)+0.55*(Tu)-0.42*(Tv)$) coordinate (X1);
+  \draw[fig vector] (Q) -- ($(Q)+0.3*(Tu)+0.42*(Tv)$) coordinate (Y1);
+  \pic[fig angle, angle radius=10pt, "$\phi$", angle eccentricity=1.7, font=\footnotesize, text=figB] {angle=X1--Q--Y1};
+  \node[fig labelB, anchor=north west, inner sep=1pt] at (X1) {$\transport(\tvec)$};
+  \node[fig labelB, anchor=south west, inner sep=1pt] at (Y1) {$\transport(\tvecbis)$};
+  \node[fig point] at (P) {}; \node[fig label, anchor=north east] at (P) {$\param_0$};
+  \node[fig point] at (Q) {}; \node[fig label, anchor=north east] at (Q) {$\param_1$};
 \end{tikzpicture}

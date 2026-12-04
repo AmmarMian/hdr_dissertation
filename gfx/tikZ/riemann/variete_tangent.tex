@@ -1,27 +1,21 @@
+\figprepare
 % Variete, courbe tracee dessus, et espace tangent en un point.
-% Utilise dans la \cref{sec:context-riemann-notion}.
-\input{gfx/tikZ/riemann/style.tex}
-\begin{tikzpicture}[riemann]
-  \coordinate (P) at (-1.04,1.38);
-
-  \path (0,0) pic {rsurface};
-  \node[rmanifold!85] at (2.55,1.55) {$\Manifold$};
-
-  % plan tangent
-  \path (P) pic[scale=0.85] {rplane};
-  \node[rtangent!90, anchor=east, inner sep=1pt] at ($(P)+(-1.20,0.50)$)
-    {$\Tangent{\param}{\Manifold}$};
-
-  % courbe tracee sur la variete
-  \draw[rgeodesic, very thick]
-    (-2.6,0.85) .. controls (-2.0,1.30) and (-0.2,1.55) .. (0.9,1.62);
-  \node[rgeodesic, anchor=south west, inner sep=1pt] at (0.72,1.62) {$\geod$};
-
-  % vitesse : un vecteur tangent
-  \draw[rvector, very thick, ->] (P) -- ($(P)+(1.20,0.15)$);
-  \node[rvector, anchor=north west, inner sep=1pt] at ($(P)+(0.55,0.10)$)
-    {$\dot{\geod}(0)$};
-
-  \fill (P) circle (1.7pt);
-  \node[anchor=south east, inner sep=2pt] at (P) {$\param$};
+\begin{tikzpicture}[fig, scale=1.2]
+  \def\uo{-0.6}\def\vo{-0.15}
+  \figsurface
+  \node[fig label, anchor=south west] at ({sx(3,1)},{sy(3,1)}) {$\Manifold$};
+  % courbe sur la variete, passant par theta en t=uo
+  \def\vc{(\vo+0.12*(\t-\uo)+0.06*(\t-\uo)^2)}
+  \figcurve[fig curve]{\t}{\vc}{-2.8}{2.0}
+  \node[fig labelA, anchor=west] at ({sx(2.0,\vo+0.12*2.6+0.06*2.6^2)},{sy(2.0,\vo+0.12*2.6+0.06*2.6^2)}) {$\geod$};
+  % plan tangent ; la courbe y est tangente en theta : on la redessine
+  % par-dessus sur le petit arc ou elle est encore confondue avec le plan
+  \figplane{\uo}{\vo}{1.0}{0.62}
+  \node[fig labelB, anchor=south east, inner sep=1pt] at (planeTL) {$\Tangent{\param}{\Manifold}$};
+  \figpt{P}{\uo}{\vo}
+  \figcurve[fig curve]{\t}{\vc}{\uo-0.3}{\uo+0.3}
+  \draw[fig vector] (P) -- ($(P)+0.78*(Tu)+0.12*(Tv)$) coordinate (V);
+  \node[fig labelB, anchor=south, inner sep=4pt] at (V) {$\dot{\geod}(0)$};
+  \node[fig point] at (P) {};
+  \node[fig label, anchor=north east] at (P) {$\param$};
 \end{tikzpicture}
