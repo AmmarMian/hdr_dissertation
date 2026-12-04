@@ -1,87 +1,97 @@
+\figprepare
 % Les parcours de lecture, en regard de la section « Parcours de lecture » de
-% FrontBackmatter/CommentLire.tex. Meme palette que carte.tex: chaque couloir
-% est une suite de jalons, du point d'entree au chapitre vise.
-%
-% Revision du 2026-08-27: ajout du couloir « apprentissage statistique », qui
-% mene au \cref{ch:learning}. La couleur d'un couloir est celle du chapitre
-% vise dans carte.tex --- lsix pour III.2, lsept pour III.3 --- de sorte que
-% les deux figures se lisent ensemble.
-\definecolor{lctx}{RGB}{90,90,90}
-\definecolor{lcinq}{RGB}{40,70,140}
-\definecolor{lsix}{RGB}{110,80,140}
-\definecolor{lsept}{RGB}{50,110,120}
-\definecolor{lhuit}{RGB}{125,125,125}
-\begin{tikzpicture}[
-    >={Stealth[length=4pt,width=3pt]},
-    line join=round,
-    font=\footnotesize,
-    lane/.style={anchor=east, align=right, text width=2.3cm,
-                 font=\scriptsize\bfseries, inner sep=0pt},
-    jalon/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
-                 text width=1.75cm, inner sep=4pt, minimum height=0.95cm},
-    goal/.style={jalon, very thick},
-    hop/.style={thin, ->, shorten >=1pt, shorten <=1pt},
-    note/.style={font=\tiny, text=lctx, align=center},
+% FrontBackmatter/CommentLire.tex. Plan de lignes : chaque parcours est une
+% ligne, lue de gauche a droite, du point d'entree au chapitre vise. La couleur
+% d'un arret est celle de la partie ou il se trouve (les memes que les liseres
+% de tranche) : bleu pour l'etat des lieux, rouge pour les contributions,
+% ardoise pour le curriculum vitae. Le terminus est un disque plein.
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+    route/.style={draw=black!30,line width=1.1pt},
+    opt/.style={route,dash pattern=on 2.5pt off 2.5pt},
+    lanetitle/.style={anchor=base west,inner sep=0pt,font=\small\itshape,text=black!85},
+    ref/.style={anchor=north,inner sep=0pt,font=\footnotesize},
+    desc/.style={anchor=north,inner sep=0pt,font=\footnotesize,
+                 text=black!70,align=center,text width=3cm,
+                 execute at begin node={\hyphenpenalty=10000\relax}},
+    note/.style={inner sep=0pt,font=\scriptsize\itshape,text=black!55,align=left},
   ]
+  % un arret : \stopat{x}{y}{couleur}{reference}{description}
+  \newcommand{\stopat}[5]{%
+    \fill[white] (#1,#2) circle (3.4pt);
+    \draw[#3,line width=1.1pt] (#1,#2) circle (2.6pt);
+    \node[ref,text=#3] at (#1,#2-0.25) {#4};
+    \node[desc] at (#1,#2-0.62) {#5};}
+  % le terminus : \goalat{x}{y}{couleur}{reference}{description}
+  \newcommand{\goalat}[5]{%
+    \fill[#3] (#1,#2) circle (4.2pt);
+    \node[ref,text=#3,font=\footnotesize\bfseries] at (#1,#2-0.25) {#4};
+    \node[desc,text=black!85] at (#1,#2-0.62) {#5};}
+  % un parcours : numero et titre au-dessus de la ligne
+  \newcommand{\lane}[3]{% y, numero, titre
+    \node[anchor=base east,inner sep=0pt,font=\small,text=ctaccent] at (-0.25,#1+0.42) {#2};
+    \node[lanetitle] at (0,#1+0.42) {#3};}
+  \def\xa{0.9}\def\xb{4.6}\def\xc{8.3}\def\xd{12.0}
 
-  % abscisses des quatre colonnes de jalons
-  \def\ca{3.45} \def\cb{6.05} \def\cc{8.65} \def\cd{11.25}
+  %------------------------------------------------ 1. radar / sonar
+  \def\y{0}
+  \lane{\y}{1}{Traitement du signal radar ou sonar}
+  \draw[route] (\xa,\y) -- (\xd,\y);
+  \stopat{\xa}{\y}{ctpart3}{ch.~\textsc{iii}.1--\textsc{iii}.2}{les bilans}
+  \stopat{\xb}{\y}{ctpart3}{\S\,3.2}{le cône SPD}
+  \stopat{\xc}{\y}{ctpart3}{\S\,3.3}{les moyennes}
+  \goalat{\xd}{\y}{ctpart2}{ch.~\textsc{ii}.1}{détection}
+  \node[note,anchor=north west] at (\xc+0.35,\y-1.15) {avec le \S\,4.1 en appoint\\(tests de Rao)};
 
-  %--------------------------------------------------- 1. radar / sonar
-  \node[lane, text=lcinq] at (2.30,0) {Traitement du signal RADAR ou SONAR};
-  \node[jalon, draw=lcinq!55, text=lcinq] (a1) at (\ca,0) {bilans des ch.~\textsc{ii}.1 et \textsc{ii}.2};
-  \node[jalon, draw=lcinq!55, text=lcinq] (a2) at (\cb,0) {\S3.2\\cône SPD};
-  \node[jalon, draw=lcinq!55, text=lcinq] (a3) at (\cc,0) {\S3.3\\moyennes};
-  \node[goal, draw=lcinq, text=lcinq, fill=lcinq!7] (a4) at (\cd,0) {ch.~\textsc{iii}.1\\détection};
-  \draw[hop, lcinq] (a1) -- (a2);
-  \draw[hop, lcinq] (a2) -- (a3);
-  \draw[hop, lcinq] (a3) -- (a4);
-  \node[note, anchor=north] at ($(a3)!0.5!(a4)+(0,-0.50)$)
-    {\S4.1 en appoint\\(tests de Rao)};
+  %------------------------------------------------ 2. geometres
+  \def\y{-2.75}
+  \lane{\y}{2}{Géométrie riemannienne, apprentissage sur variétés}
+  \draw[route] (\xa,\y) -- (\xd,\y);
+  \stopat{\xa}{\y}{ctpart3}{\S\,2.1.2}{lois elliptiques}
+  \stopat{\xb}{\y}{ctpart3}{\S\,2.1.3}{M-estimation}
+  \stopat{\xc}{\y}{ctpart3}{ch.~\textsc{iii}.4}{Fisher}
+  \goalat{\xd}{\y}{ctpart2}{ch.~\textsc{ii}.3}{\SPDnet}
 
-  %--------------------------------------------------- 2. geometres
-  \node[lane, text=lsept] at (2.30,-2.05) {Géométrie riemannienne, apprentissage sur variétés};
-  \node[jalon, draw=lsept!55, text=lsept] (b1) at (\ca,-2.05) {\S2.1.2\\elliptiques};
-  \node[jalon, draw=lsept!55, text=lsept] (b2) at (\cb,-2.05) {\S2.1.3\\M-estimation};
-  \node[jalon, draw=lsept!55, text=lsept] (b3) at (\cc,-2.05) {ch.~\textsc{ii}.4\\Fisher};
-  \node[goal, draw=lsept, text=lsept, fill=lsept!7] (b4) at (\cd,-2.05) {ch.~\textsc{iii}.3\\\SPDnet};
-  \draw[hop, lsept] (b1) -- (b2);
-  \draw[hop, lsept] (b2) -- (b3);
-  \draw[hop, lsept] (b3) -- (b4);
+  %------------------------------------------------ 3. apprentissage statistique
+  \def\y{-5.5}
+  \lane{\y}{3}{Apprentissage statistique}
+  \draw[route] (\xa,\y) -- (\xd,\y);
+  \stopat{\xa}{\y}{ctpart3}{\S\,1.4}{régime dimensionnel}
+  \stopat{\xb}{\y}{ctpart3}{\S\,3.2--3.3}{cône, moyennes}
+  \stopat{\xc}{\y}{ctpart3}{\S\,3.5}{optimisation}
+  \goalat{\xd}{\y}{ctpart2}{ch.~\textsc{ii}.2}{apprentissage}
+  \node[note,anchor=north west] at (\xb+0.35,\y-1.15) {graphes et matrices aléatoires :\\introduits dans le chapitre};
 
-  %--------------------------------------------------- 3. apprentissage statistique
-  \node[lane, text=lsix] at (2.30,-4.10) {Apprentissage statistique};
-  \node[jalon, draw=lsix!55, text=lsix] (e1) at (\ca,-4.10) {\S1.4\\régime dimensionnel};
-  \node[jalon, draw=lsix!55, text=lsix] (e2) at (\cb,-4.10) {\S3.2--3.3\\cône, moyennes};
-  \node[jalon, draw=lsix!55, text=lsix] (e3) at (\cc,-4.10) {\S3.5\\optimisation};
-  \node[goal, draw=lsix, text=lsix, fill=lsix!7] (e4) at (\cd,-4.10) {ch.~\textsc{iii}.2\\apprentissage};
-  \draw[hop, lsix] (e1) -- (e2);
-  \draw[hop, lsix] (e2) -- (e3);
-  \draw[hop, lsix] (e3) -- (e4);
-  \node[note, anchor=north] at ($(e2)!0.5!(e3)+(0,-0.50)$)
-    {graphes et matrices aléatoires:\\introduits dans le chapitre};
+  %------------------------------------------------ 4. lecture rapide
+  \def\y{-8.25}
+  \lane{\y}{4}{Lecture rapide}
+  \draw[route] (\xa,\y) -- (\xc,\y);
+  \draw[opt] (\xc,\y) -- (\xd,\y);
+  \stopat{\xa}{\y}{ctpart1}{partie \textsc{i}}{curriculum vitae}
+  \stopat{\xb}{\y}{ctpart2}{partie \textsc{ii}}{introductions et bilans}
+  \goalat{\xd}{\y}{ctpart3}{ch.~\textsc{iii}.1--\textsc{iii}.4}{les bilans}
+  \node[note,anchor=north west] at (\xb+1.65,\y-0.62) {les blocs \emph{Contributions}\\donnent les publications};
+  \node[note,anchor=south] at ($(\xc,\y)!.5!(\xd,\y)+(0,0.12)$) {au besoin};
 
-  %--------------------------------------------------- 4. lecture rapide
-  \node[lane, text=lhuit] at (2.30,-6.35) {Lecture rapide};
-  \node[jalon, draw=lhuit!60, text=lhuit] (c1) at (\ca,-6.35) {curriculum vitae};
-  \node[jalon, draw=lhuit!60, text=lhuit] (c2) at (\cb,-6.35) {bilans des ch.~\textsc{ii}.1 à \textsc{ii}.4};
-  \node[goal, draw=lhuit, text=lhuit, fill=lhuit!7] (c3) at (\cc,-6.35)
-    {intro.\ et bilans de la partie \textsc{iii}};
-  \draw[hop, lhuit] (c1) -- (c2);
-  \draw[hop, lhuit] (c2) -- (c3);
-  \node[note, anchor=west] at ($(c3.east)+(0.35,0)$)
-    {les blocs \emph{Contributions}\\donnent les publications};
+  %------------------------------------------------ 5. lecture constructive
+  \def\y{-10.75}
+  \lane{\y}{5}{Lecture constructive : tout, l'état des lieux d'abord}
+  \draw[route] (\xa,\y) -- (\xd,\y);
+  \foreach \i/\c/\r in {0/ctpart3/\textsc{iii}.1,1/ctpart3/\textsc{iii}.2,2/ctpart3/\textsc{iii}.3,
+                        3/ctpart3/\textsc{iii}.4,4/ctpart2/\textsc{ii}.1,5/ctpart2/\textsc{ii}.2,
+                        6/ctpart2/\textsc{ii}.3,7/ctpart2/\textsc{ii}.4}{
+    \pgfmathsetmacro\xx{\xa+\i*(\xd-\xa)/7}
+    \fill[white] (\xx,\y) circle (3.4pt);
+    \draw[\c,line width=1.1pt] (\xx,\y) circle (2.6pt);
+    \node[ref,text=\c] at (\xx,\y-0.25) {\r};}
+  \node[note,anchor=north west] at (\xa-0.1,\y-0.75)
+    {chaque chapitre de l'état des lieux naît d'une insuffisance du précédent};
 
-  %--------------------------------------------------- 5. lecture lineaire
-  \node[lane, text=lctx] at (2.30,-8.10) {Lecture linéaire};
-  \node[jalon, draw=lctx!55, text=lctx, text width=8.65cm, minimum height=0.7cm,
-        anchor=west] (d1) at (\ca-0.95,-8.10)
-    {l'intégralité, dans l'ordre du mémoire: chaque chapitre de l'état des lieux
-     naît d'une insuffisance du précédent};
-
-  %--------------------------------------------------- reperes de colonne
-  \node[note, anchor=south] at (\ca,0.75) {point d'entrée};
-  \node[note, anchor=south] at (\cd,0.75) {chapitre visé};
-  \draw[lctx!30, dashed, thin] (\ca,0.65) -- (\ca,-7.60);
-  \draw[lctx!30, dashed, thin] (\cd,0.65) -- (\cd,-4.80);
+  %------------------------------------------------ legende
+  \begin{scope}[shift={(\xa-0.1,-12.35)}]
+    \foreach \c/\t [count=\k from 0] in {ctpart3/état des lieux (partie \textsc{iii}),
+                                          ctpart2/contributions (partie \textsc{ii}),
+                                          ctpart1/curriculum vitae (partie \textsc{i})}{
+      \draw[\c,line width=1.1pt] (\k*4.05,0) circle (2.6pt);
+      \node[anchor=west,inner sep=0pt,font=\scriptsize,text=black!70] at (\k*4.05+0.22,0) {\t};}
+  \end{scope}
 \end{tikzpicture}

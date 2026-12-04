@@ -13,10 +13,13 @@ Ce mémoire s'adresse à des lecteurs venus d'horizons différents. Le traiteur 
 signal RADAR ou SONAR connaît déjà les modèles elliptiques et les estimateurs
 robustes, mais pas nécessairement le vocabulaire riemannien; le géomètre ou le
 praticien de l'apprentissage sur variétés se trouve dans la situation inverse.
-La \cref{pt:context}, qui rassemble quatre chapitres d'état des lieux, n'est
-donc pas un passage obligé: elle est là pour que chacun puisse combler ce qui
-lui manque, et rien de plus. Les contributions elles-mêmes sont regroupées dans
-la \cref{pt:contributions}.
+C'est pourquoi les contributions viennent tout de suite après le curriculum
+vitae, dans la \cref{pt:contributions}, et que les quatre chapitres d'état des
+lieux sont rejetés à la fin, dans la \cref{pt:context}. Celle-ci n'est pas un
+passage obligé: elle est là pour que chacun puisse combler ce qui lui manque, et
+rien de plus. Les chapitres de contribution y renvoient en marge, au moment où
+ils empruntent un outil, avec le numéro de page; on peut donc la consulter
+comme un ouvrage de référence plutôt que la lire d'un trait.
 
 Ce chapitre propose quatre choses pour s'y retrouver: une carte des dépendances
 entre les chapitres, quelques parcours de lecture selon le profil du lecteur, un
@@ -28,23 +31,27 @@ le document, et enfin la table des notations.
 
 La \cref{fig:commentlire-carte} donne, pour chaque chapitre de contribution ou
 de perspective, les sections de l'état des lieux qu'il mobilise effectivement.
-Elle se lit de gauche à droite: à gauche les quatre chapitres de mise à niveau
-avec le détail de leurs sections, à droite les chapitres qui s'en servent, et
-sur chaque flèche les outils empruntés. La couleur désigne la destination, les
-traits discontinus les pistes ouvertes du chapitre
-\hyperref[ch:perspectives]{\textsc{iii}.4}, qui ne sont
-pas des résultats acquis mais des directions de travail.
+Elle croise les sections des quatre chapitres de mise à niveau de la
+\cref{pt:context}, en lignes, et les chapitres de la \cref{pt:contributions} qui
+s'en servent, en colonnes. Un point marque chaque emprunt; un cercle, les appuis
+des pistes ouvertes du chapitre \hyperref[ch:perspectives]{\textsc{ii}.4}, qui ne
+sont pas des résultats acquis mais des directions de travail.
 
 Une lecture verticale de la carte est instructive: le chapitre
-\hyperref[ch:spdnet]{\textsc{iii}.3} est le seul à mobiliser les quatre
+\hyperref[ch:spdnet]{\textsc{ii}.3} est le seul à mobiliser les quatre
 chapitres de l'état des lieux, et il le fait pour des raisons de nature
 différente --- le régime dimensionnel pour former ses matrices, la loi de
 Wishart et les divergences pour choisir ses moyennes, la variété de Stiefel pour
-contraindre ses poids. Une lecture horizontale l'est tout autant: la
-\cref{sec:context-riemann-optimization} sur l'optimisation riemannienne est le
-seul outil que les trois chapitres de contribution empruntent tous les trois.
+contraindre ses poids. Une lecture horizontale l'est tout autant: quatre sections seulement servent
+aux trois chapitres de contribution, la
+\cref{sec:context-covariance-regularized-estimation} sur la régularisation et,
+au chapitre de géométrie riemannienne, le cône SPD, les moyennes et
+l'optimisation
+(\cref{sec:context-riemann-spd,sec:context-riemann-moyennes,sec:context-riemann-optimization}).
+C'est le socle commun du mémoire; tout le reste ne sert qu'à un ou deux
+chapitres.
 
-Le chapitre \hyperref[ch:learning]{\textsc{iii}.2} fait exception à la logique
+Le chapitre \hyperref[ch:learning]{\textsc{ii}.2} fait exception à la logique
 d'ensemble, et il faut le signaler ici. Il a besoin de deux notions --- les
 modèles graphiques gaussiens et la théorie des matrices aléatoires --- qui ne
 figurent nulle part dans la \cref{pt:context}, et qui sont donc introduites dans
@@ -52,25 +59,22 @@ le chapitre lui-même, au strict nécessaire. Ce n'est pas un oubli: la partie
 d'état des lieux n'a vocation à contenir que ce qui sert à plusieurs chapitres,
 et ces deux notions-là ne servent qu'une fois.
 
-Deux remarques sur l'usage de cette carte. D'abord, une flèche signale une
+Deux remarques sur l'usage de cette carte. D'abord, un point signale une
 dépendance réelle, pas un prérequis absolu: un lecteur pressé peut toujours
 accepter un outil sur parole et revenir plus tard sur sa construction. Ensuite,
-l'absence de flèche est aussi une information: la \cref{sec:context-geometry-icrb}
+une ligne vide est aussi une information: la \cref{sec:context-geometry-icrb}
 sur la borne de Cramér-Rao intrinsèque, par exemple, n'est utilisée par aucune
 contribution de ce mémoire; elle est là parce qu'elle éclaire ce que mesure la
 métrique de Fisher, et peut être sautée sans dommage.
 
 \begin{figure}[p]
   \centering
-  % la carte deborde legerement dans les marges pour rester lisible
-  \makebox[\textwidth][c]{\scalebox{1.06}{\input{gfx/tikZ/lecture/carte.tex}}}
-  \caption[Carte des dépendances du mémoire]{Carte des dépendances. Les
-    chapitres de l'état des lieux (\cref{pt:context}) sont à gauche avec le
-    détail de leurs sections; les chapitres de contribution
-    (\cref{pt:contributions}) et de perspective sont à droite. Chaque flèche
-    porte les sections effectivement mobilisées, et sa couleur désigne sa
-    destination. Les traits discontinus mènent aux pistes du chapitre
-    \textsc{iii}.4.}
+  \makebox[\textwidth][c]{\input{gfx/tikZ/lecture/carte.tex}}
+  \caption[Carte des dépendances du mémoire]{Carte des dépendances. En
+    lignes, les sections de l'état des lieux (\cref{pt:context}); en colonnes,
+    les chapitres de contribution (\cref{pt:contributions}) et les deux pistes
+    du chapitre \textsc{ii}.4. Un point: la section est mobilisée par le
+    chapitre; un cercle: une piste ouverte s'appuie sur elle.}
   \label{fig:commentlire-carte}
 \end{figure}
 
@@ -87,55 +91,59 @@ Cinq entrées possibles, selon ce que l'on connaît déjà et ce que l'on cherch
 \end{figure}
 
 \paragraph{Traitement du signal RADAR ou SONAR.} Le contenu des chapitres
-\hyperref[ch:context-definition]{\textsc{ii}.1} et
-\hyperref[ch:context-distributions]{\textsc{ii}.2} est probablement acquis:
+\hyperref[ch:context-definition]{\textsc{iii}.1} et
+\hyperref[ch:context-distributions]{\textsc{iii}.2} est probablement acquis:
 on pourra n'en lire que les bilans, puis prendre la
 \cref{sec:context-riemann-spd} sur le cône SPD et la
 \cref{sec:context-riemann-moyennes} sur les moyennes, qui sont les deux seules
 véritables nouveautés de vocabulaire nécessaires, et enchaîner directement sur
-le chapitre \hyperref[ch:robust-detection]{\textsc{iii}.1}. La
+le chapitre \hyperref[ch:robust-detection]{\textsc{ii}.1}. La
 \cref{sec:context-geometry-fisher} rendra
 service au moment des tests de Rao.
 
 \paragraph{Géométrie riemannienne et apprentissage sur variétés.} La situation
-symétrique: le chapitre \hyperref[ch:context-riemann]{\textsc{ii}.3} sera du
+symétrique: le chapitre \hyperref[ch:context-riemann]{\textsc{iii}.3} sera du
 déjà-vu, mais la
 \cref{sec:context-distributions-reel} y est indispensable, en particulier ses
 sous-sections sur les distributions elliptiques et la M-estimation, qui portent
 toute la modélisation statistique du chapitre
-\hyperref[ch:robust-detection]{\textsc{iii}.1}. Pour le chapitre
-\hyperref[ch:spdnet]{\textsc{iii}.3}, ce sont plutôt la loi de Wishart
+\hyperref[ch:robust-detection]{\textsc{ii}.1}. Pour le chapitre
+\hyperref[ch:spdnet]{\textsc{ii}.3}, ce sont plutôt la loi de Wishart
 (\cref{def:context-distributions-wishart}) et les divergences de la
 \cref{sec:context-geometry-divergences} qu'il faut avoir en tête: ce sont elles
 qui font des différentes moyennes du cône une famille indexée par un modèle
 statistique, et non un catalogue de recettes. Le chapitre
-\hyperref[ch:context-geometry]{\textsc{ii}.4} fait le pont entre les deux mondes et
+\hyperref[ch:context-geometry]{\textsc{iii}.4} fait le pont entre les deux mondes et
 constitue, de ce point de vue, le chapitre le plus rentable du mémoire.
 
 \paragraph{Apprentissage statistique.} Un troisième profil, apparu avec le
-chapitre \hyperref[ch:learning]{\textsc{iii}.2}: celui qui vient de
+chapitre \hyperref[ch:learning]{\textsc{ii}.2}: celui qui vient de
 l'apprentissage et cherche ce que la modélisation statistique lui apporte. Le
 plus court chemin est la \cref{sec:context-covariance-regularized-estimation}
 sur le régime dimensionnel, puis la \cref{sec:context-riemann-spd} sur le cône
 et la \cref{sec:context-riemann-moyennes} sur les moyennes, et enfin la
 \cref{sec:context-riemann-optimization} sur l'optimisation riemannienne --- qui
-est l'outil commun aux trois chapitres de contribution. Les modèles graphiques
+fait partie du socle commun aux trois chapitres de contribution. Les modèles graphiques
 et la théorie des matrices aléatoires dont ce chapitre a besoin sont introduits
 sur place et ne demandent aucun détour.
 
 \paragraph{Lecture rapide.} Pour prendre la mesure de l'ensemble sans entrer
-dans le détail: le \hyperref[ch:cv]{curriculum vitae}, puis la section de bilan qui clôt
-chacun des quatre chapitres de l'état des lieux, puis l'introduction et le bilan
-de chaque chapitre de contribution. Les blocs \textit{Contributions}, signalés
-en marge à l'ouverture des chapitres de la \cref{pt:contributions}, résument en
-un paragraphe les travaux dont chaque chapitre rend compte et les publications
-correspondantes.
+dans le détail, il suffit de suivre l'ordre du document en s'arrêtant tôt: le
+\hyperref[ch:cv]{curriculum vitae}, puis l'introduction et le bilan de chaque
+chapitre de contribution, et la conclusion générale. Les blocs
+\textit{Contributions}, signalés en marge à l'ouverture des chapitres de la
+\cref{pt:contributions}, résument en un paragraphe les travaux dont chaque
+chapitre rend compte et les publications correspondantes. Les sections de bilan
+qui closent les chapitres de la \cref{pt:context} donnent ensuite, en quelques
+pages chacune, l'essentiel de l'état des lieux.
 
-\paragraph{Lecture linéaire.} Enfin, pour qui découvre le sujet, l'ordre du
-mémoire est un ordre de construction: chaque chapitre de l'état des lieux naît
-d'une insuffisance du précédent, et la \cref{pt:contributions} ne fait
-qu'assembler ce qui a été mis en place. C'est le parcours le plus long, et le
-seul où les renvois croisés se lisent sans effort.
+\paragraph{Lecture constructive.} Enfin, pour qui découvre le sujet, il vaut
+mieux lire la \cref{pt:context} \emph{avant} la \cref{pt:contributions}, à
+rebours de l'ordre du document. C'est un ordre de construction: chaque chapitre
+de l'état des lieux naît d'une insuffisance du précédent, et les contributions ne
+font plus qu'assembler ce qui a été mis en place. C'est le parcours le plus
+long, et le seul où les renvois en marge n'obligent jamais à tourner les
+pages.
 
 \section*{Conventions}
 \label{sec:commentlire-conventions}
@@ -145,8 +153,8 @@ que les figures, les équations et les blocs numérotés qui en dérivent. Deux
 chapitres de parties différentes portent donc le même numéro, et lorsque le
 contexte ne suffit pas à lever l'ambiguïté --- c'est le cas dans la carte
 ci-dessus --- le numéro de chapitre est préfixé par celui de la partie:
-\textsc{ii}.3 désigne le troisième chapitre de l'état des lieux,
-\textsc{iii}.1 le premier chapitre de contributions.
+\textsc{ii}.1 désigne le premier chapitre de contributions,
+\textsc{iii}.3 le troisième chapitre de l'état des lieux.
 
 \paragraph{Notations.} Les vecteurs et les matrices sont en gras
 ($\x$, $\MCov$), les scalaires en italique, les ensembles et variétés en
