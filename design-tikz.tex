@@ -1,0 +1,123 @@
+% Style tikz maison (charge par design-style.tex).
+% Necessite \usetikzlibrary{angles,quotes} ; voir \figprepare pour le « ! » du francais.
+% Style tikz maison, cale sur la palette du gabarit.
+% Principes :
+%  - le dessin est en encre grise ; la couleur ne sert qu'a designer
+%    l'objet dont parle la legende (au plus deux teintes par figure) ;
+%  - deux epaisseurs seulement : trait de structure (0,4 pt) et trait
+%    d'objet (0,8 pt) ;
+%  - etiquettes au corps \small, dans la fonte du texte, posees en
+%    retrait regulier (3 pt) de ce qu'elles nomment.
+\colorlet{figink}{black!80}       % objets principaux non colores
+\colorlet{figline}{black!45}      % structure : bords, axes
+\colorlet{figgrid}{black!13}      % maillage, guides
+\colorlet{figwash}{black!3.5}     % lavis des surfaces
+\colorlet{figA}{ctaccent}         % teinte 1 : l'objet du propos
+\colorlet{figB}{cttheorem}        % teinte 2 : l'espace tangent et ses vecteurs
+\colorlet{figBwash}{cttheorem!6}
+
+\tikzset{
+  fig/.style={
+    >={Latex[length=4.2pt,width=2.9pt]},
+    line join=round, line cap=round,
+    line width=.4pt, draw=figline,
+    font=\small,
+    every node/.append style={inner sep=3pt},
+  },
+  % traits
+  fig structure/.style={draw=figline, line width=.4pt},
+  fig object/.style={line width=.8pt},
+  fig curve/.style={draw=figA, line width=.9pt},
+  fig vector/.style={draw=figB, line width=.75pt, ->, shorten <=.6pt},
+  fig ambient/.style={draw=figink, line width=.75pt, ->, shorten <=.6pt},
+  fig guide/.style={draw=figline, line width=.35pt, dash pattern=on 1.6pt off 1.4pt},
+  fig mesh/.style={draw=figgrid, line width=.3pt},
+  fig angle/.style={draw=figB!70, line width=.4pt},
+  % points : disque d'encre cercle de blanc, lisible sur tout fond
+  fig point/.style={circle, fill=figink, draw=white, line width=.6pt,
+                    inner sep=0pt, minimum size=4.2pt},
+  % etiquettes
+  fig label/.style={text=figink},
+  fig labelA/.style={text=figA},
+  fig labelB/.style={text=figB},
+  fig note/.style={text=figline, font=\footnotesize},
+  % plan tangent : parallelogramme construit sur les deux derivees
+  fig plane/.style={fill=figBwash, draw=figB!45, line width=.4pt,
+                    fill opacity=.78},
+}
+
+% ---------------------------------------------------------------------------
+% Une nappe parametree commune a toutes les figures de geometrie :
+%   (u,v) in [-3,3] x [-1,1]  ->  ecran (X,Y)
+% projection oblique d'un relief doux ; on dispose ainsi de vrais points,
+% de vraies courbes et de vrais plans tangents sur la variete.
+\tikzset{
+  declare function={
+    fh(\u,\v)   = 0.75*cos(deg(0.5*\u)) - 0.22*\v*\v + 0.10*\u*\v;
+    fhu(\u,\v)  = -0.375*sin(deg(0.5*\u)) + 0.10*\v;
+    fhv(\u,\v)  = -0.44*\v + 0.10*\u;
+    sx(\u,\v)   = \u + 0.60*\v;
+    sy(\u,\v)   = 0.95*\v + fh(\u,\v);
+  },
+}
+% point de la nappe : \figpt{nom}{u}{v}
+\newcommand{\figpt}[3]{\coordinate (#1) at ({sx(#2,#3)},{sy(#2,#3)});}
+% courbe sur la nappe : \figcurve[style]{u(\t)}{v(\t)}{t0}{t1}
+\newcommand{\figcurve}[5][]{%
+  \draw[#1] plot[variable=\t, domain=#4:#5, samples=50, smooth]
+    ({sx(#2,#3)},{sy(#2,#3)});}
+% la nappe : lavis, maillage leger, contour
+\newcommand{\figsurface}{%
+  \fill[figwash] plot[variable=\t,domain=-3:3,samples=40]({sx(\t,-1)},{sy(\t,-1)})
+    -- plot[variable=\t,domain=-1:1,samples=15]({sx(3,\t)},{sy(3,\t)})
+    -- plot[variable=\t,domain=3:-3,samples=40]({sx(\t,1)},{sy(\t,1)})
+    -- plot[variable=\t,domain=1:-1,samples=15]({sx(-3,\t)},{sy(-3,\t)}) -- cycle;
+  \foreach \uu in {-2,-1,...,2}
+    \draw[fig mesh] plot[variable=\t,domain=-1:1,samples=15]({sx(\uu,\t)},{sy(\uu,\t)});
+  \foreach \vv in {-0.5,0,0.5}
+    \draw[fig mesh] plot[variable=\t,domain=-3:3,samples=40]({sx(\t,\vv)},{sy(\t,\vv)});
+  \draw[fig structure] plot[variable=\t,domain=-3:3,samples=40]({sx(\t,-1)},{sy(\t,-1)})
+    -- plot[variable=\t,domain=-1:1,samples=15]({sx(3,\t)},{sy(3,\t)})
+    -- plot[variable=\t,domain=3:-3,samples=40]({sx(\t,1)},{sy(\t,1)})
+    -- plot[variable=\t,domain=1:-1,samples=15]({sx(-3,\t)},{sy(-3,\t)}) -- cycle;
+}
+% plan tangent en (u,v), demi-largeurs a (direction u) et b (direction v) :
+% \figplane{u}{v}{a}{b} ; definit (Tu) et (Tv), vecteurs unitaires-ecran
+% des deux directions coordonnees, pour y poser des vecteurs.
+\newcommand{\figplane}[4]{%
+  \pgfmathsetmacro\fpx{sx(#1,#2)}\pgfmathsetmacro\fpy{sy(#1,#2)}%
+  \pgfmathsetmacro\fux{1}\pgfmathsetmacro\fuy{fhu(#1,#2)}%
+  \pgfmathsetmacro\fvx{0.60}\pgfmathsetmacro\fvy{0.95+fhv(#1,#2)}%
+  \coordinate (Tu) at (\fux,\fuy); \coordinate (Tv) at (\fvx,\fvy);
+  \path[fig plane]
+    ($(\fpx,\fpy)-#3*(Tu)-#4*(Tv)$) -- ($(\fpx,\fpy)+#3*(Tu)-#4*(Tv)$)
+    -- ($(\fpx,\fpy)+#3*(Tu)+#4*(Tv)$) -- ($(\fpx,\fpy)-#3*(Tu)+#4*(Tv)$) -- cycle;
+  \coordinate (planeTL) at ($(\fpx,\fpy)-#3*(Tu)+#4*(Tv)$);
+  \coordinate (planeBR) at ($(\fpx,\fpy)+#3*(Tu)-#4*(Tv)$);
+  \coordinate (planeBL) at ($(\fpx,\fpy)-#3*(Tu)-#4*(Tv)$);
+  \coordinate (planeTR) at ($(\fpx,\fpy)+#3*(Tu)+#4*(Tv)$);
+}
+% vitesse d'une courbe de la nappe en t : \figvel{nom}{u(t)}{v(t)}{t}
+% definit (nom) le point et (nom') = point + 1 unite de vitesse (ecran)
+\newcommand{\figvel}[4]{%
+  \begingroup\def\t{#4}\pgfmathsetmacro\fva{#2}\pgfmathsetmacro\fvb{#3}%
+  \pgfmathsetmacro\t{#4+0.01}\pgfmathsetmacro\fvc{#2}\pgfmathsetmacro\fvd{#3}%
+  \xdef\fvA{\fva}\xdef\fvB{\fvb}\xdef\fvC{\fvc}\xdef\fvD{\fvd}\endgroup
+  \coordinate (#1) at ({sx(\fvA,\fvB)},{sy(\fvA,\fvB)});
+  \coordinate (#1') at ($(#1)!100!({sx(\fvC,\fvD)},{sy(\fvC,\fvD)})$);
+}
+% pgfplots : axes en gris de structure, legendes sans cadre, chiffres du texte
+\pgfplotsset{
+  every axis/.append style={
+    axis lines*=left, axis line style={figline, line width=.4pt},
+    every tick label/.append style={text=figink},
+    label style={text=figink},
+    legend style={draw=none, fill=none, font=\footnotesize},
+  },
+}
+% Le francais rend « ! » actif ; la syntaxe calc ($(A)!t!(B)$) en a besoin
+% sous sa forme normale. Chaque figure appelle \figprepare en premiere ligne :
+% les lignes suivantes du fichier sont lues avec un « ! » ordinaire (la
+% bibliotheque tikz babel, plus generale, casse les \addplot coordinates
+% places dans un argument, comme ceux des \subfloat).
+\newcommand{\figprepare}{\ifdefined\shorthandoff\shorthandoff{!}\fi}

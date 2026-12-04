@@ -1,0 +1,319 @@
+%********************************************************************
+% Style typographique du memoire (refonte portee depuis design/sandbox).
+% Charge a la fin de classicthesis-config.tex: il redefinit ce que
+% classicthesis y a installe. Fonte du texte: Baskervaldx, chargee dans
+% classicthesis-config.tex.
+%
+% Principes:
+%  - l'unite verticale est l'interligne; approche 6 % (capitales) et 4 %
+%    (petites capitales); filets de 0,4 pt (structure) ou 1 pt (accent);
+%  - noir sur blanc; une couleur par famille de bloc, plus le rouge des
+%    definitions comme accent (numeros, lettrines, puces);
+%  - blocs sans boite: etiquette verticale en marge gauche et filet.
+%********************************************************************
+\usetikzlibrary{angles,quotes}
+\usepackage{eso-pic}
+\usepackage{lettrine}
+\makeatletter
+
+% ---------------------------------------------------------------------
+% 1. Impression: noir sur blanc, deux gris pour le secondaire
+% ---------------------------------------------------------------------
+\definecolor{ink}{gray}{0}
+\definecolor{inkgray}{gray}{0.42}
+\definecolor{inklight}{gray}{0.62}
+\colorlet{CTtitle}{ink}
+\colorlet{CTsemi}{inklight}
+\colorlet{halfgray}{inklight}
+\colorlet{CTurl}{ink}\colorlet{CTlink}{ink}\colorlet{CTcitation}{ink}
+\colorlet{ctcite}{inkgray}
+\hypersetup{linkcolor=ink,citecolor=ink,urlcolor=ink}
+\addtokomafont{pagehead}{\color{inkgray}}
+\addtokomafont{pagenumber}{\color{inkgray}}
+% pas de ligne de version en pied de page
+\renewcommand{\PrelimText}{}
+% bibliographie: l'URL seulement en l'absence de DOI (bibtex8: pas de
+% sourcemap, on agit a l'affichage)
+\renewbibmacro*{doi+eprint+url}{%
+  \iftoggle{bbx:doi}{\printfield{doi}}{}%
+  \newunit\newblock
+  \iftoggle{bbx:eprint}{\usebibmacro{eprint}}{}%
+  \newunit\newblock
+  \iftoggle{bbx:url}{\iffieldundef{doi}{\usebibmacro{url+urldate}}{}}{}}
+\renewcommand*{\UrlFont}{\small\ttfamily}
+% enonces des theoremes, propositions et lemmes en italique
+\addtotheorempostheadhook[theorem]{\itshape}
+\addtotheorempostheadhook[proposition]{\itshape}
+\addtotheorempostheadhook[lemma]{\itshape}
+
+% ---------------------------------------------------------------------
+% 2. Gabarit: bloc de texte large, marge de notes etroite, blanc vertical
+%    largeur: 5 (reliure) + 25 (fond) + 132 (texte) + 4 + 30 (notes) + 14
+%    hauteur: 36 (tete) + 214 (texte) + 47 (pied), puis +3 lignes (voir 12)
+% ---------------------------------------------------------------------
+\usepackage{geometry}
+\geometry{a4paper,twoside,bindingoffset=5mm,inner=25mm,textwidth=132mm,
+  marginparsep=4mm,marginparwidth=30mm,top=36mm,textheight=214mm,
+  headheight=15pt,headsep=9mm,footskip=14mm}
+\linespread{1.08}
+% maths ~7 % plus grandes que le corps 10,5 pt (Baskervaldx est deja a 1,05)
+\DeclareMathSizes{10.5}{11.3}{8.2}{6.3}
+
+% ---------------------------------------------------------------------
+% 3. Palette: une teinte par famille, distincte en niveaux de gris
+% ---------------------------------------------------------------------
+\definecolor{ctdefinition}{HTML}{B3261E}    % vermillon profond
+\definecolor{ctproperty}{HTML}{B8620B}      % ocre brule
+\definecolor{cttheorem}{HTML}{1D4E9E}       % bleu outremer
+\definecolor{ctproposition}{HTML}{1D4E9E}
+\definecolor{ctlemma}{HTML}{0B7A75}         % sarcelle
+\definecolor{ctremark}{HTML}{5A6470}        % ardoise
+\definecolor{ctcontributions}{HTML}{2E7D32} % vert
+\colorlet{ctaccent}{ctdefinition}
+% couleurs de partie (lisere de tranche)
+\definecolor{ctpart1}{HTML}{5A6470}
+\definecolor{ctpart2}{HTML}{B3261E}
+\definecolor{ctpart3}{HTML}{1D4E9E}
+
+% ---------------------------------------------------------------------
+% 4. Approche et rythme vertical
+% ---------------------------------------------------------------------
+\DeclareRobustCommand{\spacedallcaps}[1]{\textls[60]{\ct@caps\MakeTextUppercase{#1}}}
+\DeclareRobustCommand{\spacedlowsmallcaps}[1]{\textls[40]{\ct@caps\MakeTextLowercase{#1}}}
+\DeclareRobustCommand{\spacedlowsmallcapsstyle}{\ct@caps\lsstyle\lowercase}
+\SetTracking{encoding=*,shape=sc}{40}
+\titlespacing*{\section}{0pt}{2\baselineskip}{1\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.5\baselineskip}{0.5\baselineskip}
+\titlespacing*{\paragraph}{0pt}{1\baselineskip}{1em}
+% filets: 0,4 pt pour la structure
+\renewcommand{\ctmarginrule}{%
+  \par\noindent
+  \ifctmarginleft\makebox[\linewidth][r]{\rule{\ctmarginrulewidth}{0.4pt}}%
+  \else\makebox[\linewidth][l]{\rule{\ctmarginrulewidth}{0.4pt}}\fi
+  \par\vskip3pt}
+\renewcommand{\footnoterule}{\kern-3pt\hrule width 4em height 0.4pt\kern2.6pt}
+
+% ---------------------------------------------------------------------
+% 5. Titres de chapitre, de partie, de section
+% ---------------------------------------------------------------------
+\newcommand{\cttitlefont}{\usefont{T1}{IMFELLEnglish-TLF}{regular}{n}}
+\newcommand{\cttitlesize}{\fontsize{24}{29}\selectfont}
+% numero de chapitre: chiffres alignes de la fonte du texte
+\newcommand{\ctchapnum}[1]{{\color{ctaccent}\lfstyle\fontsize{56}{56}\selectfont #1}}
+\newcommand{\ctchapsep}{\textcolor{ctaccent}{\rule[-31pt]{0.6pt}{50pt}}}
+% chapitre: grand numero suspendu dans la marge, filet vertical, titre Fell
+\titleformat{\chapter}[block]
+  {\normalfont\raggedright}
+  {\llap{\smash{\raisebox{-27pt}{\ctchapnum{\thechapter}}}\hspace{11pt}\smash{\ctchapsep}\hspace{11pt}}}
+  {0pt}
+  {\cttitlefont\cttitlesize\ctchapterhook}
+  [\vspace*{1.6\baselineskip}{\titlerule[0.4pt]}]
+\titlespacing*{\chapter}{0pt}{4\baselineskip}{2\baselineskip}
+% page de partie
+\titleformat{\part}[display]
+  {\normalfont\raggedright}%
+  {\thispagestyle{empty}\ctpartmodehook{\color{ctaccent}\textls[40]{\scshape\MakeTextLowercase{\partname}}}}{0.6\baselineskip}%
+  {\cttitlefont\fontsize{30}{35}\selectfont}%
+  [\vspace*{2\baselineskip}\normalfont\normalsize
+   \begin{minipage}{0.85\textwidth}
+     \leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil\parindent=1em
+     \ctparttext@print
+   \end{minipage}]
+% section: numero rouge suspendu dans la marge, titre en romain 13 pt
+\titleformat{\section}
+  {\normalfont\fontsize{13}{16}\selectfont}
+  {\llap{\color{ctaccent}\thesection\hspace{0.8em}}}{0pt}{}
+\titleformat{\subsection}
+  {\normalfont\itshape}
+  {\llap{\upshape\color{ctaccent}\thesubsection\hspace{0.8em}}}{0pt}{}
+\titleformat{\paragraph}[runin]{\normalfont\itshape}{}{0pt}{}[.]
+% en-tetes courants en italique
+\renewcommand{\chaptermark}[1]{\markboth{\textit{#1}}{\textit{#1}}}
+\renewcommand{\sectionmark}[1]{\markright{\textit{#1}}}
+% puces: carre plein d'accent, puis tiret gris
+\newcommand{\ctbulleti}{\textcolor{ctaccent}{\raisebox{0.28ex}{\rule{0.36em}{0.36em}}}}
+\newcommand{\ctbulletii}{\textcolor{black!45}{\rule[0.55ex]{0.5em}{0.5pt}}}
+\frenchsetup{ItemLabeli=\ctbulleti,ItemLabelii=\ctbulletii,ItemLabeliii=\ctbulletii,ItemLabeliv=\ctbulletii}
+
+% ---------------------------------------------------------------------
+% 6. Lettrines: gothique rouge sur 3 lignes, suite du mot en petites capitales
+% ---------------------------------------------------------------------
+\DeclareFontEncoding{LYG}{}{}\DeclareFontSubstitution{LYG}{ygoth}{m}{n}
+\DeclareFontFamily{LYG}{ygoth}{}
+\DeclareFontShape{LYG}{ygoth}{m}{n}{<-> ygoth}{}
+\newcommand{\initgoth}{\usefont{LYG}{ygoth}{m}{n}}
+\renewcommand{\LettrineFontHook}{\initgoth\color{ctaccent}}
+\renewcommand{\LettrineTextFont}{\scshape}
+\newcommand{\ctinitial}[2]{\lettrine[lines=3,loversize=0.06,lraise=0,findent=2pt,nindent=0.2em]{#1}{#2}}
+
+% ---------------------------------------------------------------------
+% 7. Blocs sans boite: etiquette verticale en marge gauche et filet
+%    « DEF 1.2 » (abreviation gothique, numero gothique plus petit), lue de
+%    bas en haut; la tete « Definition 1.2 (titre) » reste sur sa ligne.
+% ---------------------------------------------------------------------
+\newcommand{\ctabbr@definition}{DEF}
+\newcommand{\ctabbr@property}{PTE}
+\newcommand{\ctabbr@theorem}{THM}
+\newcommand{\ctabbr@proposition}{PRO}
+\newcommand{\ctabbr@lemma}{LEM}
+\newcommand{\ctabbr@remark}{REM}
+\newcommand{\ctabbr@contributions}{PUB}
+\newcommand{\ctblockline}{black}
+\newcommand{\ctblockfam}{definition}
+\newcommand{\ctblocknum}{}
+\renewcommand{\ctmarginhead}[1]{%
+  \gdef\ctblockbg{white}\gdef\ctblockline{ct#1}\gdef\ctblockfam{#1}%
+  \leavevmode
+  \edef\ct@num{\@ifundefined{the#1}{}{\csname the#1\endcsname}}%
+  \xdef\ctblocknum{\ct@num}%
+  {\normalfont\color{ct#1}\bfseries\thmt@thmname\ifx\ct@num\@empty\else~\ct@num\fi}%
+  \ifx\thmt@optarg\@empty\else\hspace{0.4em}{\normalfont\color{black!70}\itshape(\thmt@optarg)}\fi
+  \par\nobreak\vspace{3pt}\noindent\ignorespaces}
+\newcommand{\ctlabelnode}{%
+  \node[overlay,rotate=90,anchor=south east,inner sep=0pt,text=\ctblockline]
+    at ($(O|-P)+(-12pt,-0.5pt)$)
+    {{\initgoth\fontsize{12.5}{12.5}\selectfont\csname ctabbr@\ctblockfam\endcsname}%
+     \ifx\ctblocknum\empty\else\hspace{3.5pt}{\initgoth\fontsize{8.5}{8.5}\selectfont\ctblocknum}\fi};}
+% overlay: filet et etiquette sont hors du cadre (sinon mdframed decale le bloc)
+\tikzset{ctgutter/.style={line width=0.5pt,overlay}}
+\mdfdefinestyle{classicthesisplain}{hidealllines=true,backgroundcolor=white,
+  userdefinedwidth=\linewidth,align=left,linewidth=0pt,
+  leftmargin=0pt,rightmargin=0pt,innerleftmargin=0pt,innerrightmargin=0pt,
+  innertopmargin=0pt,innerbottommargin=0pt,
+  skipabove=1.2\baselineskip,skipbelow=1.2\baselineskip,nobreak=false,
+  singleextra={\draw[ctgutter,\ctblockline] ($(O|-P)+(-7pt,0)$) -- ($(O)+(-7pt,0)$);\ctlabelnode},
+  firstextra={\draw[ctgutter,\ctblockline] ($(O|-P)+(-7pt,0)$) -- ($(O)+(-7pt,0)$);\ctlabelnode},
+  middleextra={\draw[ctgutter,\ctblockline] ($(O|-P)+(-7pt,0)$) -- ($(O)+(-7pt,0)$);},
+  secondextra={\draw[ctgutter,\ctblockline] ($(O|-P)+(-7pt,0)$) -- ($(O)+(-7pt,0)$);}}
+
+% ---------------------------------------------------------------------
+% 8. Etat de la pagination: partie, type de page, pages par chapitre
+%    \ct@mode: 0 hors partie, 1 page de partie, 2 chapitre numerote,
+%    3 chapitre non numerote (conclusion, bibliographie...).
+%    Le compteur chapter est remis a zero a chaque partie; on reconnait
+%    un chapitre non numerote au fait que le compteur n'a pas bouge.
+% ---------------------------------------------------------------------
+\gdef\ct@mode{0}\gdef\ct@prevchap{0}
+\newcommand{\ctchapterhook}{%
+  \ifnum\value{chapter}=\ct@prevchap\gdef\ct@mode{3}\else\gdef\ct@mode{2}\fi
+  \xdef\ct@prevchap{\the\value{chapter}}}
+\newcommand{\ctpartmodehook}[1]{\gdef\ct@mode{1}\gdef\ct@prevchap{0}#1}
+% ecrits dans l'aux a l'expedition d'une page de chapitre numerote
+\newcommand{\ctchappage}[2]{%
+  \@ifundefined{ct@first@#1}{\global\@namedef{ct@first@#1}{#2}}{}%
+  \global\@namedef{ct@last@#1}{#2}}
+\newcommand{\ctpartcount}[2]{\global\@namedef{ct@pcount@#1}{#2}}
+\newcommand{\ct@record}{%
+  \ifnum\ct@mode=2
+    \immediate\write\@auxout{\string\ctchappage{\the\value{part}-\the\value{chapter}}{\the\value{page}}}%
+    \immediate\write\@auxout{\string\ctpartcount{\the\value{part}}{\the\value{chapter}}}%
+  \fi}
+% pages blanches de \cleardoublepage: ni enregistrees ni marquees de la tour
+\newif\ifct@suspend
+\pretocmd{\cleardoublepage}{\clearpage\global\ct@suspendtrue}{}{}
+\apptocmd{\cleardoublepage}{\global\ct@suspendfalse}{}{}
+
+% ---------------------------------------------------------------------
+% 9. Lisere de tranche: 2,5 mm visibles, 3 mm de fond perdu, couleur de la
+%    partie. Chapitre: un segment a son rang dans la tranche; page de
+%    partie: un segment couvrant tous ses chapitres. Le nombre de chapitres
+%    de chaque partie vient de l'aux (\ctpartcount); le rang d'un chapitre
+%    est la somme des chapitres des parties precedentes plus son numero.
+% ---------------------------------------------------------------------
+\newlength{\ctthumbtop}\setlength{\ctthumbtop}{34mm}
+\newlength{\ctthumbh}\setlength{\ctthumbh}{20mm}
+\newlength{\ctthumbw}\setlength{\ctthumbw}{2.5mm}
+\newcount\ct@pp \newcount\ct@pbase \newcount\ct@pcnt
+\newcommand{\ct@pcountof}[1]{\@ifundefined{ct@pcount@#1}{0}{\csname ct@pcount@#1\endcsname}}
+\newcommand{\ctthumbdraw}{%
+  \ifnum\ct@mode>0 \ifnum\ct@mode<3
+    \ifcsname\string\color@ctpart\the\value{part}\endcsname\ct@thumbdraw\fi
+  \fi\fi}
+\newcommand{\ct@thumbdraw}{%
+  \begingroup
+  \ct@pbase=0 \ct@pp=1
+  \loop\ifnum\ct@pp<\value{part}\advance\ct@pbase\ct@pcountof{\the\ct@pp}\advance\ct@pp1 \repeat
+  \ct@pcnt=\ct@pcountof{\the\value{part}}\relax
+  \ifnum\ct@pcnt>0
+  \edef\ct@col{ctpart\the\value{part}}%
+  \ifodd\value{page}\def\ct@side{1}\else\def\ct@side{-1}\fi
+  \AtPageUpperLeft{\begin{tikzpicture}[overlay]
+    \ifodd\value{page}\pgfmathsetlengthmacro{\xe}{\paperwidth}\else\pgfmathsetlengthmacro{\xe}{0pt}\fi
+    \ifnum\ct@mode=2
+      \pgfmathtruncatemacro{\ct@idx}{\ct@pbase+\value{chapter}-1}
+      \pgfmathsetlengthmacro{\hh}{\ctthumbh-2mm}
+    \else
+      \pgfmathtruncatemacro{\ct@idx}{\ct@pbase}
+      \pgfmathsetlengthmacro{\hh}{\ct@pcnt*\ctthumbh-2mm}
+    \fi
+    \pgfmathsetlengthmacro{\yt}{-\ctthumbtop-\ct@idx*\ctthumbh-1mm}
+    \fill[\ct@col] (\xe-\ct@side*\ctthumbw,\yt) rectangle (\xe+\ct@side*3mm,\yt-\hh);
+  \end{tikzpicture}}%
+  \fi
+  \endgroup}
+
+% ---------------------------------------------------------------------
+% 10. Tour de progression: une brique par page de droite du chapitre
+%     (pages blanches exclues), la page courante en rouge, inclinee.
+%     Posee sur la ligne de pied, dans la colonne de marge exterieure.
+% ---------------------------------------------------------------------
+\def\ct@twrows{3,2,3,2,3,2,3,2,2,2,1,2,1,1,1,1,1,1,1,1}
+\newcount\ct@k \newcount\ct@r \newcount\ct@bricks \newcount\ct@cur
+\newcommand{\ct@tower}[2]{% #1 page dans le chapitre, #2 nombre de pages
+  \ct@bricks=\ifnum#2>36 36\else#2\fi\relax
+  \pgfmathtruncatemacro\ct@c{ceil(#1*\ct@bricks/#2)}\ct@cur=\ct@c\relax
+  \ct@k=0 \ct@r=0
+  \foreach \ct@row in \ct@twrows {%
+    \ifnum\ct@k<\ct@bricks
+      \pgfmathsetmacro\ct@y{(\ct@r)*4.1}%
+      \pgfmathtruncatemacro\ct@m{min(\ct@row,\ct@bricks-\ct@k)}%
+      \pgfmathsetmacro\ct@xo{(22.4-(\ct@m*7+(\ct@m-1)*.7))/2}%
+      \foreach \ct@cc in {1,...,\ct@m}{%
+        \global\advance\ct@k 1
+        \ifnum\ct@k>\ct@cur\else
+          \pgfmathsetmacro\ct@x{\ct@xo+(\ct@cc-1)*7.7}%
+          \ifnum\ct@k=\ct@cur\relax
+            \fill[ctaccent,rounded corners=.25pt,rotate around={7:(\ct@x+3.5,\ct@y+1.7)}]
+              (\ct@x,\ct@y+1.2) rectangle ++(7,3.4);
+          \else\fill[black!35,rounded corners=.25pt](\ct@x,\ct@y) rectangle ++(7,3.4);\fi
+        \fi}%
+      \global\advance\ct@r 1
+    \fi}%
+}
+\newcommand{\ct@towerdraw}{%
+  \ifnum\ct@mode=2
+  \edef\ct@key{\the\value{part}-\the\value{chapter}}%
+  \@ifundefined{ct@first@\ct@key}{}{%
+    \begingroup
+    \edef\ct@f{\csname ct@first@\ct@key\endcsname}%
+    \edef\ct@l{\csname ct@last@\ct@key\endcsname}%
+    \pgfmathtruncatemacro\ct@i{floor((\value{page}+1)/2)-floor(\ct@f/2)-mod(\ct@f,2)}%
+    \pgfmathtruncatemacro\ct@n{floor((\ct@l+1)/2)-floor(\ct@f/2)-mod(\ct@f,2)}%
+    \ifodd\value{page}\else\def\ct@i{0}\fi % pages de droite seulement
+    \ifnum\ct@i>0 % pas sur la page d'ouverture
+    \AtPageUpperLeft{\begin{tikzpicture}[overlay,x=0.8pt,y=0.8pt]
+      \pgfmathsetlengthmacro\ct@by{-(1in+\voffset+\topmargin+\headheight+\headsep+\textheight+\footskip)}%
+      \pgfmathsetlengthmacro\ct@bx{1in+\hoffset+\oddsidemargin+\textwidth+\marginparsep}%
+      \begin{scope}[shift={(\ct@bx,\ct@by)}]
+        \draw[black!35,line width=.3pt] (-1,-.6)--(23.4,-.6);
+        \ct@tower{\ct@i}{\ct@n}
+      \end{scope}
+    \end{tikzpicture}}%
+    \fi
+    \endgroup}%
+  \fi}
+% Dessins a l'expedition (tour, lisere, enregistrement dans l'aux) :
+%  - jamais pendant une passe d'externalisation d'une figure ;
+%  - dans la passe principale, externalisation coupee le temps du dessin,
+%    sinon chaque tikzpicture de fond de page deviendrait une « figure »
+%    a externaliser et decalerait toute la numerotation ext-tikz.
+\AddToShipoutPictureBG{\tikzifexternalizing{}{\begingroup\tikzexternaldisable
+  \ifct@suspend\else\ct@record\ct@towerdraw\fi\ctthumbdraw\endgroup}}
+% zone de texte allongee de 3 lignes vers le bas (le haut ne bouge pas)
+\addtolength{\textheight}{3\baselineskip}
+\makeatother
+
+% ---------------------------------------------------------------------
+% 11. Style tikz des figures
+% ---------------------------------------------------------------------
+\input{design-tikz}
