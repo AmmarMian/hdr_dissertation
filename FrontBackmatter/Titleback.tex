@@ -9,14 +9,6 @@
     every node/.style={inner sep=0pt,outer sep=0pt}]
   \coordinate (O) at (current page.north west);
   \def\L{48}\def\R{180}
-  % --- exergue : la premiere phrase de Flatland, en echo a l'illustration
-  \node[anchor=north east,text width=86mm,align=right,text=black!80] at ($(O)+(\R,82)$)
-    {\fontsize{11.5}{16}\selectfont\itshape \foreignlanguage{english}{``I call our world Flatland, not because we
-     call it so, but to make its nature clearer to you, my happy readers,
-     who are privileged to live in Space.''}};
-  \draw[line width=1pt,ctaccent] ($(O)+(\R,112)$) -- ++(-14,0);
-  \node[anchor=base east,text=black!55] at ($(O)+(\R,119)$)
-    {\footnotesize E.\,A. Abbott, \textit{Flatland}, 1884};
   % --- notice : cadre, citation, droits
   \node[anchor=south west,text=black!75] at ($(O)+(\L,262)$) {%
     \begin{minipage}{\R mm-\L mm}\footnotesize\raggedright
