@@ -1,0 +1,28 @@
+%*******************************************************
+% Derniere page : le solide de Melencolia I (A. Durer, 1514), rhomboedre
+% tronque, en epure (elevation, plan, lignes de rappel) et en perspective.
+% Aucun texte. Toujours sur une page de gauche (verso).
+% Les coordonnees viennent de gfx/tikZ/backpage/gen_poly.py.
+%*******************************************************
+\begingroup
+\shorthandoff{;:!?}
+\tikzexternaldisable
+\ifodd\value{page}\null\thispagestyle{empty}\newpage\fi
+\thispagestyle{empty}
+\colorlet{flink}{black!90}\colorlet{flline}{black!40}\colorlet{flhair}{black!17}
+\tikzset{bp/.style={line cap=round,line join=round},
+  k/.style={draw=flink,line width=.8pt}, s/.style={draw=flline,line width=.5pt},
+  hid/.style={draw=flline,line width=.5pt,dash pattern=on 2pt off 1.5pt},
+  rap/.style={draw=flhair,line width=.45pt,dash pattern=on 1pt off 1.5pt},
+  lt/.style={draw=flline,line width=.6pt}, red/.style={draw=ctaccent,line width=1.1pt}}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+  \coordinate (O) at (current page.south west);
+  \begin{scope}[shift={($(O)+(92,168)$)},bp]
+    \input{gfx/tikZ/backpage/poly_epure}
+  \end{scope}
+  \begin{scope}[shift={($(O)+(160,232)$)},bp,scale=.5]
+    \input{gfx/tikZ/backpage/poly_axo}
+  \end{scope}
+\end{tikzpicture}
+\null
+\endgroup

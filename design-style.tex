@@ -194,7 +194,9 @@
 %    un chapitre non numerote au fait que le compteur n'a pas bouge.
 % ---------------------------------------------------------------------
 \gdef\ct@mode{0}\gdef\ct@prevchap{0}
+\newif\ifct@papers % articles reproduits : ni tour ni pages comptees
 \newcommand{\ctchapterhook}{%
+  \global\ct@papersfalse
   \ifnum\value{chapter}=\ct@prevchap\gdef\ct@mode{3}\else\gdef\ct@mode{2}\fi
   \xdef\ct@prevchap{\the\value{chapter}}}
 \newcommand{\ctpartmodehook}[1]{\gdef\ct@mode{1}\gdef\ct@prevchap{0}#1}
@@ -204,10 +206,10 @@
   \global\@namedef{ct@last@#1}{#2}}
 \newcommand{\ctpartcount}[2]{\global\@namedef{ct@pcount@#1}{#2}}
 \newcommand{\ct@record}{%
-  \ifnum\ct@mode=2
+  \ifct@papers\else\ifnum\ct@mode=2
     \immediate\write\@auxout{\string\ctchappage{\the\value{part}-\the\value{chapter}}{\the\value{page}}}%
     \immediate\write\@auxout{\string\ctpartcount{\the\value{part}}{\the\value{chapter}}}%
-  \fi}
+  \fi\fi}
 % pages blanches de \cleardoublepage: ni enregistrees ni marquees de la tour
 \newif\ifct@suspend
 \pretocmd{\cleardoublepage}{\clearpage\global\ct@suspendtrue}{}{}
@@ -252,6 +254,27 @@
   \fi
   \endgroup}
 
+% Carte de tranche, pour la premiere page de droite apres le titre : un
+% segment par partie, a la position et a la hauteur de ses liseres, avec son
+% nom. #1 : les noms des parties, dans l'ordre, separes par des virgules.
+\newcommand{\ctedgemap}[1]{%
+  \begingroup\tikzexternaldisable
+  \begin{tikzpicture}[remember picture,overlay]
+    \foreach \lab [count=\p] in {#1}{%
+      \ct@pbase=0 \ct@pp=1
+      \loop\ifnum\ct@pp<\p\relax\advance\ct@pbase\ct@pcountof{\the\ct@pp}\advance\ct@pp1 \repeat
+      \ct@pcnt=\ct@pcountof{\p}\relax
+      \ifnum\ct@pcnt>0
+        \pgfmathsetlengthmacro{\yt}{-\ctthumbtop-\the\ct@pbase*\ctthumbh-1mm}%
+        \pgfmathsetlengthmacro{\hh}{\the\ct@pcnt*\ctthumbh-2mm}%
+        \fill[ctpart\p] ([xshift=-\ctthumbw,yshift=\yt]current page.north east)
+          rectangle ([xshift=3mm,yshift=\yt-\hh]current page.north east);
+        \node[anchor=base east,inner sep=0pt,text=ctpart\p]
+          at ([xshift=-6mm,yshift=\yt-3.6mm]current page.north east)
+          {\scriptsize\textls[80]{\scshape\lab}};
+      \fi}
+  \end{tikzpicture}\endgroup}
+
 % ---------------------------------------------------------------------
 % 10. Tour de progression: une brique par page de droite du chapitre
 %     (pages blanches exclues), la page courante en rouge, inclinee.
@@ -281,7 +304,7 @@
     \fi}%
 }
 \newcommand{\ct@towerdraw}{%
-  \ifnum\ct@mode=2
+  \ifct@papers\else\ifnum\ct@mode=2
   \edef\ct@key{\the\value{part}-\the\value{chapter}}%
   \@ifundefined{ct@first@\ct@key}{}{%
     \begingroup
@@ -301,7 +324,9 @@
     \end{tikzpicture}}%
     \fi
     \endgroup}%
-  \fi}
+  \fi\fi}
+% la section « Articles reproduits » coupe la tour jusqu'au chapitre suivant
+\patchcmd{\joinedpapers}{\phantomsection}{\global\ct@paperstrue\phantomsection}{}{\PackageWarning{design-style}{joinedpapers non patche}}
 % Dessins a l'expedition (tour, lisere, enregistrement dans l'aux) :
 %  - jamais pendant une passe d'externalisation d'une figure ;
 %  - dans la passe principale, externalisation coupee le temps du dessin,

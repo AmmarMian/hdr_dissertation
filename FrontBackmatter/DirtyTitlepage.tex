@@ -1,26 +1,92 @@
 %*******************************************************
-% Little Dirty Titlepage
+% Page de titre (portee depuis design/sandbox/titlepage)
+% Groupe : \shorthandoff ne doit pas fuir dans le reste du document, et
+% l'externalisation tikz est coupee (dessins en remember picture).
 %*******************************************************
+\begingroup
+\shorthandoff{;:!?}
+\tikzexternaldisable
+% Page de titre. Composition sur la grille du livre : bord gauche du bloc de
+% texte (30 mm du bord, reliure comprise), largeur 132 mm.
+\providecommand{\myJury}{%
+  \jurymember{Prénom Nom}{Professeur, Établissement}{rapporteur}
+  \jurymember{Prénom Nom}{Professeure, Établissement}{rapporteure}
+  \jurymember{Prénom Nom}{Directeur de recherche, Établissement}{rapporteur}
+  \jurymember{Prénom Nom}{Professeur, Établissement}{examinateur}
+  \jurymember{Prénom Nom}{Professeur, Université Savoie Mont Blanc}{garant}}
+\providecommand{\myDefense}{le \ldots{} 2026}
+\newcommand{\jurymember}[3]{#1 & {\itshape #2} & #3\\}
+% Illustration : d'apres Flatland (E. A. Abbott, 1884). Une Sphere traverse
+% le plan du Carre ; il n'en percoit que des cercles successifs, alignes
+% en bas comme il les voit, l'un apres l'autre. Repere du croquis : 300 x 200
+% unites, y vers le bas ; memes rapports d'epaisseur que la planche HTML.
+\colorlet{flink}{black!90}\colorlet{flline}{black!40}\colorlet{flhair}{black!17}
+\newcommand{\flatland}[1]{% #1 : taille d'une unite (mm)
+  \begin{tikzpicture}[x=#1mm,y=-#1mm,line cap=round,line join=round]
+    % epaisseurs en unites du croquis (1,2 / 1 / 0,8 / 1,6), comme la planche
+    \tikzset{k/.style={draw=flink,line width=1.2*#1mm},s/.style={draw=flline,line width=1*#1mm},
+             h/.style={draw=flhair,line width=.8*#1mm},r/.style={draw=ctaccent,line width=1.6*#1mm}}
+    % le plan
+    \draw[s] (20,150) -- (90,105) -- (280,105) -- (210,150) -- cycle;
+    % la sphere et ses paralleles
+    \foreach \k in {-2,...,2}{
+      \pgfmathsetmacro\rx{sqrt(1600-(14*\k)^2)}
+      \draw[h] (150,72+14*\k) ellipse ({\rx} and {0.18*\rx});}
+    \draw[k] (150,72) circle (40);
+    % sa trace dans le plan
+    \draw[r] (150,128) ellipse (34 and 7);
+    % ce que voit le Carre, instant apres instant
+    \draw[h] (20,165) -- (280,165);
+    \foreach \x/\a/\b in {62/6/1.4,102/14/2.5,152/24/4,212/14/2.5,252/6/1.4}
+      \draw[r] (\x,180) ellipse ({\a} and {\b});
+  \end{tikzpicture}}
+% Placement (reglable) : unite du dessin, ancre et position de la figure,
+% ligne de base du titre et de l'auteur (mm depuis le haut de la page).
+\providecommand{\tpUnit}{0.38}\providecommand{\tpFigAnchor}{north east}
+\providecommand{\tpFigX}{166}\providecommand{\tpFigY}{157}
+\providecommand{\tpCapAnchor}{north east}\providecommand{\tpCapX}{162}\providecommand{\tpCapY}{229}
+\providecommand{\tpT}{82}\providecommand{\tpA}{142}
+\newsavebox{\vdgbox}\sbox{\vdgbox}{\flatland{\tpUnit}}
+\begin{titlepage}
 \thispagestyle{empty}
-%\pdfbookmark[1]{Titel}{title}
-%*******************************************************
-\begin{center}
-    \spacedlowsmallcaps{\myName} \\ \medskip
-
-    \begingroup
-        \color{CTtitle}\spacedallcaps{\myTitle}
-    \endgroup
-
-\bigskip
-
-{\Large \mySubtitle}
-
-\end{center}
-
-\vfill
-
-\noindent\myName: \textit{\myTitle,} \mySubtitle, %\myDegree,
-\textcopyright
-
-\bigskip
-
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,
+    every node/.style={inner sep=0pt,outer sep=0pt}]
+  \coordinate (O) at (current page.north west);
+  \def\L{30}\def\R{162}
+  % --- en-tete institutionnel
+  \node[anchor=base west,text=black!75] at ($(O)+(\L,32)$)
+    {\small\textls[90]{\scshape habilitation à diriger des recherches}};
+  \draw[line width=.4pt,black!75] ($(O)+(\L,35)$) -- ($(O)+(\R,35)$);
+  \node[anchor=base east,text=black!55] at ($(O)+(\R,40.5)$)
+    {\footnotesize\itshape Université Savoie Mont Blanc\enspace·\enspace LISTIC};
+  % --- titre et sous-titre, un seul bloc
+  \node[anchor=base west] at ($(O)+(\L,\tpT)$)
+    {\cttitlefont\fontsize{50}{50}\selectfont{\initgoth\fontsize{58}{58}\selectfont\color{ctaccent}M}\kern.5pt atrices};
+  \node[anchor=base west] at ($(O)+(\L,\tpT+18)$)
+    {\cttitlefont\fontsize{50}{50}\selectfont de covariance};
+  \draw[line width=1pt,ctaccent] ($(O)+(\L,\tpT+26)$) -- ++(14,0);
+  \node[anchor=base west,text=black!75] at ($(O)+(\L,\tpT+35)$)
+    {\fontsize{13}{16}\selectfont Des statistiques multivariées
+     à l'apprentissage profond};
+  % --- illustration
+  \node[anchor=\tpFigAnchor] at ($(O)+(\tpFigX,\tpFigY)$) {\usebox{\vdgbox}};
+  \node[anchor=\tpCapAnchor,text=black!45] at ($(O)+(\tpCapX,\tpCapY)$)
+    {\scriptsize\itshape d'après E.\,A. Abbott, \textup{Flatland}, 1884};
+  % --- auteur
+  \node[anchor=base west] at ($(O)+(\L,\tpA)$)
+    {\cttitlefont\fontsize{24}{24}\selectfont Ammar Mian};
+  \node[anchor=base west,text=black!60] at ($(O)+(\L,\tpA+8)$)
+    {\small\textls[60]{\scshape annecy}\enspace·\enspace\lfstyle 2026};
+  % --- jury
+  \node[anchor=south west,text=black!75] at ($(O)+(\L,274)$) {%
+    \small
+    \begin{minipage}{\R mm-\L mm}
+      {\textls[60]{\scshape soutenue \myDefense{} devant le jury composé de}}\par
+      \vspace{1.2ex}
+      \renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}l@{\hspace{1.2em}}l@{\hspace{1.2em}}l@{}}
+        \myJury
+      \end{tabular}
+    \end{minipage}};
+\end{tikzpicture}
+\end{titlepage}
+\endgroup
