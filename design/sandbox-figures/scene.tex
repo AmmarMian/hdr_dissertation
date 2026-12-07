@@ -1,0 +1,100 @@
+% Geometrie commune des trois situations (radar, sonar, RSO). Le rendu
+% (styles s-*, \callout, \platetitle, \endband) est fixe par la variante.
+\begin{tikzpicture}[x=1cm, y=1cm, line join=round, line cap=round, s-base]
+
+  % ============================================================== radar
+  \begin{scope}[yshift=\bandsep*2]
+    \platetitle{Radar}{a}
+    \path[s-ground] (0,0) rectangle (13.1,0.35);
+    \draw[s-groundline] (0,0.35) -- (13.1,0.35);
+    \foreach \u in {0.2,0.5,...,12.9}
+      \draw[s-clutter] (\u,0.35) -- ++(0.1,0.12) -- ++(0.1,-0.12);
+    \draw[s-mast] (0.6,0.35) -- (0.6,1.25);
+    \foreach \k in {0,...,6}
+      \draw[s-elem] (0.52,1.25+0.2*\k) rectangle ++(0.16,0.14);
+    \coordinate (C) at (0.72,1.95);
+    \begin{scope}
+      \clip (0,0.35) rectangle (13.1,3);
+      \path[s-beam] (C) -- ++(-10:11.6) arc[start angle=-10, end angle=4, radius=11.6] -- cycle;
+      \foreach \r in {2.4,3.15,...,11.4}
+        \draw[s-cell] ($(C)+(-10:\r)$) arc[start angle=-10, end angle=4, radius=\r];
+      \path[s-cut] ($(C)+(-10:6.9)$) arc[start angle=-10, end angle=4, radius=6.9]
+        -- ($(C)+(4:7.65)$) arc[start angle=4, end angle=-10, radius=7.65] -- cycle;
+    \end{scope}
+    \node[s-target] (cible) at ($(C)+(-3:7.27)$) {};
+    \callout[anchor=west]{0.68,2.35}{1.3,2.95}{réseau de $\vdim$ capteurs}
+    \callout[anchor=south]{$(C)+(3:5.4)$}{5.3,2.95}{cellules en distance}
+    \callout[anchor=south, s-labelA]{$(C)+(3.4:7.27)$}{9.0,2.95}{cellule sous test $\x$}
+    \callout[anchor=west]{cible}{9.0,1.2}{cible}
+    \callout[anchor=west]{2.0,0.42}{2.5,0.95}{fouillis de sol}
+    \endband
+  \end{scope}
+
+  % ============================================================== sonar
+  \begin{scope}[yshift=\bandsep]
+    \platetitle{Sonar}{b}
+    \def\fond(#1){0.5+0.07*sin(70*#1)+0.04*sin(190*#1)}
+    \path[s-water] plot[variable=\u, domain=0:13.1, samples=80] (\u,{\fond(\u)})
+      -- (13.1,2.55) -- (0,2.55) -- cycle;
+    \path[s-ground] plot[variable=\u, domain=0:13.1, samples=80] (\u,{\fond(\u)})
+      -- (13.1,0) -- (0,0) -- cycle;
+    \draw[s-groundline] plot[variable=\u, domain=0:13.1, samples=80] (\u,{\fond(\u)});
+    \draw[s-surface] (0,2.55) -- (13.1,2.55);
+    \path[s-hull] (0,2.95) -- (2.6,2.95) -- (2.3,2.2) -- (0.15,2.2) -- cycle;
+    \foreach \k in {0,...,4}
+      \draw[s-elem] (1.62+0.12*\k,2.08) rectangle ++(0.09,0.09);
+    \coordinate (A) at (1.9,2.08);
+    \path[s-beam] (A) -- (4.4,{\fond(4.4)})
+      -- plot[variable=\u, domain=4.4:12.8, samples=60] (\u,{\fond(\u)}) -- cycle;
+    \foreach \u in {5.3,6.2,...,12.0}
+      \draw[s-cell] (A) -- (\u,{\fond(\u)});
+    \path[s-cut] (A) -- (8.9,{\fond(8.9)})
+      -- plot[variable=\u, domain=8.9:9.8, samples=10] (\u,{\fond(\u)}) -- cycle;
+    \draw[s-cutfloor] plot[variable=\u, domain=8.9:9.8, samples=10] (\u,{\fond(\u)});
+    \coordinate (mine) at (9.3,{\fond(9.3)});
+    \path[s-mine] (mine) ++(-0.16,0) arc[start angle=180, end angle=0, x radius=0.16, y radius=0.11] -- cycle;
+    \callout[anchor=west]{1.95,2.13}{3.0,2.95}{antenne (hydrophones)}
+    \callout[anchor=south]{7.2,1.33}{7.9,2.95}{faisceau vers l'avant}
+    \callout[anchor=south, s-labelA]{9.55,{\fond(9.55)+0.02}}{10.9,2.95}{cellule sous test $\x$}
+    \callout[anchor=north]{$(mine)+(-0.05,0.08)$}{8.4,0.12}{cible}
+    \callout[anchor=north]{3.2,{\fond(3.2)}}{3.2,0.12}{réverbération du fond}
+    \endband
+  \end{scope}
+
+  % ============================================================== RSO
+  \begin{scope}
+    \platetitle{Radar à synthèse d'ouverture}{c}
+    \coordinate (g1) at (0.4,0); \coordinate (g2) at (9.6,0);
+    \coordinate (g3) at (12.6,1.6); \coordinate (g4) at (3.4,1.6);
+    \def\gp#1#2{($(g1)!#1!(g2)+#2*(3.0,1.6)$)}
+    \path[s-ground, s-groundline] (g1) -- (g2) -- (g3) -- (g4) -- cycle;
+    \path[s-swath] \gp{0}{.40} -- \gp{1}{.40} -- \gp{1}{.80} -- \gp{0}{.80} -- cycle;
+    \foreach \f in {.40,.50,.60,.70,.80}
+      \draw[s-cell] \gp{0}{\f} -- \gp{1}{\f};
+    \foreach \a in {.05,.12,...,1}
+      \draw[s-cell] \gp{\a}{.40} -- \gp{\a}{.80};
+    \path[s-cut] \gp{.68}{.60} -- \gp{.75}{.60} -- \gp{.75}{.70} -- \gp{.68}{.70} -- cycle;
+    \path \gp{.715}{.65} coordinate (pix);
+    \draw[s-track, opacity=.35] (0.3,2.45) -- (8.2,2.45);
+    \draw[s-track, opacity=.6] (0.3,2.68) -- (8.2,2.68);
+    \draw[s-track] (0.3,2.91) -- (8.2,2.91);
+    \coordinate (P) at (2.8,2.91);
+    \path \gp{.261}{0} coordinate (N);
+    \draw[s-nadir] (P) -- (N);
+    \path[s-footprint] \gp{.22}{.40} -- \gp{.33}{.40} -- \gp{.33}{.80} -- \gp{.22}{.80} -- cycle;
+    \path[s-beam] (P) -- \gp{.22}{.40} -- \gp{.33}{.40} -- cycle;
+    \path[s-beam, draw=none] (P) -- \gp{.33}{.40} -- \gp{.33}{.80} -- cycle;
+    \draw[s-beamedge] \gp{.22}{.40} -- (P) -- \gp{.33}{.40} (P) -- \gp{.33}{.80};
+    \path[s-elem] ($(P)+(-0.14,-0.09)$) rectangle ++(0.28,0.18);
+    \path[s-panel] ($(P)+(-0.52,-0.05)$) rectangle ++(0.34,0.1);
+    \path[s-panel] ($(P)+(0.18,-0.05)$) rectangle ++(0.34,0.1);
+    \path \gp{.33}{.80} coordinate (far);
+    \path \gp{.97}{.75} coordinate (swath);
+    \callout[anchor=west]{8.2,2.68}{8.6,2.68}{passages $\itime=1,\dots,\Ntime$}
+    \callout[anchor=east]{2.8,1.75}{2.3,1.75}{nadir}
+    \callout[anchor=west]{$(P)!.55!(far)$}{6.2,2.05}{visée latérale}
+    \callout[anchor=west, s-labelA]{pix}{10.9,0.35}{pixel $\x$}
+    \callout[anchor=south]{swath}{12.0,2.0}{fauchée}
+    \endband
+  \end{scope}
+\end{tikzpicture}

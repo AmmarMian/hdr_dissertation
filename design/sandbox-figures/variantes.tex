@@ -1,0 +1,239 @@
+% Bac a sable : variantes de rendu de la figure des situations d'antenne.
+% Meme geometrie (scene.tex), memes fontes et palette que le manuscrit.
+% Compiler : pdflatex variantes.tex
+\documentclass[10.5pt]{article}
+\usepackage[a4paper,inner=25mm,textwidth=132mm,top=30mm,textheight=230mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[p,osf,scale=1.05]{Baskervaldx}
+\usepackage[baskervaldx,vvarbb]{newtxmath}
+\usepackage[defaultsans,scaled=0.95]{lato}
+\usepackage{imfellEnglish}\renewcommand{\familydefault}{\rmdefault}
+\usepackage{microtype,xcolor,etoolbox,caption,tikz}
+\usetikzlibrary{calc,arrows.meta,patterns.meta}
+\captionsetup{font=small,labelfont=sc,labelsep=endash}
+\linespread{1.08}
+\definecolor{ctdefinition}{HTML}{B3261E}
+\definecolor{ctproperty}{HTML}{B8620B}
+\definecolor{cttheorem}{HTML}{1D4E9E}
+\definecolor{ctremark}{HTML}{5A6470}
+\definecolor{encre}{HTML}{2B2622}
+\newcommand{\cttitlefont}{\usefont{T1}{IMFELLEnglish-TLF}{regular}{n}}
+\newcommand{\x}{\boldsymbol{x}}\newcommand{\vdim}{d}\newcommand{\itime}{t}\newcommand{\Ntime}{T}
+\setlength{\parindent}{1.2em}
+\newcommand{\texte}{Le mot antenne est pris dans ce chapitre au sens large, comme le résume la figure~1.1: un ensemble de $\vdim$ canaux dont les sorties complexes, lues dans une même cellule de résolution, sont empilées dans un vecteur $\x\in\mathbb{C}^\vdim$. Pour le radar et le sonar, ces canaux sont les capteurs d'un réseau, éventuellement répétés sur plusieurs impulsions. Pour l'imagerie RSO, ce sont les canaux polarimétriques d'un pixel, observé à chaque passage du porteur.\par}
+\newcommand{\legende}{\captionof{figure}{Les trois situations d'antenne du chapitre. Dans les trois cas, l'observation $\x\in\mathbb{C}^\vdim$ (en rouge) est lue dans une cellule de résolution, et les cellules voisines fournissent les données secondaires.}}
+\newcommand{\variante}[2]{\clearpage\noindent{\cttitlefont\Large Variante #1}\hfill{\small\itshape #2}\par\medskip\texte\bigskip}
+
+% rappels communs : point sur l'objet, trait fin, etiquette
+\newcommand{\leaderstyle}{}
+\def\calloutplain[#1]#2#3#4{%
+  \fill[s-dot] (#2) circle (.6pt);
+  \draw[s-leader] (#2) -- (#3);
+  \node[s-label, #1] at (#3) {#4};}
+
+\begin{document}
+
+% ------------------------------------------------------------------ A
+\variante{A}{Gravure : hachures à l'encre, italiques, titres en Fell}
+\begin{center}\begingroup
+\tikzset{
+  s-base/.style={draw=encre, line width=.35pt},
+  s-ground/.style={pattern={Lines[angle=45,distance=2.3pt,line width=.25pt]}, pattern color=encre!55},
+  s-groundline/.style={draw=encre, line width=.6pt},
+  s-clutter/.style={draw=encre!60, line width=.25pt},
+  s-water/.style={pattern={Lines[angle=0,distance=3.4pt,line width=.2pt]}, pattern color=cttheorem!40},
+  s-surface/.style={draw=encre, line width=.55pt},
+  s-hull/.style={fill=white, draw=encre, line width=.6pt},
+  s-mast/.style={draw=encre, line width=.6pt},
+  s-elem/.style={fill=white, draw=encre, line width=.45pt},
+  s-beam/.style={draw=encre!75, line width=.3pt},
+  s-beamedge/.style={draw=encre!75, line width=.3pt},
+  s-cell/.style={draw=encre!45, line width=.25pt},
+  s-cut/.style={pattern={Lines[angle=-45,distance=1.5pt,line width=.3pt]}, pattern color=ctdefinition, draw=ctdefinition, line width=.7pt},
+  s-cutfloor/.style={draw=ctdefinition, line width=1.6pt},
+  s-mine/.style={fill=encre},
+  s-target/.style={circle, fill=encre, inner sep=0pt, minimum size=3.6pt},
+  s-swath/.style={},
+  s-footprint/.style={pattern={Lines[angle=0,distance=1.5pt,line width=.25pt]}, pattern color=cttheorem!70, draw=cttheorem!80, line width=.4pt},
+  s-track/.style={draw=encre, line width=.45pt, -{Latex[length=4pt,width=2.6pt]}},
+  s-nadir/.style={draw=encre!60, line width=.3pt, dash pattern=on 1.5pt off 1.3pt},
+  s-panel/.style={pattern={Lines[angle=90,distance=1pt,line width=.2pt]}, pattern color=encre, draw=encre, line width=.35pt},
+  s-dot/.style={fill=encre},
+  s-leader/.style={draw=encre!70, line width=.3pt},
+  s-label/.style={font=\footnotesize\itshape, text=encre, inner sep=1.5pt},
+  s-labelA/.style={text=ctdefinition},
+}
+\let\callout\calloutplain
+\def\platetitle#1#2{\node[anchor=south west, inner sep=0pt, text=encre] (t) at (0,3.38) {\cttitlefont\small #2.~#1};
+  \coordinate (r) at (13.1,0); \draw[draw=encre!60, line width=.3pt] ([xshift=5pt,yshift=2.2pt]t.base east) -- ([yshift=2.2pt]t.base east -| r);}
+\let\endband\relax
+\def\bandsep{4.15cm}
+\input{scene}
+\endgroup\end{center}
+\legende
+
+% ------------------------------------------------------------------ B
+\variante{B}{Planche aquarellée : lavis de la palette, petites capitales}
+\begin{center}\begingroup
+\tikzset{
+  s-base/.style={draw=encre, line width=.35pt},
+  s-ground/.style={fill=ctproperty!13},
+  s-groundline/.style={draw=ctproperty!60!encre, line width=.5pt},
+  s-clutter/.style={draw=ctproperty!60!encre, line width=.25pt},
+  s-water/.style={fill=cttheorem!6},
+  s-surface/.style={draw=cttheorem!60!encre, line width=.5pt},
+  s-hull/.style={fill=ctremark!15, draw=encre, line width=.55pt},
+  s-mast/.style={draw=encre, line width=.6pt},
+  s-elem/.style={fill=white, draw=encre, line width=.45pt},
+  s-beam/.style={fill=cttheorem!11, draw=cttheorem!65, line width=.4pt},
+  s-beamedge/.style={draw=cttheorem!65, line width=.4pt},
+  s-cell/.style={draw=cttheorem!35, line width=.3pt},
+  s-cut/.style={fill=ctdefinition!22, draw=ctdefinition, line width=.7pt},
+  s-cutfloor/.style={draw=ctdefinition, line width=1.6pt},
+  s-mine/.style={fill=encre},
+  s-target/.style={circle, fill=encre, inner sep=0pt, minimum size=3.6pt},
+  s-swath/.style={fill=cttheorem!7},
+  s-footprint/.style={fill=cttheorem!22, draw=cttheorem!70, line width=.4pt},
+  s-track/.style={draw=encre, line width=.45pt, -{Latex[length=4pt,width=2.6pt]}},
+  s-nadir/.style={draw=encre!60, line width=.3pt, dash pattern=on 1.5pt off 1.3pt},
+  s-panel/.style={fill=cttheorem!30, draw=encre, line width=.35pt},
+  s-dot/.style={fill=encre},
+  s-leader/.style={draw=encre!60, line width=.3pt},
+  s-label/.style={font=\footnotesize\scshape, text=encre, inner sep=1.5pt},
+  s-labelA/.style={text=ctdefinition},
+}
+\let\callout\calloutplain
+\def\platetitle#1#2{%
+  \node[inner sep=0pt, text=encre, fill=white, inner xsep=6pt] (t) at (6.55,3.42) {\small\scshape\textls[80]{\MakeLowercase{#1}}};
+  \draw[draw=encre!50, line width=.3pt] (0,3.42) -- (t.west) (t.east) -- (13.1,3.42);}
+\let\endband\relax
+\def\bandsep{4.15cm}
+\input{scene}
+\endgroup\end{center}
+\legende
+
+% ------------------------------------------------------------------ C
+\variante{C}{Épure lettrée : trait seul, renvois par lettres, clef en italique}
+\begin{center}\begingroup
+\tikzset{
+  s-base/.style={draw=encre, line width=.35pt},
+  s-ground/.style={},
+  s-groundline/.style={draw=encre, line width=.55pt},
+  s-clutter/.style={draw=encre!55, line width=.25pt},
+  s-water/.style={},
+  s-surface/.style={draw=encre, line width=.45pt, dash pattern=on 6pt off 2pt},
+  s-hull/.style={draw=encre, line width=.55pt},
+  s-mast/.style={draw=encre, line width=.55pt},
+  s-elem/.style={fill=white, draw=encre, line width=.4pt},
+  s-beam/.style={draw=encre!80, line width=.3pt},
+  s-beamedge/.style={draw=encre!80, line width=.3pt},
+  s-cell/.style={draw=encre!40, line width=.25pt},
+  s-cut/.style={fill=ctdefinition!14, draw=ctdefinition, line width=.65pt},
+  s-cutfloor/.style={draw=ctdefinition, line width=1.4pt},
+  s-mine/.style={fill=encre},
+  s-target/.style={circle, fill=encre, inner sep=0pt, minimum size=3.4pt},
+  s-swath/.style={},
+  s-footprint/.style={draw=cttheorem, line width=.5pt},
+  s-track/.style={draw=encre, line width=.4pt, -{Latex[length=4pt,width=2.6pt]}},
+  s-nadir/.style={draw=encre!60, line width=.3pt, dash pattern=on 1.5pt off 1.3pt},
+  s-panel/.style={draw=encre, line width=.35pt},
+  s-dot/.style={fill=encre},
+  s-leader/.style={draw=encre!60, line width=.3pt},
+  s-label/.style={font=\small\itshape, text=encre, inner sep=1.5pt},
+  s-labelA/.style={text=ctdefinition},
+}
+\newcounter{clef}
+\def\callout[#1]#2#3#4{%
+  \stepcounter{clef}%
+  \fill[s-dot] (#2) circle (.6pt);
+  \draw[s-leader] (#2) -- (#3);
+  \node[s-label, #1] at (#3) {\Alph{clef}};
+  \eappto\bandkey{\noexpand\textit{\Alph{clef}},~}\appto\bandkey{#4\quad}}
+\def\platetitle#1#2{\setcounter{clef}{0}\gdef\bandkey{}%
+  \node[anchor=south west, inner sep=0pt, text=encre] at (0,3.3) {\small\scshape\textls[60]{\MakeLowercase{#1}}\enspace\textit{(#2)}};}
+\def\endband{\node[anchor=north west, inner sep=0pt, text width=13.1cm, font=\footnotesize\itshape, text=encre!85, align=left] at (0,-0.3) {\bandkey};}
+\def\bandsep{4.75cm}
+\input{scene}
+\endgroup\end{center}
+\legende
+
+% ------------------------------------------------------------------ D
+\variante{D}{Gravure rehaussée : hachures, lavis légers, italiques, Fell}
+\begin{center}\begingroup
+\tikzset{
+  s-base/.style={draw=encre, line width=.35pt},
+  s-ground/.style={fill=ctproperty!10, postaction={pattern={Lines[angle=45,distance=2.6pt,line width=.22pt]}, pattern color=ctproperty!60!encre}},
+  s-groundline/.style={draw=encre, line width=.6pt},
+  s-clutter/.style={draw=encre!60, line width=.25pt},
+  s-water/.style={fill=cttheorem!5},
+  s-surface/.style={draw=encre, line width=.55pt},
+  s-hull/.style={fill=white, draw=encre, line width=.6pt, postaction={pattern={Lines[angle=90,distance=2.2pt,line width=.2pt]}, pattern color=encre!40}},
+  s-mast/.style={draw=encre, line width=.6pt},
+  s-elem/.style={fill=white, draw=encre, line width=.45pt},
+  s-beam/.style={fill=cttheorem!8, draw=cttheorem!70!encre, line width=.35pt},
+  s-beamedge/.style={draw=cttheorem!70!encre, line width=.35pt},
+  s-cell/.style={draw=cttheorem!40, line width=.25pt},
+  s-cut/.style={fill=ctdefinition!12, postaction={pattern={Lines[angle=-45,distance=1.6pt,line width=.3pt]}, pattern color=ctdefinition}, draw=ctdefinition, line width=.7pt},
+  s-cutfloor/.style={draw=ctdefinition, line width=1.6pt},
+  s-mine/.style={fill=encre},
+  s-target/.style={circle, fill=encre, inner sep=0pt, minimum size=3.6pt},
+  s-swath/.style={fill=cttheorem!6},
+  s-footprint/.style={fill=cttheorem!14, postaction={pattern={Lines[angle=0,distance=1.6pt,line width=.22pt]}, pattern color=cttheorem!70}, draw=cttheorem!80, line width=.4pt},
+  s-track/.style={draw=encre, line width=.45pt, -{Latex[length=4pt,width=2.6pt]}},
+  s-nadir/.style={draw=encre!60, line width=.3pt, dash pattern=on 1.5pt off 1.3pt},
+  s-panel/.style={pattern={Lines[angle=90,distance=1pt,line width=.2pt]}, pattern color=encre, draw=encre, line width=.35pt},
+  s-dot/.style={fill=encre},
+  s-leader/.style={draw=encre!70, line width=.3pt},
+  s-label/.style={font=\footnotesize\itshape, text=encre, inner sep=1.5pt},
+  s-labelA/.style={text=ctdefinition},
+}
+\let\callout\calloutplain
+\def\platetitle#1#2{\node[anchor=south west, inner sep=0pt, text=ctdefinition] (t) at (0,3.38) {\cttitlefont\small #2.~\textcolor{encre}{#1}};
+  \coordinate (r) at (13.1,0); \draw[draw=encre!60, line width=.3pt] ([xshift=5pt,yshift=2.2pt]t.base east) -- ([yshift=2.2pt]t.base east -| r);}
+\let\endband\relax
+\def\bandsep{4.15cm}
+\input{scene}
+\endgroup\end{center}
+\legende
+
+% ------------------------------------------------------------------ D'
+\variante{D$'$}{Gravure rehaussée sobre : hachures à l'encre sur lavis, coque nue}
+\begin{center}\begingroup
+\tikzset{
+  s-base/.style={draw=encre, line width=.35pt},
+  s-ground/.style={fill=ctproperty!10, postaction={pattern={Lines[angle=45,distance=2.6pt,line width=.22pt]}, pattern color=encre!55}},
+  s-groundline/.style={draw=encre, line width=.6pt},
+  s-clutter/.style={draw=encre!60, line width=.25pt},
+  s-water/.style={fill=cttheorem!5},
+  s-surface/.style={draw=encre, line width=.55pt},
+  s-hull/.style={fill=white, draw=encre, line width=.6pt},
+  s-mast/.style={draw=encre, line width=.6pt},
+  s-elem/.style={fill=white, draw=encre, line width=.45pt},
+  s-beam/.style={fill=cttheorem!8, draw=cttheorem!70!encre, line width=.35pt},
+  s-beamedge/.style={draw=cttheorem!70!encre, line width=.35pt},
+  s-cell/.style={draw=cttheorem!40, line width=.25pt},
+  s-cut/.style={fill=ctdefinition!12, postaction={pattern={Lines[angle=-45,distance=1.6pt,line width=.3pt]}, pattern color=ctdefinition}, draw=ctdefinition, line width=.7pt},
+  s-cutfloor/.style={draw=ctdefinition, line width=1.6pt},
+  s-mine/.style={fill=encre},
+  s-target/.style={circle, fill=encre, inner sep=0pt, minimum size=3.6pt},
+  s-swath/.style={fill=cttheorem!6},
+  s-footprint/.style={fill=cttheorem!14, postaction={pattern={Lines[angle=0,distance=1.6pt,line width=.22pt]}, pattern color=cttheorem!70}, draw=cttheorem!80, line width=.4pt},
+  s-track/.style={draw=encre, line width=.45pt, -{Latex[length=4pt,width=2.6pt]}},
+  s-nadir/.style={draw=encre!60, line width=.3pt, dash pattern=on 1.5pt off 1.3pt},
+  s-panel/.style={fill=cttheorem!25, draw=encre, line width=.35pt},
+  s-dot/.style={fill=encre},
+  s-leader/.style={draw=encre!70, line width=.3pt},
+  s-label/.style={font=\footnotesize\itshape, text=encre, inner sep=1.5pt},
+  s-labelA/.style={text=ctdefinition},
+}
+\let\callout\calloutplain
+\def\platetitle#1#2{\node[anchor=south west, inner sep=0pt, text=ctdefinition] (t) at (0,3.38) {\cttitlefont\small #2.~\textcolor{encre}{#1}};
+  \coordinate (r) at (13.1,0); \draw[draw=encre!60, line width=.3pt] ([xshift=5pt,yshift=2.2pt]t.base east) -- ([yshift=2.2pt]t.base east -| r);}
+\let\endband\relax
+\def\bandsep{4.15cm}
+\input{scene}
+\endgroup\end{center}
+\legende
+
+\end{document}
