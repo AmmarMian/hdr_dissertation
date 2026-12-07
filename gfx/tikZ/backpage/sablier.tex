@@ -1,0 +1,25 @@
+% Sablier de Saint Jerome (accroche au mur du fond), seul objet commun aux deux
+% gravures avec le chien endormi. Ecrit a la main ; unites en mm.
+% Le haut est vide : tout le sable est passe (rouge).
+% plateaux
+\foreach \z in {0,31}{
+  \draw[k] (-9,\z) arc[start angle=180,end angle=360,x radius=9,y radius=2.2]
+    -- ++(0,1.6) arc[start angle=0,end angle=180,x radius=9,y radius=2.2] -- cycle;
+  \draw[s] (-9,\z+1.6) arc[start angle=180,end angle=360,x radius=9,y radius=2.2];
+}
+% colonnettes : deux devant, une derriere
+\draw[k] (-7.2,1.6-1.3) -- (-7.2,31-1.3);
+\draw[k] (7.2,1.6-1.3) -- (7.2,31-1.3);
+\draw[hid] (0,1.6+2.2) -- (0,31+2.2);
+% ampoules de verre
+\draw[k] (-6.2,1.6) .. controls (-7,9) and (-1.2,12.5) .. (-0.7,16.3)
+                    .. controls (-1.2,20) and (-7,23.5) .. (-6.2,31);
+\draw[k] (6.2,1.6) .. controls (7,9) and (1.2,12.5) .. (0.7,16.3)
+                   .. controls (1.2,20) and (7,23.5) .. (6.2,31);
+% sable tombe
+\draw[red] (-5.8,3.4) .. controls (-3.5,4.2) and (-1.8,6.8) .. (0,7)
+                      .. controls (1.8,6.8) and (3.5,4.2) .. (5.8,3.4);
+\draw[draw=ctaccent,line width=.4pt] (0,7) -- (0,15.8);
+% anneau de suspension
+\draw[s] (0,34.8) -- (0,37.5);
+\draw[s] (0,39.3) circle (1.8);

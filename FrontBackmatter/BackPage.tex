@@ -1,8 +1,13 @@
 %*******************************************************
-% Derniere page : le solide de Melencolia I (A. Durer, 1514), rhomboedre
-% tronque, en epure (elevation, plan, lignes de rappel) et en perspective.
-% Aucun texte. Toujours sur une page de gauche (verso).
-% Les coordonnees viennent de gfx/tikZ/backpage/gen_poly.py.
+% Derniere page. Les deux gravures de 1514 que Durer donnait ensemble :
+% - vol. I : le solide de Melencolia I, rhomboedre tronque, en epure
+%   (elevation, plan, lignes de rappel) et en perspective (gen_poly.py) ;
+% - vol. II : la cellule de Saint Jerome dans son etude, en construction
+%   perspective par le plan, horizon en rouge (gen_cell.py), et son sablier.
+% Seul texte : un titre minuscule en haut a gauche, a la place du phylactere
+% de la chauve-souris de Melencolia (« Melencolia I » devient le titre du
+% vol. I, « In studio II » celui du vol. II).
+% Toujours sur une page de gauche (verso).
 %*******************************************************
 \begingroup
 \shorthandoff{;:!?}
@@ -15,14 +20,27 @@
   hid/.style={draw=flline,line width=.5pt,dash pattern=on 2pt off 1.5pt},
   rap/.style={draw=flhair,line width=.45pt,dash pattern=on 1pt off 1.5pt},
   lt/.style={draw=flline,line width=.6pt}, red/.style={draw=ctaccent,line width=1.1pt}}
+\newcommand\bptitle[1]{\node[anchor=base west,text=flline,inner sep=0pt,
+  font=\scriptsize] at ($(O)+(30,262)$) {\spacedallcaps{#1}};}
 \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
   \coordinate (O) at (current page.south west);
+\ifhdrvolI
+  \bptitle{Melencolia\enspace I}
   \begin{scope}[shift={($(O)+(92,168)$)},bp]
     \input{gfx/tikZ/backpage/poly_epure}
   \end{scope}
   \begin{scope}[shift={($(O)+(160,232)$)},bp,scale=.5]
     \input{gfx/tikZ/backpage/poly_axo}
   \end{scope}
+\else
+  \bptitle{In studio\enspace II}
+  \begin{scope}[shift={($(O)+(75,100)$)},bp]
+    \input{gfx/tikZ/backpage/cell_construction}
+  \end{scope}
+  \begin{scope}[shift={($(O)+(160,232)$)},bp,scale=.6]
+    \input{gfx/tikZ/backpage/sablier}
+  \end{scope}
+\fi
 \end{tikzpicture}
 \null
 \endgroup
