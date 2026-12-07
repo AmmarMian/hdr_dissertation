@@ -141,10 +141,17 @@ run_date  = "2026-08-25"
 seed      = "42"
 embed_npy = false
 
+[figures.pd-angle]
+exp       = "sonar_pd_angle"
+sha       = "a5d445d"
+run_date  = "2026-12-07"
+seed      = "42"
+embed_npy = false
+
 [figures.pd-rsb]
 exp       = "sonar_pd_snr"
-sha       = "2052344"
-run_date  = "2026-08-25"
+sha       = "a5d445d"
+run_date  = "2026-12-07"
 seed      = "42"
 embed_npy = false
 

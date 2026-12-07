@@ -363,7 +363,7 @@ En pratique, la covariance est inconnue et doit être estimée à partir des $\N
   L'énergie hors de la direction testée est ignorée par l'\detname{amf}, pénalisée une fois par le détecteur de Kelly et deux fois par le test de Rao. Ce dernier rejette donc mieux les signaux qui ne sont pas alignés avec $\steering$, ce que confirment les simulations de \citet{DeMaio2007}, au prix d'une légère perte lorsque la cible est parfaitement alignée.
 \end{itemize}
 
-Ces trois détecteurs illustrent bien la \cref{prop:detection-equivalence} : asymptotiquement équivalents, ils diffèrent dès que $\Nobs$ est fini. Ils sont par ailleurs tous les trois matrice-cfar, le détecteur de Kelly suivant par exemple une loi $\mathrm{Beta}(1,\Nobs-\vdim+1)$ sous $\hypothesis_0$. Enfin, ils sont soumis à la règle de \sidecite{Reed1974} : il faut de l'ordre de $\Nobs\simeq2\vdim$ données secondaires pour ne perdre que 3~dB par rapport au détecteur à covariance connue.
+Ces trois détecteurs illustrent bien la \cref{prop:detection-equivalence} : asymptotiquement équivalents, ils diffèrent dès que $\Nobs$ est fini. Ils sont par ailleurs tous les trois matrice-cfar, le détecteur de Kelly suivant par exemple une loi $\mathrm{Beta}(1,\Nobs-\vdim+1)$ sous $\hypothesis_0$. Enfin, ils sont soumis à la règle de Reed, Mallett et Brennan \sidecite{Reed1974} : il faut de l'ordre de $\Nobs\simeq2\vdim$ données secondaires pour ne perdre que 3~dB par rapport au détecteur à covariance connue.
 
 Lorsque l'environnement est partiellement homogène (\cref{def:detection-heterogeneite}), la même approche en deux étapes appliquée au \detname{nmf} donne l'\detname{anmf} (\emph{adaptive normalized matched filter}), c'est-à-dire \cref{eq:detection-nmf} où l'on remplace $\MScatter$ par $\SCM$. \sidecite{Kraut1999} ont montré que c'est aussi le trvg de ce problème, et qu'il est cfar vis-à-vis de $\powerscale^2$ et de $\MScatter$.
 
@@ -534,7 +534,7 @@ On retrouve dans les deux cas le rapport de déterminants du cas gaussien, où l
 
 Ces détecteurs ont toutefois deux limitations. D'une part, $\Tyler_0$ est un point fixe calculé sur toutes les dates à la fois, qui ne peut pas être mis à jour simplement lorsqu'une nouvelle image arrive. D'autre part, il faut $\Nobs>\vdim$ pixels homogènes par fenêtre, alors que $\vdim$ augmente rapidement dès que l'on combine la polarisation avec une diversité spectrale. La \cref{sec:detection-online-change-detection} lève la première par une estimation récursive sur la variété, et la seconde par une structure de Kronecker, dans le cadre du premier problème (matrice et textures communes sous $\hypothesis_0$).
 
-Ces limitations ne sont pas propres à la détection de changements: quel que soit le problème, l'estimation de la dispersion a un prix en nombre de données. Sous modèle gaussien, la règle de \citet{Reed1974} demande $\Nobs\simeq2\vdim$ données secondaires pour ne perdre que 3~dB par rapport au détecteur à dispersion connue, et sous modèle msg, l'estimateur de Tyler demande de plus $\Nobs>\vdim$ pour être seulement défini. Or $\Nobs$ n'est pas un paramètre libre: les données secondaires doivent être i.i.d., donc prélevées dans un voisinage homogène dont l'étendue est fixée par la scène. Les trois travaux du chapitre répondent à cette contrainte en agissant soit sur le modèle, soit sur le calcul. La \cref{sec:detection-mills-antenna} adapte le modèle à un capteur à deux antennes dont les textures diffèrent, et la \cref{sec:detection-fls} contraint la dispersion par une structure de Kronecker et de Toeplitz qui réduit le nombre de paramètres à estimer, donc le nombre de données nécessaires. La \cref{sec:detection-online-change-detection} reprend la structure de Kronecker et agit en plus sur le calcul: la géométrie du cône\sideref{sec:context-riemann-spd}{Géométrie du cône \textsc{hpd}} permet de mettre à jour l'estimée à l'arrivée d'une nouvelle image, sans reprendre le point fixe sur toutes les dates.
+Ces limitations ne sont pas propres à la détection de changements: quel que soit le problème, l'estimation de la dispersion a un prix en nombre de données. Sous modèle gaussien, la règle de Reed demande $\Nobs\simeq2\vdim$ données secondaires pour ne perdre que 3~dB par rapport au détecteur à dispersion connue, et sous modèle msg, l'estimateur de Tyler demande de plus $\Nobs>\vdim$ pour être seulement défini. Or $\Nobs$ n'est pas un paramètre libre: les données secondaires doivent être i.i.d., donc prélevées dans un voisinage homogène dont l'étendue est fixée par la scène. Les trois travaux du chapitre répondent à cette contrainte en agissant soit sur le modèle, soit sur le calcul. La \cref{sec:detection-mills-antenna} adapte le modèle à un capteur à deux antennes dont les textures diffèrent, et la \cref{sec:detection-fls} contraint la dispersion par une structure de Kronecker et de Toeplitz qui réduit le nombre de paramètres à estimer, donc le nombre de données nécessaires. La \cref{sec:detection-online-change-detection} reprend la structure de Kronecker et agit en plus sur le calcul: la géométrie du cône\sideref{sec:context-riemann-spd}{Géométrie du cône \textsc{hpd}} permet de mettre à jour l'estimée à l'arrivée d'une nouvelle image, sans reprendre le point fixe sur toutes les dates.
 
 
 % CONVENTION FIGURES DU CHAPITRE: une figure issue d'une experience qanat porte
@@ -786,48 +786,75 @@ Il reste la seconde étape, qui consiste à remplacer $\MScatter$ par une estim�
 
 On retrouve la structure de l'estimateur de Tyler (\cref{def:context-complex-tyler}): chaque donnée est normalisée par sa propre puissance avant d'être moyennée, ce qui rend l'estimée indépendante des textures. La normalisation se fait cependant par bloc, et la texture d'une antenne est estimée en tenant compte, à travers le terme croisé, de ce qu'observe l'autre. L'estimateur se calcule par un algorithme de point fixe, dont la convergence est rapide en pratique\footnote{L'existence et l'unicité de la solution ne sont en revanche pas établies. Voir l'annexe~D de l'article reproduit \papersloc{} p.~\paperpage{JOE24} pour la dérivation et l'algorithme.}. En remplaçant $\MScatter$ par $\widehat{\MScatter}$ dans \cref{eq:detection-mills-glrt,eq:detection-mills-rao}, on obtient les versions adaptatives des deux détecteurs.
 
-\subsection{Ce que la fusion des antennes apporte}
+\subsection{Résultats numériques}
 \label{subsec:detection-mills-perf}
 
-Les simulations de \sidecite{JOE24} utilisent le modèle de covariance de la \cref{fig:detection-mills-covariance}, $\Nobs=2\times2\Nsensor=256$ données secondaires et $\pfa=10^{-2}$. On peut en retenir les points suivants:
-\begin{itemize}
-  \item à covariance connue, en fouillis gaussien, les détecteurs bi-antennes gagnent environ 2,5~dB et 2~dB par rapport aux \detname{nmf} de chacune des antennes, à $\pdet=0{,}8$, et ne sont qu'à 0,2~dB du filtre adapté \textsc{mimo} qui connaît toute la covariance;
-  \item le gain se lit surtout dans le plan azimut-élévation: là où l'antenne horizontale seule a une probabilité de détection de 0,17 sur toute la bande $\doa_1=0^\circ$, et l'antenne verticale 0,03 sur la bande $\doa_2=0^\circ$, le test de Rao dépasse 0,8 dès que $\abs{\doa_2}>10{,}5^\circ$, et la zone aveugle se réduit à un voisinage du centre;
-  \item en fouillis gaussien partiellement homogène, le filtre adapté \textsc{mimo} adaptatif ne contrôle plus la fausse alarme et devient moins bon que l'\detname{anmf} mono-antenne, alors que les détecteurs proposés ne sont pas affectés, étant invariants aux échelles;
-  \item en fouillis K-distribué ($\nu=0{,}5$), l'estimateur à deux textures apporte environ 1,2~dB par rapport à la scm, et 3~dB par rapport au meilleur des détecteurs concurrents.
-\end{itemize}
+\subsubsection{Configuration}
+
+J'ai rejoué les simulations de \sidecite{JOE24} avec le code diffusé avec ce mémoire. Chaque antenne compte $\Nsensor=64$ capteurs au pas $d/\wavelength=0{,}55$, la dispersion $\MScatter$ est le modèle de la \cref{fig:detection-mills-covariance}, et l'on dispose de $\Nobs=2\times2\Nsensor=256$ données secondaires. Le fouillis est gaussien, ou K-distribué avec des textures indépendantes d'une antenne à l'autre, $\texture_\iarray\sim\mathrm{Gam}(\nu,1/\nu)$ et $\nu=0{,}5$. La cible est en $\doa_1=\doa_2=45^\circ$, avec la même amplitude $\amplitude$ sur les deux antennes, et le RSB est défini par
+\begin{equation}
+  \mathrm{RSB}
+  =
+  \frac{\abs{\amplitude}^2}{2\Nsensor}
+  \left(
+    \steering_1^\herm\inv{\MScatter_{11}}\steering_1
+    +
+    \steering_2^\herm\inv{\MScatter_{22}}\steering_2
+  \right),
+  \label{eq:detection-mills-rsb}
+\end{equation}
+le même pour tous les détecteurs. Les deux antennes sont très déséquilibrées: à amplitude égale, la cible ressort avec $8{,}9$~dB de plus sur l'antenne 2, plus corrélée.
+
+Sont comparés le \detname{nmf} de chaque antenne (\textsf{SA-1}, \textsf{SA-2}), le produit des deux \detname{nmf}, qui ignore l'intercorrélation (\textsf{M-NMF-I}), le filtre adapté \textsc{mimo} de \citet{Chong201004} (\textsf{MIMO-MF}), le trvg et le test de Rao à deux textures (\textsf{M-NMF-G}, \textsf{M-NMF-R}), et leurs versions adaptatives sur la scm ou l'estimateur à deux textures (suffixes \textsf{SCM} et \textsf{TYL}). Les seuils sont estimés sur $10^4$ réalisations sous $\hypothesis_0$ pour $\pfa=10^{-2}$, et chaque point de $\pdet$ sur $2\,000$ réalisations.
+
+\subsubsection{Probabilité de détection en fonction du RSB}
+
+En fouillis gaussien et à dispersion connue (\cref{fig:detection-mills-pd-rsb}), le trvg et le test de Rao atteignent $\pdet=0{,}8$ à $-11{,}7$~dB, à $0{,}1$~dB du filtre adapté \textsc{mimo}, et ignorer l'intercorrélation ne coûte qu'un dixième de dB. L'antenne 2 seule fait un peu mieux ($-12{,}0$~dB), car l'antenne 1 n'apporte presque pas de signal mais ajoute une amplitude à estimer. Les versions adaptatives perdent environ 3~dB, la perte prévue par la règle de Reed pour $\Nobs=2\times2\Nsensor$, et l'estimateur à deux textures ne coûte rien par rapport à la scm.
+
+% TODO (run K en cours, 2026-12-07): paragraphe sur le fouillis K-distribue
+% (pd-rsb-k), a ecrire une fois la figure produite. Points a verifier: perte de
+% MIMO-MF (non invariant aux textures), ecart TYL/SCM (JOE24 annonce ~1,2 dB).
+
+En fouillis gaussien partiellement homogène, non rejoué ici, le filtre adapté \textsc{mimo} adaptatif ne contrôle plus la fausse alarme, alors que les détecteurs à deux textures ne sont pas affectés \cite{JOE24}.
+
+\subsubsection{Sélectivité en direction}
+
+Sur la \cref{fig:detection-mills-pd-angle}, les détecteurs restent pointés en $45^\circ$ et la cible parcourt la grille $[40^\circ,50^\circ]^2$, à $-5$~dB pour que l'antenne 1 contribue\footnote{À $-12$~dB, valeur de la figure correspondante de \cite{JOE24}, l'antenne 1 ne détecte presque rien et la carte se réduit à une bande en $\doa_2$.}. Chaque \detname{nmf} ne détecte que dans une bande de quelques degrés autour de sa direction, et les détecteurs bi-antennes sur la réunion des deux, d'où la croix: $\pdet=1$ dans le lobe de l'antenne 2, $0{,}54$ dans celui de l'antenne 1 seule, comme le \detname{nmf} de cette antenne. Le trvg et le test de Rao sont indiscernables sur toute la carte.
 
 % ============================== FIGURE 4/9 =========================================
-% ATTENTION: RUN DEBUG (n_h0 = n_h1 = 200, 12 points de rsb au lieu de 150).
-% Version definitive:
-%   uv run qanat experiment run sonar_pd_snr --n-trials-h0 10000 --n-trials-h1 10000
-% puis --k-dist pour le second panneau. La provenance porte debug=True tant que
-% ce n'est pas fait.
-%
-% TODO: cette figure n'a pour l'instant que le cas gaussien. Le plan en demande
-% deux, gaussien et K-distribue (nu = 0.5), cote a cote --- c'est la comparaison
-% qui porte l'argument (la robustesse coute peu sous modele gaussien et rapporte
-% beaucoup sinon). Relancer avec --k-dist et enregistrer sous l'id pd-rsb-k.
-%
-% DECISION (2026-12-05): axe de rsb commun a toutes les courbes. Le MATLAB de
-% reference trace chaque famille sur son propre axe (snrP, snrA, snrPA), d'ou un
-% ecart mono-antenne 1 / mono-antenne 2 plus marque ici que dans l'article.
+% Run pleine echelle du 2026-12-07 sur ame (sonar_pd_snr, run_20261207): 56 points
+% de rsb, 10^4 essais H0, 2000 essais H1 par point. Axe de rsb commun a toutes les
+% courbes (decision du 2026-12-05).
+% TODO: panneau K-distribue (pd-rsb-k), run en cours le 2026-12-07 avec une texture
+% PAR ANTENNE (le generateur n'en tirait qu'une pour tout le vecteur jusque-la).
 % ====================================================================================
 \begin{figure}[htbp]
   \centering
   \input{gfx/generated/sonar_pd_snr/pd-rsb/plot.tex}
   \provPdRsbQR[1cm]
-  \caption{$\pdet$ en fonction du rapport signal à bruit, à $\pfa=10^{-2}$, en
-  fouillis gaussien ($m=64$, $\Nobs=256$, pointage $\theta_1=\theta_2=45^\circ$).
-  Le filtre adapté mimo à dispersion connue borne les performances; les tests
-  trvg et de Rao à dispersion connue s'en approchent à quelques dixièmes de dB,
-  et leurs versions adaptatives perdent un peu du fait de l'estimation. Les
-  détecteurs mono-antenne restent en retrait des détecteurs bi-antennes.
+  \caption{$\pdet$ en fonction du RSB \cref{eq:detection-mills-rsb}, à $\pfa=10^{-2}$,
+  en fouillis gaussien ($m=64$, $\Nobs=256$, pointage $\doa_1=\doa_2=45^\circ$).
+  Traits pleins: dispersion connue; tirets: estimateur à deux textures; pointillés: scm.
   \provPdRsb}
   \label{fig:detection-mills-pd-rsb}
 \end{figure}
 
-\wipfig{FIGURE 3/9}{Carte $\pdet(\doa_1,\doa_2)$ pour \detname{nmf} 1, \detname{nmf} 2 et le test de Rao à covariance connue, RSB $=-12$~dB. Expérience: sonar\_pd\_angle.}
+% FIGURE 3/9 -- run du 2026-12-07 (sonar_pd_angle, run_20261207).
+% DECISION (2026-12-07): RSB -5 dB et non -12 dB (cf. note de bas de page du
+% paragraphe). Rendu 3-D retenu par Ammar; les cartes de couleur et les coupes
+% existent dans le dossier du run (*_pd_angle_maps.tex, *_pd_angle_cuts.tex).
+% Chiffres (moyennes sur la grille): plateau theta_1=45, |theta_2-45|>3 deg:
+% 0,537 (G), 0,536 (R), 0,54 (SA-1); hors des bandes: 0,02.
+% TODO texte: legende a rediger.
+\begin{figure}[htbp]
+  \centering
+  \input{gfx/generated/sonar_pd_angle/pd-angle/plot.tex}
+  \provPdAngleQR[1cm]
+  \caption{$\pdet$ en fonction des directions $(\doa_1,\doa_2)$ de la cible, détecteurs pointés sur $\doa_1=\doa_2=45^\circ$, à dispersion connue, RSB $=-5$~dB, $\pfa=10^{-2}$, $m=64$. \detname{nmf} sur l'antenne 1, sur l'antenne 2, trvg à deux textures et test de Rao. \provPdAngle}
+  \label{fig:detection-mills-pd-angle}
+\end{figure}
+
+\subsubsection{Données réelles}
 
 Sur données réelles, la cible de référence est correctement localisée en azimut et en élévation par les deux détecteurs. L'estimateur robuste montre son intérêt lorsque les données secondaires sont contaminées: en ajoutant une cible synthétique à 100 cases distance de la cible réelle, le test de Rao construit sur la scm ne permet plus de distinguer la cible et place son maximum au mauvais endroit, alors que la version construite sur l'estimateur à deux textures reste exploitable (\cref{fig:detection-mills-contamination}).
 
@@ -903,7 +930,7 @@ Le problème de détection est alors celui de la \cref{def:detection-archetype-c
   Ici, la structure de Kronecker découle du modèle physique de la réverbération, alors que la littérature l'introduit le plus souvent comme une hypothèse de commodité \sidecite{Wirfalt2014}. L'opérande angulaire hérite en outre d'une structure de Toeplitz, puisque l'antenne est linéaire uniforme. Enfin, la prise en compte des fluctuations de réflectivité d'un ping à l'autre (\emph{intrinsic clutter motion}, \sidecite[1.5cm]{Lombardo2001}) modifie l'opérande interférométrique sans remettre en cause la forme \cref{eq:detection-fls-kronecker}.
 \end{remark}
 
-Le gain apporté par cette structure se mesure en nombre de paramètres réels à estimer, et donc, à travers la règle de \citet{Reed1974}, en nombre de données secondaires nécessaires. Une dispersion hermitienne non structurée de taille $\Nsensor\Nping$ compte $(\Nsensor\Nping)^2$ paramètres réels. Sous la contrainte $\MScatter=\Kronleft\otimes\Kronright$, avec $\Kronleft\in\HPD{\Nping}$ et $\Kronright\in\HPD{\Nsensor}$ de Toeplitz, il n'en reste que $\Nping^2+(2\Nsensor-1)-1$: $\Nping^2$ pour l'opérande interférométrique, $2\Nsensor-1$ pour la première ligne de l'opérande angulaire, et l'on retranche l'indétermination d'échelle entre les deux opérandes.
+Le gain apporté par cette structure se mesure en nombre de paramètres réels à estimer, et donc, à travers la règle de Reed, en nombre de données secondaires nécessaires. Une dispersion hermitienne non structurée de taille $\Nsensor\Nping$ compte $(\Nsensor\Nping)^2$ paramètres réels. Sous la contrainte $\MScatter=\Kronleft\otimes\Kronright$, avec $\Kronleft\in\HPD{\Nping}$ et $\Kronright\in\HPD{\Nsensor}$ de Toeplitz, il n'en reste que $\Nping^2+(2\Nsensor-1)-1$: $\Nping^2$ pour l'opérande interférométrique, $2\Nsensor-1$ pour la première ligne de l'opérande angulaire, et l'on retranche l'indétermination d'échelle entre les deux opérandes.
 
 Pour le SEAPIX, avec $\Nsensor=64$ capteurs et $\Nping=5$ pings, on passe ainsi de $102\,400$ à $151$ paramètres réels, soit un facteur voisin de $680$. Sans structure, la règle $\Nobs\simeq2\vdim$ rappelée en \cref{subsec:detection radar} demande $\Nobs=2\Nsensor\Nping=640$ données secondaires, soit près de 45~m de fond supposé homogène, alors que la réverbération varie déjà fortement à cette échelle en début de portée. Avec la structure, $\Nobs=2\Nsensor=128$ données, soit environ 9~m de fond, suffisent dans les expériences de \sidecite{JOE26}.
 
