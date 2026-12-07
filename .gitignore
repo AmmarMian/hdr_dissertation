@@ -25,6 +25,9 @@ backup*/
 
 # LaTeX build outputs
 *.pdf
+# ... sauf les figures et les specimens, necessaires a la compilation
+!gfx/**/*.pdf
+!design/specimens/*.pdf
 *.dvi
 *.ps
 
