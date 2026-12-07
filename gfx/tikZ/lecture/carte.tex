@@ -8,8 +8,10 @@
 % figure des parcours de lecture.
 %
 % Dependances (reprises de l'ancienne carte a aretes, revisions des
-% 2026-08-24 et 2026-08-27) : II.2 n'emprunte rien au chapitre 4 ; II.3 est
-% le seul a mobiliser les quatre chapitres ; §4.5 n'est utilise par personne.
+% 2026-08-24 et 2026-08-27, puis 2026-12-05 d'apres les \cref et \sideref
+% effectifs des chapitres) : II.1 mobilise §2.2, §4.4 et §4.5 ; II.2 emprunte
+% §4.2 (metrique de Fisher gaussienne) ; II.3 mobilise les quatre chapitres.
+% Seule §4.3 (geometrie des modeles elliptiques) n'est pas dessinee.
 \begin{tikzpicture}[x=1cm,y=-1cm,line cap=round,line join=round,
     grp/.style={anchor=base west,inner sep=0pt,font=\small\itshape,text=black!85},
     sec/.style={anchor=base west,inner sep=0pt,font=\footnotesize,text=ctpart3},
@@ -22,22 +24,22 @@
   \def\ca{7.0}\def\cb{8.45}\def\cc{9.9}\def\cd{11.25}\def\ce{12.55}
   \def\colx#1{\ifcase#1\or\ca\or\cb\or\cc\or\cd\or\ce\fi}
   % --- en-tetes de colonnes
-  \foreach \x/\n/\t in {\ca/ii.1/détection,\cb/ii.2/apprentissage,\cc/ii.3/\SPDnet}{
-    \node[col,font=\footnotesize\bfseries] at (\x,-0.05) {\textsc{\n}};
+  \foreach \x/\n/\t in {\ca/ch.~1/détection,\cb/ch.~2/apprentissage,\cc/ch.~3/\SPDnet}{
+    \node[col,font=\footnotesize\bfseries] at (\x,-0.05) {\n};
     \node[colsub] at (\x,0.35) {\t};}
   \foreach \x/\t in {\cd/transformers,\ce/phase}{
-    \node[col,text=black!55] at (\x,-0.05) {\textsc{ii}.4};
+    \node[col,text=black!55] at (\x,-0.05) {ch.~4};
     \node[colsub] at (\x,0.35) {\t};}
   \node[anchor=base,inner sep=0pt,font=\scriptsize\itshape,text=black!55]
     at ($(\cd,-0.55)!.5!(\ce,-0.55)$) {pistes};
   \node[anchor=base,inner sep=0pt,font=\scriptsize\itshape,text=black!55]
-    at (\cb,-0.55) {contributions};
+    at (\cb,-0.55) {contributions (vol.~\textsc{i})};
   \draw[black!25,line width=.4pt] (\ca-0.5,-0.42) -- (\cc+0.5,-0.42);
   \draw[black!25,line width=.4pt] (\cd-0.45,-0.42) -- (\ce+0.45,-0.42);
 
   % --- fils verticaux : la lecture par chapitre
   \foreach \x in {\ca,\cb,\cc,\cd,\ce}
-    \draw[black!8,line width=.4pt] (\x,0.62) -- (\x,12.1);
+    \draw[black!8,line width=.4pt] (\x,0.62) -- (\x,12.6);
 
   % --- lignes : \row{y}{ref}{libelle}{colonnes pleines}{colonnes ouvertes}
   \newcommand{\row}[5]{%
@@ -54,32 +56,34 @@
     \node[grp] at (0,#1) {#2};}
   \def\d{0.5}
 
-  \grp{1.25}{ch.~\textsc{iii}.1\enspace Covariance}
+  \node[grp,font=\scriptsize\itshape,text=black!55] at (0,0.55) {état des lieux (vol.~\textsc{ii})};
+  \grp{1.25}{ch.~1\enspace Covariance}
   \row{1.75}{1.3}{estimation, SCM}{1,3}{}
   \row{2.25}{1.4}{régularisation, régime dimensionnel}{1,2,3}{}
   \row{2.75}{1.5}{cas complexe, circularité}{1}{5}
 
-  \grp{3.65}{ch.~\textsc{iii}.2\enspace Distributions}
+  \grp{3.65}{ch.~2\enspace Distributions}
   \row{4.15}{2.1.1}{gaussienne, Wishart}{3}{}
   \row{4.65}{2.1.2}{lois elliptiques}{1,2}{}
   \row{5.15}{2.1.3}{M-estimation, Tyler}{1,2}{}
-  \row{5.65}{2.2}{cas complexe}{}{}
+  \row{5.65}{2.2}{cas complexe}{1}{}
 
-  \grp{6.55}{ch.~\textsc{iii}.3\enspace Géométrie riemannienne}
+  \grp{6.55}{ch.~3\enspace Géométrie riemannienne}
   \row{7.05}{3.1}{variétés, transport parallèle}{}{5}
   \row{7.55}{3.2}{cône SPD, métriques AI et LE}{1,2,3}{}
   \row{8.05}{3.3}{moyennes de Fréchet}{1,2,3}{4}
   \row{8.55}{3.4}{matrices orthogonales, Stiefel}{3}{}
   \row{9.05}{3.5}{optimisation riemannienne}{1,2,3}{}
 
-  \grp{9.95}{ch.~\textsc{iii}.4\enspace Géométrie de l'information}
+  \grp{9.95}{ch.~4\enspace Géométrie de l'information}
   \row{10.45}{4.1}{métrique de Fisher, test de Rao}{1}{}
-  \row{10.95}{4.2}{modèle gaussien, distance de Rao}{3}{}
-  \row{11.45}{4.5}{borne de Cramér-Rao intrinsèque}{}{}
-  \row{11.95}{4.6}{divergences}{1,3}{}
+  \row{10.95}{4.2}{modèle gaussien, distance de Rao}{2,3}{}
+  \row{11.45}{4.4}{gaussienne composée déterministe}{1}{}
+  \row{11.95}{4.5}{borne de Cramér-Rao intrinsèque}{1}{}
+  \row{12.45}{4.6}{divergences}{1,3}{}
 
   % --- legende
-  \begin{scope}[shift={(0.25,12.85)}]
+  \begin{scope}[shift={(0.25,13.35)}]
     \fill[ctpart2] (0,0) circle (2.9pt);
     \node[anchor=west,inner sep=0pt,font=\scriptsize,text=black!70] at (0.22,0)
       {section mobilisée par le chapitre};

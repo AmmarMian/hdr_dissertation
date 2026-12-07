@@ -1,57 +1,40 @@
-% RLAvg: on releve les poids locaux dans l'espace tangent en l'iteree globale
-% precedente, on y prend la moyenne --- qui a un sens, l'espace tangent etant
-% vectoriel --- et l'on retourne sur la variete par retraction.
-% Figure dessinee pour ce memoire: elle n'existe dans aucun des articles.
-% Meme cadrage et meme echelle que agregation_projavg.tex, pour que les deux
-% figures se comparent d'un coup d'oeil. L'indice de couche est omis.
-% Utilise dans la \cref{sec:spdnet-federe-agregation}.
-\input{gfx/tikZ/riemann/style.tex}
+\figprepare
+% RLAvg : les poids locaux sont releves dans l'espace tangent en l'iteree
+% globale precedente, on y prend la moyenne (l'espace tangent est vectoriel),
+% puis on retourne sur la variete par retraction. Meme nappe et memes clients
+% que agregation_projavg.tex. L'indice de couche est omis.
+% Figure dessinee pour ce memoire. Utilise dans la \cref{sec:spdnet-federe-agregation}.
 \input{gfx/tikZ/spdnet/style.tex}
-\begin{tikzpicture}[riemann, scale=1.62, every node/.style={transform shape}]
-
-  \path (0,0) pic {rsurface};
-  \node[rmanifold!85, font=\scriptsize] at (2.25,1.95)
+\begin{tikzpicture}[fig, scale=1.55]
+  \def\uo{-1.0}\def\vo{-0.55}
+  \figsurface
+  \node[fig label, anchor=south west] at ({sx(3,1)},{sy(3,1)})
     {$\Stiefel{\dlayer{\ilayer-1}}{\dlayer{\ilayer}}$};
-
-  \coordinate (W1) at (-1.80,1.30);
-  \coordinate (W2) at (-0.10,1.88);
-  \coordinate (W3) at ( 1.55,1.22);
-  \coordinate (Wt) at (-0.30,0.15);
-  \coordinate (Wnext) at ( 0.62,0.95);
-
-  \path (Wt) pic[scale=0.98] {rplane};
-  \node[rtangent!90, font=\scriptsize, anchor=east, inner sep=1pt]
-    at ($(Wt)+(-1.42,0.44)$) {$\Tangent{\Wlayer_{\iround}}{\Stiefel{}{}}$};
-
-  \coordinate (T1) at ($(Wt)+(-0.78,0.20)$);
-  \coordinate (T2) at ($(Wt)+( 0.16,0.32)$);
-  \coordinate (T3) at ($(Wt)+( 0.94,0.18)$);
-  \coordinate (Tbar) at ($(Wt)+(0.11,0.24)$);
-  \foreach \a/\b in {W1/T1, W2/T2, W3/T3}
-    \draw[rtangent!75, thin, ->] (\a) -- (\b);
-  \node[rtangent, font=\scriptsize, anchor=south east, inner sep=2pt] at ($(W1)!0.55!(T1)$)
-    {$\Lift_{\Wlayer_\iround}$};
-
+  \figplane{\uo}{\vo}{1.75}{0.62}
+  \node[fig labelB, anchor=south east, inner sep=1pt] at (planeTL)
+    {$\Tangent{\Wlayer_\iround}{\Stiefel{\dlayer{\ilayer-1}}{\dlayer{\ilayer}}}$};
+  \figpt{P}{\uo}{\vo}
+  % clients (memes positions que pour projavg) et leurs releves
+  \figpt{W1}{-2.2}{-0.3}\figpt{W2}{0.4}{0.35}\figpt{W3}{2.2}{-0.55}
+  \coordinate (T1) at ($(P)+-0.80*(Tu)+0.18*(Tv)$);
+  \coordinate (T2) at ($(P)+0.85*(Tu)+0.50*(Tv)$);
+  \coordinate (T3) at ($(P)+1.55*(Tu)+0.02*(Tv)$);
+  \coordinate (Tb) at ($(P)+0.533*(Tu)+0.233*(Tv)$);
+  \foreach \w/\t in {W1/T1, W2/T2, W3/T3}{
+    \draw[fig guide] (\w) -- (\t);
+    \draw[draw=figB!80, line width=.4pt, ->, shorten <=.6pt] (P) -- (\t);}
+  \draw[fig vector] (P) -- (Tb);
+  % retraction : de la moyenne tangente vers la variete
+  \figpt{N}{-0.3}{-0.2}
+  \draw[fig curve, ->, shorten >=2.5pt, shorten <=2pt] (Tb) to[bend left=40] (N);
+  \node[fig labelA, anchor=south east, inner sep=1pt] at ($(Tb)+(-0.1,0.28)$) {$\Retr_{\Wlayer_\iround}$};
+  \node[fig labelB, anchor=north, inner sep=3pt] at ($(P)!.55!(T1)$) {$\Lift_{\Wlayer_\iround}$};
   \foreach \p/\l in {W1/1, W2/2, W3/{\Nselected}}{
-    \fill[sstiefel] (\p) circle (1.5pt);
-    \node[sstiefel, font=\scriptsize, anchor=south, inner sep=2pt]
-      at ([yshift=0.5pt]\p) {$\Wlayer^{(\l)}$};
-  }
-
-  \fill (Wt) circle (1.5pt);
-  \node[font=\scriptsize, anchor=north, inner sep=2.5pt] at (Wt) {$\Wlayer_{\iround}$};
-
-  \fill[rtangent] (Tbar) circle (1.3pt);
-  \node[rtangent, font=\scriptsize, anchor=north, inner sep=2.5pt, align=center]
-    at ($(Tbar)+(0,-0.30)$)
-    {$\tfrac{1}{\Nselected}\sum_{\iclient}\Lift_{\Wlayer_\iround}(\Wlayer^{(\iclient)})$};
-
-  \draw[sspd, very thick, ->] (Tbar) .. controls ($(Tbar)+(0.42,0.28)$) .. (Wnext);
-  \node[sspd, font=\scriptsize, anchor=west, inner sep=2.5pt] at ($(Tbar)+(0.30,0.42)$)
-    {$\Retr_{\Wlayer_\iround}$};
-
-  \fill[sspd] (Wnext) circle (1.8pt);
-  \node[sspd, font=\scriptsize, anchor=west, inner sep=3pt] at (Wnext)
-    {$\Wlayer_{\iround+1}$};
-
+    \node[fig point] at (\p) {};
+    \node[fig label, anchor=south] at (\p) {$\Wlayer^{(\l)}$};}
+  \node[fig point] at (P) {};
+  \node[fig label, anchor=north] at (P) {$\Wlayer_\iround$};
+  \node[circle, fill=figB, draw=white, line width=.6pt, inner sep=0pt, minimum size=3.6pt] at (Tb) {};
+  \node[fig point, fill=figA] at (N) {};
+  \node[fig labelA, anchor=west, inner sep=4pt] at (N) {$\Wlayer_{\iround+1}$};
 \end{tikzpicture}

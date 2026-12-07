@@ -1,7 +1,7 @@
 \chapter{Une géométrie de l'information pour la covariance}
 \label{ch:context-geometry}
 
-Le chapitre précédent a construit une géométrie sur le cône en partant d'exigences d'invariance, puis une seconde en partant d'exigences de coût numérique. Ces deux points de départ sont légitimes, mais ils ont en commun d'être extérieurs au problème: à aucun moment nous n'avons utilisé le fait que les matrices que nous manipulons sont les paramètres d'une loi de probabilité. Or c'est précisément ce qu'elles sont depuis la \cref{ch:context-distributions}.
+\ctinitial{L}{e chapitre} a construit une géométrie sur le cône en partant d'exigences d'invariance, puis une seconde en partant d'exigences de coût numérique. Ces deux points de départ sont légitimes, mais ils ont en commun d'être extérieurs au problème: à aucun moment nous n'avons utilisé le fait que les matrices que nous manipulons sont les paramètres d'une loi de probabilité. Or c'est précisément ce qu'elles sont depuis la \cref{ch:context-distributions}.
 
 La question de ce chapitre est donc celle-ci: le modèle probabiliste a-t-il, lui aussi, une métrique à proposer ? La réponse est oui, elle est essentiellement unique, et nous verrons qu'elle redonne exactement les objets de la \cref{ch:context-riemann}. Nous nous plaçons dorénavant dans le cas complexe circulaire, conformément au dictionnaire établi en \cref{sec:context-riemann-complexe}, puisque c'est celui des modèles exploités au \cref{ch:robust-detection}.
 
@@ -275,7 +275,7 @@ Rien ne garantit \emph{a priori} que la métrique de Fisher du modèle \cref{eq:
   Le résultat repose entièrement sur le fait, établi par \sidecite[0cm]{Hallin2007}, que la matrice d'information de Fisher d'une distribution elliptique devient bloc-diagonale entre paramètres de forme et paramètres d'échelle lorsque la forme est normalisée par le déterminant --- ce qui n'est pas vrai pour la normalisation par la trace. Nous avions justifié ce choix, en \cref{rem:context-riemann-normalisation}, par un argument purement géométrique: la contrainte $\Det(\MShape)=1$ définit une sous-variété totalement géodésique. Nous voyons maintenant qu'il possède une seconde justification, statistique celle-là, et que les deux se conjuguent exactement là où nous en avons besoin. C'est l'argument qui achève de trancher la question de normalisation ouverte en \cref{subsec:context-distributions-elliptical}.
 \end{remark}
 
-La conséquence est que toute la géométrie de $\Manifold_{\Nvar,\Nobs}$ se lit composante par composante, sans aucun calcul supplémentaire \sidecite[0cm]{Bouchard_2020}: la projection, la géodésique, l'exponentielle et le logarithme s'appliquent séparément à chaque facteur, et la distance est
+La conséquence est que toute la géométrie de $\Manifold_{\Nvar,\Nobs}$ se lit composante par composante, sans aucun calcul supplémentaire \sidecite[0cm]{SP20}: la projection, la géodésique, l'exponentielle et le logarithme s'appliquent séparément à chaque facteur, et la distance est
 \begin{equation}
   \geodist_{\Manifold_{\Nvar,\Nobs}}^2\!\left((\MShape_0,\vector{\texture}_0),(\MShape_1,\vector{\texture}_1)\right)
   =
@@ -400,11 +400,11 @@ Le \cref{tab:context-geometry-summary} rassemble les géométries établies dans
   \end{tabular}
 \end{table}
 
-Trois enseignements se dégagent de cette partie, et ce sont eux qui seront mis à l'\oe uvre dans la suite de ce mémoire.
+Trois enseignements se dégagent de cette partie, et ce sont eux que les chapitres de contribution du volume~I mettent à l'\oe uvre.
 
 Le premier est que la matrice de covariance n'est pas un tableau de nombres. Elle vit dans un cône, et la géométrie de ce cône n'est pas une élégance formelle: elle dicte comment estimer (\cref{sec:context-riemann-optimization}), comment moyenner (\cref{sec:context-riemann-moyennes}) et comment évaluer (\cref{sec:context-geometry-icrb}).
 
 Le deuxième est que cette géométrie n'est pas arbitraire. Nous y sommes parvenus deux fois, par deux chemins indépendants --- l'invariance par filtrage d'une part, la métrique de Fisher du modèle gaussien d'autre part --- et le fait qu'ils convergent est ce qui donne à la métrique affine invariante son statut particulier.
 
-Le troisième est que le passage du modèle gaussien au modèle elliptique, qui avait considérablement compliqué l'estimation en \cref{subsec:context-robust-m-estimation}, ne complique presque pas la géométrie: il déplace un point dans une famille de métriques déjà décrite, sans toucher aux géodésiques. C'est cette stabilité qui permet, au \cref{ch:robust-detection}, d'articuler estimation robuste et traitement géométrique sans avoir à reconstruire l'un pour l'autre.
+Le troisième est que le passage du modèle gaussien au modèle elliptique, qui avait considérablement compliqué l'estimation en \cref{subsec:context-robust-m-estimation}, ne complique presque pas la géométrie: il déplace un point dans une famille de métriques déjà décrite, sans toucher aux géodésiques. C'est cette stabilité qui a permis, au \cref{ch:robust-detection}, d'articuler estimation robuste et traitement géométrique sans avoir à reconstruire l'un pour l'autre.
 

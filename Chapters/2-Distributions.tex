@@ -1,7 +1,7 @@
 \chapter{Distribution de probabilités à paramètre de covariance}
 \label{ch:context-distributions}
 
-Considérons maintenant un apriori supplémentaire sur nos variables aléatoires: la connaissance de la d.d.p $\p{\Variable}$ qui régit leur comportement et essayons de préciser la notion de covariance comme un paramètre de la distribution puis intéressons nous à l'estimation de celle-ci à l'aide de la connaissance supplémentaire que l'on introduit. Nous verrons alors que la scm donnée en \cref{eq:context-estimation-covariance}, obtenue jusqu'ici sans aucun modèle, réapparait naturellement comme l'estimateur au sens du mle sous hypothèse gaussienne. Mais nous verrons également que ce résultat est fragile: dès que l'on s'écarte de ce modèle, notamment vers des distributions à queues lourdes, il faut lui substituer toute une famille d'estimateurs dits robustes. Ces résultats sont d'abord établis dans le cas réel, puis repris dans le cas complexe, où les objets d'ordre deux mis en place en \cref{sec:context-definition-complex} suffisent à en organiser la transposition.
+\ctinitial{C}{onsidérons maintenant} un apriori supplémentaire sur nos variables aléatoires: la connaissance de la d.d.p $\p{\Variable}$ qui régit leur comportement et essayons de préciser la notion de covariance comme un paramètre de la distribution puis intéressons nous à l'estimation de celle-ci à l'aide de la connaissance supplémentaire que l'on introduit. Nous verrons alors que la scm donnée en \cref{eq:context-estimation-covariance}, obtenue jusqu'ici sans aucun modèle, réapparait naturellement comme l'estimateur au sens du mle sous hypothèse gaussienne. Mais nous verrons également que ce résultat est fragile: dès que l'on s'écarte de ce modèle, notamment vers des distributions à queues lourdes, il faut lui substituer toute une famille d'estimateurs dits robustes. Ces résultats sont d'abord établis dans le cas réel, puis repris dans le cas complexe, où les objets d'ordre deux mis en place en \cref{sec:context-definition-complex} suffisent à en organiser la transposition.
 
 \section{Le cas réel}
 \label{sec:context-distributions-reel}
@@ -775,22 +775,42 @@ Le passage aux distributions elliptiques complexes (ces\footnote{Pour \emph{Comp
 
   Le lien entre dispersion et covariance est donc formellement \emph{identique} à celui de la \cref{prop:context-distributions-scattercov}, seule la définition du moment $\densgenmomentC{\cdot}$ ayant changé; la \cref{def:context-distributions-scaleshape} de la paramétrisation échelle-forme et tout ce qui en découle s'appliquent inchangées, sur $\HPD{\Nvar}$ plutôt que sur $\SPD{\Nvar}$. On notera en revanche le troisième point de \cref{eq:context-complex-scattercov}: une distribution elliptique complexe au sens de la \cref{def:context-complex-ces} est automatiquement circulaire, puisque sa d.d.p ne dépend de $\vector{z}$ qu'au travers d'une forme quadratique hermitienne. La famille ces telle qu'elle est usuellement définie \cite{6263313} est donc, par construction, une famille de lois circulaires\footnote{Il existe des extensions non circulaires, construites sur le vecteur augmenté $[\vector{z}^\T,\vector{z}^\herm]^\T$, que nous n'emploierons pas.}.
 
-  La sous-famille des gaussiennes composées se définit de même par $\Variable \overset{d}{=} \Vmoy_\Variable + \sqrt{\texture}\,\Variablebis$ avec $\Variablebis\sim\cgaussian(\vector{0},\MShape)$ et $\texture$ une texture réelle positive indépendante, ce que nous noterons $\Variable\sim\ccompoundgaussian(\Vmoy_\Variable,\MShape,\p{\texture})$. Les modèles de la \cref{subsec:context-distributions-elliptical} — $t$ de Student, K, gaussienne généralisée — en admettent tous une version complexe, obtenue en assignant à la texture la même loi et en substituant le speckle complexe au speckle réel. Le modèle de gaussienne composée déterministe \cref{eq:context-distributions-detcompoundgaussian} se transpose de la même manière, en $\vector{z}_\iobs\sim\cgaussian(\vector{0},\texture_\iobs\MShape)$; c'est sous cette forme que nous l'emploierons au \cref{ch:robust-detection}. 
+  La sous-famille des gaussiennes composées se définit de même par $\Variable \overset{d}{=} \Vmoy_\Variable + \sqrt{\texture}\,\Variablebis$ avec $\Variablebis\sim\cgaussian(\vector{0},\MShape)$ et $\texture$ une texture réelle positive indépendante, ce que nous noterons $\Variable\sim\ccompoundgaussian(\Vmoy_\Variable,\MShape,\p{\texture})$. Les modèles de la \cref{subsec:context-distributions-elliptical} — $t$ de Student, K, gaussienne généralisée — en admettent tous une version complexe, obtenue en assignant à la texture la même loi et en substituant le speckle complexe au speckle réel. Le modèle de gaussienne composée déterministe \cref{eq:context-distributions-detcompoundgaussian} se transpose de la même manière. Comme c'est sous cette forme qu'il est employé dans tout le \cref{ch:robust-detection}, nous l'énonçons explicitement.
 
-% ============================ TODO decision ========================================
-% Le modele de gaussienne composee *deterministe complexe* n'est enonce ici
-% qu'en passant, dans le fil du texte, alors que tout le
-% \cref{ch:robust-detection} repose dessus (modele msg, estimateur de Tyler
-% complexe, detecteurs anmf). Deux options:
-%  (a) le promouvoir en \begin{definition} numerotee, sur le modele de la
-%      \cref{def:context-distributions-detcompoundgaussian} du cas reel, ce qui
-%      donnerait a la partie 3 une cible de \cref propre --- et eviterait d'y
-%      redonner l'equation;
-%  (b) le laisser tel quel, la partie 3 rappelant le modele sur place
-%      (\cref{def:detection-msg}) puisqu'elle doit pouvoir se lire seule.
-% Mon avis: (a), c'est le seul modele du chapitre qui n'a pas son enonce propre
-% alors qu'il est le plus utilise en aval.
-% ====================================================================================
+\begin{definition}[{Gaussienne composée déterministe complexe}]
+\label{def:context-complex-detcompoundgaussian}
+  \'Etant donné un ensemble d'observations $\{\vector{z}_1,\dots,\vector{z}_\Nobs\}$ à valeurs dans $\C^\Nvar$, on appelle modèle de gaussienne composée déterministe complexe le modèle
+  \begin{equation}
+    \vector{z}_\iobs \sim \cgaussian(\vector{0}, \texture_\iobs\MShape),
+    \qquad
+    \forall \iobs\in\intrange{1}{\Nobs},
+    \label{eq:context-complex-detcompoundgaussian}
+  \end{equation}
+  dont les paramètres sont les textures déterministes $\vector{\texture}=[\texture_1,\dots,\texture_\Nobs]^\T\in(\R_*^+)^\Nobs$ et la matrice de forme $\MShape\in\HPD{\Nvar}$, normalisée par $\trace{\MShape}=\Nvar$. De manière équivalente, $\vector{z}_\iobs\overset{d}{=}\sqrt{\texture_\iobs}\,\speckle_\iobs$, où les $\speckle_\iobs\sim\cgaussian(\vector{0},\MShape)$ sont i.i.d.; $\texture_\iobs$ est appelée la \emph{texture} et $\speckle_\iobs$ le \emph{speckle} de l'observation.
+\end{definition}
+
+La log-vraisemblance du modèle s'écrit, à une constante près,
+\begin{equation}
+  \likelihood(\MShape,\vector{\texture})
+  =
+  -\Nobs\ln\Det(\MShape)
+  -\Nvar\sum_{\iobs=1}^{\Nobs}\ln\texture_\iobs
+  -\sum_{\iobs=1}^{\Nobs}\frac{\quadraticH{\vector{z}_\iobs}{\MShape}}{\texture_\iobs}.
+  \label{eq:context-complex-detcglikelihood}
+\end{equation}
+À $\MShape$ fixée, elle est maximale en $\hat{\texture}_\iobs=\quadraticH{\vector{z}_\iobs}{\MShape}/\Nvar$. En reportant cette valeur dans \cref{eq:context-complex-detcglikelihood}, on obtient la vraisemblance concentrée $-\Nobs\ln\Det(\MShape)-\Nvar\sum_\iobs\ln\quadraticH{\vector{z}_\iobs}{\MShape}$, dont le point stationnaire est exactement l'équation de l'estimateur de Tyler que l'on retrouvera en \cref{def:context-complex-tyler}. C'est le contenu de la \cref{prop:context-complex-tylerdf}: sous ce modèle, l'estimateur du maximum de vraisemblance de la matrice de forme est l'estimateur de Tyler, quelles que soient les textures.
+
+\begin{remark}
+  Trois propriétés du modèle commandent son usage au \cref{ch:robust-detection}:
+  \begin{itemize}
+    \item les couples $(\MShape,\vector{\texture})$ et $(c\,\MShape,\vector{\texture}/c)$, pour $c>0$, définissent la même loi, et une normalisation de $\MShape$ est nécessaire pour lever cette indétermination d'échelle. La normalisation par la trace est la plus courante, mais la normalisation par le déterminant, $\Det(\MShape)=1$, rend la métrique de Fisher séparable entre forme et textures (\cref{sec:context-geometry-compound-gaussian});
+    \item le modèle postule une structure de corrélation commune et une puissance libre pour chaque observation. Il convient donc aux données dont la puissance fluctue d'une observation à l'autre, comme le fouillis radar ou la réverbération sonar à haute résolution, sans qu'il faille choisir une loi pour la texture;
+    \item le nombre de paramètres croît avec $\Nobs$, si bien que les textures ne sont jamais estimées de façon consistante. Seule la matrice de forme l'est, ce qui suffit lorsque, comme en détection, les textures sont des paramètres de nuisance.
+  \end{itemize}
+  En détection, on ajoute parfois un facteur d'échelle commun $\powerscale^2$ entre une observation testée et les données secondaires, pour décrire un environnement dit partiellement homogène. Ce raffinement est présenté sur place au \cref{ch:robust-detection}.
+\end{remark}
+
+
 
 \subsection{M-estimation complexe}
 \label{subsec:context-complex-mestimation}
@@ -897,7 +917,7 @@ Il reste à justifier ce que signifie « annuler la dérivée » d'une log-vrais
   Deux conséquences nous importent. D'abord, un point stationnaire de $f$ est caractérisé par $\partial f/\partial\conj{z} = 0$, et c'est cette équation, appliquée à la log-vraisemblance dérivée par rapport à $\conj{\MScatter}$, qui produit \cref{eq:context-complex-fixedpoint}. Ensuite, la direction de plus forte pente de $f$ est donnée par $2\,\partial f/\partial\conj{z}$ et non par $\partial f/\partial z$ \sidecite[0.5cm]{vandenBos1994,KreutzDelgado2009,Hjorungnes2011}: une descente de gradient sur une fonction de coût complexe s'écrit donc $\vector{z}\leftarrow\vector{z} - 2\gamma\,\partial f/\partial\conj{\vector{z}}$. Nous retrouverons ces opérateurs en \cref{sec:context-riemann-optimization}, lorsqu'il s'agira de définir un gradient sur le cône $\HPD{\Nvar}$; les règles de calcul matriciel associées sont rassemblées dans \cite{Hjorungnes2011}.
 \end{remark}
 
-\subsection{Bilan}
+\subsection{Bilan du cas complexe}
 
 Le \cref{tab:context-complex-summary} rassemble les correspondances établies ici et en \cref{sec:context-definition-complex}.
 
@@ -923,33 +943,45 @@ Le \cref{tab:context-complex-summary} rassemble les correspondances établies ic
   \end{tabular}
 \end{table}
 
-Dans la suite de cette dissertation, les deux cas coexisteront: les applications radar et sonar du \cref{ch:robust-detection} de la \cref{pt:contributions} relèvent du complexe circulaire, tandis que d'autres jeux de données sont naturellement réels. Nous préciserons donc à chaque fois le cadre retenu, et nous emploierons alors la transposée conjuguée sans plus le signaler. En particulier, la \cref{ch:context-riemann} de la partie courante sera menée dans le cas réel, où les figures et les dimensions sont plus lisibles, et une section dédiée établira le dictionnaire vers le cas complexe; la \cref{ch:context-geometry} repassera ensuite au complexe, qui est celui des modèles exploités au \cref{ch:robust-detection}. Nous conserverons par ailleurs l'abus de langage acté en \cref{prop:context-distributions-scattercov}, consistant à parler de matrice de covariance là où nous manipulerons une matrice de dispersion ou de forme.
+Dans cette dissertation, les deux cas coexistent: les applications radar et sonar du \cref{ch:robust-detection} relèvent du complexe circulaire, tandis que d'autres jeux de données sont naturellement réels. Le cadre retenu est donc précisé à chaque fois, et la transposée conjuguée y est alors employée sans plus le signaler. Dans la partie courante, le \cref{ch:context-riemann} sera mené dans le cas réel, où les figures et les dimensions sont plus lisibles, et une section dédiée établira le dictionnaire vers le cas complexe; le \cref{ch:context-geometry} repassera ensuite au complexe, qui est celui des modèles exploités au \cref{ch:robust-detection}. Nous conserverons par ailleurs l'abus de langage acté en \cref{prop:context-distributions-scattercov}, consistant à parler de matrice de covariance là où nous manipulerons une matrice de dispersion ou de forme.
 
 
 \section{Bilan}
 \label{sec:context-distributions-bilan}
 
-% ============================ TODO texte (~1,5 page) ===============================
-% ATTENTION: il existe deja un \subsection{Bilan} dans ce chapitre, mais il
-% conclut la seule section « Le cas complexe » et non le chapitre. C'est un
-% bilan de section; celui-ci est le bilan de chapitre promis par
-% \cref{ch:commentlire}. Envisager de renommer l'autre en « Bilan du cas
-% complexe » pour lever l'ambiguite.
-%
-%  1. CE QUE LE CHAPITRE ACHETE AUX CONTRIBUTIONS:
-%       - les modeles elliptiques et gaussiens composes
-%         (\cref{sec:context-distributions-reel}) portent toute la modelisation
-%         statistique du \cref{ch:robust-detection};
-%       - la M-estimation et Tyler sont les estimateurs effectivement employes
-%         par les detecteurs des sections 1.3 et 1.4;
-%       - la loi de Wishart (\cref{def:context-distributions-wishart}) est ce
-%         qui rattache la moyenne arithmetique du cone a un modele statistique
-%         au \cref{ch:spdnet} --- point souvent manque, a signaler ici.
-%
-%  2. CE QUI N'EST PAS MOBILISE dans la suite, et peut etre saute.
-%
-%  3. RENVOYER a \cref{fig:commentlire-carte}.
-% ====================================================================================
+Le \cref{tab:context-distributions-bilan} rassemble les modèles rencontrés dans ce chapitre et les estimateurs qui leur sont associés.
 
-\wip{Bilan du chapitre 2}{Tableau de synthèse des lois rencontrées et de leurs estimateurs associés, dans l'esprit du bilan du cas complexe déjà présent plus haut. Une phrase de liaison vers la suite. Attention: renommer l'autre bilan en « Bilan du cas complexe » pour lever l'ambiguïté. Environ 1,5 page.}
+\begin{table}[h]
+  \centering
+  \caption{Modèles de ce chapitre et estimateurs de la dispersion qui leur sont associés. Les renvois portent sur le cas réel; le cas complexe s'en déduit par le \cref{tab:context-complex-summary}.}
+  \label{tab:context-distributions-bilan}
+  \footnotesize
+  \begin{tabular}{@{}p{0.27\textwidth}p{0.3\textwidth}p{0.33\textwidth}@{}}
+    \toprule
+    Modèle & Estimateur du mv & Ce qu'il faut retenir \\
+    \midrule
+    Gaussien \cref{eq:context-definition-gaussian}
+      & scm \cref{eq:context-distributions-mlegaussian}
+      & loi de Wishart, eqm en forme close, optimal si le modèle est juste \\
+    Elliptique \cref{eq:context-distributions-ellipticalpdf}
+      & point fixe \cref{eq:context-robust-fixedpoint}, poids $-2\densgen'/\densgen$
+      & suppose connu le générateur $\densgen$; existence et unicité sous conditions \\
+    Gaussienne composée \cref{eq:context-distributions-compoundgaussian}
+      & idem, $\densgen$ fixé par la loi de la texture
+      & $t$ de Student, K: queues plus lourdes que la gaussienne \\
+    Gaussienne composée déterministe \cref{eq:context-distributions-detcompoundgaussian}
+      & Tyler \cref{eq:context-robust-tyler} pour la forme
+      & aucune loi sur la texture; une texture par observation \\
+    Angulaire centrale gaussienne
+      & Tyler
+      & loi de $\Variable/\norm{\Variable}_2$ pour toute loi elliptique \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Ce tableau se lit de haut en bas comme une suite de relâchements du modèle gaussien, et l'estimateur de Tyler se trouve au bout de cette suite. Il est l'estimateur du maximum de vraisemblance de la matrice de forme sous deux modèles qui ne supposent rien sur la loi de la puissance, et il est donc robuste au sens précis de la \cref{prop:context-robust-distributionfree}. Ce que coûte cette robustesse lorsque les données sont effectivement gaussiennes se mesure par son efficacité relative, $\Nvar/(\Nvar+2)$ dans le cas réel et $\Nvar/(\Nvar+1)$ dans le cas complexe, qui tend vers $1$ avec la dimension.
+
+Les contributions du volume~I empruntent à ce chapitre de trois manières. Le modèle de gaussienne composée déterministe complexe (\cref{def:context-complex-detcompoundgaussian}) et l'estimateur de Tyler portent toute la modélisation du \cref{ch:robust-detection}, où ils sont adaptés à deux antennes, à une structure de Kronecker ou à une estimation récursive. La vraisemblance elliptique fournit le terme d'attache aux données de l'apprentissage de graphes du \cref{ch:learning}. Enfin, la loi de Wishart (\cref{def:context-distributions-wishart}) rattache la moyenne arithmétique des matrices de covariance à un modèle statistique, ce qui permet au \cref{ch:spdnet} de lire chaque moyenne employée dans un réseau comme le choix d'un modèle pour ses représentations.
+
+Le coefficient de contraction optimal (\cref{prop:context-distributions-alphaoptimal}), la normalité asymptotique des M-estimateurs (\cref{prop:context-robust-asymptotic}) et le calcul de Wirtinger servent de référence, sans être mobilisés directement par les contributions. Les liens entre ce chapitre et les suivants sont résumés par la carte de la \crefcarte.
 

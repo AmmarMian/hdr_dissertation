@@ -1,38 +1,28 @@
-% Feuille de route du chapitre: les trois endroits ou une moyenne euclidienne
-% doit ceder la place a une moyenne de Frechet, la variete concernee, et la
-% severite croissante de l'obstacle.
+\figprepare
+% Feuille de route du chapitre : les trois endroits ou une moyenne intervient,
+% la moyenne concernee (a gauche) et la section qui la traite, avec la
+% difficulte rencontree (a droite, en figA).
 % Utilise dans la \cref{sec:spdnet-feuille-route}.
 \input{gfx/tikZ/spdnet/style.tex}
-\begin{tikzpicture}[spdnet, node distance=7mm]
+\begin{tikzpicture}[spdnet, node distance=6mm]
 
-  \node[splainbox, minimum width=52mm] (amont)
-    {\textbf{la donnée} \ --- \ mise en covariance};
-  \node[smeanbox, minimum width=52mm, below=of amont] (dans)
-    {\textbf{un batch} \ --- \ normalisation};
-  \node[sstiefelbox, minimum width=52mm, below=of dans] (aval)
-    {\textbf{les paramètres} \ --- \ agrégation};
-
+  \node[sbox, minimum width=40mm] (amont) {la donnée \\[-1pt] \footnotesize mise en covariance};
+  \node[sbox, minimum width=40mm, below=of amont] (dans) {un batch \\[-1pt] \footnotesize normalisation};
+  \node[sbox, minimum width=40mm, below=of dans] (aval) {les paramètres \\[-1pt] \footnotesize agrégation};
   \draw[sarrow] (amont) -- (dans);
   \draw[sarrow] (dans) -- (aval);
 
-  % Colonne de gauche: la moyenne concernee.
-  \node[stiny, slayer, anchor=east, align=right, text width=30mm] at ([xshift=-4mm]amont.west)
-    {$\CovPooled=\Tstack\centermat\Tstack^\T$\\sur $\SPD{\Nfilter}$};
-  \node[stiny, slayer, anchor=east, align=right, text width=30mm] at ([xshift=-4mm]dans.west)
-    {$\Fmean$ du batch\\sur $\SPD{\Nvar}$};
-  \node[stiny, slayer, anchor=east, align=right, text width=30mm] at ([xshift=-4mm]aval.west)
-    {moyenne des $\Wlayer_\ilayer$\\sur $\Stiefel{}{}$};
+  % a gauche : la moyenne
+  \foreach \n/\t in {amont/{$\CovPooled=\Tstack\centermat\Tstack^\T$\\sur $\SPD{\Nfilter}$},
+                     dans/{moyenne $\Fmean$ du batch\\sur $\SPD{\Nvar}$},
+                     aval/{moyenne des $\Wlayer_\ilayer$\\sur $\Stiefel{\dlayer{\ilayer-1}}{\dlayer{\ilayer}}$}}
+    \node[snote, anchor=east, align=right] at ([xshift=-4mm]\n.west) {\t};
 
-  % Colonne de droite: la section, et la severite de l'obstacle.
-  \node[stiny, sspd, anchor=west, align=left, text width=27mm] at ([xshift=4mm]amont.east)
-    {\cref{sec:spdnet-covpool}};
-  \node[stiny, sspd, anchor=west, align=left, text width=27mm] at ([xshift=4mm]dans.east)
-    {\cref{sec:spdnet-batchnorm}\\pas de forme close};
-  \node[stiny, sspd, anchor=west, align=left, text width=27mm] at ([xshift=4mm]aval.east)
-    {\cref{sec:spdnet-federe}\\pas même de logarithme};
-
-  \node[stiny, slayer, below=5mm of aval, align=center, text width=95mm]
-    {dans les trois cas, une moyenne de Fréchet (\cref{def:context-riemann-frechet}):
-     il faut choisir une approximation, puis la différentier};
+  % a droite : la section et la difficulte
+  \foreach \n/\s/\t in {amont/sec:spdnet-covpool/{peu d'échantillons},
+                        dans/sec:spdnet-batchnorm/{pas de forme close},
+                        aval/sec:spdnet-federe/{pas de logarithme explicite}}{
+    \node[snote, anchor=south west] at ([xshift=4mm]\n.east) {\cref{\s}};
+    \node[snoteA, anchor=north west] at ([xshift=4mm,yshift=-1pt]\n.east) {\t};}
 
 \end{tikzpicture}

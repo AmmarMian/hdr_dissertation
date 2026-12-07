@@ -1,0 +1,39 @@
+%*******************************************************
+% Partie IV : articles reproduits (volume II)
+% Un chapitre non numerote par chapitre de contribution. Les listes etaient
+% auparavant en fin de chapitre ; chaque chapitre de la partie II se clot
+% desormais sur \articlesnote{<etiquette>}, qui renvoie ici.
+%*******************************************************
+\ctparttext{\ctinitial{C}{ette} seconde partie reproduit les versions publi\'ees
+des travaux comment\'es dans le volume~I, group\'ees par chapitre et
+dans l'ordre o\`u chaque chapitre les mobilise. Les pages reproduites gardent la
+pagination de l'\'editeur; la table des mati\`eres donne leur folio dans ce
+volume.}
+\part{Articles reproduits}\label{pt:articles}
+
+% Ordre : Mills Cross (sections 1-2), FLS multi-pings (section 3), changement
+% RSO (section 4). \fullcite{GRETSI23a}, annonce dans l'encadre d'ouverture du
+% chapitre, n'a pas de pdf dans papers/ : soit l'ajouter, soit le retirer.
+\joinedpapers{Décider sous un modèle spécifié}{art:robust-detection}{%
+  Articles commentés au \cref{ch:robust-detection}.
+  \joinedpaper[JOE24]{\citeauthor{JOE24}, \citetitle{JOE24}}{papers/DEMR2023-031.pdf}
+  \joinedpaper[JOE26]{\citeauthor{JOE26}, \citetitle{JOE26}}{papers/Robust_Multiping_Forward-Looking_Sonar_Coherent_Detection.pdf}
+  \joinedpaper[SP24]{\citeauthor{SP24}, \citetitle{SP24}}{papers/1-s2.0-S0165168424002081-main.pdf}
+}
+
+\joinedpapers{Apprendre sous un modèle corrigé}{art:learning}{%
+  Articles commentés au \cref{ch:learning}.
+  \joinedpaper[ECML23]{\citeauthor{ECML23}, \citetitle{ECML23}}{papers/ECML23_graphical_factor_models.pdf}
+  \joinedpaper[ICML24]{\citeauthor{ICML24}, \citetitle{ICML24}}{papers/ICML24_rmt_frechet_mean.pdf}
+}
+
+% \fullcite{EUSIPCO26a} (ARMAGNAC) est la version conference du travail de
+% normalisation par lots dont \fullcite{PREP26b} est la version journal.
+% \fullcite{IGARSS24} est liste dans l'encadre du chapitre sans pdf disponible.
+\joinedpapers{Apprendre sans modèle}{art:spdnet}{%
+  Articles commentés au \cref{ch:spdnet}.
+  \joinedpaper[JSTARS25]{\citeauthor{JSTARS25}, \citetitle{JSTARS25}}{papers/Classification_of_Buried_Objects_From_Ground_Penetrating_Radar_Images_by_Using_Second-Order_Deep_Learning_Models.pdf}
+  \joinedpaper[PREP26b]{\citeauthor{PREP26b}, \citetitle{PREP26b}}{papers/1-s2.0-S0165168426003063-main.pdf}
+  \joinedpaper[EUSIPCO26a]{\citeauthor{EUSIPCO26a}, \citetitle{EUSIPCO26a}}{papers/Eusipco26_BN_pub.pdf}
+  \joinedpaper[EUSIPCO26b]{\citeauthor{EUSIPCO26b}, \citetitle{EUSIPCO26b}}{papers/2604.22494v1.pdf}
+}

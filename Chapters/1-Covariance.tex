@@ -1,7 +1,7 @@
 \chapter{Définition et caractérisation statistique de l'objet covariance}
 \label{ch:context-definition}
 
-Intéressons nous d'abord à développer la notion de covariance entre des variables aléatoires, à partir de la quelle nous définirons la matrice de covariance comme une extension naturelle au cas d'une représentation de variable aléatoire multivariée. Il s'agit un survol de ces notions mais pour plus de détails et définitions plus rigoureuses, le lecteur peut se reporter par exemple aux excellentes ressources \sidecite[-2cm]{anderson1958introduction,wasserman2004all}. L'exposé est mené dans le cas réel jusqu'à sa dernière section, qui reprend les statistiques d'ordre deux dans le cas complexe: la covariance n'y suffit plus à caractériser un vecteur aléatoire, et il faut lui adjoindre une matrice de pseudo-covariance dont l'annulation --- la circularité --- est l'hypothèse sous laquelle nous nous placerons ensuite.
+\ctinitial{I}{ntéressons nous} à développer la notion de covariance entre des variables aléatoires, à partir de la quelle nous définirons la matrice de covariance comme une extension naturelle au cas d'une représentation de variable aléatoire multivariée. Il s'agit un survol de ces notions mais pour plus de détails et définitions plus rigoureuses, le lecteur peut se reporter par exemple aux excellentes ressources \sidecite[-2cm]{anderson1958introduction,wasserman2004all}. L'exposé est mené dans le cas réel jusqu'à sa dernière section, qui reprend les statistiques d'ordre deux dans le cas complexe: la covariance n'y suffit plus à caractériser un vecteur aléatoire, et il faut lui adjoindre une matrice de pseudo-covariance dont l'annulation --- la circularité --- est l'hypothèse sous laquelle nous nous placerons ensuite.
 
 
 \section{Contexte}
@@ -406,7 +406,7 @@ On peut également citer les propriétés suivantes, qui sont utiles pour les d�
 
 \end{property}
 
-Cette dernière propriété est notemment utile quand il s'agit de montrer comme on le verra dans le \cref{ch:robust-detection}, des invariances de tests statistiques vis-à-vis des paramètres du problème. En outre, la matrice de covariance étant une matrice SPD, on a la propriété suivante:
+Cette dernière propriété est notamment utile quand il s'agit de montrer, comme on l'a fait au \cref{ch:robust-detection}, des invariances de tests statistiques vis-à-vis des paramètres du problème. En outre, la matrice de covariance étant une matrice SPD, on a la propriété suivante:
 
 \begin{property}[{Diagonalisation}]
   \label{prop:context-definition-diagonalisation}
@@ -857,32 +857,40 @@ Le cas où cette pseudo-covariance s'annule est celui que nous retiendrons, et i
 \section{Bilan}
 \label{sec:context-definition-bilan}
 
-% ============================ TODO texte (~1,5 page) ===============================
-% Ce bilan MANQUE aujourd'hui, alors que \cref{ch:commentlire} promet au lecteur
-% presse « la section de bilan qui clot chacun des quatre chapitres de l'etat
-% des lieux ». Le parcours « lecture rapide » --- celui qu'un membre de jury
-% suivra --- bute donc ici sur une promesse non tenue. Idem au
-% \cref{ch:context-riemann}.
-%
-% Ce que ce bilan doit produire, et qui n'est PAS un resume du chapitre:
-%
-%  1. CE QUE LE CHAPITRE ACHETE AUX CONTRIBUTIONS. Une declaration de dette,
-%     avec des \cref explicites vers l'aval:
-%       - le regime dimensionnel et le conditionnement
-%         (\cref{sec:context-definition-estimation}) sont ce qui rend la
-%         contrainte de structure necessaire au \cref{ch:robust-detection} et
-%         ce qui motive la reduction \BiMap{} au \cref{ch:spdnet};
-%       - la pseudo-covariance et la circularite
-%         (\cref{sec:context-definition-complex}) fondent le cadre complexe de
-%         toute la \cref{pt:contributions}, et reapparaissent comme piste au
-%         \cref{sec:perspectives-phase}.
-%
-%  2. CE QUE L'ON PEUT SAUTER SANS DOMMAGE. Etre aussi honnete qu'on l'est deja
-%     dans \cref{ch:commentlire} au sujet de la borne de Cramer-Rao intrinseque.
-%     Nommer ici les sections qui eclairent sans etre mobilisees.
-%
-%  3. RENVOYER a \cref{fig:commentlire-carte} plutot que de la redire.
-% ====================================================================================
+Le \cref{tab:context-definition-bilan} rassemble les estimateurs rencontrés dans ce chapitre et le régime dans lequel chacun reste utilisable.
 
-\wip{Bilan du chapitre 1}{Sur le modèle du bilan du chapitre 4: un tableau de synthèse consolidant ce que le chapitre a établi (estimateurs de la covariance, leurs régimes de validité, leur conditionnement), puis un court commentaire. Une phrase seulement pour les liens vers la suite, en renvoyant à la carte des dépendances. Environ 1,5 page.}
+\begin{table}[h]
+  \centering
+  \caption{Estimateurs du chapitre et leur régime de validité, pour $\Nobs$ observations i.i.d. de dimension $\Nvar$.}
+  \label{tab:context-definition-bilan}
+  \footnotesize
+  \begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.24\textwidth}@{}}
+    \toprule
+    Estimateur & Propriétés & Régime & Limite \\
+    \midrule
+    Moyenne empirique \cref{eq:context-estimation-moyenne}
+      & non biaisée, consistante
+      & tout $\Nobs$
+      & --- \\
+    scm \cref{eq:context-estimation-covariance}
+      & non biaisée, consistante
+      & $\Nobs\gg\Nvar$
+      & rang au plus $\min(\Nvar,\Nobs-1)$, conditionnement qui explose quand $\Nobs$ approche $\Nvar$ \\
+    Ledoit-Wolf \cref{eq:context-ledoit-wolf}
+      & biaisée vers la cible $\targetledoitwolf$
+      & $\Nobs$ de l'ordre de $\Nvar$ ou moins
+      & bien conditionnée, au prix d'un coefficient $\coefledoitwolf$ à régler \\
+    Covariance et pseudo-covariance \cref{eq:context-complex-covpcov}
+      & caractérisent l'ordre deux d'un vecteur complexe
+      & ---
+      & la pseudo-covariance est nulle sous circularité \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Deux notions de ce chapitre reviennent tout au long du mémoire. La première est le régime dimensionnel. La scm n'est fiable que si le nombre d'observations est grand devant la dimension, et son conditionnement se dégrade bien avant qu'elle ne devienne singulière. Ce régime rend nécessaire, au \cref{ch:robust-detection}, de contraindre la structure de la dispersion lorsque la dimension augmente avec le nombre d'antennes ou de pings, et il motive au \cref{ch:spdnet} la réduction de dimension \BiMap{} et le seuillage des valeurs propres. Le \cref{ch:learning} va plus loin et étudie le régime où $\Nvar$ et $\Nobs$ croissent ensemble.
+
+La seconde est la circularité. Toutes les données complexes des contributions du volume~I, radar, sonar ou RSO, sont supposées circulaires, ce qui permet de résumer leur ordre deux par la seule covariance hermitienne. C'est une hypothèse de modélisation, justifiée physiquement pour des signaux à bande étroite, et sa remise en cause est l'une des pistes du \cref{sec:perspectives-phase}.
+
+Les deux premières sections du chapitre fixent surtout les notations et peuvent être parcourues rapidement par un lecteur familier du sujet. Les liens entre ce chapitre et les suivants sont résumés par la carte de la \crefcarte.
 

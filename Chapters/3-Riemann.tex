@@ -817,30 +817,42 @@ Le \cref{tab:context-riemann-complexe} rassemble ces correspondances, dans le m�
 \section{Bilan}
 \label{sec:context-riemann-bilan}
 
-% ============================ TODO texte (~1,5 page) ===============================
-% Bilan absent lui aussi, alors que \cref{ch:commentlire} le promet. Meme cahier
-% des charges qu'en \cref{sec:context-definition-bilan}: une declaration de
-% dette, pas un resume.
-%
-%  1. CE QUE LE CHAPITRE ACHETE AUX CONTRIBUTIONS:
-%       - le cone SPD et sa distance (\cref{sec:context-riemann-spd}) portent la
-%         recursion en ligne du \cref{sec:detection-online-change-detection};
-%       - les moyennes du cone (\cref{sec:context-riemann-moyennes}) sont
-%         exactement l'objet du \cref{sec:spdnet-batchnorm}, et la moyenne de
-%         Frechet ponderee est ce que devient l'attention en
-%         \cref{sec:perspectives-transformers};
-%       - la variete de Stiefel contraint les poids \BiMap{} et fonde
-%         \cref{sec:spdnet-federe};
-%       - l'optimisation riemannienne (\cref{sec:context-riemann-optim}) est
-%         l'outil commun aux deux chapitres de contribution.
-%
-%  2. CE QUI RESTE INACCESSIBLE, et qu'il vaut mieux annoncer ici que laisser
-%     decouvrir: ni logarithme ni distance en forme close sur Stiefel, d'ou les
-%     approximations du \cref{ch:spdnet}; c'est le fil « l'objet juste est
-%     toujours iteratif » que le memoire suit ensuite.
-%
-%  3. RENVOYER a \cref{fig:commentlire-carte}.
-% ====================================================================================
+Le \cref{tab:context-riemann-bilan} rassemble les outils établis dans ce chapitre et indique, pour chacun, s'il est disponible en forme close.
 
-\wip{Bilan du chapitre 3}{Tableau consolidant les géométries du cône et leurs outils (métriques, géodésiques, moyennes, rétractions), et ce qui reste inaccessible en forme close --- le fil « l'objet juste est toujours itératif ». Une phrase de liaison. Environ 1,5 page.}
+\begin{table}[h]
+  \centering
+  \caption{Outils géométriques du chapitre et leur disponibilité en forme close. Le cas complexe s'en déduit par le \cref{tab:context-riemann-complexe}.}
+  \label{tab:context-riemann-bilan}
+  \footnotesize
+  \begin{tabular}{@{}p{0.26\textwidth}p{0.3\textwidth}p{0.34\textwidth}@{}}
+    \toprule
+    Outil & Cône $\SPD{\Nvar}$, métrique affine invariante & Variété de Stiefel \\
+    \midrule
+    Espace tangent, projection
+      & \cref{eq:context-riemann-projspd}
+      & \cref{eq:context-riemann-projstiefel} \\
+    Géodésique, exponentielle
+      & forme close \cref{eq:context-riemann-geodspd,eq:context-riemann-explogspd}
+      & exponentielle de matrice coûteuse, remplacée par une rétraction (\cref{rem:context-riemann-stiefelvscone}) \\
+    Logarithme, distance
+      & forme close \cref{eq:context-riemann-distspd}
+      & pas de forme close, calcul itératif \\
+    Moyenne de Fréchet
+      & itérative \cref{eq:context-riemann-frechetopt}; close pour la métrique log-euclidienne
+      & pas de forme close \\
+    Gradient riemannien
+      & \cref{eq:context-riemann-gradientspd}
+      & projection du gradient euclidien \\
+    Convexité géodésique
+      & vraisemblance gaussienne, critère de Tyler (\cref{rem:context-riemann-gconvexiteM})
+      & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Le cône muni de la métrique affine invariante est un cas favorable: géodésiques, exponentielle, logarithme et distance y sont en forme close, et la convexité géodésique de plusieurs vraisemblances y garantit l'unicité des estimateurs. Une seule opération y reste itérative, la moyenne de Fréchet. Sur la variété de Stiefel, il manque en plus le logarithme et la distance, que l'on ne sait calculer que par des algorithmes itératifs \cite{edelman1998geometry}. Les contributions rencontrent ces deux limites à plusieurs reprises, et y répondent soit en changeant de géométrie, soit en approchant l'opérateur manquant.
+
+Les contributions du volume~I empruntent à ce chapitre de quatre manières. La géométrie du cône et sa distance portent l'estimation récursive de la \cref{sec:detection-online-change-detection}, où une seule itération de gradient riemannien est faite à chaque nouvelle image. Les moyennes sur le cône sont l'objet même de la \cref{sec:spdnet-batchnorm}, qui remplace la moyenne de Fréchet affine invariante par des moyennes en forme close, et la moyenne de Fréchet pondérée réapparaît dans les perspectives (\cref{sec:perspectives-transformers}). La variété de Stiefel contraint les poids des couches \BiMap{} et fonde l'agrégation fédérée de la \cref{sec:spdnet-federe}, où l'absence de logarithme impose de passer par une rétraction et un relèvement. Enfin, l'optimisation riemannienne de la \cref{sec:context-riemann-optimization} est l'outil commun aux trois chapitres de contribution, et l'interprétation du point fixe comme descente de gradient (\cref{prop:context-riemann-pointfixe}) relie les M-estimateurs du \cref{ch:context-distributions} à ces algorithmes.
+
+Les liens entre ce chapitre et les suivants sont résumés par la carte de la \crefcarte.
 

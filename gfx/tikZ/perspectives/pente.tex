@@ -1,0 +1,93 @@
+\figprepare
+% La pente des contributions (chapitre Perspectives, introduction).
+% Profil grave : trois stations sur la descente, modele specifie (ch. 1),
+% corrige (ch. 2), absent (ch. 3), puis un carrefour. A droite, la fuite en
+% avant quitte le replat par la falaise et rebondit (effet rebond) ; derriere,
+% un sentier remonte vers le sommet de la physique du signal.
+% Meme grammaire que la carte et les parcours : rouge des contributions
+% (ctpart2), bleu de l'etat des lieux et de la physique (ctpart3), legendes en
+% italique, cercle ouvert pour ce qui reste a faire.
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+    ref/.style={inner sep=0pt,font=\footnotesize,text=ctpart2},
+    desc/.style={inner sep=0pt,font=\footnotesize\itshape,text=black!70},
+    note/.style={inner sep=0pt,font=\scriptsize\itshape,text=black!55,align=center},
+    hatch/.style={line width=.25pt},
+  ]
+  % --- les points du profil
+  \coordinate (P0) at (0.45,4.8);
+  \coordinate (P1) at (1.7,4.55);   % ch. 1
+  \coordinate (P2) at (4.6,3.05);   % ch. 2
+  \coordinate (P3) at (7.3,1.7);    % ch. 3
+  \coordinate (P4) at (8.85,1.22);  % carrefour
+  \coordinate (P5) at (10.15,1.2);  % bord de la falaise
+  \coordinate (S)  at (11.35,5.35); % sommet
+  \def\profil{(P0) to[out=-4,in=170] (P1) to[out=-10,in=152] (P2)
+    to[out=-28,in=162] (P3) to[out=-18,in=178] (P4) -- (P5)}
+  \def\falaise{(P5) -- (10.27,.88) -- (10.17,.58) -- (10.26,.27) -- (10.2,0)}
+  \def\montagne{(7.6,0) .. controls (8.6,1.8) and (9.4,3.6) .. (10.6,4.8)
+    .. controls (10.9,5.1) and (11.1,5.35) .. (S)
+    .. controls (11.65,5.35) and (11.95,4.9) .. (12.35,4.2)
+    .. controls (12.75,3.5) and (13.0,3.05) .. (13.2,2.85)}
+
+  % --- axe : la place du modele
+  \draw[black!35,line width=.4pt,-{Stealth[length=4pt,width=3pt]}] (0,0.15) -- (0,5.55);
+  \node[note,rotate=90,anchor=south] at (-0.08,2.85) {place du modèle statistique};
+
+  % --- la montagne, en arriere-plan
+  \begin{scope}
+    \clip \montagne -- (13.2,0) -- cycle;
+    \foreach \i in {0,...,70}
+      \draw[hatch,ctpart3!22] (7.0+\i*.11,0) -- ++(60:7);
+  \end{scope}
+  \draw[ctpart3!55,line width=.55pt] \montagne;
+
+  % --- le sentier qui remonte
+  \draw[ctpart3,line width=.75pt,dash pattern=on 2.6pt off 2pt]
+    (P4) .. controls (9.25,1.4) and (9.75,1.75) .. (9.7,2.15)
+    .. controls (9.65,2.55) and (9.35,2.75) .. (9.6,3.05)
+    .. controls (9.85,3.35) and (10.55,3.4) .. (10.6,3.8)
+    .. controls (10.65,4.2) and (10.35,4.35) .. (10.6,4.65)
+    .. controls (10.8,4.9) and (11.15,5.0) .. ($(S)+(0,-.08)$);
+  % le sommet : une piste ouverte
+  \fill[white] (S) circle (3.6pt);
+  \draw[ctpart3,line width=1.1pt] (S) circle (2.8pt);
+  \node[inner sep=0pt,font=\small\itshape,text=ctpart3,anchor=base east]
+    at ($(S)+(-.35,.12)$) {physique du signal};
+  \node[note,text=ctpart3!80,anchor=base east] at ($(S)+(-.35,-.22)$)
+    {phase géométrique, ondes, antennes};
+
+  % --- le sol, au premier plan
+  \fill[white] \profil -- \falaise -- (0.45,0) -- cycle;
+  \begin{scope}
+    \clip \profil -- \falaise -- (0.45,0) -- cycle;
+    \foreach \i in {0,...,200}
+      \draw[hatch,black!17] (0.45+\i*.09-6,0) -- ++(45:9);
+  \end{scope}
+  \draw[black!75,line width=.7pt] \profil -- \falaise;
+  \draw[black!35,line width=.4pt] (0.45,0) -- (13.2,0);
+
+  % --- la fuite en avant, et son rebond
+  \draw[ctpart2,line width=.75pt,dash pattern=on 2.6pt off 2pt]
+    (P5) .. controls (10.85,1.22) and (11.45,.85) .. (11.68,0)
+    .. controls (11.86,.62) and (12.3,.62) .. (12.48,0)
+    .. controls (12.57,.27) and (12.8,.27) .. (12.9,0);
+  \draw[ctpart2,line width=.75pt,-{Stealth[length=4pt,width=3pt]}] (12.9,0) -- ++(66:.16);
+  \node[inner sep=1.5pt,fill=white,font=\small\itshape,text=ctpart2,anchor=base west]
+    at (10.55,1.9) {fuite en avant};
+  \node[note,inner sep=1.5pt,fill=white,text=ctpart2!85,anchor=base west] at (10.55,1.56) {plus gros, plus rapide};
+  \node[note,anchor=north] at (12.3,-.15) {effet rebond};
+
+  % --- le carrefour
+  \fill[black!70] (P4) circle (1.6pt);
+  \node[note,anchor=north] at ($(P4)+(0,-.2)$) {aujourd'hui};
+
+  % --- les trois stations de la descente
+  \foreach \p/\c/\t in {P1/{ch.~1}/{modèle spécifié},
+                        P2/{ch.~2}/{modèle corrigé},
+                        P3/{ch.~3}/{sans modèle}}{
+    \draw[black!30,line width=.4pt] ($(\p)+(0,.12)$) -- ($(\p)+(0,.55)$);
+    \node[desc,anchor=base] at ($(\p)+(0,.68)$) {\t};
+    \node[ref,anchor=base] at ($(\p)+(0,1.0)$) {\c};
+    \fill[ctpart2] (\p) circle (3.2pt);
+  }
+\end{tikzpicture}

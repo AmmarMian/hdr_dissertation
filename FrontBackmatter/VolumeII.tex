@@ -1,0 +1,45 @@
+%*******************************************************
+% Ouverture du volume II (tient la place du resume du volume I)
+%*******************************************************
+\pdfbookmark[1]{Ce volume}{CeVolume}
+\begingroup
+\let\clearpage\relax
+\let\cleardoublepage\relax
+\chapter*{Ce volume}
+% carte de tranche : les deux parties de ce volume, a leur place
+\ctedgemap{,,état des lieux\enspace i,articles reproduits\enspace ii}
+
+Ce second volume accompagne la synthèse de mes travaux (volume~I). Il réunit
+deux ensembles qui servent de référence.
+
+La \cref{pt:context} est un état des lieux sur la matrice de covariance. Les
+chapitres de contribution du volume~I y renvoient en marge chaque fois qu'ils
+empruntent un outil, avec le numéro de page dans ce volume. Elle peut aussi se
+lire seule, comme une introduction au sujet.
+
+La \cref{pt:articles} reproduit les versions publiées des articles commentés
+dans le volume~I, regroupées par chapitre.
+
+La \cref{fig:volII-carte} indique, pour chaque section de l'état des lieux, les
+chapitres du volume~I qui s'en servent, et la \cref{fig:volII-parcours} propose
+quelques parcours de lecture selon le profil du lecteur. Les deux figures sont
+commentées dans le chapitre « Comment lire ce mémoire » du volume~I.
+\endgroup
+
+\begin{figure}[p]
+  \centering
+  \makebox[\textwidth][c]{\input{gfx/tikZ/lecture/carte.tex}}
+  \caption[Carte des dépendances du mémoire]{Carte des dépendances. En
+    lignes, les sections de l'état des lieux (\cref{pt:context}); en colonnes,
+    les chapitres de contribution du volume~I et les deux pistes de son
+    chapitre~4. Un point: la section est mobilisée par le chapitre; un
+    cercle: une piste ouverte s'appuie sur elle.}
+  \label{fig:volII-carte}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \makebox[\textwidth][c]{\input{gfx/tikZ/lecture/parcours.tex}}
+  \caption[Les parcours de lecture]{Les parcours de lecture.}
+  \label{fig:volII-parcours}
+\end{figure}

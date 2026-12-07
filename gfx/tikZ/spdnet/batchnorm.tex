@@ -1,50 +1,37 @@
-% Couche de normalisation par batch: passe avant a gauche, passe arriere a
-% droite, toutes deux de haut en bas. Ce qui rend la derivation non triviale est
-% que l'entree agit sur la sortie par deux chemins, directement et par la
-% moyenne: ils se rejoignent en bas a droite.
+\figprepare
+% Normalisation par batch : passe avant a gauche, passe arriere a droite, de
+% haut en bas. L'entree agit sur la sortie par deux chemins : par la moyenne
+% (colonne principale) et directement (en figA a l'aller, en figB au retour).
 % Utilise dans la \cref{sec:spdnet-batchnorm-couche}.
 \input{gfx/tikZ/spdnet/style.tex}
-\begin{tikzpicture}[spdnet, node distance=6mm]
+\begin{tikzpicture}[spdnet, node distance=5mm,
+    bn/.style={sbox, minimum width=44mm}]
 
-  % ------------------------------- passe avant ------------------------------
+  % ------------------------------ passe avant -------------------------------
   \begin{scope}
-    \node[snarrow, splainbox] (in) {$\{\MCov_\iobs\}_{\iobs=1}^{\Nobs}$};
-    \node[snarrow, smeanbox, below=of in] (mean) {moyenne $\Fmean$};
-    \node[snarrow, splainbox, below=of mean] (norm)
-      {$\bnnorm_\iobs=\Fmean^{-1/2}\MCov_\iobs\Fmean^{-1/2}$};
-    \node[snarrow, sstiefelbox, below=of norm] (bias)
-      {$\bnout_\iobs=\Covbias\,\bnnorm_\iobs\,\Covbias$};
-    \node[snarrow, splainbox, below=of bias] (out) {$\{\bnout_\iobs\}_{\iobs=1}^{\Nobs}$};
-
-    \draw[sarrow] (in) -- (mean);
-    \draw[sarrow] (mean) -- (norm);
-    \draw[sarrow] (norm) -- (bias);
-    \draw[sarrow] (bias) -- (out);
-    % le chemin direct, qui court-circuite la moyenne
-    \draw[sarrow, rounded corners=3pt] (in.west) -- ++(-5mm,0)
-      |- node[stiny, slayer, pos=0.25, rotate=90, anchor=south] {chemin direct} (norm.west);
-
-    \node[slabel, slayer, above=3mm of in] {\textbf{passe avant}};
+    \node[shead] (h1) {passe avant};
+    \node[bn, below=3mm of h1] (in) {$\{\MCov_\iobs\}_{\iobs=1}^{\Nobs}$};
+    \node[bn, below=of in] (mean) {moyenne du batch \ $\Fmean$};
+    \node[bn, below=of mean] (norm) {$\bnnorm_\iobs=\Fmean^{-1/2}\MCov_\iobs\Fmean^{-1/2}$};
+    \node[bn, below=of norm] (bias) {$\bnout_\iobs=\Covbias\,\bnnorm_\iobs\,\Covbias$};
+    \node[bn, below=of bias] (out) {$\{\bnout_\iobs\}_{\iobs=1}^{\Nobs}$};
+    \foreach \a/\b in {in/mean, mean/norm, norm/bias, bias/out} \draw[sarrow] (\a) -- (\b);
+    \draw[sarrowA] (in.west) -- ++(-4mm,0) |- (norm.west);
+    \node[snoteA, rotate=90, anchor=south] at ([xshift=-5mm]mean.west) {chemin direct};
   \end{scope}
 
-  % ------------------------------- passe arriere ----------------------------
-  \begin{scope}[xshift=62mm]
-    \node[snarrow, splainbox] (bout) {$\left\{\err{\loss}{\bnout_\iobs}\right\}$};
-    \node[snarrow, sstiefelbox, below=of bout] (bbias) {$\err{\loss_{\bnout}}{\Covbias}$};
-    \node[snarrow, splainbox, below=of bbias] (bnorm) {$\err{\loss_{\bnnorm}}{\MCov_\iobs}$};
-    \node[snarrow, smeanbox, below=of bnorm] (bmean)
-      {$\err{\loss_{\bnnorm}}{\Fmean}$ \ (Sylvester)};
-    \node[snarrow, splainbox, below=of bmean] (bin)
+  % ------------------------------ passe arriere -----------------------------
+  \begin{scope}[xshift=56mm]
+    \node[shead] (h2) {passe arrière};
+    \node[bn, below=3mm of h2] (bout) {$\err{\loss}{\bnout_\iobs}$};
+    \node[bn, below=of bout] (bbias) {$\err{\loss_{\bnout}}{\Covbias}$};
+    \node[bn, below=of bbias] (bnorm) {$\err{\loss_{\bnnorm}}{\MCov_\iobs}$};
+    \node[bn, below=of bnorm] (bmean) {$\err{\loss_{\bnnorm}}{\Fmean}$ \ \footnotesize(Sylvester)};
+    \node[bn, below=of bmean] (bin)
       {$\err{\loss}{\MCov_\iobs}=\err{\loss_{\bnnorm}}{\MCov_\iobs}+\err{\loss_{\Fmean}}{\MCov_\iobs}$};
-
-    \draw[sbackarrow] (bout) -- (bbias);
-    \draw[sbackarrow] (bbias) -- (bnorm);
-    \draw[sbackarrow] (bnorm) -- (bmean);
-    \draw[sbackarrow] (bmean) -- (bin);
-    \draw[sbackarrow, rounded corners=3pt] (bnorm.east) -- ++(5mm,0)
-      |- node[stiny, sback, pos=0.25, rotate=90, anchor=north] {chemin direct} (bin.east);
-
-    \node[slabel, sback, above=3mm of bout] {\textbf{passe arrière}};
+    \foreach \a/\b in {bout/bbias, bbias/bnorm, bnorm/bmean, bmean/bin} \draw[sarrow] (\a) -- (\b);
+    \draw[sback] (bnorm.east) -- ++(4mm,0) |- (bin.east);
+    \node[snoteB, rotate=-90, anchor=south] at ([xshift=5mm]bmean.east) {chemin direct};
   \end{scope}
 
 \end{tikzpicture}

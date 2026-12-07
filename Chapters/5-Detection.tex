@@ -9,7 +9,7 @@
 La première partie concerne la détection multivariée robuste dans un système SONAR à multiples antennes, dont les résultats ont été obtenus dans le cadre de la thèse d'Olivier Lerda, que j'ai co-dirigée en compagnie de Guillaume Ginolhac et Jean-Philippe Ovarlez. Il s'agit de porter au monde de la détection SONAR les développements de la détection robuste pour les systèmes RADAR à multiples antennes\footnote{On pourra à ce sujet se référer aux travaux de la thèse de Chin Yuan Chong \cite{chong:tel-00772006} pour un travail similaire effectué dans le monde RADAR à multiples antennes.}, tout en explorant de nouvelles directions sur la détection basée sur le test de Rao ou bien la détection par sous-espaces.
 
 
-La deuxième partie concerne une extension de mes travaux de thèse sur la détection de changements en imagerie RSO basées sur des tests d'égalité de matrices de covariances \cite{Mian_2019}. Avec la même équipe qu'à l'époque\footnote{Florent Bouchard et Guillaume Ginolhac}, nous avons considéré une extension des travaux initiés dans \cite{Bouchard_2020} sur la détection de changements robuste en-ligne dans les séries temporelles d'images RSO. Encore non appliquée en pratique à l'époque, nous avons pu considérer une nouvelle modélisation du problème qui permet de diminuer le nombre de données nécessaires à l'estimation des paramètres du problème, ce qui autorise une application sur données réelles.
+La deuxième partie concerne une extension de mes travaux de thèse sur la détection de changements en imagerie RSO basées sur des tests d'égalité de matrices de covariances \cite{TSP19}. Avec la même équipe qu'à l'époque\footnote{Florent Bouchard et Guillaume Ginolhac, rejoints par Arnaud Breloy.}, ces travaux prolongent ceux initiés dans \cite{SP20} sur la détection de changements robuste en ligne dans les séries temporelles d'images RSO. Cette détection en ligne n'avait pas encore été appliquée en pratique, et une nouvelle modélisation du problème, qui diminue le nombre de données nécessaires à l'estimation des paramètres, en autorise désormais l'application sur données réelles.
 
 \begin{contributions}
   Ce chapitre rend compte des travaux suivants, dont les versions publiées sont
@@ -22,72 +22,18 @@ La deuxième partie concerne une extension de mes travaux de thèse sur la déte
   \end{itemize}
 \end{contributions}
 
-% ============================ TODO decision ========================================
-% Cet encadre recapitulatif ouvre le chapitre; chaque section porte en outre
-% son propre encadre avec le ou les travaux qu'elle reprend. Si la redondance
-% gene, deux options: (a) garder celui-ci et alleger ceux des sections en
-% simples renvois; (b) le supprimer et ne garder que les encadres de section.
-% Voir aussi la question de \fullcite{EUSIPCO21}, signalee en
-% \cref{sec:detection-online-change-detection}: modele different (t de Student
-% et non gaussienne a echelle), donc a ne pas presenter comme un prolongement.
-% ====================================================================================
-% ============================ TODO texte (~1 paragraphe) ============================
-% Paragraphe de renvoi vers la partie de contexte, a placer apres
-% l'introduction. Principe retenu: ce chapitre doit pouvoir se lire sans y
-% revenir pour un lecteur familier --- les objets utilises sont rappeles sur
-% place, et la partie 2 n'est citee que pour le detail. Points d'appui a
-% mentionner: modele elliptique complexe (\cref{def:context-complex-ces}) et sa
-% representation stochastique (\cref{prop:context-complex-stochastic}); modele
-% de gaussienne composee deterministe
-% (\cref{def:context-distributions-detcompoundgaussian}); M-estimation
-% complexe (\cref{prop:context-complex-mlefixedpoint}) et estimateur de Tyler
-% (\cref{def:context-complex-tyler,prop:context-complex-tylerdf}); regime
-% dimensionnel (\cref{sec:context-covariance-regularized-estimation});
-% geometrie du cone (\cref{sec:context-riemann-spd}) et optimisation
-% riemannienne (\cref{sec:context-riemann-optimization}) pour la derniere
-% section.
-% ====================================================================================
+Ce chapitre se lit sans revenir à l'état des lieux du volume~II: les objets employés sont rappelés sur place, et les renvois en marge indiquent où en trouver le détail. Trois outils y reviennent constamment. Le premier est le modèle de gaussienne composée déterministe complexe, dont la définition et les propriétés sont données au \cref{ch:context-distributions} et que l'on rappelle en \cref{subsec:detection-modele}. Le deuxième est l'estimateur de Tyler\sideref[-0.6cm]{def:context-complex-tyler}{Estimateur de Tyler complexe}, qui est l'estimateur du maximum de vraisemblance de la matrice de forme sous ce modèle, quelles que soient les textures. Le troisième, qui n'intervient que dans la dernière section, est la géométrie du cône des matrices hermitiennes définies positives et l'optimisation riemannienne qui s'en déduit\sideref[-0.25cm]{sec:context-riemann-optimization}{Optimisation riemannienne}.
 
 \section{Cadre commun: décider en environnement non gaussien}
 \label{sec:detection-cadre}
 
-% ============================ TODO texte (~1 paragraphe) ============================
-% Ouvrir la section. Ce qu'il faut dire, dans cet ordre:
-%  1. cette section n'est dans aucun des trois articles: elle est ecrite pour
-%     ce memoire, et c'est elle qui fait du chapitre autre chose qu'une
-%     juxtaposition de travaux;
-%  2. les trois travaux resolvent le meme probleme --- decider en presence
-%     d'une dispersion inconnue et d'un bruit non gaussien;
-%  3. ils se distinguent par la contrainte supplementaire qu'ils exploitent:
-%     structure statistique (deux antennes, Kronecker, Toeplitz, sous-espace)
-%     dans les \cref{sec:detection-mills-antenna,sec:detection-fls}, structure
-%     geometrique (estimation en ligne) dans la
-%     \cref{sec:detection-online-change-detection};
-%  4. annoncer que la section pose le modele, les deux problemes de test, les
-%     trois recettes de construction, et le prix de l'estimation.
-% ====================================================================================
-
-L'ensemble des travaux présentés dans ce chapitre repose sur un cadre commun : la détection robuste en environnement non-gaussien. Il s'agit à partir d'un modèle probabiliste sur des données observées de décider entre deux alternatives: la présence d'une cible avec un a priori - qu'il convient de modéliser - dans la \cref{sec:detection-mills-antenna} et la possibilité d'un changement entre deux dates dans la \cref{sec:detection-online-change-detection}. La difficulté intervient dans le choix d'une modélisation plus large à base de distributions elliptiques qui introduit une batterie d'outils pour l'estimation qu'il convient d'adapter à la particularité des problématiques rencontrées. Commençons par introduire ce modèle commun dans cette section pour ensuite développer les applications dans les sections suivantes lorsqu'une structure supplémentaire spécifique est ajoutée au modèle.
+Les trois travaux de ce chapitre traitent le même problème: décider entre deux hypothèses à partir de données dont la dispersion est inconnue et dont la distribution n'est pas gaussienne. Ils se distinguent par la contrainte supplémentaire qu'ils exploitent. Dans les \cref{sec:detection-mills-antenna,sec:detection-fls}, il s'agit d'une structure statistique de la dispersion, qu'elle provienne de deux antennes, d'une structure de Kronecker ou d'une structure de Toeplitz. Dans la \cref{sec:detection-online-change-detection}, il s'agit d'une structure géométrique, qui permet de mettre à jour l'estimation en ligne. Cette section, écrite pour ce mémoire, pose le cadre commun aux trois: le modèle d'observation, les deux problèmes de test rencontrés, les constructions de test classiques et les détecteurs qui en découlent, puis le prix que coûte l'estimation de la dispersion.
 
 
 \subsection{Modèle d'observation}
 \label{subsec:detection-modele}
 
-% ============================ TODO texte (~1 paragraphe) ============================
-% Amener le modele depuis la physique, avant la definition qui suit:
-%  - la reverberation de fond n'est pas un bruit thermique: elle resulte de la
-%    somme des echos de facettes, et sa puissance fluctue d'une cellule de
-%    distance a l'autre;
-%  - a haute resolution, le nombre de diffuseurs par cellule chute et le
-%    theoreme central limite ne s'applique plus: les queues de distribution
-%    s'alourdissent, le modele gaussien sous-estime les fortes amplitudes et
-%    donc les fausses alarmes;
-%  - d'ou le recours au modele suivant, qui laisse la puissance libre
-%    observation par observation.
-% ====================================================================================
-
-%TODO : trouver des citations
-\'Etant donné un ensemble d'observations $\{\x_1,\dots,\x_\Nobs\}$, où $\forall \iobs,\, \x_\iobs\in\C^\vdim$ obtenues à travers la mesure d'antennes sonar ou radar, il est courant de poser un modèle gaussien en vertu du fait que chaque observation résulte de la somme des échos présents dans une cellule de résolution. Toutefois, comme étudié dans [?,?], à haute résolution le nombre de diffuseurs chute et le simple modèle gaussien ne permet plus de représenter la dynamique des données. Un choix de modélisation qui fonctionne alors est le modèle dit de mélange d'échelles gaussiennes :
+\'Etant donné un ensemble d'observations $\{\x_1,\dots,\x_\Nobs\}$, où $\forall \iobs,\, \x_\iobs\in\C^\vdim$, obtenues par des antennes sonar ou radar, il est courant de poser un modèle gaussien. Chaque observation résulte en effet de la somme des échos renvoyés par les diffuseurs d'une cellule de résolution, et lorsque ces diffuseurs sont nombreux, le théorème central limite s'applique. La réverbération de fond n'est toutefois pas un bruit thermique: sa puissance dépend de la portion de fond insonifiée et fluctue d'une cellule de distance à l'autre. À haute résolution, le nombre de diffuseurs par cellule chute, les queues de distribution s'alourdissent et le modèle gaussien sous-estime la fréquence des fortes amplitudes, donc celle des fausses alarmes \cite{413444,Greco2004,AbrahamLyons2004}. On a alors recours au modèle de gaussienne composée déterministe\sideref{def:context-complex-detcompoundgaussian}{Gaussienne composée déterministe complexe}, qui laisse la puissance libre d'une observation à l'autre. On le rappelle ici sous la forme employée dans tout le chapitre, celle d'un mélange d'échelles gaussiennes:
 
 \begin{definition}[{Mélange d'échelles gaussiennes}]
 \label{def:detection-msg}
@@ -101,7 +47,7 @@ L'ensemble des travaux présentés dans ce chapitre repose sur un cadre commun :
   où le \emph{speckle} $\speckle$ est un vecteur gaussien complexe circulaire de matrice de covariance $\MCov\in\HPD{\vdim}$, et où la \emph{texture} $\texture\in\R_*^+$ est un paramètre déterministe inconnu, propre à chaque observation.
 \end{definition}
 
-L'avantage de cette modélisation est double : au prix de l'introduction de paramètres supplémentaires, on permet une échelle différente à chaque observation tout en gardant l'idée d'une structure de corrélation commune entre les variables permettant de définir la covariance des données comme celle de la variable gaussienne sous-jacente commune à toutes les observations. On parle alors d'hétérogénéité de la puissance et deux variantes existent :
+L'intérêt de ce modèle est double: au prix de paramètres supplémentaires, il autorise une puissance différente pour chaque observation, tout en conservant une structure de corrélation commune, celle du speckle, dont la matrice $\MCov$ tient lieu de covariance des données. On parle alors d'hétérogénéité de la puissance, dont on distingue deux formes:
 
 
 \begin{definition}[{Hétérogénéité et homogénéité partielle}]
@@ -113,34 +59,14 @@ L'avantage de cette modélisation est double : au prix de l'introduction de para
   \end{itemize}
 \end{definition}
 
-% ======================= TODO texte (remarque, ~5 lignes) ==========================
-% Ecrire une remarque qui explique pourquoi ces deux ecarts sont distincts et
-% pourquoi ils appellent deux reponses differentes:
-%  - l'heterogeneite se traite en amont, par une ponderation des observations
-%    dans l'estimation: c'est exactement la M-estimation, dont on rappelle
-%    l'equation de point fixe en \cref{eq:detection-tyler} ci-dessous;
-%  - l'homogeneite partielle se traite en aval, par une normalisation de la
-%    statistique de test: c'est elle qui commande la forme en quotient de tous
-%    les detecteurs du chapitre;
-%  - les deux se lisent toutefois comme la meme indetermination d'echelle:
-%    aucune des deux ne permet d'identifier $\MScatter$ autrement qu'a un
-%    facteur positif pres, c'est-a-dire au sens de la matrice de forme
-%    (\cref{def:context-distributions-scaleshape}).
-% ====================================================================================
+\begin{remark}[{Deux écarts, une même indétermination}]
+  Ces deux écarts au modèle gaussien homogène appellent deux réponses distinctes. L'hétérogénéité se traite en amont, dans l'estimation: chaque donnée secondaire est pondérée par l'inverse de sa puissance, ce qui est le principe de la M-estimation et de l'estimateur de Tyler rappelé plus bas en \cref{eq:detection-anmf-tyler}. L'homogénéité partielle se traite en aval, dans la statistique de test, que l'on normalise par la puissance de l'observation testée, d'où la forme de quotient de tous les détecteurs de ce chapitre. Les deux traduisent pourtant la même indétermination d'échelle: ni la texture ni le facteur $\powerscale^2$ ne permettent d'identifier la dispersion autrement qu'à un facteur positif près, c'est-à-dire au sens d'une matrice de forme (\cref{def:context-distributions-scaleshape}). On note $\MScatter$ cette matrice de forme lorsque la distinction importe.
+\end{remark}
 
 \subsection{Deux archétypes de test}
 \label{subsec:detection-archetypes}
 
-% ============================ TODO texte (~1 paragraphe) ============================
-% Annoncer que les trois travaux du chapitre se rangent sous deux problemes de
-% test seulement, et que tout ce qui suit dans cette section (les trois
-% recettes, les invariances cfar, le prix de l'estimation) vaut pour les deux.
-% Preciser que le premier archetype gouverne les deux sections sonar et le
-% second la section RSO.
-% ====================================================================================
-%
-
-Le modèle des données étant posé, on peut s'intéresser aux deux problèmes qui nous intéressent dans ce chapitre : la détection de cible et la détection de changements.
+Le modèle des données étant posé, les trois travaux du chapitre se rangent sous deux problèmes de test seulement: la détection de cible, qui gouverne les deux sections sonar, et la détection de changements, qui gouverne la section consacrée à l'imagerie RSO. Les propriétés et les constructions présentées dans la suite de cette section valent pour les deux.
 
 
 La détection de cible dans un bruit non-gaussien se formule de la façon suivante :
@@ -159,12 +85,10 @@ La détection de cible dans un bruit non-gaussien se formule de la façon suivan
   où $\amplitude\in\C$ est une amplitude complexe déterministe inconnue et $\steering(\doa)\in\C^{\vdim}$ le vecteur directionnel, supposé connu, associé à la direction d'arrivée $\doa$.
 \end{definition}
 
-%TODO : citer forster et un livre
-C'est un problème très connu de la détection RADAR, et on pourra par exemple se référer à [] pour explorer les nombreuses dérivations et détecteurs qui permettent de décider entre les deux hypothèses.
-%TODO : peut etre ajotuer un peu plsu de contexte
+C'est un problème classique de la détection radar, et l'on pourra se référer à \cite{Forster} ou à \cite{Kay1998} pour un panorama des détecteurs qui permettent de décider entre les deux hypothèses. Le modèle de bruit y joue un rôle central: selon ce que l'on suppose connu de la covariance et des textures, on obtient des détecteurs différents, comme le détaille la \cref{subsec:detection radar}.
 
 \begin{remark}[{Le modèle de cible}]
-  Dans la définition de ce problème en \cref{eq:detection-test}, l'a priori que nous posons sur la cible est la connaissance exacte de ses composantes $\steering$ à un facteur d'amplitude complexe près donc il faudrait tester toutes les directions en faisant une grille sur les angles. On peut aussi comme on l'évoquera en fin de \cref{sec:detection-fls} relâcher cette définition en introduisant une notion de sous-espace auquel la cible appartient.
+  Dans la définition de ce problème en \cref{eq:detection-test}, l'a priori posé sur la cible est la connaissance exacte de sa réponse $\steering$ à un facteur d'amplitude complexe près. Il faut donc tester toutes les directions en balayant une grille d'angles. On peut aussi, comme on l'évoquera en fin de \cref{sec:detection-fls}, relâcher cette définition en supposant seulement que la cible appartient à un sous-espace connu.
 \end{remark}
 
 
@@ -183,67 +107,37 @@ Le deuxième problème que l'on rencontre est le test d'égalité de matrices de
   \end{equation}
 \end{definition}
 
-%TODO: citations
-Il s'agit ici de tester si statistiquement, les données observées entre les divers groupes correspondent à la même information. C'est une formulation qui prend particulièrement son sens dans le cadre de l'imagerie RSO sur une fenêtre de données évoluant au cours du temps où la détection correspond à une notion de changements non-spécifiée. C'est par ailleurs le problème de détection auquel j'ai consacré une partie de ma thèse \sidecite{THESE19}  à l'époque.\\
+Il s'agit ici de tester si, statistiquement, les données observées dans les différents groupes portent la même information. C'est un problème classique de statistique multivariée \cite{anderson1958introduction}, qui prend tout son sens en imagerie RSO lorsque l'on suit une fenêtre de pixels au cours du temps \cite{Conradsen_2016}: la détection porte alors sur un changement non spécifié de la scène. C'est aussi le problème auquel j'ai consacré une partie de ma thèse \sidecite{THESE19}.
 
 
-Les deux problèmes cités ici, même s'ils diffèrent par leur formulation, reposent sur une modélisation commune : le modèle msg. La différence se joue dans la nature du paramètre testé et le rôle de la covariance:
+Les deux problèmes, s'ils diffèrent par leur formulation, reposent sur le même modèle msg. Ils diffèrent par la nature du paramètre testé et par le rôle qu'y joue la covariance:
 \begin{itemize}
-  \item Dans le cas de la détection de cible, la matrice de covariance joue le rôle d'un paramètre de nuisance qui corrèle le bruit de fond sans cible et complique la détection. Son estimation permet alors de distinguer la cible du \emph{clutter}.
-  \item Dans le deuxième cas, c'est précisément cette structure de corrélation entre variables qui nous intéresse : un changement dans celle-ci indique l'idée qu'il s'est passé quelque chose.
+  \item dans la détection de cible, la covariance est un paramètre de nuisance: elle corrèle le fouillis et complique la détection, et son estimation sert à distinguer la cible du fouillis;
+  \item dans la détection de changements, la structure de corrélation est au contraire ce que l'on teste, et une modification de celle-ci signale une évolution de la scène.
 \end{itemize}
 
-Tout le jeu des recherches dans ce domaine est de trouver une statistique des données $\DetectorStat(\x_1,\dots,\x_\Nobs)$ dont la propriété est d'être faible sous hypothèse $\hypothesis_0$ et grande sous hypothèse $\hypothesis_1$. De plus, dans le cadre Neyman-Pearson, on cherche à caractériser la distribution sous hypothèse nulle de celle-ci afin de pouvoir choisir un seuil garantissant une fausse alarme et maximisant la probabilité de détection dans le cas positif \sidecite{Kay1998}. Il est toutefois souvent, notamment dans le cadre robuste, difficile de caractériser totalement la distribution de la statistique de test et on se contente de la notion de taux de fausse alarme constant :
+\begin{remark}[{Deux archétypes de test}]
+\label{rem:detection-archetypes}
+  Dans le problème de la \cref{def:detection-archetype-cible}, le paramètre testé est de dimension fixe: $2\Nrank$ réels pour $\Nrank$ amplitudes complexes, soit deux réels pour une cible de rang un, la dispersion n'intervenant que comme paramètre de nuisance. Dans celui de la \cref{def:detection-archetype-egalite}, la situation est inversée: le paramètre testé est la dispersion elle-même, soit $\vdim^2$ réels par groupe dans le cas complexe, et il n'existe plus de paramètre de nuisance distinct. À dimension égale, le second problème demande donc beaucoup plus d'observations que le premier. La contrainte de structure, utile pour la détection de cible dès que la dimension augmente, devient ainsi indispensable pour la détection de changements, et la \cref{sec:detection-online-change-detection} ne peut pas se contenter de la construction générique.
+\end{remark}
 
 
-% ================= TODO texte (remarque, ~8 lignes) --- POINT CLE ==================
-% C'est la remarque qui porte l'unification du chapitre: a ecrire avec soin.
-% Les deux problemes ne different que par la *nature du parametre teste*, et
-% cette difference commande tout le reste:
-%  - dans \cref{eq:detection-archetype-cible}, le parametre teste est de
-%    dimension fixe ($2\Nrank$ reels pour $\Nrank$ amplitudes complexes) et la
-%    dispersion est un parametre de nuisance;
-%  - dans \cref{eq:detection-archetype-egalite}, c'est exactement l'inverse: le
-%    parametre teste *est* la dispersion, soit $\bigO(\vdim^2)$ reels par
-%    groupe, et il n'y a plus de parametre de nuisance distinct;
-%  - consequence directe, et c'est l'argument a marteler: le second probleme
-%    est structurellement bien plus exigeant en nombre d'observations, ce qui
-%    explique que la contrainte de structure y devienne une necessite et non un
-%    raffinement --- et pourquoi la \cref{sec:detection-online-change-detection}
-%    ne peut pas se contenter de la recette generique.
-% ====================================================================================
+Tout l'enjeu est alors de trouver une statistique des données $\DetectorStat(\x_1,\dots,\x_\Nobs)$ qui soit faible sous l'hypothèse $\hypothesis_0$ et grande sous l'hypothèse $\hypothesis_1$. Dans le cadre de Neyman-Pearson, on cherche de plus à caractériser sa loi sous l'hypothèse nulle, afin de choisir un seuil qui garantisse une probabilité de fausse alarme donnée tout en maximisant la probabilité de détection \sidecite{Kay1998}. Dans le cadre robuste, cette loi est souvent difficile à caractériser complètement, et l'on se contente d'une propriété plus faible, l'invariance de la loi sous $\hypothesis_0$ vis-à-vis des paramètres inconnus, dite de taux de fausse alarme constant:
+
 
 \begin{definition}[{Invariances cfar}]
 \label{def:detection-cfar}
   Une statistique de test $\DetectorStat$ est dite \emph{texture-cfar} si sa loi sous $\hypothesis_0$ ne dépend pas des textures, \emph{matrice-cfar} si elle ne dépend pas de la dispersion $\MScatter$, et \emph{cfar} au sens fort si elle ne dépend d'aucun paramètre inconnu du problème.
 \end{definition}
 
-Cette propriété si non-garantie annule totalement l'intérêt pratique d'une statistique de décision : si la distribution dépend des paramètres inconnus du problème, il est impossible d'estimer un seuil.
-
-% ======================= TODO texte (~4 lignes) ====================================
-% Dire pourquoi cette propriete est centrale et non decorative: c'est elle qui
-% permet de fixer une fois pour toutes le seuil $\DetectorTreshold$ associe a
-% une $\pfa$ visee. Sans elle, il faudrait re-regler le seuil pour chaque
-% scene, ce qui disqualifie un detecteur pour un usage operationnel. C'est le
-% critere qui justifie, dans tout le chapitre, de preferer des statistiques
-% normalisees a des statistiques d'energie.
-% ====================================================================================
+Cette propriété permet de fixer une fois pour toutes le seuil $\DetectorTreshold$ associé à une $\pfa$ visée. Si au contraire la loi de la statistique dépend des paramètres inconnus, il faut régler à nouveau le seuil pour chaque scène, ce qui rend le détecteur inutilisable en conditions opérationnelles. Ce critère conduit, dans tout le chapitre, à préférer des statistiques normalisées à de simples statistiques d'énergie.
 
 \subsection{Trois constructions de test: trvg, Rao et Wald}
 \label{subsec:detection-glrt-rao-wald}
 
-% ============================ TODO texte (~1 paragraphe) ============================
-% Poser le probleme methodologique: les hypotheses etant composites (parametres
-% inconnus sous les deux hypotheses), le lemme de Neyman-Pearson ne fournit pas
-% de test optimal. On dispose seulement de *recettes* de construction, dont
-% aucune n'est optimale en general --- et c'est precisement ce qui rend le
-% choix entre elles interessant, cf. la remarque sur le test de Rao plus bas.
-% ====================================================================================
+Les propriétés recherchées étant fixées, il reste à construire la statistique. Les deux problèmes qui nous occupent ont des hypothèses composites, puisque des paramètres inconnus interviennent sous les deux hypothèses, et le lemme de Neyman-Pearson \sidecite{Neyman_1933} ne fournit alors pas de test optimal en général \sidecite[-3cm]{Lehmann_2022}. On ne dispose que de méthodes de construction, dont aucune n'est optimale dans tous les cas, et le choix entre elles a des conséquences pratiques que l'on retrouvera avec le test de Rao en \cref{sec:detection-mills-antenna}.
 
-Ayant caractérisé ce que l'on cherche à trouver par ses propriétés désirables ne nous avance pas quant à la recherche d'une statistique sur les données. Notamment dans le cadre de ces deux tests qui nous préoccupent, les hypothèses sont composites (il y a des paramètres inconnus sous les deux hypothèses) et il en résulte que le cadre de Neyman-Pearson \sidecite{Neyman_1933} ne fournit pas de test optimal \sidecite[-3cm]{Lehmann_2022}.
-
-Dans ce cas, une option est de construire une statistique en analysant les invariances inhérentes au problème, comme c'est par exemple fait dans les travaux des équipes italiennes \sidecite[1cm]{De_Maio_2015}, \sidecite[3cm]{Ciuonzo_2016}. De l'autre, il existe des stratégies qui permettent de dériver systématiquement des statistiques de décision en partant de la formulation du problème : les tests dits du TRVG (Test du Ratio de Vraisemblances Généralisé), de Rao, de Wald ou bien encore le gradient de Terrell. Le plus connu est évidemment le TRVG, qui a connu de nombreux succès en détection RADAR ou SONAR.
-% TODO: ajouter des citations
+Une première option consiste à construire la statistique à partir des invariances du problème, comme c'est fait par exemple dans les travaux des équipes italiennes \sidecite[1cm]{De_Maio_2015}, \sidecite[3cm]{Ciuonzo_2016}. Une seconde option consiste à dériver la statistique de façon systématique à partir de la formulation du problème: ce sont les tests du rapport de vraisemblance généralisé (trvg), de Rao, de Wald, ou encore le test du gradient de Terrell. Le plus connu est le trvg, dont sont issus la plupart des détecteurs adaptatifs radar \cite{Kelly1986,Conte1995,Kraut1999}.
 
 
 
@@ -264,12 +158,12 @@ Une fois cette forme canonique définie, les mêmes recettes permettent d'obteni
 
 \begin{definition}[{Rapport de vraisemblance généralisé}]
 \label{def:detection-glrt}
-Le trvg se construit comme un rapport de vraisemblances $\likelihood_{\Variable}$ sous chaque hypothèse où l'on substitue aux paramètres inconnus leur estimée au sens du maximum de vraisemblance :
+Le trvg se construit comme le rapport des vraisemblances sous chaque hypothèse, où l'on substitue aux paramètres inconnus leur estimée au sens du maximum de vraisemblance:
   \begin{equation}
     \statGLRT(\x)
     =
-    \frac{\displaystyle\max_{\paramtest,\,\paramnuis}\ \likelihood_{\Variable}(\{\x_1,\dots,\x_\Nobs\};\paramtest,\paramnuis)}
-         {\displaystyle\max_{\paramnuis}\ \likelihood_{\Variable}(\{\x_1,\dots,\x_\Nobs\};\vector{0},\paramnuis)}
+    \frac{\displaystyle\max_{\paramtest,\,\paramnuis}\ \ddp{\Variable}(\{\x_1,\dots,\x_\Nobs\};\paramtest,\paramnuis)}
+         {\displaystyle\max_{\paramnuis}\ \ddp{\Variable}(\{\x_1,\dots,\x_\Nobs\};\vector{0},\paramnuis)}
     \detect.
     \label{eq:detection-glrt}
   \end{equation}
@@ -278,7 +172,6 @@ Le trvg se construit comme un rapport de vraisemblances $\likelihood_{\Variable}
 Cette dernière formule comble la non connaissance des paramètres du problème par un problème d'estimation au sens du maximum de vraisemblance sous les deux hypothèses. Notamment dans le cas positif $\hypothesis_1$, la résolution du problème d'optimisation peut se révéler ardue et on peut lui préférer une alternative qui ne demande pas cet effort :
 
 
-% TODO: vérifier la notaiton ell = likelihood et non score partout
 \begin{definition}[{Test de Rao}]
 \label{def:detection-rao}
   En notant $\likelihood(\param)=\ln\ddp{\x}(\x;\param)$ la log-vraisemblance, le test de Rao s'écrit
@@ -373,7 +266,7 @@ Cette dernière remarque permet alors d'obtenir dans ce cas complexe le résulta
 \subsection{Le cas de la détection de cible en RADAR}
 \label{subsec:detection radar}
 
-Le problème de la \cref{def:detection-archetype-cible} a été très largement étudié en détection RADAR, et les détecteurs que nous proposerons dans les sections suivantes en sont des extensions. Pour les situer, il est commode de suivre la démarche suivante : on part du cas où tout est connu sur le bruit, puis on retire progressivement de l'information en regardant à chaque fois quel détecteur on obtient avec les constructions de la \cref{subsec:detection-glrt-rao-wald}. Nous ne donnons ici aucune démonstration, le lecteur pourra se reporter aux articles cités pour celles-ci.
+Le problème de la \cref{def:detection-archetype-cible} a été très largement étudié en détection radar, et les détecteurs proposés dans les sections suivantes en sont des extensions. Pour les situer, il est commode de suivre la démarche suivante : on part du cas où tout est connu sur le bruit, puis on retire progressivement de l'information en regardant à chaque fois quel détecteur on obtient avec les constructions de la \cref{subsec:detection-glrt-rao-wald}. Aucune démonstration n'est donnée ici, et le lecteur pourra se reporter aux articles cités.
 
 Considérons d'abord le cas où la matrice de covariance $\MCov$ du bruit est connue. Le seul paramètre inconnu est alors l'amplitude $\amplitude$, dont l'estimée au sens du maximum de vraisemblance vaut $\hat{\amplitude}=\steering^\herm\inv{\MCov}\x/(\steering^\herm\inv{\MCov}\steering)$. En la substituant dans le rapport de vraisemblance, on obtient le filtre adapté (\emph{matched filter}, \detname{mf}) :
 \begin{equation}
@@ -385,7 +278,6 @@ Considérons d'abord le cas où la matrice de covariance $\MCov$ du bruit est co
 \end{equation}
 qui correspond à l'énergie de l'observation blanchie dans la direction testée. Sous $\hypothesis_0$, cette statistique suit une loi du $\chisquared$ à deux degrés de liberté (à un facteur $1/2$ près), ce qui donne directement le seuil en fonction de la fausse alarme : $\DetectorTreshold=-\ln\pfa$.
 
-% TODO: vérif la citation
 Supposons maintenant que la covariance n'est connue qu'à un facteur de puissance près : $\MCov=\powerscale^2\MScatter$ avec $\MScatter$ connue et $\powerscale^2$ inconnu. Le trvg demande alors de maximiser en $\powerscale^2$ sous les deux hypothèses, ce qui revient à normaliser la statistique précédente par l'énergie blanchie de l'observation \sidecite{Scharf1994}. On obtient le filtre adapté normalisé (\emph{normalized matched filter}, \detname{nmf}) :
 \begin{equation}
   \DetectorStat_{\detname{nmf}}(\x)
@@ -443,7 +335,7 @@ où:
 
 Ce détecteur est texture-cfar par construction, puisque la statistique est homogène en $\x$ et que $\Tyler$ est invariant à un changement d'échelle de chaque $\x_\iobs$ (\cref{prop:context-complex-tylerdf}). Il est également matrice-cfar, et sa relation entre $\pfa$ et seuil est celle de l'\detname{anmf} avec la scm, à condition de remplacer $\Nobs$ par $\Nobs'=\frac{\vdim}{\vdim+1}\Nobs$ \sidecite{Ovarlez2016}\footnote{Autrement dit, sous modèle gaussien, utiliser l'estimateur de Tyler plutôt que la scm revient à perdre environ une donnée secondaire sur $\vdim+1$.}.
 
-Enfin, lorsque la réponse de la cible n'est connue qu'à un sous-espace de dimension $\Nrank$ près, on remplace $\steering$ par la projection de $\x$ sur ce sous-espace, ce qui mène aux détecteurs par sous-espaces \cite{Scharf1994,Kraut2001}. Nous l'évoquerons brièvement en fin de \cref{sec:detection-fls}. L'ensemble de ces détecteurs est résumé dans le \cref{tab:detection-genealogie}.
+Enfin, lorsque la réponse de la cible n'est connue qu'à un sous-espace de dimension $\Nrank$ près, on remplace $\steering$ par la projection de $\x$ sur ce sous-espace, ce qui mène aux détecteurs par sous-espaces \cite{Scharf1994,Kraut2001}, évoqués brièvement en fin de \cref{sec:detection-fls}. L'ensemble de ces détecteurs est résumé dans le \cref{tab:detection-genealogie}.
 
 \begin{table}[htbp]
   \centering
@@ -508,10 +400,10 @@ Le test de Wald prend quant à lui la première date comme référence, puisque 
 \end{equation}
 avec $\mat{\Upsilon}_\itime=\Nobs\left(\inv{\SCM_\itime}-\inv{\SCM_\itime}\SCM_1\inv{\SCM_\itime}\right)$. Contrairement aux deux précédents, ce test ne traite pas toutes les dates de la même façon et demande l'inversion d'une matrice de taille $\vdim^2\times\vdim^2$. Les trois statistiques sont cfar, ce que \citet{Ciuonzo2017} montrent à l'aide d'arguments d'invariance.
 
-Pour des images à haute résolution, la puissance varie d'un pixel à l'autre et d'une date à l'autre, et le modèle gaussien n'est plus adapté. Au cours de ma thèse \sidecite[1.5cm]{TSP19}, nous avons donc considéré le modèle msg $\x_\iobs^{(\itime)}\sim\cgaussian(\vector{0},\texture_\iobs^{(\itime)}\MScatter_\itime)$, avec des textures déterministes et une matrice normalisée en trace. Le modèle ayant deux familles de paramètres, plusieurs problèmes de test sont possibles selon les paramètres que l'on teste. Nous en retenons deux :
+Pour des images à haute résolution, la puissance varie d'un pixel à l'autre et d'une date à l'autre, et le modèle gaussien n'est plus adapté. Au cours de ma thèse \sidecite[1.5cm]{TSP19}, le modèle msg a donc été considéré, sous la forme $\x_\iobs^{(\itime)}\sim\cgaussian(\vector{0},\texture_\iobs^{(\itime)}\MScatter_\itime)$, avec des textures déterministes et une matrice normalisée en trace. Le modèle ayant deux familles de paramètres, plusieurs problèmes de test sont possibles selon les paramètres que l'on teste. On en retient deux:
 \begin{itemize}
-  \item on teste conjointement la matrice et les textures. Un changement de puissance est alors considéré comme un changement, comme dans le cas gaussien où la puissance est testée à travers $\MCov_\itime$ ;
-  \item on teste la matrice seule, les textures étant libres à chaque date. On ne teste alors que la structure de corrélation, ce qui rend le détecteur insensible aux différences d'étalonnage entre les acquisitions.
+  \item on teste conjointement la matrice et les textures, et un changement de puissance compte alors comme un changement, comme dans le cas gaussien où la puissance est testée à travers $\MCov_\itime$;
+  \item on teste la matrice seule, les textures étant libres à chaque date, et seule la structure de corrélation est testée, ce qui rend le détecteur insensible aux différences d'étalonnage entre les acquisitions.
 \end{itemize}
 Contrairement à la détection de cible, le trvg peut ici être calculé : sous chaque hypothèse, le maximum de vraisemblance est la solution d'une équation de point fixe de type Tyler, et il n'y a pas de paramètre de signal pour les coupler. En notant $\Tyler_\itime$ l'estimateur de Tyler calculé sur la date $\itime$ (\cref{def:context-complex-tyler}), on obtient pour le premier problème :
 \begin{equation}
@@ -548,69 +440,17 @@ où
 \end{equation*}
 On retrouve dans les deux cas le rapport de déterminants du cas gaussien, où la scm est remplacée par des estimateurs de type Tyler. La première statistique contient en plus un rapport de formes quadratiques qui compare la puissance relative des dates. Les deux sont texture-cfar et matrice-cfar, et l'existence des points fixes sous $\hypothesis_0$ découle de la convexité géodésique de la vraisemblance \cite{TSP19}.
 
-Ces détecteurs ont toutefois deux limitations. D'une part, $\Tyler_0$ est un point fixe calculé sur toutes les dates à la fois, qui ne peut pas être mis à jour simplement lorsqu'une nouvelle image arrive. D'autre part, il faut $\Nobs>\vdim$ pixels homogènes par fenêtre, alors que $\vdim$ augmente rapidement dès que l'on combine la polarisation avec une diversité spectrale. Nous verrons en \cref{sec:detection-online-change-detection} comment lever la première par une estimation récursive sur la variété, et la seconde par une structure de Kronecker, dans le cadre du premier problème (matrice et textures communes sous $\hypothesis_0$).
+Ces détecteurs ont toutefois deux limitations. D'une part, $\Tyler_0$ est un point fixe calculé sur toutes les dates à la fois, qui ne peut pas être mis à jour simplement lorsqu'une nouvelle image arrive. D'autre part, il faut $\Nobs>\vdim$ pixels homogènes par fenêtre, alors que $\vdim$ augmente rapidement dès que l'on combine la polarisation avec une diversité spectrale. La \cref{sec:detection-online-change-detection} lève la première par une estimation récursive sur la variété, et la seconde par une structure de Kronecker, dans le cadre du premier problème (matrice et textures communes sous $\hypothesis_0$).
+
+Ces limitations ne sont pas propres à la détection de changements: quel que soit le problème, l'estimation de la dispersion a un prix en nombre de données. Sous modèle gaussien, la règle de \citet{Reed1974} demande $\Nobs\simeq2\vdim$ données secondaires pour ne perdre que 3~dB par rapport au détecteur à dispersion connue, et sous modèle msg, l'estimateur de Tyler demande de plus $\Nobs>\vdim$ pour être seulement défini. Or $\Nobs$ n'est pas un paramètre libre: les données secondaires doivent être i.i.d., donc prélevées dans un voisinage homogène dont l'étendue est fixée par la scène. Les trois travaux du chapitre répondent à cette contrainte en agissant soit sur le modèle, soit sur le calcul. La \cref{sec:detection-mills-antenna} adapte le modèle à un capteur à deux antennes dont les textures diffèrent, et la \cref{sec:detection-fls} contraint la dispersion par une structure de Kronecker et de Toeplitz qui réduit le nombre de paramètres à estimer, donc le nombre de données nécessaires. La \cref{sec:detection-online-change-detection} reprend la structure de Kronecker et agit en plus sur le calcul: la géométrie du cône permet de mettre à jour l'estimée à l'arrivée d'une nouvelle image, sans reprendre le point fixe sur toutes les dates.
 
 
-% CLAUDE : IGNORER la suite pour le moment
-% CONVENTION FIGURES DU CHAPITRE (cf. discussion): une figure issue d'une
-% experience qanat porte ses macros \prov... de provenance, comme en partie 2;
-% une figure reprise telle quelle d'un article porte une citation a la place.
-% Le lecteur sait ainsi exactement ce qu'il peut rejouer --- les donnees sonar
-% n'etant pas distribuables, autant le dire plutot que de le taire.
-\wipfig{FIGURE 1/9}{Statistiques des six détecteurs à covariance connue. À REDESSINER en DEUX panneaux: les statistiques ont des échelles incompatibles sur un axe linéaire commun (M-NMF-I est un log), et l'article sépare déjà en deux. Décider aussi si M-NMF-I reste. Expérience: sonar\_pfa\_threshold (run à relancer).}
-
-% ============================== FIGURE 1/9 =========================================
-% ATTENTION: figure produite par un RUN DEBUG (n_trials=200 au lieu de 10^4). La
-% chaine de production est validee, les courbes ne le sont pas. Pour la version
-% definitive, depuis ~/Research/HDR/simulations_hdr:
-%   uv run qanat experiment run sonar_pfa_threshold --n-trials 10000 --n-thresh 500
-% puis register_latex.py --id seuil-pfa et `just sync-figure sonar_pfa_threshold
-% seuil-pfa` (qui laisse un .bak a supprimer). La provenance affichee sous la
-% figure porte debug=True tant que ce n'est pas fait.
-%
-% TODO decision: le detecteur M-NMF-I est calcule mais retire des deux panneaux
-% (il est renvoye sous forme de log-statistique, ses seuils sont deux ordres de
-% grandeur au-dessus des autres et ecrasent les courbes glrt). Le remettre
-% supposerait un troisieme panneau; a trancher.
-% ====================================================================================
-% \begin{figure}[htbp]
-%   \centering
-%   \input{gfx/generated/sonar_pfa_threshold/seuil-pfa/plot.tex}
-%   \provSeuilPfaQR[1cm]
-%   \caption{Relation entre $\pfa$ et seuil de detection, en fouillis gaussien, pour
-%   $m=64$ capteurs par antenne et $\Nobs=2\times2m=256$ donnees secondaires. À
-%   gauche le test de Rao \eqref{eq:detection-mills-rao}, à droite le glrt
-%   \eqref{eq:detection-mills-glrt}. Dans chaque panneau, la courbe à dispersion
-%   connue (bleu) est la reference; les versions adaptatives, construites sur la
-%   scm (rouge) et sur l'estimateur à deux textures (orange), s'en ecartent vers
-%   la droite: à $\pfa$ egale, il faut un seuil plus eleve, et c'est exactement le
-%   prix de l'estimation. Le panneau de gauche porte en outre le filtre adapte
-%   mimo à covariance connue (gris pointille), reference gaussienne. Les deux
-%   panneaux ont des echelles de seuil distinctes: les statistiques ne partagent
-%   pas d'unite, le glrt etant un rapport de produits d'echelles voisin de 1.
-%   \provSeuilPfa}
-%   \label{fig:detection-seuil-pfa}
-% \end{figure}
-
-% ============ TODO texte (~1 paragraphe) --- ANNONCE DU PLAN =======================
-% Conclure la section par le prix de l'estimation et les deux leviers. Matiere
-% chiffree a utiliser:
-%  - sous modele gaussien, la regle de \sidecite{Reed1974} donne
-%    $\Nobs\simeq2\vdim$ donnees secondaires pour ne perdre que 3 dB de rapport
-%    signal a bruit par rapport au detecteur a dispersion connue;
-%  - sous modele msg, \cref{eq:detection-tyler} exige de surcroit
-%    $\Nobs>\vdim$ pour etre seulement definie;
-%  - or $\Nobs$ n'est pas un parametre libre: les donnees secondaires doivent
-%    etre i.i.d, donc prelevees dans un voisinage homogene dont l'etendue est
-%    fixee par la scene et non par l'ingenieur.
-% D'ou les deux contournements, qui sont le plan du chapitre:
-%  - contraindre le MODELE (\cref{sec:detection-mills-antenna,sec:detection-fls}):
-%    une structure connue reduit le nombre de parametres a estimer, donc le
-%    $\Nobs$ necessaire;
-%  - contraindre le CALCUL (\cref{sec:detection-online-change-detection}): la
-%    geometrie du cone permet de mettre a jour l'estimee a l'arrivee d'une
-%    nouvelle donnee, sans reprendre le point fixe depuis le debut.
-% ====================================================================================
+% CONVENTION FIGURES DU CHAPITRE: une figure issue d'une experience qanat porte
+% ses macros \prov... de provenance; une figure reprise telle quelle d'un
+% article porte une citation a la place. Le lecteur sait ainsi ce qu'il peut
+% rejouer, les donnees sonar n'etant pas distribuables.
+% FIGURE 1/9 (seuil vs pfa) abandonnee le 2026-12-05: la relation en forme
+% close \cref{eq:detection-mills-rao-pfa} suffit au propos.
 
 \section{Détection multivariée pour un sonar à croix de Mills}
 \label{sec:detection-mills-antenna}
@@ -643,7 +483,7 @@ Le problème posé est alors celui de la \cref{def:detection-archetype-cible}: d
 \subsection{Modèle de données à deux antennes}
 \label{subsec:detection-mills-modele}
 
-Considérons d'abord chaque antenne séparément. Après formation des données en bande de base et compression d'impulsion, l'antenne $\iarray\in\{1,2\}$ fournit à chaque case distance un vecteur $\x_\iarray\in\C^{\Nsensor}$, et une cible ponctuelle vue dans la direction $\doa_\iarray$ s'écrit $\x_\iarray=\amplitude_\iarray\steering_\iarray+\z_\iarray$, avec $\steering_\iarray=\steering(\doa_\iarray)$ le vecteur directionnel de l'antenne. On retrouve le problème de la \cref{def:detection-archetype-cible}, et l'on peut appliquer sur chaque antenne l'\detname{anmf} construit sur l'estimateur de Tyler \cref{eq:detection-anmf-tyler}. C'est le traitement habituel sur ce type de système, et il nous servira de référence.
+Considérons d'abord chaque antenne séparément. Après formation des données en bande de base et compression d'impulsion, l'antenne $\iarray\in\{1,2\}$ fournit à chaque case distance un vecteur $\x_\iarray\in\C^{\Nsensor}$, et une cible ponctuelle vue dans la direction $\doa_\iarray$ s'écrit $\x_\iarray=\amplitude_\iarray\steering_\iarray+\z_\iarray$, avec $\steering_\iarray=\steering(\doa_\iarray)$ le vecteur directionnel de l'antenne. On retrouve le problème de la \cref{def:detection-archetype-cible}, et l'on peut appliquer sur chaque antenne l'\detname{anmf} construit sur l'estimateur de Tyler \cref{eq:detection-anmf-tyler}. C'est le traitement habituel sur ce type de système, et il sert de référence dans la suite.
 
 Ce traitement antenne par antenne a toutefois un défaut, lié à la corrélation de la réverbération. Chaque antenne présente une zone de moindre détectabilité autour de $0^\circ$ dans sa propre direction, et comme elle ne voit rien de l'autre direction, cette zone s'étend à toute une bande de l'espace: une bande verticale pour l'antenne horizontale, une bande horizontale pour l'antenne verticale. En combinant les deux antennes, une cible n'est aveugle que si elle est mal placée pour les deux à la fois. Pour exploiter cette complémentarité, on concatène les observations:
 
@@ -670,7 +510,7 @@ Ce traitement antenne par antenne a toutefois un défaut, lié à la corrélatio
   \end{equation}
 \end{definition}
 
-Les amplitudes $\amplitude_1$ et $\amplitude_2$ sont laissées libres, puisque les deux antennes n'ont ni la même ouverture ni le même gain. Il reste à décrire le bruit $\z$. Dans la littérature radar, les détecteurs multi-antennes supposent soit un fouillis gaussien homogène sur toutes les antennes \sidecite{Chong201004}, soit des antennes non corrélées entre elles \cite{Chong201003}, et aucune de ces deux hypothèses ne convient ici. En effet, les deux antennes n'observent pas la même portion de fond, si bien que leurs réverbérations n'ont pas de raison de fluctuer ensemble, mais elles partagent leur capteur central et les blocs d'intercorrélation ne sont pas nuls, comme le montre la scm estimée sur données réelles de la \cref{fig:detection-mills-covariance}. Nous proposons donc le modèle suivant:
+Les amplitudes $\amplitude_1$ et $\amplitude_2$ sont laissées libres, puisque les deux antennes n'ont ni la même ouverture ni le même gain. Il reste à décrire le bruit $\z$. Dans la littérature radar, les détecteurs multi-antennes supposent soit un fouillis gaussien homogène sur toutes les antennes \sidecite{Chong201004}, soit des antennes non corrélées entre elles \cite{Chong201003}, et aucune de ces deux hypothèses ne convient ici. En effet, les deux antennes n'observent pas la même portion de fond, si bien que leurs réverbérations n'ont pas de raison de fluctuer ensemble, mais elles partagent leur capteur central et les blocs d'intercorrélation ne sont pas nuls, comme le montre la scm estimée sur données réelles de la \cref{fig:detection-mills-covariance}. Le modèle retenu dans \cite{JOE24} est donc le suivant:
 
 \begin{definition}[{Modèle multi-textures}]
 \label{def:detection-mills-multitexture}
@@ -802,11 +642,11 @@ On reconnaît dans \cref{eq:detection-mills-rao} le filtre adapté \textsc{mimo}
   qui ne dépend ni des textures ni de $\MScatter$.
 \end{proposition}
 
-En simulation, le régime asymptotique est atteint dès $\Nsensor=64$, ce qui est le cas du SEAPIX, et la relation \cref{eq:detection-mills-rao-pfa} reste vérifiée en version adaptative pour des matrices de covariance très différentes \cite{JOE24}. Le seuil peut donc être fixé une fois pour toutes, et c'est principalement pour cette raison que nous privilégions le test de Rao, noté \detname{m-nmf-r} dans la suite.
+En simulation, le régime asymptotique est atteint dès $\Nsensor=64$, ce qui est le cas du SEAPIX, et la relation \cref{eq:detection-mills-rao-pfa} reste vérifiée en version adaptative pour des matrices de covariance très différentes \cite{JOE24}. Le seuil peut donc être fixé une fois pour toutes, ce qui a fait retenir le test de Rao, noté \detname{m-nmf-r} dans la suite.
 
 \begin{remark}[{Pourquoi le test de Rao}]
 \label{rem:detection-pourquoi-rao}
-  Le test de Rao est souvent présenté comme une simple approximation du trvg, plus facile à calculer. Dans notre cas, il s'est imposé pour trois raisons: l'estimée sous $\hypothesis_0$ ne dépend pas de la direction testée, ce qui rend le balayage angulaire peu coûteux; sa loi sous $\hypothesis_0$ est connue en forme close pour $\Nsensor$ grand, ce qui évite de régler le seuil par simulation; et, construit au voisinage de $\hypothesis_0$, il cherche moins que le trvg à expliquer l'observation par un signal quelconque, ce qui le rend plus sélectif vis-à-vis des signaux qui ne correspondent pas à la direction testée. Les détecteurs par sous-espaces, évoqués en fin de \cref{sec:detection-fls}, font le choix inverse.
+  Le test de Rao est souvent présenté comme une simple approximation du trvg, plus facile à calculer. Dans le cas présent, il s'est imposé pour trois raisons: l'estimée sous $\hypothesis_0$ ne dépend pas de la direction testée, ce qui rend le balayage angulaire peu coûteux; sa loi sous $\hypothesis_0$ est connue en forme close pour $\Nsensor$ grand, ce qui évite de régler le seuil par simulation; et, construit au voisinage de $\hypothesis_0$, il cherche moins que le trvg à expliquer l'observation par un signal quelconque, ce qui le rend plus sélectif vis-à-vis des signaux qui ne correspondent pas à la direction testée. Les détecteurs par sous-espaces, évoqués en fin de \cref{sec:detection-fls}, font le choix inverse.
 \end{remark}
 
 \subsection{Estimation robuste sous textures multiples}
@@ -829,7 +669,7 @@ Il reste la seconde étape, qui consiste à remplacer $\MScatter$ par une estim�
   où les textures $\hat{\texture}_{1,\iobs}$ et $\hat{\texture}_{2,\iobs}$ sont données par \cref{eq:detection-mills-echelles-h0} appliquée à $\x_\iobs$ et à $\widehat{\MScatter}$.
 \end{proposition}
 
-On retrouve la structure de l'estimateur de Tyler (\cref{def:context-complex-tyler}): chaque donnée est normalisée par sa propre puissance avant d'être moyennée, ce qui rend l'estimée indépendante des textures. La normalisation se fait cependant par bloc, et la texture d'une antenne est estimée en tenant compte, à travers le terme croisé, de ce qu'observe l'autre. L'estimateur se calcule par un algorithme de point fixe, dont la convergence est rapide en pratique\footnote{L'existence et l'unicité de la solution ne sont en revanche pas établies. Voir l'annexe~D de l'article reproduit p.~\paperpage{JOE24} pour la dérivation et l'algorithme.}. En remplaçant $\MScatter$ par $\widehat{\MScatter}$ dans \cref{eq:detection-mills-glrt,eq:detection-mills-rao}, on obtient les versions adaptatives des deux détecteurs.
+On retrouve la structure de l'estimateur de Tyler (\cref{def:context-complex-tyler}): chaque donnée est normalisée par sa propre puissance avant d'être moyennée, ce qui rend l'estimée indépendante des textures. La normalisation se fait cependant par bloc, et la texture d'une antenne est estimée en tenant compte, à travers le terme croisé, de ce qu'observe l'autre. L'estimateur se calcule par un algorithme de point fixe, dont la convergence est rapide en pratique\footnote{L'existence et l'unicité de la solution ne sont en revanche pas établies. Voir l'annexe~D de l'article reproduit \papersloc{} p.~\paperpage{JOE24} pour la dérivation et l'algorithme.}. En remplaçant $\MScatter$ par $\widehat{\MScatter}$ dans \cref{eq:detection-mills-glrt,eq:detection-mills-rao}, on obtient les versions adaptatives des deux détecteurs.
 
 \subsection{Ce que la fusion des antennes apporte}
 \label{subsec:detection-mills-perf}
@@ -854,12 +694,9 @@ Les simulations de \cite{JOE24} utilisent le modèle de covariance de la \cref{f
 % qui porte l'argument (la robustesse coute peu sous modele gaussien et rapporte
 % beaucoup sinon). Relancer avec --k-dist et enregistrer sous l'id pd-rsb-k.
 %
-% TODO decision: le MATLAB de reference trace chaque famille de courbes sur SON
-% propre axe de rsb (snrP pour l'antenne 1, snrA pour l'antenne 2, snrPA pour le
-% bi-antenne), ce que l'article ne dit nulle part. Ici tout est sur un axe
-% commun, d'ou l'ecart mono-antenne 1 / mono-antenne 2 plus marque que dans
-% l'article. A trancher: axe commun (honnete mais different de l'article) ou
-% convention de l'article (comparable mais a expliquer en note).
+% DECISION (2026-12-05): axe de rsb commun a toutes les courbes. Le MATLAB de
+% reference trace chaque famille sur son propre axe (snrP, snrA, snrPA), d'ou un
+% ecart mono-antenne 1 / mono-antenne 2 plus marque ici que dans l'article.
 % ====================================================================================
 \begin{figure}[htbp]
   \centering
@@ -868,7 +705,7 @@ Les simulations de \cite{JOE24} utilisent le modèle de covariance de la \cref{f
   \caption{$\pdet$ en fonction du rapport signal à bruit, à $\pfa=10^{-2}$, en
   fouillis gaussien ($m=64$, $\Nobs=256$, pointage $\theta_1=\theta_2=45^\circ$).
   Le filtre adapté mimo à dispersion connue borne les performances; les tests
-  glrt et de Rao à dispersion connue s'en approchent à quelques dixièmes de dB,
+  trvg et de Rao à dispersion connue s'en approchent à quelques dixièmes de dB,
   et leurs versions adaptatives perdent un peu du fait de l'estimation. Les
   détecteurs mono-antenne restent en retrait des détecteurs bi-antennes.
   \provPdRsb}
@@ -894,20 +731,9 @@ Sur données réelles, la cible de référence est correctement localisée en az
   Cette section reprend \fullcite{JOE26}.
 \end{contributions}
 
-% ============================ TODO texte (~2 paragraphes) ==========================
-% Transition depuis la section precedente, puis contexte:
-%  - on y exploitait une structure *entre antennes*; on exploite ici une
-%    structure *entre pings* successifs, c'est-a-dire une integration coherente
-%    dans le temps --- l'analogue sonar du traitement espace-temps (stap) du
-%    radar;
-%  - le gain attendu: sommer en phase $\Nping$ echos ameliore le rapport signal
-%    a bruit; le prix a payer: la dimension du probleme est multipliee par
-%    $\Nping$, et le nombre de donnees secondaires necessaires avec elle. C'est
-%    exactement le probleme annonce en fin de \cref{sec:detection-cadre};
-%  - second prix a payer: sommer en phase suppose de connaitre la phase. Le
-%    volet sous-espace de JOE26 qui traite ce point n'est plus detaille, il
-%    est seulement evoque en fin de section (decision 2026-10-05).
-% ====================================================================================
+La section précédente exploitait une structure entre antennes. Celle-ci exploite une structure entre pings successifs, c'est-à-dire une intégration cohérente dans le temps, qui est l'analogue sonar du traitement adaptatif espace-temps (\emph{space-time adaptive processing}, stap) des radars aéroportés \sidecite{Ward1994}. Le principe est le suivant: si les échos d'une cible sont recalés en phase d'un ping à l'autre, les sommer de façon cohérente sur $\Nping$ pings améliore le rapport signal à bruit.
+
+Ce gain a deux contreparties. La première tient à la dimension: le vecteur traité concatène les $\Nping$ pings, sa taille passe de $\Nsensor$ à $\Nsensor\Nping$, et le nombre de données secondaires nécessaires à l'estimation de la dispersion croît avec elle. On retrouve exactement la difficulté rappelée en fin de \cref{sec:detection-cadre}. La seconde tient à la phase: sommer en phase suppose de connaître la phase de la cible à chaque ping, donc de recaler très précisément les pings entre eux alors que le porteur se déplace. Ce travail, mené lui aussi dans le cadre de la thèse d'Olivier Lerda, comprend une chaîne complète de recalage (géoréférencement, interpolation spatiale, alignement en amplitude et en phase) qui n'est pas reprise ici et que l'on trouvera dans l'article reproduit \papersloc{} p.~\paperpage{JOE26}. La suite de la section porte sur la première contrepartie, la seconde n'étant évoquée qu'en fin de section.
 
 \subsection{Modèle multi-pings}
 \label{subsec:detection-fls-modele}
@@ -924,16 +750,9 @@ Sur données réelles, la cible de référence est correctement localisée en az
   où $\vector{1}_{\Nping}\in\R^{\Nping}$ est le vecteur de composantes unité et $\steering(\doa)\in\C^{\Nsensor}$ le vecteur directionnel d'un ping.
 \end{definition}
 
-% ======================= TODO texte (remarque, ~5 lignes) ==========================
-% Lire la decomposition de Kronecker de \cref{eq:detection-fls-modele}, elle
-% structure toute la section: l'operande de gauche est *interferometrique* (il
-% somme en phase les echos ping a ping), celui de droite est purement
-% *angulaire* (il somme en phase les capteurs dans la direction $\doa$). Le
-% vecteur $\vector{1}_{\Nping}$ suppose un recalage parfait --- hypothese
-% discutee dans le paragraphe de fin de section (volet sous-espace de JOE26).
-% Renvoyer au pdf joint pour la chaine de recalage elle-meme, qui n'est pas
-% reprise ici.
-% ====================================================================================
+\begin{remark}[{Lecture du modèle}]
+  La réponse cible \cref{eq:detection-fls-modele} est un produit de Kronecker dont les deux opérandes ont des rôles distincts. L'opérande de gauche, $\vector{1}_{\Nping}$, est interférométrique: il somme en phase les échos d'un ping à l'autre. L'opérande de droite, $\steering(\doa)$, est angulaire: il somme en phase les capteurs dans la direction $\doa$. Le vecteur $\vector{1}_{\Nping}$ traduit un recalage parfait des pings, hypothèse discutée en fin de section.
+\end{remark}
 
 \subsection{Structure de Kronecker de la dispersion du fouillis}
 \label{subsec:detection-fls-kronecker}
@@ -953,15 +772,9 @@ Sur données réelles, la cible de référence est correctement localisée en az
   Elle possède donc naturellement une structure de produit de Kronecker.
 \end{proposition}
 
-% ======================= TODO texte (remarque, ~5 lignes) ==========================
-% Souligner que la structure est *derivee* et non postulee: elle decoule du
-% modele physique de reverberation, alors que la litterature l'introduit le
-% plus souvent comme une hypothese de commodite \sidecite{Wirfalt2014}.
-% Ajouter que l'operande angulaire herite en outre d'une structure Toeplitz du
-% fait de l'antenne lineaire uniforme, et qu'une ponderation des fluctuations
-% de reflectivite ping a ping (intrinsic clutter motion, \sidecite{Lombardo2001})
-% ne remet pas en cause la forme \cref{eq:detection-fls-kronecker}.
-% ====================================================================================
+\begin{remark}[{Une structure dérivée}]
+  Ici, la structure de Kronecker découle du modèle physique de la réverbération, alors que la littérature l'introduit le plus souvent comme une hypothèse de commodité \sidecite{Wirfalt2014}. L'opérande angulaire hérite en outre d'une structure de Toeplitz, puisque l'antenne est linéaire uniforme. Enfin, la prise en compte des fluctuations de réflectivité d'un ping à l'autre (\emph{intrinsic clutter motion}, \cite{Lombardo2001}) modifie l'opérande interférométrique sans remettre en cause la forme \cref{eq:detection-fls-kronecker}.
+\end{remark}
 
 \begin{proposition}[{Nombre de paramètres}]
 \label{prop:detection-fls-comptage}
@@ -973,16 +786,7 @@ Sur données réelles, la cible de référence est correctement localisée en az
   le dernier terme retranchant l'indétermination d'échelle entre les deux opérandes.
 \end{proposition}
 
-% ======================= TODO texte (~4 lignes) --- CHIFFRE CLE ====================
-% Faire l'application numerique, c'est l'argument qui justifie toute la
-% section et il n'apparait pas dans l'article: pour $\Nsensor=64$ et
-% $\Nping=5$, on passe de $102\,400$ a $151$ parametres reels, soit un facteur
-% $\simeq 680$. Rapprocher ce chiffre de la regle $\Nobs\simeq2\vdim$ evoquee
-% en \cref{sec:detection-cadre}: sans structure, il faudrait $\Nobs=640$
-% donnees secondaires, soit environ 44 m de fond suppose homogene --- une
-% hypothese que la scene ne verifie pas. C'est la que se joue le passage du
-% principe a l'operationnel.
-% ====================================================================================
+Pour le SEAPIX, avec $\Nsensor=64$ capteurs et $\Nping=5$ pings, on passe ainsi de $102\,400$ à $151$ paramètres réels, soit un facteur voisin de $680$. Sans structure, la règle $\Nobs\simeq2\vdim$ rappelée en \cref{subsec:detection radar} demande $\Nobs=2\Nsensor\Nping=640$ données secondaires, soit près de 45~m de fond supposé homogène, alors que la réverbération varie déjà fortement à cette échelle en début de portée. Avec la structure, $\Nobs=2\Nsensor=128$ données, soit environ 9~m de fond, suffisent dans les expériences de \cite{JOE26}.
 
 \subsection{Estimation robuste structurée}
 \label{subsec:detection-fls-estimation}
@@ -1009,12 +813,7 @@ Sur données réelles, la cible de référence est correctement localisée en az
   \end{equation}
 \end{definition}
 
-% ======================= TODO texte (~3 lignes) ====================================
-% Signaler la seule difference avec \sidecite{sun2016robust}: la transposee de
-% $\inv{\Kronleft}$ dans la trace, qui est ce qui permet de traiter un operande
-% $\Kronleft$ *complexe* et non reel. C'est un ajout modeste mais necessaire
-% ici, l'operande interferometrique etant complexe par nature.
-% ====================================================================================
+Ce critère ne diffère de celui de \citet{sun2016robust} que par la transposée de $\inv{\Kronleft}$ dans la trace. Elle permet de traiter un opérande $\Kronleft$ complexe, ce qui est nécessaire ici puisque l'opérande interférométrique est complexe par nature.
 
 \begin{proposition}[{Point fixe sur l'opérande interférométrique}]
 \label{prop:detection-fls-A}
@@ -1051,29 +850,25 @@ Sur données réelles, la cible de référence est correctement localisée en az
 \end{algorithmic}
 \end{algorithm}
 
-% ======================= TODO texte (remarque, ~6 lignes) ==========================
-% Deux remarques a ecrire ici:
-%  1. cas de l'antenne a element manquant: les deux antennes de la croix se
-%     croisent en un capteur central qui ne peut appartenir aux deux, si bien
-%     que l'antenne verticale est une ULA de 65 elements dont le central
-%     manque. Le raisonnement reste valable a une matrice de permutation pres,
-%     en modifiant $\Unit$ en consequence --- indispensable en pratique, faute
-%     de quoi les resultats se degradent nettement. Le detail va dans le pdf
-%     joint, une remarque suffit ici;
-%  2. lien avec la partie 2, en pointeur et non en detour: le point fixe
-%     \cref{eq:detection-fls-A} est une descente de gradient riemannienne sur
-%     le cone (\cref{sec:context-riemann-optimization}), et c'est justement la
-%     contrainte Toeplitz --- qui ne definit pas une sous-variete du cone
-%     stable par l'exponentielle --- qui interdit d'y rester et impose le
-%     detour par la majoration-minimisation.
-% ====================================================================================
+\begin{remark}[{Antenne à élément manquant}]
+  Les deux antennes de la croix se croisent en un capteur central, qui ne peut physiquement appartenir qu'à l'une d'elles. L'antenne verticale est donc une antenne linéaire uniforme de 65 éléments dont l'élément central manque, et son opérande angulaire n'est pas exactement de Toeplitz. Le raisonnement reste valable à une matrice de permutation près, en modifiant $\Unit$ en conséquence. Cette correction est indispensable en pratique, faute de quoi les résultats se dégradent nettement \cite{JOE26}.
+\end{remark}
+
+\begin{remark}[{Lien avec l'optimisation riemannienne}]
+  L'itération \cref{eq:detection-fls-A} est, comme le point fixe de tout M-estimateur, une descente de gradient riemannienne à pas constant sur le cône (\cref{prop:context-riemann-pointfixe}). La contrainte de Toeplitz empêche d'en faire autant pour $\Kronright$: l'ensemble des matrices de Toeplitz définies positives n'est pas stable par l'exponentielle de la métrique affine invariante, et suivre les géodésiques du cône fait sortir de la contrainte. D'où le recours à la majoration-minimisation pour cet opérande.
+\end{remark}
 
 \subsection{Ce que la structure achète}
 \label{subsec:detection-fls-perf}
-% TODO decision: titre de sous-section a valider (cf. remarque analogue en
-% \cref{subsec:detection-mills-perf}).
+Les simulations de \cite{JOE26} sont menées en fouillis msg, avec une texture de loi Gamma de paramètre de forme $\nu=0{,}5$, $\Nping=5$ pings, une dispersion de la forme \cref{eq:detection-fls-kronecker} et $\pfa=10^{-3}$. Les estimateurs y sont construits sur $\Nobs=2\Nsensor\Nping=640$ données secondaires, de façon que la version non structurée soit définie. On peut en retenir les points suivants:
+\begin{itemize}
+  \item pour une cible parfaitement recalée, le détecteur multi-pings construit sur l'estimateur structuré est le meilleur, avec $\pdet=0{,}8$ pour un rapport signal à bruit de $-20$~dB, contre $0{,}47$ pour l'\detname{anmf} mono-ping;
+  \item à $\pdet=0{,}7$, il gagne 3,2~dB sur le même détecteur construit sur l'estimateur de Tyler non structuré, ce qui mesure l'apport de la structure à nombre de données égal;
+  \item ce dernier gagne lui-même 3,8~dB sur l'\detname{anmf} mono-ping, ce qui mesure le gain d'intégration cohérente sur cinq pings, si bien que l'écart total avec le détecteur mono-ping atteint presque 7~dB.
+\end{itemize}
 
-% ============================ TODO texte + figures =================================
+Ces chiffres sont obtenus à $\Nobs=640$, où les deux estimateurs sont définis. Sur données réelles, la différence se joue surtout sur le nombre de données. Avec 640 données secondaires, soit près de 45~m de fond, l'hypothèse de données i.i.d. n'est plus vérifiée en début de portée, où la réverbération varie rapidement, et la carte de détection multi-pings non structurée présente des artefacts sur les premières centaines de cases distance. L'estimateur structuré, construit sur 128 données seulement, abaisse le niveau de bruit, affine le pic de la cible et atténue ces artefacts \cite{JOE26}.
+
 \wipfig{FIGURE 7/9}{Pd vs RSB à N=32 et N=640, avec et sans Kronecker+Toeplitz. RIEN N'EXISTE côté qanat pour le volet FLS multi-pings. Traduit en performance le comptage 102 400 -> 151 paramètres pour m=64, P=5.}
 
 % FIGURE 7/9 --- reproductible, A ECRIRE (rien n'existe cote qanat pour ce volet)
@@ -1087,7 +882,7 @@ Sur données réelles, la cible de référence est correctement localisée en az
 % reproductibles (donnees non distribuables).
 % ====================================================================================
 
-Le modèle \cref{eq:detection-fls-modele} repose enfin sur une hypothèse forte: le vecteur $\vector{1}_{\Nping}$ suppose que les échos sont parfaitement recalés en phase d'un ping à l'autre. En pratique, le mouvement du porteur et l'imprécision du recalage laissent des déphasages résiduels, et la détection se dégrade d'autant plus que l'intégration est longue. Dans \cite{JOE26}, nous traitons ce problème en remplaçant $\vector{1}_{\Nping}$ par un sous-espace engendré par quelques vecteurs de déphasages ping à ping, ce qui conduit à une version par sous-espace de l'\detname{anmf} \cite{Kraut2001,Raghavan2016}. Le détecteur gagne en robustesse au désalignement ce qu'il perd en sélectivité, puisqu'il accepte davantage de signaux: c'est le choix inverse de celui du test de Rao de la \cref{sec:detection-mills-antenna}. Nous ne détaillons pas ce volet ici et renvoyons à l'article (p.~\paperpage{JOE26}).
+Le modèle \cref{eq:detection-fls-modele} repose enfin sur une hypothèse forte: le vecteur $\vector{1}_{\Nping}$ suppose que les échos sont parfaitement recalés en phase d'un ping à l'autre. En pratique, le mouvement du porteur et l'imprécision du recalage laissent des déphasages résiduels, et la détection se dégrade d'autant plus que l'intégration est longue. Dans \cite{JOE26}, ce problème est traité en remplaçant $\vector{1}_{\Nping}$ par un sous-espace engendré par quelques vecteurs de déphasages ping à ping, ce qui conduit à une version par sous-espace de l'\detname{anmf} \cite{Kraut2001,Raghavan2016}. Le détecteur gagne en robustesse au désalignement ce qu'il perd en sélectivité, puisqu'il accepte davantage de signaux, soit le choix inverse de celui du test de Rao de la \cref{sec:detection-mills-antenna}. Sur données réelles non recalées en phase, le détecteur de rang un ne détecte plus la cible, alors que le détecteur de rang $\Nping=5$ la retrouve, au prix d'un niveau de bruit légèrement plus élevé. Ce volet n'est pas détaillé ici, et l'on se reportera à l'article reproduit \papersloc{} p.~\paperpage{JOE26}.
 
 \section{Détection de changements en-ligne pour les séries temporelles d'images RSO}
 \label{sec:detection-online-change-detection}
@@ -1098,36 +893,35 @@ Le modèle \cref{eq:detection-fls-modele} repose enfin sur une hypothèse forte:
 
 La section précédente a montré qu'une structure de la matrice de covariance permet de réduire le nombre d'échantillons nécessaires à son estimation. Elle laisse cependant de côté un problème commun à tous les détecteurs robustes vus jusqu'ici: l'estimation passe par la résolution d'une équation de point fixe, dont le coût devient vite limitant lorsque l'on souhaite améliorer une estimation précédente en y ajoutant de nouvelles données. C'est le cas de la détection de changements sur une série temporelle d'images RSO, où chaque nouvelle acquisition oblige à recalculer l'estimée sous $\hypothesis_0$ sur l'ensemble des dates. Dans ce contexte, la géométrie riemannienne permet de considérer un cadre d'estimation en ligne basé sur un algorithme de descente de gradient stochastique \cite{Zhou_2019}, pour lequel une seule itération suffit à chaque nouvelle image\sideref{sec:context-riemann-optimization}{Optimisation riemannienne}.
 
-Ces travaux ont été menés avec Guillaume Ginolhac, Florent Bouchard et Arnaud Breloy. Ils combinent deux idées: supposer une structure de Kronecker pour la matrice de covariance, qui découle naturellement de la décomposition en ondelettes de \cite{Mian_wavelet_2019} appliquée aux canaux de polarisation, et mettre à jour récursivement l'estimée sous $\hypothesis_0$ par une descente de gradient naturel sur la variété des paramètres. Nous commençons par rappeler le problème et ses limitations pratiques, avant de détailler ces deux contributions puis de les illustrer sur données simulées et réelles.
+Ces travaux ont été menés avec Guillaume Ginolhac, Florent Bouchard et Arnaud Breloy. Ils combinent deux idées: supposer une structure de Kronecker pour la matrice de covariance, qui découle naturellement de la décomposition en ondelettes de \cite{TGRS19} appliquée aux canaux de polarisation, et mettre à jour récursivement l'estimée sous $\hypothesis_0$ par une descente de gradient naturel sur la variété des paramètres. La section rappelle d'abord le problème et ses limitations pratiques, détaille ensuite ces deux contributions, puis les illustre sur données simulées.
 
 
-\subsection{Problématique de la détection de changements sur matrices de covariances}
+\subsection{Le problème et ses limitations pratiques}
+\label{subsec:detection-online-probleme}
 
-Commençons d'abord par introduire la problématique et les limitations pratiques des solutions proposées.
-
-Nous considérons le traitement d'une série temporelle d'images RSO multivariée telle que présentée en Figure \ref{fig:example_its}. Dans ce contexte, chaque pixel correspond à un vecteur $\x\in\C^\vdim$, où $\vdim$ correspond usuellement à une diversité polarimétrique ($\vdim=3$ ou $\vdim=4$ selon les modalités) ou bien spectrale ou encore fréquentielle\footnote{\`A noter que dans la plupart des cas, on n'observe jamais une scène avec un capteur ayant une telle diversité mais avec une image de résolution suffisante, il est possible de construire des images de plus basse résolution ayant cette diversité \cite{Mian_wavelet_2019}.}.
+On considère une série temporelle d'images RSO multivariées, telle que celle de la \cref{fig:example_its}. Chaque pixel y est un vecteur $\x\in\C^\vdim$, où $\vdim$ correspond usuellement à la diversité polarimétrique ($\vdim=3$ ou $\vdim=4$ selon les modalités), éventuellement combinée à une diversité spectrale ou angulaire\footnote{Dans la plupart des cas, on n'observe pas directement une scène avec une telle diversité, mais une image de résolution suffisante permet de construire des images de plus basse résolution qui la possèdent \cite{TGRS19}.}. La détection se fait sur un voisinage spatial suivi au cours du temps, $\Xset_\itime=\{\x_\iobs^{(\itime)}\}_{\iobs=1}^{\Nobs}$, comme l'illustre la \cref{fig:slidingwindows}.
 
 \begin{figure*}
   \input{gfx/tikZ/datasets/sliding_windows.tex}
   \vspace{0.5em}
-  \caption{Illustration de la dimensionnalité de nos données SITS et de la fenêtre sur laquelle on considère les données pour le test de détection. $\x_{\iobs}$ est l'observation de la variable sous-jacente $\Variable_{\iobs\itime}$. }
+  \caption{Illustration de la dimensionnalité des données d'une série temporelle d'images RSO et de la fenêtre sur laquelle on considère les données pour le test de détection. $\x_{\iobs}$ est l'observation de la variable sous-jacente $\Variable_{\iobs\itime}$. }
   \label{fig:slidingwindows}
 \end{figure*}
 
-
-
-%TODO:: add figures of local neighborhood and global time series examples
-%TODO: add citations
-Pour effectuer une détection de changements, on se base sur la notion de voisinage spatial au cours du temps $\Xset_t = \{\x_{\iobs\itime}:1\leq \iobs \leq \Nobs\}$ comme illustré à la figure \ref{fig:slidingwindows}. En considérant que la distribution des données $\p{\Variable_{\iobs\itime}}$ est iid sur le voisinage : $\p{\Variable_{\iobs\itime}}(\x_{\iobs\itime})\equiv\p{\Variable_{t}}(\x_{\iobs\itime}),\,\forall \iobs\in\{1,\dots,\Nobs\}$, on peut identifier un changement à cet endroit à travers l'évolution de cette densité au cours du temps : si elle reste constante il n'y a pas eu de changements alors qu'une évolution de celle-ci indique qu'il s'est passé quelque chose. Formellement, on peut définir le problème de détection comme :
-
-
+Les pixels du voisinage étant supposés i.i.d. à chaque date, un changement se traduit par une évolution de leur loi au cours du temps. Pour une loi paramétrique, $\x_\iobs^{(\itime)}\sim\ddp{\Variable_\itime}(\x;\param_\itime)$, le problème s'écrit:
+\begin{equation}
+  \left\{ \begin{array}{lll} \hypothesis_0: &  \forall \itime, & \param_\itime = \param_1   \\
+  \hypothesis_1: & \exists (\itime_1, \itime_2)\, / & \param_{\itime_1} \neq \param_{\itime_2} \end{array}\right. .
+  \label{eq:detection-online-test-parametre}
+\end{equation}
+Deux modèles sont classiques pour les images RSO: le modèle gaussien centré pour les images de résolution modérée \cite{lee2017polarimetric}, et le modèle elliptique, ou gaussien composé, pour les images à haute résolution \cite{413444,greco2007statistical}. Le premier ramène le problème à l'égalité de covariances de la \cref{def:detection-archetype-egalite}, dont le trvg est le rapport de déterminants \cref{eq:detection-cd-glrt-gaussien}. Le second conduit, avec des textures déterministes, au trvg \cref{eq:detection-cd-glrt-mt} obtenu pendant ma thèse \cite{TSP19}, qui remplace la scm par des estimateurs de type Tyler. Ce dernier est texture-cfar et matrice-cfar, et il reste fiable lorsque la puissance varie d'un pixel à l'autre, ce que ne permet pas le détecteur gaussien. La \cref{fig:cd_maps} compare les deux statistiques sur la série de la \cref{fig:example_its}.
 
 \begin{figure*}[p]
   \foreach \i in {1,...,16}{
     \includegraphics[width=0.3\textwidth]{gfx/chapter-detection/sar/sar_its/image_\i.jpg}
   }
   % TODO: find back the reference of image time series
-  \caption{Exemple de SITS extraite de données UAVSAR polarimétriques en représentation de Pauli (rouge: $|x_{\HH}-x_{\VV}|$, vert: $|x_{\HV}|$, bleu: $|x_{\HH}+x_{\VV}|$). Images extraites à l'aide du code disponible à l'adresse: \url{https://github.com/AmmarMian/simulations_hdr/blob/main/2-detection/sar_experiments/visualisations/show_sar_its.py}.}
+  \caption{Exemple de série temporelle extraite de données UAVSAR polarimétriques en représentation de Pauli (rouge: $|x_{\HH}-x_{\VV}|$, vert: $|x_{\HV}|$, bleu: $|x_{\HH}+x_{\VV}|$). Images extraites à l'aide du code disponible à l'adresse: \url{https://github.com/AmmarMian/simulations_hdr/blob/main/2-detection/sar_experiments/visualisations/show_sar_its.py}.}
   \label{fig:example_its}
 \end{figure*}
 
@@ -1135,48 +929,9 @@ Pour effectuer une détection de changements, on se base sur la notion de voisin
   \input{gfx/chapter-detection/sar/detection_results/gaussian_torch-cuda_Scene_3_20260303_110317.tex}
   \input{gfx/chapter-detection/sar/detection_results/dcg_torch-cuda_Scene_3_20260303_110339.tex}
   \vspace{-1em}
-  \caption{Sorties de détecteurs sur la SITS présentée en figure \ref{fig:example_its} avec une fenêtre de $\Nobs=7\times 7$. Le nombre d'itérations des points-fixes est fixé à 10.}
+  \caption{Sorties de détecteurs sur la série présentée en \cref{fig:example_its} avec une fenêtre de $\Nobs=7\times 7$. Le nombre d'itérations des points fixes est fixé à 10.}
   \label{fig:cd_maps}
 \end{figure*}
-
-
-
-\begin{equation}
-  \left\{ \begin{array}{lll} \hypothesis_0: &  \forall \itime, & \p{\Variable_\itime} \equiv \p{\Variable_1}   \\ 
-  \hypothesis_1: & \exists (\itime_1, \itime_2)\, / & \p{\Variable_{\itime_1}} \not\equiv  \p{\Variable_{\itime_2}}  \end{array}\right. .
-\end{equation}
-
-%TODO : find citations
-En pratique, il devient difficile de mettre en place une stratégie de décision à partir de ce modèle sans préciser la distribution a priori des données. En ce sens, tout comme pour les données SONAR vues précédemment, deux modèles existent pour les images RSO: le modèle gaussien multivarié centré pour les images à faible résolution \cite{lee2017polarimetric} et le modèle elliptique centré pour les images à très haute résolution \cite{413444, greco2007statistical}. Dans les deux cas, la distribution étant paramétrique : $\Variable_t \sim p_{\Variable_t}(\x_t;\param_t)$, on peut redéfinir le problème de détection à partir de l'évolution des paramètres du modèle :
-
-\begin{equation}
-  \left\{ \begin{array}{lll} \hypothesis_0: &  \forall \itime, & \param_t = \param_1   \\ 
-  \hypothesis_1: & \exists (\itime_1, \itime_2)\, / & \param_{\itime_1} \neq \param_{\itime_2} \end{array}\right. .
-\end{equation}
-
-Dans le cas gaussien, les données étant centrées par construction la détection se fait sur la matrice de covariance : $\param_t = \{\MCov_t\}$, ce qui revient à un problème très connu dans la littérature statistique : le test d'égalité de matrices de covariances \cite{anderson1958introduction}. Le GLRT du problème a été dérivé et se formule comme un rapport de déterminants :
-\begin{equation}
-  \DetectorStat_\gaussian = \dfrac{\Det\left(\sum_{\itime=1}^{\Ntime} \Smat_\itime\right)^{\Ntime\Nobs}}{\Ntime^{\vdim\Ntime\Nobs}\prod_{\itime=1}^{\Ntime} \Det(\Smat_\itime)^{\Nobs}} \detect .
-  \label{eq:glrt_gaussian_cd}
-\end{equation}
-
-
-%TODO: lier à l'équation du modèle CCG en chapitre 1
-Dans le cas elliptique, la méconnaissance de la fonction génératrice de densité complique la dérivation d'un détecteur universel. Ainsi, nous avons pu proposer de passer par la modélisation en distribution gaussienne composée : $\param_t = \{\texture_{1\itime},\dots,\texture_{\Nobs\itime}, \MCov\}$. Dans ce cas, le GLRT est tractable et se formule comme \cite{Mian_2019}:
-\begin{equation}
-  \DetectorStat_\compoundgaussian \propto \dfrac{\Det(\Tyler_0)^{\Ntime\Nobs}}{\prod_{\itime=1}^{\Ntime} \Det(\Tyler_t)^{\Nobs}} \prod_{\iobs=1}^{\Nobs} \dfrac{\left(\sum_{\itime=1}^{\Ntime}\q{\x_{\iobs\itime}}{\Tyler_0}\right)^{\Ntime\vdim}}{\prod_{\itime=1}^{\Ntime}\q{\x_{\iobs\itime}}{\Tyler_t}^{\vdim}} \detect,
-  \label{eq:glrt_nongaussian_cd}
-\end{equation}
-
-où $\Tyler_0$ est une variante de l'estimateur de Tyler, défini comme étant la solution de l'équation de point-fixe:
-\begin{equation}
-  \Tyler_0 = \frac{\vdim}{\Nobs} \sum_{\iobs=1}^{\Nobs} \dfrac{\sum_{\itime=1}^{\Ntime} \x_{\iobs\itime}\x_{\iobs\itime}^\herm}{\sum_{\itime=1}^{\Ntime} \q{\x_{\iobs\itime}}{\Tyler_0}}.
-\end{equation}
-
-%TODO: make sure that quadratic form q is defined well beforehand
-%TODO: Parler des avantages théoriques du détecteur robuste
-
-À titre d'exemple, les résultats du calcul de ces statistiques sur la série d'images en figure \ref{fig:example_its} sont présentés en figure \ref{fig:cd_maps}.
 
 
 \subsection{Nécessité d'une implémentation en ligne}
@@ -1185,9 +940,13 @@ L'analyse des résultats sur la série d'images précédente nous invite à cons
 
 \subsubsection{Complexité du GLRT gaussien}
 
-La complexité dans le cas gaussien \eqref{eq:glrt_gaussian_cd} est liée au ratio de déterminants, qui sont les principales opérations coûteuses dans ce cadre au regard des autres opérations linéaires. En admettant un calcul à l'aide de la décomposition de Cholesky, la complexité du déterminant est de $\bigO(\vdim^3)$, ce qui nous amène à une complexité finale $\bigO(\Ntime\vdim^3)$.
+La complexité dans le cas gaussien \eqref{eq:detection-cd-glrt-gaussien} est liée au ratio de déterminants, qui sont les principales opérations coûteuses dans ce cadre au regard des autres opérations linéaires. En admettant un calcul à l'aide de la décomposition de Cholesky, la complexité du déterminant est de $\bigO(\vdim^3)$, ce qui nous amène à une complexité finale $\bigO(\Ntime\vdim^3)$.
 
-Supposons maintenant que nous avons calculé une statistique $\DetectorStat_{1:\Ntime}$ à partir d'une fenêtre observée sur un horizon de $\Ntime$ dates. Pour calculer $\DetectorStat_{1:\Ntime+1}$ qui prendrait en compte une nouvelle date, il n'est pas nécessaire d'avoir accès aux données brutes aux dates précédentes mais seulement la connaissance de $\sum_{\itime=1}^{\Ntime}\Smat_\itime$, $\Det(\sum_{\itime=1}^{\Ntime}\Smat_\itime)$ ainsi que de $\DetectorStat_{1:\Ntime}$\footnote{En pratique on stocke les logarithmes des déterminants et de la statistique car avec la dimension, la valeur numérique du déterminant peut exploser.}. En effet, on peut décomposer la statistique comme ceci\cite{Conradsen_2016}:
+Écrite en fonction des $\Smat_\itime$, la statistique \cref{eq:detection-cd-glrt-gaussien} vaut
+\begin{equation*}
+  \DetectorStat_\gaussian = \dfrac{\Det\left(\sum_{\itime=1}^{\Ntime} \Smat_\itime\right)^{\Ntime\Nobs}}{\Ntime^{\vdim\Ntime\Nobs}\prod_{\itime=1}^{\Ntime} \Det(\Smat_\itime)^{\Nobs}}.
+\end{equation*}
+Supposons maintenant que l'on a calculé une statistique $\DetectorStat_{1:\Ntime}$ à partir d'une fenêtre observée sur un horizon de $\Ntime$ dates. Pour calculer $\DetectorStat_{1:\Ntime+1}$ qui prendrait en compte une nouvelle date, il n'est pas nécessaire d'avoir accès aux données brutes aux dates précédentes mais seulement la connaissance de $\sum_{\itime=1}^{\Ntime}\Smat_\itime$, $\Det(\sum_{\itime=1}^{\Ntime}\Smat_\itime)$ ainsi que de $\DetectorStat_{1:\Ntime}$\footnote{En pratique on stocke les logarithmes des déterminants et de la statistique car avec la dimension, la valeur numérique du déterminant peut exploser.}. En effet, on peut décomposer la statistique comme ceci\cite{Conradsen_2016}:
 \begin{equation*}
 \begin{aligned}
   \ln\DetectorStat_{1:\Ntime+1}
@@ -1207,20 +966,19 @@ Comme on a déjà calculé $\Det(\sum_{\itime=1}^{\Ntime}\Smat_\itime)$, il est 
 
 \subsubsection{Complexité du GLRT non-gaussien}
 
-Dans le cas non-gaussien \eqref{eq:glrt_nongaussian_cd}, la complexité du calcul est bien plus compliquée en raison de la nécessité de résoudre les équations de point fixe liées à l'estimation des matrices de covariances sous $\hypothesis_0$ et $\hypothesis_1$ pour lesquelles l'opération la plus coûteuse correspond à l'inversion de matrice qui est typiquement $\bigO(\vdim ^3)$, qui est effectuée un certain nombre d'itérations $\Niter$ dans le pire cas. On arrive alors à une complexité de $\bigO(\Niter\Ntime\vdim^3)$.
+Dans le cas non gaussien \eqref{eq:detection-cd-glrt-mt}, la complexité du calcul est bien plus compliquée en raison de la nécessité de résoudre les équations de point fixe liées à l'estimation des matrices de covariances sous $\hypothesis_0$ et $\hypothesis_1$ pour lesquelles l'opération la plus coûteuse correspond à l'inversion de matrice qui est typiquement $\bigO(\vdim ^3)$, qui est effectuée un certain nombre d'itérations $\Niter$ dans le pire cas. On arrive alors à une complexité de $\bigO(\Niter\Ntime\vdim^3)$.
 
 
 De plus dans le cas d'une mise à jour, on souffre de ne pouvoir mettre à jour l'estimation de la matrice de covariance $\Tyler_0$ comme une simple somme : l'addition d'un nouveau groupe de données nécessite de résoudre à nouveau le point-fixe. On doit alors non seulement avoir accès aux données brutes des temps précédents mais aussi faire un calcul de complexité $\bigO(\Niter\Ntime\vdim^3)$.
 
 \subsection{Expériences numériques}
 
-%TODO: trouver références images
-À titre de comparaison, effectuons une simulation sur une scène plus petite sur 4 dates en mesurant le temps de calcul total d'une carte de détection de changements à l'aide des deux détecteurs $\DetectorStat_\gaussian$ et $\DetectorStat_\compoundgaussian$. Pour une mesure significative, nous effectuons 15 détections successives (5 pour le temps de chauffe pour éliminer les optimisations liées au système d'exploitation et 10 pour la mesure) et présentons en Figure \ref{fig:benchmark_sar_offline}, les résultats.
+À titre de comparaison, on mesure le temps de calcul total d'une carte de détection de changements sur une scène plus petite de 4 dates, pour le détecteur gaussien \cref{eq:detection-cd-glrt-gaussien} et pour le détecteur robuste \cref{eq:detection-cd-glrt-mt}. Pour que la mesure soit significative, on effectue 15 détections successives, dont 5 de chauffe pour éliminer les effets de cache et d'optimisation du système, et 10 pour la mesure. Les résultats sont présentés en \cref{fig:benchmark_sar_offline}. Avec la décomposition en ondelettes ($\vdim=12$), le détecteur robuste demande de l'ordre de 50 fois plus de temps que le détecteur gaussien sur CPU, et environ 40 fois plus sur GPU, soit près de 8 minutes sur GPU pour une seule carte.
 
 \begin{figure}[htbp]
   \input{gfx/chapter-detection/sar/benchmarks/benchmark_chart_gaussian.tex}
   \input{gfx/chapter-detection/sar/benchmarks/benchmark_chart_compoundgaussian.tex}
-  \caption{Comparaison des temps de calculs sur CPU et GPU des cartes de détection de changements sur la Scene 1 avec ($\vdim=12$) ou sans ($\vdim=3$) la décomposition en ondelettes \cite{Mian_wavelet_2019}. Nombre de répétitions : 10 (après 5 répétitions de chauffe).}
+  \caption{Comparaison des temps de calculs sur CPU et GPU des cartes de détection de changements sur la Scene 1 avec ($\vdim=12$) ou sans ($\vdim=3$) la décomposition en ondelettes \cite{TGRS19}. Nombre de répétitions : 10 (après 5 répétitions de chauffe).}
   \label{fig:benchmark_sar_offline}
 \end{figure}
 
@@ -1229,7 +987,7 @@ De plus dans le cas d'une mise à jour, on souffre de ne pouvoir mettre à jour 
 \subsection{Un modèle structuré par le capteur}
 \label{subsec:detection-online-riemann}
 
-L'analyse de complexité qui précède a montré que la difficulté vient de l'impossibilité de mettre à jour le point fixe sous $\hypothesis_0$. Nous gardons le même détecteur et modifions la manière de calculer l'estimée: si l'on sait se déplacer le long des géodésiques de la variété sur laquelle vit le paramètre, une seule itération par nouvelle image suffit. Avant d'en venir là, nous profitons de la structure particulière des données pour réduire la dimension du paramètre, ce qui améliore à la fois la précision de l'estimation et le coût de chaque itération. Nous présentons d'abord le modèle et le détecteur correspondant, puis la géométrie de la variété, le gradient et l'algorithme récursif, et enfin la borne qui permet de juger l'estimateur obtenu.
+L'analyse de complexité qui précède a montré que la difficulté vient de l'impossibilité de mettre à jour le point fixe sous $\hypothesis_0$. Le détecteur reste le même, et seule change la manière de calculer l'estimée: si l'on sait se déplacer le long des géodésiques de la variété sur laquelle vit le paramètre, une seule itération par nouvelle image suffit. Avant d'en venir là, on tire parti de la structure particulière des données pour réduire la dimension du paramètre, ce qui améliore à la fois la précision de l'estimation et le coût de chaque itération. On présente d'abord le modèle et le détecteur correspondant, puis la géométrie de la variété, le gradient et l'algorithme récursif, et enfin la borne qui permet de juger l'estimateur obtenu.
 
 \begin{definition}[{Modèle gaussien à échelle et structure de Kronecker}]
 \label{def:detection-online-modele}
@@ -1245,11 +1003,11 @@ L'analyse de complexité qui précède a montré que la difficulté vient de l'i
   \end{equation}
 \end{definition}
 
-Les deux choix de modélisation de la \cref{def:detection-online-modele} se justifient. La structure de Kronecker provient de la transformée en ondelettes de \cite{Mian_wavelet_2019}, qui combine les canaux de polarisation avec une diversité spectro-angulaire. L'un des deux opérandes est alors de taille $3$, le nombre de canaux de polarisation, et l'autre de taille égale au nombre d'intervalles en fréquence et en angle retenus. Comme pour la \cref{prop:detection-fls-kronecker}, la structure est donc héritée du capteur et de la chaîne de traitement, et ses dimensions sont fixées sans paramètre de réglage, alors qu'une structure de rang faible demanderait d'estimer un rang. La normalisation par le déterminant rend quant à elle la métrique de Fisher séparable, ce que ne permet pas la normalisation par la trace, comme nous le verrons en \cref{prop:detection-online-metrique}\sideref[-1cm]{prop:context-riemann-detun}{Sous-variété à déterminant unité}.
+Les deux choix de modélisation de la \cref{def:detection-online-modele} se justifient. La structure de Kronecker provient de la transformée en ondelettes de \cite{TGRS19}, qui combine les canaux de polarisation avec une diversité spectro-angulaire. L'un des deux opérandes est alors de taille $3$, le nombre de canaux de polarisation, et l'autre de taille égale au nombre d'intervalles en fréquence et en angle retenus. Comme pour la \cref{prop:detection-fls-kronecker}, la structure est donc héritée du capteur et de la chaîne de traitement, et ses dimensions sont fixées sans paramètre de réglage, alors qu'une structure de rang faible demanderait d'estimer un rang. La normalisation par le déterminant rend quant à elle la métrique de Fisher séparable, ce que ne permet pas la normalisation par la trace, comme le montre la \cref{prop:detection-online-metrique}\sideref[-1cm]{prop:context-riemann-detun}{Sous-variété à déterminant unité}.
 
-\begin{proposition}[{glrt structuré}]
+\begin{proposition}[{trvg structuré}]
 \label{prop:detection-online-glrt}
-  Le glrt du problème \cref{eq:detection-test-egalite} sous le modèle \cref{eq:detection-online-modele} et pour $\Ntime$ images s'écrit
+  Le trvg du problème \cref{eq:detection-test-egalite} sous le modèle \cref{eq:detection-online-modele} et pour $\Ntime$ images s'écrit
   \begin{equation}
     \ln\DetectorStat^{(\Ntime)}
     =
@@ -1299,7 +1057,7 @@ Les deux choix de modélisation de la \cref{def:detection-online-modele} se just
   ceux sous $\hypothesis_1$ s'en déduisant en supprimant la sommation sur $\itime$ et les facteurs $\Ntime$ correspondants.
 \end{proposition}
 
-On remarquera que les estimateurs sous $\hypothesis_1$ coïncident avec l'estimateur de Tyler à structure de Kronecker de \sidecite{sun2016robust}, à la conjugaison près puisque nous traitons des données complexes. Il s'agit du même objet que dans la \cref{subsec:detection-fls-estimation}, sans la contrainte de Toeplitz. Ceux sous $\hypothesis_0$ en diffèrent par la sommation sur $\itime$, qui traduit le partage du paramètre entre les dates, et cette sommation prise à l'intérieur d'un point fixe interdit la mise à jour récursive:
+On remarquera que les estimateurs sous $\hypothesis_1$ coïncident avec l'estimateur de Tyler à structure de Kronecker de \sidecite{sun2016robust}, à la conjugaison près, les données étant ici complexes. Il s'agit du même objet que dans la \cref{subsec:detection-fls-estimation}, sans la contrainte de Toeplitz. Ceux sous $\hypothesis_0$ en diffèrent par la sommation sur $\itime$, qui traduit le partage du paramètre entre les dates, et cette sommation prise à l'intérieur d'un point fixe interdit la mise à jour récursive:
 
 \begin{property}[{Non-récursivité du point fixe}]
 \label{prop:detection-online-nonrecursif}
@@ -1314,11 +1072,11 @@ On remarquera que les estimateurs sous $\hypothesis_1$ coïncident avec l'estima
   et il en va de même pour $\Kronright$ et pour les textures.
 \end{property}
 
-La structure réduit donc le coût de chaque itération du point fixe, mais elle ne résout pas le problème mis en évidence pour le GLRT non-gaussien \eqref{eq:glrt_nongaussian_cd}: il faut toujours reprendre l'ensemble des $\Ntime+1$ dates à l'arrivée d'une nouvelle image.
+La structure réduit donc le coût de chaque itération du point fixe, mais elle ne résout pas le problème mis en évidence pour le trvg non gaussien \eqref{eq:detection-cd-glrt-mt}: il faut toujours reprendre l'ensemble des $\Ntime+1$ dates à l'arrivée d'une nouvelle image.
 
 \subsection{La géométrie de l'information du modèle}
 
-Pour construire une mise à jour récursive\sideref{prop:context-geometry-fisherccg}{Métrique de Fisher du modèle gaussien composé}, nous avons besoin d'une géométrie sur $\Manifold$. Le choix naturel est celle induite par la métrique de Fisher du modèle, dont nous avons vu qu'elle se décompose sur une variété produit dans le cas d'une gaussienne composée sans structure. La proposition suivante étend ce résultat à la structure de Kronecker.
+Pour construire une mise à jour récursive\sideref{prop:context-geometry-fisherccg}{Métrique de Fisher du modèle gaussien composé}, il faut une géométrie sur $\Manifold$. Le choix naturel est celle induite par la métrique de Fisher du modèle, qui se décompose sur une variété produit dans le cas d'une gaussienne composée sans structure. La proposition suivante étend ce résultat à la structure de Kronecker.
 
 \begin{proposition}[{Métrique de Fisher sur $\Manifold$}]
 \label{prop:detection-online-metrique}
@@ -1377,7 +1135,7 @@ La métrique \cref{eq:detection-online-metrique} est la somme de deux métriques
 
 \subsection{Pourquoi un gradient naturel stochastique}
 
-Disposant de la géométrie de $\Manifold$, il reste à choisir comment mettre à jour l'estimée sous $\hypothesis_0$ à l'arrivée d'une nouvelle fenêtre $\Xset_{\Ntime+1}$. Nous proposons de ne faire qu'un pas de gradient riemannien\sideref[-0.8cm]{def:context-riemann-gradient}{Gradient riemannien}, calculé sur la seule vraisemblance de la nouvelle fenêtre, au lieu de résoudre à nouveau le point fixe sur toutes les dates. Rappelons que l'algorithme de point fixe d'un M-estimateur est lui-même une descente de gradient riemannienne à pas constant\sideref[0.4cm]{prop:context-riemann-pointfixe}{Le point fixe comme descente de gradient}. Le schéma proposé en est une version stochastique, où chaque date apporte un pas dont la taille décroît en $1/\Ntime$.
+Disposant de la géométrie de $\Manifold$, il reste à choisir comment mettre à jour l'estimée sous $\hypothesis_0$ à l'arrivée d'une nouvelle fenêtre $\Xset_{\Ntime+1}$. Le principe retenu est de ne faire qu'un pas de gradient riemannien\sideref[-0.8cm]{def:context-riemann-gradient}{Gradient riemannien}, calculé sur la seule vraisemblance de la nouvelle fenêtre, au lieu de résoudre à nouveau le point fixe sur toutes les dates. Rappelons que l'algorithme de point fixe d'un M-estimateur est lui-même une descente de gradient riemannienne à pas constant\sideref[0.4cm]{prop:context-riemann-pointfixe}{Le point fixe comme descente de gradient}. Le schéma proposé en est une version stochastique, où chaque date apporte un pas dont la taille décroît en $1/\Ntime$.
 
 \begin{proposition}[{Gradient riemannien}]
 \label{prop:detection-online-gradient}
@@ -1441,15 +1199,13 @@ c'est-à-dire une moyenne courante des estimées de texture date par date, qui r
 \end{algorithmic}
 \end{algorithm}
 
-L'emploi du gradient \emph{naturel}, c'est-à-dire du gradient associé à la métrique de Fisher, a deux conséquences pratiques. D'une part, le pas optimal s'obtient analytiquement et ne dépend que des dimensions intrinsèques $(\dimleft,\dimright,\Nobs)$ du problème: aucune recherche linéaire n'est nécessaire, et le coût par image est réellement constant. D'autre part, la descente stochastique associée est statistiquement efficace \cite{Zhou_2019}: l'estimée récursive tend vers l'estimateur du maximum de vraisemblance sous $\hypothesis_0$ lorsque $\Ntime\to\infty$, de sorte que le glrt en ligne est asymptotiquement équivalent au glrt hors ligne et que l'on peut remplacer l'un par l'autre sans changer la règle de décision.
+L'emploi du gradient \emph{naturel}, c'est-à-dire du gradient associé à la métrique de Fisher, a deux conséquences pratiques. D'une part, le pas optimal s'obtient analytiquement et ne dépend que des dimensions intrinsèques $(\dimleft,\dimright,\Nobs)$ du problème: aucune recherche linéaire n'est nécessaire, et le coût par image est réellement constant. D'autre part, la descente stochastique associée est statistiquement efficace \cite{Zhou_2019}: l'estimée récursive tend vers l'estimateur du maximum de vraisemblance sous $\hypothesis_0$ lorsque $\Ntime\to\infty$, de sorte que le trvg en ligne est asymptotiquement équivalent au trvg hors ligne et que l'on peut remplacer l'un par l'autre sans changer la règle de décision.
 
 Plus précisément, chaque nouvelle image demande l'inversion de $\Kronleft$ et $\Kronright$, le calcul des $\Nobs$ produits $\obsmat_\iobs^\T\Kronright^{-\T}\conj{\obsmat_\iobs}$ et $\obsmat_\iobs\Kronleft^{-\T}\obsmat_\iobs^\herm$, puis deux exponentielles de matrices de tailles $\dimleft$ et $\dimright$, soit un coût en $\bigO(\Nobs\vdim(\dimleft+\dimright)+\dimleft^3+\dimright^3)$ qui ne dépend pas de $\Ntime$\footnote{Pour évaluer $\likelihood_{\hypothesis_0}$ dans \cref{eq:detection-online-glrt} sans revenir aux données passées, il suffit de conserver pour chaque pixel de la fenêtre la somme $\sum_{\itime}\x_\iobs^{(\itime)}\x_\iobs^{(\itime)\herm}$, puisque $\sum_\itime q_\iobs^{(\itime)}$ en est une fonction linéaire.}. On le comparera au $\bigO(\Niter\Ntime\vdim^3)$ établi plus haut pour la version hors ligne.
-% TODO a verifier: le cout par image ci-dessus est derive a la main (produits
-% de taille (a x b)(b x b)(b x a)), il n'est pas donne dans l'article.
 
 \subsection{Une borne pour juger l'estimateur}
 
-Pour juger de la qualité de l'estimée récursive, il nous faut une référence. La borne de Cramér-Rao intrinsèque\sideref{sec:context-geometry-icrb}{Borne de Cramér-Rao intrinsèque} s'applique ici telle quelle: la contrainte de déterminant unité et la structure de Kronecker sont portées par la variété $\Manifold$ elle-même, et il suffit de travailler dans son espace tangent. La distance \cref{eq:detection-online-dist} étant celle de la métrique de Fisher, la borne prend la forme simple suivante.
+Pour juger de la qualité de l'estimée récursive, il faut une référence. La borne de Cramér-Rao intrinsèque\sideref{sec:context-geometry-icrb}{Borne de Cramér-Rao intrinsèque} s'applique ici telle quelle: la contrainte de déterminant unité et la structure de Kronecker sont portées par la variété $\Manifold$ elle-même, et il suffit de travailler dans son espace tangent. La distance \cref{eq:detection-online-dist} étant celle de la métrique de Fisher, la borne prend la forme simple suivante.
 
 \begin{proposition}[{Borne de Cramér-Rao intrinsèque}]
 \label{prop:detection-online-icrb}
@@ -1475,12 +1231,12 @@ Le numérateur de \cref{eq:detection-online-icrb} compte les paramètres à esti
 
 \subsection{Ce que la mise en ligne coûte et rapporte}
 
-Les simulations ci-dessous reprennent celles de \cite{SP24} en les complétant. Les données sont K-distribuées ($\nu=1$) ou gaussiennes, avec $\dimleft=3$, $\dimright=4$, $\Nobs=13$ et des facteurs de Toeplitz\footnote{Ce sont les paramètres des légendes de figures et du code diffusé avec \cite{SP24}; le texte de l'article annonce $\dimleft=4$, $\dimright=3$, $\Nobs=8$ et des facteurs aléatoires. Nous retenons les premiers pour que les figures restent comparables à celles de l'article.}. Elles conduisent aux constats suivants:
+Les simulations ci-dessous reprennent celles de \cite{SP24} en les complétant. Les données sont K-distribuées ($\nu=1$) ou gaussiennes, avec $\dimleft=3$, $\dimright=4$, $\Nobs=13$ et des facteurs de Toeplitz\footnote{Ce sont les paramètres des légendes de figures et du code diffusé avec \cite{SP24}; le texte de l'article annonce $\dimleft=4$, $\dimright=3$, $\Nobs=8$ et des facteurs aléatoires. Les premiers sont retenus ici pour que les figures restent comparables à celles de l'article.}. Elles conduisent aux constats suivants:
 \begin{itemize}
   \item l'estimateur hors ligne suit les bornes \cref{eq:detection-online-icrb-composantes} sur toute la plage de $\Ntime$, et l'estimateur récursif, qui n'effectue qu'un pas par nouvelle image, les rejoint: à $\Ntime=10^3$, les trois composantes sont à la borne (\cref{fig:detection-online-mse-icrb});
   \item à nombre de dates fixé, chaque estimateur atteint sa propre borne, et l'écart mesuré entre structure de Kronecker et dispersion libre est de $4{,}5$ à $\Nobs=13$, pour $4{,}3$ prédit par le rapport des dimensions. Ce gain passe de $5{,}9$ à $\Nobs=4$ à $2{,}3$ à $\Nobs=70$, la structure apportant d'autant plus que la fenêtre est petite (\cref{fig:detection-online-structure});
-  \item en détection, en fouillis K-distribué, le glrt structuré en ligne suit de près sa version hors ligne dès les premières dates, avec un creux transitoire vers $\Ntime=7$ dû au démarrage sur l'estimée de la première date (\cref{fig:detection-online-puissance});
-  \item en fouillis gaussien, les détecteurs en ligne rejoignent aussi leur contrepartie hors ligne, mais bien plus tard: à $\Ntime=49$, la puissance est de $0{,}981$ pour le glrt structuré en ligne contre $0{,}999$ hors ligne (\cref{fig:detection-online-puissance-gaussien}). L'article signalait déjà cette convergence plus lente en milieu quasi gaussien, que nous présentons ici comme une observation.
+  \item en détection, en fouillis K-distribué, le trvg structuré en ligne suit de près sa version hors ligne dès les premières dates, avec un creux transitoire vers $\Ntime=7$ dû au démarrage sur l'estimée de la première date (\cref{fig:detection-online-puissance});
+  \item en fouillis gaussien, les détecteurs en ligne rejoignent aussi leur contrepartie hors ligne, mais bien plus tard: à $\Ntime=49$, la puissance est de $0{,}981$ pour le trvg structuré en ligne contre $0{,}999$ hors ligne (\cref{fig:detection-online-puissance-gaussien}). Cette convergence plus lente en milieu quasi gaussien était déjà signalée dans \cite{SP24}, et elle est présentée ici comme une observation, dont la cause n'a pas été isolée.
 \end{itemize}
 
 % ============================== FIGURE 9/9 =========================================
@@ -1576,7 +1332,7 @@ Les simulations ci-dessous reprennent celles de \cite{SP24} en les complétant. 
   \input{gfx/generated/sar_mc_power/puissance-k/plot.tex}
   \provPuissanceKQR[.5cm]
   \caption{Puissance de détection à $\pfa=10^{-2}$ en fonction du nombre de
-  dates, en fouillis K-distribué ($\nu=1$), pour les quatre détecteurs: glrt
+  dates, en fouillis K-distribué ($\nu=1$), pour les quatre détecteurs: trvg
   hors ligne avec et sans structure de Kronecker, et leurs contreparties
   récursives. Les seuils sont fixés par détecteur et par $\Ntime$ au quantile
   empirique des statistiques sous $\hypothesis_0$, de sorte que toutes les
@@ -1617,9 +1373,8 @@ Les simulations ci-dessous reprennent celles de \cite{SP24} en les complétant. 
   \label{fig:detection-online-puissance-gaussien}
 \end{figure}
 
-% Les benchmarks temps/memoire hors ligne vs en ligne completent l'analyse de
-% complexite: c'est le versant pratique de l'argument.
-\wipfig{Temps de calcul en ligne}{Temps de mise à jour de la carte de détection à l'arrivée d'une nouvelle image en fonction du nombre de dates $\Ntime$, pour les quatre détecteurs (glrt hors ligne avec et sans structure de Kronecker, et leurs versions récursives), sur CPU et GPU, mêmes conventions que la \cref{fig:benchmark_sar_offline}. Attendu: croissance linéaire en $\Ntime$ hors ligne, palier constant en ligne. Expérience: à câbler à partir des benchmarks existants.}
+% Figure « temps de calcul en ligne » abandonnee le 2026-12-05: l'analyse de
+% complexite suffit au propos.
 
 % Cartes de detection sur donnees UAVSAR reelles: les donnees sont
 % telechargeables (script download_sar.sh). La repetition de la serie
@@ -1629,7 +1384,7 @@ Les simulations ci-dessous reprennent celles de \cite{SP24} en les complétant. 
 % a la couture.
 % ABANDONNE: les courbes roc hors ligne vs en ligne sur donnees simulees font
 % doublon avec la figure mse et les cartes reelles.
-\wipfig{Cartes UAVSAR hors ligne et en ligne}{Série SDelta\_28518\_02 (segment 1, $200\times200$ pixels, $\vdim=12$ après ondelettes, fenêtre $7\times7$). Quatre cartes (glrt gaussien à échelle et sa version Kronecker, hors ligne et en ligne) pour $\Ntime=68$, puis la série répétée en palindrome jusqu'à $\Ntime=340$ et $680$. Message attendu: l'écart entre version en ligne et hors ligne se referme quand $\Ntime$ croît, plus vite avec la structure de Kronecker.}
+\wipfig{Cartes UAVSAR hors ligne et en ligne}{Série SDelta\_28518\_02 (segment 1, $200\times200$ pixels, $\vdim=12$ après ondelettes, fenêtre $7\times7$). Quatre cartes (trvg gaussien à échelle et sa version Kronecker, hors ligne et en ligne) pour $\Ntime=68$, puis la série répétée en palindrome jusqu'à $\Ntime=340$ et $680$. Message attendu: l'écart entre version en ligne et hors ligne se referme quand $\Ntime$ croît, plus vite avec la structure de Kronecker.}
 
 \wip{Lecture des résultats sur données réelles}{Deux ou trois phrases une fois les cartes produites: en l'absence de vérité terrain, on ne juge que la proximité entre versions en ligne et hors ligne; dire à partir de quel $\Ntime$ elles se confondent, et si la structure accélère ce rapprochement comme sur données simulées.}
 
@@ -1637,113 +1392,50 @@ Les simulations ci-dessous reprennent celles de \cite{SP24} en les complétant. 
 \section{Bilan}
 \label{sec:detection-synthese}
 
-\wip{Bilan ch. détection: la science}{Quatre points: ce qui circule entre les deux moitiés du chapitre (la même estimation de matrice de forme, contrainte tantôt statistiquement tantôt géométriquement); le compromis sélectivité/robustesse, porté par le test de Rao d'un côté et seulement évoqué de l'autre avec les sous-espaces de JOE26; les points ouverts assumés (unicité, seuils en forme close, aucun travail ne combine en-ligne et structure); la transition vers le chapitre SPDnet. Environ 1 page.}
+Ce chapitre a présenté trois travaux. Les deux premiers sont issus de la thèse d'Olivier Lerda, soutenue en décembre 2024 et co-encadrée avec Guillaume Ginolhac, Jean-Philippe Ovarlez et Didier Charlot (Exail), et portent sur la détection de cible pour le sonar SEAPIX. Le premier a dérivé, pour la croix de Mills, un trvg et un test de Rao qui traitent conjointement les deux antennes, ainsi qu'un estimateur de Tyler adapté à des textures différentes sur chaque antenne. Le second a rendu possible l'intégration cohérente de plusieurs pings, grâce à une chaîne de recalage et à un estimateur robuste contraint à une structure de Kronecker et de Toeplitz. Le troisième, mené avec Guillaume Ginolhac, Florent Bouchard et Arnaud Breloy dans le prolongement de ma thèse, a rendu récursive l'estimation sous $\hypothesis_0$ du détecteur de changements robuste, par une descente de gradient naturel sur une variété produit. Les articles sont reproduits \papersloc{} p.~\paperpage{JOE24}, \paperpage{JOE26} et \paperpage{SP24}. Ils ne couvrent pas tout le travail mené: le test de Rao à deux textures a d'abord été présenté au GRETSI \cite{GRETSI23a}, l'estimation récursive à structure de Kronecker a été étudiée pour des données de Student \cite{EUSIPCO21}, et une première version récursive du détecteur de changements, sans structure, avait été proposée dans \cite{SP20}.
 
-\wip{Bilan ch. détection: les six mouvements}{À placer AVANT la transition. Nommer les personnes avec les dates --- aucun nom n'apparaît aujourd'hui dans ce chapitre; l'application qui a unifié le travail; ce qui a été construit, en clair; pointer les articles reproduits par leur folio (\texttt{\textbackslash paperpage\{JOE24\}} p.~\paperpage{JOE24}, JOE26 p.~\pageref{paper:JOE26}, SP24 p.~\pageref{paper:SP24}); dire que le travail excède les articles joints; dire où cela continue. Puis 3 ou 4 perspectives propres au chapitre en paragraphes à titre courant.}
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{@{}p{0.2\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+    \toprule
+    & \textbf{\cref{sec:detection-mills-antenna}} & \textbf{\cref{sec:detection-fls}} & \textbf{\cref{sec:detection-online-change-detection}} \\
+    & croix de Mills & sonar frontal multi-pings & changements en ligne \\
+    \midrule
+    Problème de test
+      & détection de cible
+      & détection de cible
+      & égalité de covariances \\
+    Rôle de la dispersion
+      & nuisance
+      & nuisance
+      & paramètre testé \\
+    Contrainte exploitée
+      & une texture par antenne, intercorrélation conservée
+      & Kronecker et Toeplitz
+      & Kronecker, puis récursion sur la variété \\
+    Construction
+      & trvg et Rao, puis deux étapes
+      & deux étapes (\detname{anmf})
+      & trvg \\
+    Ce qui est gagné
+      & zone aveugle réduite, seuil en forme close
+      & près de 7~dB sur le mono-ping, 128 données au lieu de 640
+      & coût par image indépendant de $\Ntime$ \\
+    \bottomrule
+  \end{tabular}
+  \caption[Les trois travaux du chapitre]{Les trois sections du chapitre en regard. Les deux premières lignes reprennent les deux archétypes de la \cref{rem:detection-archetypes}.}
+  \label{tab:detection-bilan}
+\end{table}
 
-% ============================ TODO texte (~1 page) =================================
-% Quatre choses a dire, dans cet ordre:
-%
-%  1. CE QUI CIRCULE ENTRE LES DEUX MOITIES. Le meme objet --- l'estimation au
-%     sens du maximum de vraisemblance de la matrice de forme d'un modele
-%     gaussien a echelle --- traverse tout le chapitre, contraint tantot par une
-%     structure statistique (deux antennes, Kronecker, Toeplitz),
-%     tantot par une structure geometrique (recursion sur la variete). Dans les
-%     deux cas c'est la contrainte qui rend le probleme faisable au $\Nobs$ dont
-%     on dispose reellement, et non un raffinement de performance.
-%
-%  2. LE COMPROMIS SELECTIVITE/ROBUSTESSE, en quelques lignes seulement depuis
-%     que le volet sous-espace de JOE26 n'est plus detaille (2026-10-05): le
-%     test de Rao (\cref{prop:detection-mills-rao}) en est le pole selectif,
-%     les sous-espaces evoques en fin de \cref{sec:detection-fls} le pole
-%     robuste, et le glrt se situe entre les deux.
-%
-%  3. LES POINTS OUVERTS, a assumer explicitement --- c'est ce qu'un jury
-%     d'hdr attend:
-%       - l'unicite de l'estimateur a deux textures \cref{eq:detection-mills-tyler}
-%         n'est etablie que numeriquement;
-%       - les seuils en forme close manquent pour les detecteurs structures
-%         adaptatifs, d'ou le recours systematique a la simulation;
-%       - surtout: aucun des trois travaux ne combine les deux leviers, c'est-a-dire
-%         l'estimation *en ligne* d'une covariance *structuree sous contrainte*
-%         (Toeplitz), ou la contrainte n'est justement pas compatible avec la
-%         geometrie du cone. C'est la perspective la plus naturelle du chapitre.
-%
-%  4. TRANSITION vers le \cref{ch:learning} --- ATTENTION, ce n'est plus le
-%     \cref{ch:spdnet} qui suit. Le point de bascule a formuler est celui-ci:
-%     dans tout ce chapitre, le modele fait DEUX choses a la fois --- il
-%     fournit l'estimateur ET il fournit le critere qui juge la decision (la
-%     loi sous $\hypothesis_0$, le seuil, la propriete cfar). Que la dispersion
-%     y soit parametre de nuisance ou parametre teste n'y change rien: c'est
-%     meme le seul point commun des deux archetypes de la
-%     \cref{subsec:detection-archetypes}. Le chapitre suivant est celui ou la
-%     seconde de ces deux fonctions tombe, et ou le modele doit se contenter de
-%     la premiere. NE PAS annoncer la transition en termes de regime
-%     dimensionnel: ce n'est pas ce qui change.
-% ====================================================================================
+Le \cref{tab:detection-bilan} met les trois travaux en regard. Un même objet traverse les trois sections: l'estimée du maximum de vraisemblance de la matrice de forme d'un modèle gaussien à échelle, c'est-à-dire un estimateur de type Tyler. Il est contraint tantôt par une structure statistique, une texture par antenne ou un produit de Kronecker, tantôt par une structure de calcul, la récursion sur la variété. Dans tous les cas, la contrainte sert à rendre le problème soluble avec le nombre de données réellement disponible, qui est fixé par l'étendue des zones homogènes de la scène.
 
-% ============ TODO texte (~1 page) --- LES SIX MOUVEMENTS DE CHATELAIN =============
-% A INSERER AVANT le point 4 ci-dessus (la transition doit rester la derniere
-% chose du chapitre). Le modele est le \S1.6 de Chatelain, dont chaque bilan de
-% chapitre enchaine six mouvements. Les points 1 a 3 ci-dessus couvrent la
-% science; ce qui manque est tout le reste, et c'est ce qu'un jury lit.
-%
-%  (a) NOMMER LES PERSONNES, AVEC LES DATES. « developpes dans le cadre des
-%      theses de X (soutenue en 20..) et de Y (soutenue en 20..) ». Ici: les
-%      collaborations sonar, et le volet detection de changements RSO. Preciser
-%      qui a fait quoi. AUJOURD'HUI AUCUN NOM N'APPARAIT DANS CE CHAPITRE:
-%      l'encadrement est entierement relegue au \cref{ch:cv}, ce qui est le
-%      defaut le plus couteux du memoire en l'etat.
-%
-%  (b) L'APPLICATION QUI A UNIFIE LE TRAVAIL, en une phrase. Le fil n'est pas
-%      « la detection robuste » en general mais trois capteurs qui imposent le
-%      meme compromis.
-%
-%  (c) CE QUI A ETE CONSTRUIT, EN CLAIR. Pas d'equations dans ce paragraphe.
-%
-%  (d) POINTER LES ARTICLES REPRODUITS AVEC LEUR FOLIO, dans le fil du texte.
-%      La macro existe desormais: « annexe p.~\paperpage{JOE24} » (p. 133),
-%      \paperpage{JOE26} (p. 147), \paperpage{SP24} (p. 163). C'est ce qui
-%      soude les pdf joints a l'argumentation au lieu d'en faire une annexe ou
-%      personne n'entre.
-%
-%  (e) DIRE QUE LE TRAVAIL EXCEDE LES ARTICLES JOINTS. « Ce travail ne se
-%      limite pas aux trois articles reproduits ci-apres », puis citer le
-%      reste (dont \fullcite{GRETSI23a}). Cela pose la selection comme un choix
-%      editorial et non comme un inventaire.
-%
-%  (f) DIRE OU CELA CONTINUE MAINTENANT: these en cours, collaboration en
-%      cours, nommement.
-%
-% Puis 3 ou 4 PERSPECTIVES PROPRES AU CHAPITRE, en paragraphes a titre courant
-% gras (« \paragraph{Titre.} »), comme Chatelain. Elles allegent d'autant le
-% \cref{ch:perspectives}.
-% ====================================================================================
+Le chapitre fait aussi apparaître un compromis entre sélectivité et robustesse. Le test de Rao de la \cref{prop:detection-mills-rao}, construit au voisinage de $\hypothesis_0$, est le plus sélectif: il rejette les signaux qui ne correspondent pas à la direction testée. Les détecteurs par sous-espaces évoqués en fin de \cref{sec:detection-fls} sont à l'opposé, puisqu'ils acceptent tout signal du sous-espace et tolèrent donc un recalage imparfait. Le trvg se situe entre les deux.
 
-% ============================ TODO decision ========================================
-% Deux points de mise en forme restes en suspens:
-%  (a) PREUVES. Mon avis: la derivation du test de Rao
-%      (\cref{prop:detection-mills-rao}) en annexe de chapitre, car c'est la
-%      contribution la moins accessible et celle qu'un lecteur voudra verifier;
-%      les autres derivations renvoyees aux pdf joints. Prevoir dans ce cas une
-%      section « Complements » en fin de chapitre.
-%  (b) PDF JOINTS. FAIT: pdfpages et les macros \joinedpapers/\joinedpaper sont
-%      dans classicthesis-config.tex, les trois articles sont inclus en fin de
-%      fichier. Reste \fullcite{GRETSI23a}, annonce dans l'encadre d'ouverture
-%      mais sans pdf dans papers/.
-% ====================================================================================
+Plusieurs points restent ouverts. L'existence et l'unicité de l'estimateur à deux textures \cref{eq:detection-mills-tyler} ne sont établies que numériquement. Les relations entre $\pfa$ et seuil manquent en forme close pour les détecteurs structurés adaptatifs, dont les seuils sont réglés par simulation. La convergence plus lente des détecteurs en ligne en milieu gaussien n'est pas expliquée. Enfin, aucun des trois travaux ne combine les deux leviers, c'est-à-dire l'estimation en ligne d'une dispersion structurée sous une contrainte de Toeplitz, contrainte qui n'est pas compatible avec la géométrie du cône (voir la remarque sur l'optimisation riemannienne de la \cref{subsec:detection-fls-estimation}). Cette combinaison est la perspective la plus directe du chapitre. Une autre, plus appliquée, est l'extension du recalage multi-pings aux deux antennes simultanément: le recalage volumique esquissé dans \cite{JOE26} permettrait d'appliquer les détecteurs bi-antennes de la \cref{sec:detection-mills-antenna} à des données multi-pings.
 
-% ====================================================================================
-% Articles reproduits. L'ordre suit celui dans lequel le chapitre les mobilise:
-% Mills Cross (sections 1-2), FLS multi-pings (section 3), changement RSO
-% (section 4). \fullcite{GRETSI23a}, annonce dans l'encadre d'ouverture, n'a pas
-% de pdf dans papers/ : soit l'ajouter, soit le retirer de l'encadre.
-% ====================================================================================
-\joinedpapers{%
-  Les versions publiées des travaux dont rend compte ce chapitre sont reproduites
-  ci-après, dans l'ordre où le chapitre les mobilise.
+Dans tout ce chapitre, le modèle statistique remplit deux fonctions à la fois. Il fournit l'estimateur, et il fournit le critère qui juge la décision: la loi sous $\hypothesis_0$, le seuil, la propriété cfar. Les deux archétypes de la \cref{subsec:detection-archetypes} ont ce point en commun, que la dispersion y soit un paramètre de nuisance ou le paramètre testé. Au \cref{ch:learning}, la seconde fonction disparaît: le résultat y est jugé par un critère extérieur au modèle, et le modèle ne sert plus qu'à construire l'estimateur.
 
-  \joinedpaper[JOE24]{\citeauthor{JOE24}, \citetitle{JOE24}}{papers/DEMR2023-031.pdf}
-  \joinedpaper[JOE26]{\citeauthor{JOE26}, \citetitle{JOE26}}{papers/Robust_Multiping_Forward-Looking_Sonar_Coherent_Detection.pdf}
-  \joinedpaper[SP24]{\citeauthor{SP24}, \citetitle{SP24}}{papers/1-s2.0-S0165168424002081-main.pdf}
-}
+% Articles reproduits : deplaces dans FrontBackmatter/Articles.tex (partie IV,
+% volume II). Ici, une note de fin de chapitre dit ou les trouver.
+\articlesnote{art:robust-detection}

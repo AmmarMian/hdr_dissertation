@@ -36,10 +36,10 @@
   \def\y{0}
   \lane{\y}{1}{Traitement du signal radar ou sonar}
   \draw[route] (\xa,\y) -- (\xd,\y);
-  \stopat{\xa}{\y}{ctpart3}{ch.~\textsc{iii}.1--\textsc{iii}.2}{les bilans}
+  \stopat{\xa}{\y}{ctpart3}{vol.~\textsc{ii}, ch.~1--2}{les bilans}
   \stopat{\xb}{\y}{ctpart3}{\S\,3.2}{le cône SPD}
   \stopat{\xc}{\y}{ctpart3}{\S\,3.3}{les moyennes}
-  \goalat{\xd}{\y}{ctpart2}{ch.~\textsc{ii}.1}{détection}
+  \goalat{\xd}{\y}{ctpart2}{ch.~1}{détection}
   \node[note,anchor=north west] at (\xc+0.35,\y-1.15) {avec le \S\,4.1 en appoint\\(tests de Rao)};
 
   %------------------------------------------------ 2. geometres
@@ -48,8 +48,8 @@
   \draw[route] (\xa,\y) -- (\xd,\y);
   \stopat{\xa}{\y}{ctpart3}{\S\,2.1.2}{lois elliptiques}
   \stopat{\xb}{\y}{ctpart3}{\S\,2.1.3}{M-estimation}
-  \stopat{\xc}{\y}{ctpart3}{ch.~\textsc{iii}.4}{Fisher}
-  \goalat{\xd}{\y}{ctpart2}{ch.~\textsc{ii}.3}{\SPDnet}
+  \stopat{\xc}{\y}{ctpart3}{vol.~\textsc{ii}, ch.~4}{Fisher}
+  \goalat{\xd}{\y}{ctpart2}{ch.~3}{\SPDnet}
 
   %------------------------------------------------ 3. apprentissage statistique
   \def\y{-5.5}
@@ -58,7 +58,7 @@
   \stopat{\xa}{\y}{ctpart3}{\S\,1.4}{régime dimensionnel}
   \stopat{\xb}{\y}{ctpart3}{\S\,3.2--3.3}{cône, moyennes}
   \stopat{\xc}{\y}{ctpart3}{\S\,3.5}{optimisation}
-  \goalat{\xd}{\y}{ctpart2}{ch.~\textsc{ii}.2}{apprentissage}
+  \goalat{\xd}{\y}{ctpart2}{ch.~2}{apprentissage}
   \node[note,anchor=north west] at (\xb+0.35,\y-1.15) {graphes et matrices aléatoires :\\introduits dans le chapitre};
 
   %------------------------------------------------ 4. lecture rapide
@@ -68,7 +68,7 @@
   \draw[opt] (\xc,\y) -- (\xd,\y);
   \stopat{\xa}{\y}{ctpart1}{partie \textsc{i}}{curriculum vitae}
   \stopat{\xb}{\y}{ctpart2}{partie \textsc{ii}}{introductions et bilans}
-  \goalat{\xd}{\y}{ctpart3}{ch.~\textsc{iii}.1--\textsc{iii}.4}{les bilans}
+  \goalat{\xd}{\y}{ctpart3}{vol.~\textsc{ii}, ch.~1--4}{les bilans}
   \node[note,anchor=north west] at (\xb+1.65,\y-0.62) {les blocs \emph{Contributions}\\donnent les publications};
   \node[note,anchor=south] at ($(\xc,\y)!.5!(\xd,\y)+(0,0.12)$) {au besoin};
 
@@ -76,9 +76,9 @@
   \def\y{-10.75}
   \lane{\y}{5}{Lecture constructive : tout, l'état des lieux d'abord}
   \draw[route] (\xa,\y) -- (\xd,\y);
-  \foreach \i/\c/\r in {0/ctpart3/\textsc{iii}.1,1/ctpart3/\textsc{iii}.2,2/ctpart3/\textsc{iii}.3,
-                        3/ctpart3/\textsc{iii}.4,4/ctpart2/\textsc{ii}.1,5/ctpart2/\textsc{ii}.2,
-                        6/ctpart2/\textsc{ii}.3,7/ctpart2/\textsc{ii}.4}{
+  \foreach \i/\c/\r in {0/ctpart3/ch.~1,1/ctpart3/ch.~2,2/ctpart3/ch.~3,
+                        3/ctpart3/ch.~4,4/ctpart2/ch.~1,5/ctpart2/ch.~2,
+                        6/ctpart2/ch.~3,7/ctpart2/ch.~4}{
     \pgfmathsetmacro\xx{\xa+\i*(\xd-\xa)/7}
     \fill[white] (\xx,\y) circle (3.4pt);
     \draw[\c,line width=1.1pt] (\xx,\y) circle (2.6pt);
@@ -88,9 +88,9 @@
 
   %------------------------------------------------ legende
   \begin{scope}[shift={(\xa-0.1,-12.35)}]
-    \foreach \c/\t [count=\k from 0] in {ctpart3/état des lieux (partie \textsc{iii}),
-                                          ctpart2/contributions (partie \textsc{ii}),
-                                          ctpart1/curriculum vitae (partie \textsc{i})}{
+    \foreach \c/\t [count=\k from 0] in {ctpart3/état des lieux (vol.~\textsc{ii}),
+                                          ctpart2/contributions (vol.~\textsc{i}),
+                                          ctpart1/curriculum vitae (vol.~\textsc{i})}{
       \draw[\c,line width=1.1pt] (\k*4.05,0) circle (2.6pt);
       \node[anchor=west,inner sep=0pt,font=\scriptsize,text=black!70] at (\k*4.05+0.22,0) {\t};}
   \end{scope}

@@ -142,7 +142,11 @@ for cat, label in cats:
             if name == 'PUBLISHER' and t not in KEEP_PUBLISHER:
                 continue
             if name in f and name not in DROP:
-                lines.append(f'  {name} = {{{f[name]}}},')
+                v = f[name]
+                if name in ('DOI', 'URL'):
+                    # champs verbatim pour biblatex : HAL echappe les _
+                    v = v.replace('\\_', '_')
+                lines.append(f'  {name} = {{{v}}},')
         if newk in TITLE_OVERRIDE:
             lines = [l for l in lines if not l.startswith('  TITLE =')]
             lines.insert(2, '  TITLE = {{%s}},' % TITLE_OVERRIDE[newk])
@@ -192,6 +196,15 @@ out.append('''
   DOI = {TODO},
   URL = {TODO},
   KEYWORDS = {ownpub, confint},
+}
+
+%% TODO Ammar: statut (soumis ?), revue et URL HAL.
+@misc{PREP26c,
+  AUTHOR = {Dussaud, Robin and Mian, Ammar and Le Bihan, Nicolas},
+  TITLE = {{Confidence Intervals on the InSAR Closure Phase Without the Number of Looks}},
+  YEAR = {2026},
+  NOTE = {En pr{\\'e}paration},
+  KEYWORDS = {ownpub, nonliste},
 }
 
 %% TODO pagination et lieu ; deposer sur HAL puis regenerer cette entree.

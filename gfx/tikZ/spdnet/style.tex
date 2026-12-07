@@ -1,38 +1,39 @@
-% Styles et briques communs aux figures du \cref{ch:spdnet}.
-% Les teintes reprennent celles de gfx/tikZ/riemann/style.tex pour que les
-% figures des deux chapitres se lisent comme une meme famille.
-% Le texte du memoire ne fait que 355pt (12,5 cm): toutes les figures de ce
-% chapitre s'ecoulent donc de haut en bas, jamais de gauche a droite.
+% Styles communs aux diagrammes du \cref{ch:spdnet}, cales sur le style maison
+% (design-tikz.tex) :
+%  - encre grise pour la structure ; deux teintes au plus, figA pour l'objet
+%    dont parle la legende, figB pour ce qui lui repond (passe arriere,
+%    contrainte de Stiefel) ;
+%  - deux epaisseurs : 0,4 pt (structure) et 0,8 pt (objet) ;
+%  - boites fines, sans fond ni coins arrondis ; etiquettes \small, notes
+%    \footnotesize en gris, jamais plus petit.
+% Le texte ne fait que 355 pt : les diagrammes s'ecoulent de haut en bas.
 % Ce fichier peut etre \input plusieurs fois.
-\definecolor{slayer}{RGB}{90,90,90}      % boite de couche, gris neutre
-\definecolor{sspd}{RGB}{150,40,40}       % ce qui vit sur le cone SPD
-\definecolor{sstiefel}{RGB}{40,70,140}   % ce qui vit sur Stiefel
-\definecolor{seucl}{RGB}{50,110,120}     % ce qui vit dans un espace euclidien
-\definecolor{sback}{RGB}{175,95,45}      % retropropagation
 \tikzset{
-  spdnet/.style={
-    >={Stealth[length=5pt,width=4pt]},
-    line join=round,
-    font=\small,
-    node distance=5mm,
-  },
-  % Boite de couche generique. La largeur est fixee pour que la colonne soit
-  % alignee et que le texte respire.
-  slayerbox/.style={
-    draw=slayer!70, thick, rounded corners=2pt, align=center,
-    inner sep=4pt, minimum height=9mm, minimum width=42mm, fill=white,
-  },
-  sstiefelbox/.style={slayerbox, draw=sstiefel!75, fill=sstiefel!7},
-  splainbox/.style={slayerbox, fill=slayer!5},
-  seuclbox/.style={slayerbox, draw=seucl!75, fill=seucl!7},
-  smeanbox/.style={slayerbox, draw=sspd!75, fill=sspd!9},
-  % Boite etroite, pour les colonnes doubles.
-  snarrow/.style={slayerbox, minimum width=32mm},
-  sarrow/.style={->, thick, slayer!85},
-  sbackarrow/.style={->, thick, sback, dashed},
-  sblock/.style={draw=slayer!45, thick, dashed, rounded corners=3pt, inner sep=5pt},
-  slabel/.style={font=\footnotesize, inner sep=2pt},
-  stiny/.style={font=\scriptsize, inner sep=1.5pt},
-  % Accolade de regroupement a droite ou a gauche d'une colonne.
-  sbrace/.style={decorate, decoration={brace, amplitude=4pt}, slayer!70},
+  spdnet/.style={fig, node distance=4.5mm},
+  % boites
+  sbox/.style={draw=figline, line width=.4pt, text=figink, align=center,
+               inner xsep=6pt, inner ysep=3.5pt, minimum height=7mm,
+               minimum width=46mm, fill=white},
+  sboxA/.style={sbox, draw=figA, line width=.8pt},
+  sboxB/.style={sbox, draw=figB, line width=.8pt},
+  snarrow/.style={minimum width=34mm},
+  % fleches
+  sarrow/.style={->, draw=figink, line width=.4pt, shorten <=1pt, shorten >=1pt},
+  sarrowA/.style={sarrow, draw=figA, line width=.8pt},
+  sback/.style={->, draw=figB, line width=.8pt, dash pattern=on 3pt off 2pt,
+                shorten <=1pt, shorten >=1pt},
+  % regroupement : filet vertical avec deux talons, a gauche d'une colonne
+  sgroup/.style={draw=figline, line width=.4pt},
+  % textes
+  shead/.style={font=\small\itshape, text=figink, inner sep=0pt},
+  snote/.style={fig note, inner sep=0pt, align=left},
+  snoteA/.style={snote, text=figA},
+  snoteB/.style={snote, text=figB},
 }
+% \sgroupleft{haut}{bas}{decalage}{texte} : filet de regroupement a gauche
+% de deux noeuds, avec une etiquette lue de bas en haut.
+\newcommand{\sgroupleft}[4]{%
+  \draw[sgroup] ([xshift=-#3]#1.north west) ++(1.2mm,0) -- ++(-1.2mm,0)
+    |- ([xshift=-#3+1.2mm]#2.south west);
+  \node[snote, rotate=90, anchor=south] at
+    ($([xshift=-#3]#1.north west)!.5!([xshift=-#3]#2.south west)+(-1pt,0)$) {#4};}

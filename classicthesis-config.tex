@@ -19,6 +19,27 @@
 \PassOptionsToPackage{utf8}{inputenc}
   \usepackage{inputenc}
 
+% ****************************************************************************************************
+% Volumes. Le memoire s'imprime en deux livres : volume I (synthese : CV,
+% contributions, conclusion) et volume II (etat des lieux, articles reproduits).
+% \HDRVOLUME (1 ou 2) est defini par volume1.tex / volume2.tex avant
+% \input{dissertation}. Il n'y a plus de document unique (decision du
+% 2026-12-05) : dissertation.tex ne se compile pas seul.
+% Chaque volume numerote ses parties et ses chapitres a partir de 1. Les
+% etiquettes de l'autre volume sont importees (xr-hyper, voir plus bas) et les
+% renvois vers elles portent la mention « (vol. II) ».
+% ****************************************************************************************************
+\ifdefined\HDRVOLUME\else
+  \errmessage{dissertation.tex ne se compile plus seul : compiler volume1.tex
+    ou volume2.tex (just build)}%
+  \def\HDRVOLUME{1}%
+\fi
+\newif\ifhdrvolI \newif\ifhdrvolII
+\ifnum\HDRVOLUME=1 \hdrvolItrue\else\hdrvolIItrue\fi
+\newcommand{\hdrothervol}{\ifnum\HDRVOLUME=1 II\else I\fi}
+% xr-hyper doit preceder hyperref (charge par classicthesis)
+\usepackage{xr-hyper}
+
 \PassOptionsToPackage{T1}{fontenc} % T2A for cyrillics
   \usepackage{fontenc}
 
@@ -127,7 +148,10 @@
 % \includeonly (voir `just chapter`), N ne designe plus la meme figure: reutiliser
 % le cache du document complet afficherait donc de mauvaises figures. Chaque
 % selection de chapitres recoit son propre prefixe, defini dans build-mode.tex.
-\ifdefined\TIKZPREFIX\else\def\TIKZPREFIX{ext-tikz/}\fi
+% Les volumes ont chacun leur propre numerotation, donc leur propre prefixe.
+\ifdefined\TIKZPREFIX\else
+  \edef\TIKZPREFIX{ext-tikz/vol\HDRVOLUME-}
+\fi
 \tikzexternalize[mode=list and make, prefix=\TIKZPREFIX]
 \usepackage{qrcode}
 % ****************************************************************************************************
@@ -272,11 +296,13 @@
 % les chapitres se suivent donc de 1 a N sur tout le document. On les fait
 % repartir a 1 dans chaque partie. La forme etoilee laisse \thechapter tel
 % quel (1, 2, ...) plutot que de le prefixer par le numero de partie.
-% Consequence assumee: deux chapitres de parties differentes portent le meme
-% numero, et il en va de meme pour ce qui en derive (floatperchapter=true
-% construit figures, tables et equations sur \thechapter). Pour lever
-% l'ambiguite sur les seuls flottants sans toucher au numero de chapitre:
-%   \renewcommand{\thefigure}{\thepart.\thechapter.\arabic{figure}}
+% Dans le volume I, le seul chapitre de la partie I est le CV, dont le numero
+% n'est pas affiche (voir dissertation.tex) : les chapitres de contribution
+% sont donc les seuls numerotes, de 1 a 4. Dans le volume II, l'etat des lieux
+% compte les chapitres 1 a 4. Un renvoi vers l'autre volume porte « (vol. II) ».
+% Le compteur de partie, lui, garde sa valeur interne (3 et 4 dans le volume
+% II) parce que les couleurs et les liseres de tranche en dependent; seul
+% \thepart est redefini pour afficher I et II.
 \counterwithin*{chapter}{part}
 
 
@@ -325,13 +351,18 @@
 \newif\ifjoinedpapers
 \joinedpaperstrue
 \ifdefined\NOPAPERS\joinedpapersfalse\fi
-\newcommand{\joinedpapers}[1]{%
+% \joinedpapers{<titre>}{<etiquette>}{<contenu>} : un chapitre non numerote de
+% la partie IV, qui regroupe les articles d'un chapitre de contribution.
+\newcommand{\joinedpapers}[3]{%
   \cleardoublepage
   \phantomsection
-  \addcontentsline{toc}{section}{Articles reproduits}%
-  \section*{Articles reproduits}%
-  #1%
+  \addchap{#1}\label{#2}%
+  #3%
 }
+% Note de fin de chapitre de contribution : ou trouver ses articles.
+\newcommand{\articlesnote}[1]{%
+  \par\bigskip\noindent{\itshape Les versions publiées des travaux de ce chapitre
+  sont reproduites \papersloc{} à partir de la p.~\pageref{#1}.}\par}
 % Pendant une passe d'externalisation tikz, \includegraphics est « optimise »
 % et n'est plus execute; pdfpages, qui s'en sert pour compter les pages, echoue
 % alors sur \AM@currentdocname@fix. Les articles ne contiennent aucune
@@ -359,13 +390,18 @@
   \cleardoublepage
   \phantomsection
   \if\relax\detokenize{#1}\relax\else\label{paper:#1}\fi
-  \addcontentsline{toc}{subsection}{#2}%
+  \addcontentsline{toc}{section}{#2}%
   \tikzifexternalizing{}{%
     \ifjoinedpapers\includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{#3}\fi
   }%
 }
 % Renvoi vers un article reproduit: \paperpage{SP24} -> le folio de sa premiere page.
 \newcommand{\paperpage}[1]{\pageref{paper:#1}}
+% Ou sont les articles : « dans le volume~II, » ou « dans la partie~IV, ».
+% S'emploie devant « p.~\paperpage{...} ».
+% carte des dependances : celle du volume II quand on compile le volume II
+\newcommand{\crefcarte}{\ifnum\HDRVOLUME=2 \cref{fig:volII-carte}\else\cref{fig:commentlire-carte}\fi}
+\newcommand{\papersloc}{\ifnum\HDRVOLUME=1 dans le volume~II,\else dans la \cref{pt:articles},\fi}
 
 % ********************************************************************
 % Math environments
@@ -713,6 +749,51 @@
 }
 \makeatother
 
+% ********************************************************************
+% Renvois entre volumes
+% ********************************************************************
+% xr-hyper importe les etiquettes de l'autre volume sous le prefixe XRV@. Le
+% patch de \XR@test en tient la liste ; au debut du document (l'aux local est
+% deja lu), chaque etiquette absente du volume courant est recopiee sous son nom
+% normal et marquee \hdrxr@<etiquette>. Les etiquettes presentes dans les deux
+% volumes (pages liminaires) gardent ainsi leur valeur locale, sans avertissement
+% de double definition. \cref et \Cref ajoutent « (vol. II) » quand la premiere
+% etiquette citee est importee ; \sideref et \paperpage en heritent.
+\makeatletter
+\ifnum\HDRVOLUME>0
+  \def\hdr@xrlist{}%
+  \patchcmd{\XR@test}{{\XR@addURL{#3}}}{{\XR@addURL{#3}}\g@addto@macro\hdr@xrlist{\do{#2}}}%
+    {}{\PackageWarning{hdr}{XR@test non patche : renvois entre volumes inactifs}}%
+  \externaldocument[XRV@][nocite]{volume\ifnum\HDRVOLUME=1 2\else 1\fi}%
+  \AtBeginDocument{%
+    \def\do#1{%
+      \ifcsname r@#1\endcsname\else
+        \ifcsname r@XRV@#1\endcsname
+          \expandafter\global\expandafter\let\csname r@#1\expandafter\endcsname
+            \csname r@XRV@#1\endcsname
+          \expandafter\gdef\csname hdrxr@#1\endcsname{}%
+        \fi
+      \fi}%
+    \hdr@xrlist\let\do\relax}%
+  \def\hdr@volmark#1{\hdr@volmark@i#1,\@nil}%
+  \def\hdr@volmark@i#1,#2\@nil{%
+    \begingroup\@safe@activestrue
+    \ifcsname hdrxr@#1\endcsname\aftergroup\hdr@volnote\fi
+    \endgroup}%
+  \def\hdr@volnote{\nobreakspace(vol.~\hdrothervol)}%
+  \expandafter\let\expandafter\hdr@orig@cref\csname cref \endcsname
+  \expandafter\let\expandafter\hdr@orig@Cref\csname Cref \endcsname
+  \DeclareRobustCommand*{\cref}[1]{\hdr@orig@cref{#1}\hdr@volmark{#1}}%
+  \DeclareRobustCommand*{\Cref}[1]{\hdr@orig@Cref{#1}\hdr@volmark{#1}}%
+  % vrai si l'etiquette vient de l'autre volume
+  \newcommand{\hdrifexternal}[3]{\begingroup\@safe@activestrue
+    \ifcsname hdrxr@#1\endcsname\aftergroup\@firstoftwo\else\aftergroup\@secondoftwo\fi
+    \endgroup{#2}{#3}}%
+\else
+  \newcommand{\hdrifexternal}[3]{#3}%
+\fi
+\makeatother
+
 % cleveref is loaded after the thmtools declarations above, so the theorem-like
 % environments are not hooked automatically: their names are declared by hand.
 % The remaining names are set explicitly as well, to keep control on the
@@ -928,6 +1009,17 @@
                     topsep=0.4\baselineskip}
 
 \newcommand{\cvpub}[1]{\item[#1]\cvfullcite{#1}}
+
+% Bibliographie finale : chaque publication personnelle (mot-cle ownpub) porte
+% en marge sa cle mnemonique, composee comme l'etiquette de la liste du CV et
+% comme \cvcite, pour qu'un renvoi [jstars25] se retrouve d'un coup d'oeil.
+% Seule la bibliographie est concernee : \AtEveryBibitem n'agit pas sur les
+% \fullcite/\cvfullcite des chapitres.
+\AtEveryBibitem{%
+  \ifkeyword{ownpub}
+    {\marginnote{\footnotesize\color{cvmarginal}\ctmarginragged
+       \spacedlowsmallcaps{\thefield{entrykey}}}}
+    {}}
 
 \makeatother
 

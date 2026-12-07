@@ -27,7 +27,8 @@
 \colorlet{halfgray}{inklight}
 \colorlet{CTurl}{ink}\colorlet{CTlink}{ink}\colorlet{CTcitation}{ink}
 \colorlet{ctcite}{inkgray}
-\hypersetup{linkcolor=ink,citecolor=ink,urlcolor=ink}
+\hypersetup{linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdfpagelayout=TwoPageRight} % doubles pages : page 1 seule, rectos a droite
 \addtokomafont{pagehead}{\color{inkgray}}
 \addtokomafont{pagenumber}{\color{inkgray}}
 % pas de ligne de version en pied de page
@@ -74,6 +75,7 @@
 \definecolor{ctpart1}{HTML}{5A6470}
 \definecolor{ctpart2}{HTML}{B3261E}
 \definecolor{ctpart3}{HTML}{1D4E9E}
+\definecolor{ctpart4}{HTML}{8C6B1F}   % articles reproduits (volume II)
 
 % ---------------------------------------------------------------------
 % 4. Approche et rythme vertical
@@ -102,9 +104,11 @@
 \newcommand{\ctchapnum}[1]{{\color{ctaccent}\lfstyle\fontsize{56}{56}\selectfont #1}}
 \newcommand{\ctchapsep}{\textcolor{ctaccent}{\rule[-31pt]{0.6pt}{50pt}}}
 % chapitre: grand numero suspendu dans la marge, filet vertical, titre Fell
+% \ctnochapnumtrue : chapitre compte (liserés, tour) mais sans numero affiche
+\newif\ifctnochapnum
 \titleformat{\chapter}[block]
   {\normalfont\raggedright}
-  {\llap{\smash{\raisebox{-27pt}{\ctchapnum{\thechapter}}}\hspace{11pt}\smash{\ctchapsep}\hspace{11pt}}}
+  {\ifctnochapnum\else\llap{\smash{\raisebox{-27pt}{\ctchapnum{\thechapter}}}\hspace{11pt}\smash{\ctchapsep}\hspace{11pt}}\fi}
   {0pt}
   {\cttitlefont\cttitlesize\ctchapterhook}
   [\vspace*{1.6\baselineskip}{\titlerule[0.4pt]}]
@@ -313,6 +317,7 @@
     \pgfmathtruncatemacro\ct@i{floor((\value{page}+1)/2)-floor(\ct@f/2)-mod(\ct@f,2)}%
     \pgfmathtruncatemacro\ct@n{floor((\ct@l+1)/2)-floor(\ct@f/2)-mod(\ct@f,2)}%
     \ifodd\value{page}\else\def\ct@i{0}\fi % pages de droite seulement
+    \ifnum\ct@n<1 \def\ct@i{0}\fi % aux perime (compilation par chapitre)
     \ifnum\ct@i>0 % pas sur la page d'ouverture
     \AtPageUpperLeft{\begin{tikzpicture}[overlay,x=0.8pt,y=0.8pt]
       \pgfmathsetlengthmacro\ct@by{-(1in+\voffset+\topmargin+\headheight+\headsep+\textheight+\footskip)}%

@@ -1,40 +1,30 @@
-% ProjAvg: la moyenne arithmetique des poids locaux quitte la variete, on l'y
-% ramene par le facteur orthogonal de la decomposition polaire.
-% Figure dessinee pour ce memoire: elle n'existe dans aucun des articles.
-% L'indice de couche est omis, il est le meme partout.
-% Utilise dans la \cref{sec:spdnet-federe-agregation}.
-\input{gfx/tikZ/riemann/style.tex}
+\figprepare
+% ProjAvg : la moyenne arithmetique des poids locaux quitte la variete ; le
+% facteur orthogonal de la decomposition polaire l'y ramene. Meme nappe et
+% memes clients que agregation_rlavg.tex, pour que les deux figures se
+% comparent d'un coup d'oeil. L'indice de couche est omis.
+% Figure dessinee pour ce memoire. Utilise dans la \cref{sec:spdnet-federe-agregation}.
 \input{gfx/tikZ/spdnet/style.tex}
-\begin{tikzpicture}[riemann, scale=1.62, every node/.style={transform shape}]
-
-  \path (0,0) pic {rsurface};
-  \node[rmanifold!85, font=\scriptsize] at (2.25,1.95)
+\begin{tikzpicture}[fig, scale=1.55]
+  \figsurface
+  \node[fig label, anchor=south west] at ({sx(3,1)},{sy(3,1)})
     {$\Stiefel{\dlayer{\ilayer-1}}{\dlayer{\ilayer}}$};
-
-  \coordinate (W1) at (-1.80,1.30);
-  \coordinate (W2) at (-0.10,1.88);
-  \coordinate (W3) at ( 1.55,1.22);
-  \coordinate (Abar) at (-0.10,-1.30);
-  \coordinate (Wnext) at (-0.10,0.95);
-
-  \foreach \p in {W1,W2,W3} \draw[slayer!45, thin] (\p) -- (Abar);
-  \fill[slayer!85] (Abar) circle (1.7pt);
-  \node[slayer, font=\scriptsize, anchor=north, inner sep=3pt, align=center] at (Abar)
-    {$\bar{\Wlayer}=\tfrac{1}{\Nselected}\sum_{\iclient}\Wlayer^{(\iclient)}$\\
-     \textit{hors de la variété}};
-
-  \foreach \p/\l in {W1/1, W2/2, W3/{\Nselected}}{
-    \fill[sstiefel] (\p) circle (1.5pt);
-    \node[sstiefel, font=\scriptsize, anchor=south, inner sep=2pt]
-      at ([yshift=0.5pt]\p) {$\Wlayer^{(\l)}$};
-  }
-
-  \draw[sspd, very thick, ->] (Abar) -- (Wnext);
-  \node[sspd, font=\scriptsize, anchor=west, inner sep=3.5pt] at ($(Abar)!0.5!(Wnext)$)
-    {$\polarf$};
-
-  \fill[sspd] (Wnext) circle (1.8pt);
-  \node[sspd, font=\scriptsize, anchor=west, inner sep=3.5pt] at (Wnext)
-    {$\Wlayer_{\iround+1}$};
-
+  % clients
+  \figpt{W1}{-2.2}{-0.3}\figpt{W2}{0.4}{0.35}\figpt{W3}{2.2}{-0.55}
+  % moyenne arithmetique : sous la nappe, hors de son contour (ecart exagere)
+  \coordinate (A) at ($1/3*(W1)+1/3*(W2)+1/3*(W3)+(0,-1.25)$);
+  \foreach \p in {W1,W2,W3} \draw[fig guide] (\p) -- (A);
+  % projection polaire sur la variete
+  \figpt{N}{0.13}{-0.17}
+  \draw[fig curve, ->, shorten >=2.5pt, shorten <=2.5pt] (A) -- (N);
+  \node[fig labelA, anchor=east, inner sep=4pt] at ($(A)!.45!(N)$) {$\polarf$};
+  \node[fig point] at (A) {};
+  \node[fig label, anchor=north] at (A)
+    {$\bar{\Wlayer}=\tfrac{1}{\Nselected}\sum_{\iclient}\Wlayer^{(\iclient)}$};
+  \node[fig note, anchor=north, inner sep=0pt] at ([yshift=-17pt]A) {hors de la variété};
+  \foreach \p/\l/\a in {W1/1/south, W2/2/south, W3/{\Nselected}/south}{
+    \node[fig point] at (\p) {};
+    \node[fig label, anchor=\a] at (\p) {$\Wlayer^{(\l)}$};}
+  \node[fig point, fill=figA] at (N) {};
+  \node[fig labelA, anchor=west, inner sep=4pt] at (N) {$\Wlayer_{\iround+1}$};
 \end{tikzpicture}

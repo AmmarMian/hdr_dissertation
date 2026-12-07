@@ -4,6 +4,28 @@
 \section{Introduction}
 \label{sec:learning-introduction}
 
+\ctinitial{D}{eux travaux} menés en collaboration sont présentés ici. À la
+différence de ceux des \cref{ch:robust-detection,ch:spdnet}, aucun des deux
+n'est issu d'un encadrement. Ils ont en commun de quitter le terrain
+de la décision pour celui de l'apprentissage: la matrice de covariance n'y est
+plus le paramètre d'un test, elle devient la donnée à partir de laquelle on
+cherche à construire un graphe ou une partition.
+
+Le premier travail porte sur l'apprentissage de graphes de dépendances
+conditionnelles sous un modèle factoriel de rang faible. Il a été mené avec
+Alexandre Hippert-Ferrer, alors post-doctorant et aujourd'hui maître de
+conférences à l'Université Gustave Eiffel, Florent Bouchard (CR CNRS, L2S),
+Titouan Vayer (Inria, ENS de Lyon) et Arnaud Breloy, alors maître de
+conférences à l'Université Paris-Nanterre et aujourd'hui professeur au CNAM.
+J'y ai participé à l'implémentation du code et des algorithmes d'optimisation,
+ainsi qu'à la définition des simulations. Le second travail propose une
+moyenne de Fréchet corrigée par la théorie des matrices aléatoires, avec
+Florent Bouchard, Malik Tiomoko (alors au centre de recherche Huawei de
+Paris), Guillaume Ginolhac (LISTIC) et Frédéric Pascal (L2S). J'en ai assuré
+toute la partie numérique, y compris le choix des expériences et des jeux de
+données réels. C'est aussi la seule publication de ce dossier parue à
+\textsc{icml}.
+
 \begin{contributions}
   Ce chapitre rend compte des travaux suivants, dont les versions publiées sont
   reproduites en fin de chapitre:
@@ -13,102 +35,86 @@
   \end{itemize}
 \end{contributions}
 
-% ============================ TODO texte (~2 paragraphes) ===========================
-% Presentation des deux collaborations. C'est le seul endroit du chapitre ou
-% elles apparaissent, et aucune des deux n'est un encadrement --- il faut le
-% dire, sous peine de laisser croire le contraire par simple voisinage avec les
-% \cref{ch:robust-detection,ch:spdnet}:
-%  - \fullcite{ECML23}: collaboration avec Alexandre Hippert-Ferrer (alors
-%    post-doctorant, aujourd'hui MCF a l'Universite Gustave Eiffel), Florent
-%    Bouchard (CR CNRS, L2S), Titouan Vayer (Inria, ENS de Lyon) et Arnaud
-%    Breloy (alors MCF a Paris-Nanterre, aujourd'hui professeur au CNAM).
-%    PRECISER la nature exacte de la contribution personnelle: ce chapitre est
-%    le seul du memoire ou l'auteur n'est ni le premier auteur ni l'encadrant,
-%    autant l'assumer clairement.
-%  - \fullcite{ICML24}: collaboration avec Florent Bouchard, Malik Tiomoko
-%    (alors Huawei Paris), Guillaume Ginolhac (LISTIC) et Frederic Pascal (L2S).
-%    C'est la seule publication ICML du dossier; le dire, et dire ce qu'elle a
-%    ouvert (la piste rmt reapparait au \cref{ch:perspectives}).
-% ====================================================================================
+Au \cref{ch:robust-detection}, les détecteurs étaient obtenus à partir d'un
+modèle spécifié jusqu'au bout: le test du rapport de vraisemblance
+généralisé, le test de Rao ou celui de Wald y sont des dérivations. Le modèle
+y remplissait deux fonctions. Il fournissait la statistique de décision, et il
+fournissait aussi de quoi juger cette décision, à travers la loi sous
+$\hypothesis_0$, le seuil associé à une $\pfa$ visée et la propriété cfar.
 
-\begin{itemize}
-  \item \textbf{D'où l'on vient.} Le \cref{ch:robust-detection} construit des
-    détecteurs à partir d'un modèle spécifié jusqu'au bout: glrt, Rao et Wald
-    y sont des \emph{dérivations}. Le modèle y fournit \textbf{deux} choses:
-    la réponse, et de quoi la noter (loi sous $\hypothesis_0$, seuil, $\pfa$,
-    propriété cfar).
-  \item \textbf{Ce chapitre.} La seconde de ces deux fonctions disparaît. Ce
-    n'est pas affaire de dimension --- le régime $\Nvar\sim\Nobs$ est un
-    \emph{mécanisme}, pas une raison.
-  \item \textbf{La raison.} Ce que l'on cherche n'est pas une décision ni un
-    paramètre, mais un objet que le modèle ne sait pas noter: un graphe que
-    l'on veut \emph{lire}, une partition que l'on veut voir coïncider avec une
-    vérité terrain. Aucune vraisemblance ne mesure la lisibilité d'un graphe;
-    aucune $\pfa$ ne mesure la qualité d'une partition.
-  \item \textbf{La thèse, en une phrase.} \emph{Faire de l'apprentissage sur
-    des covariances ne dispense pas du modèle; celui-ci revient sous forme de
-    correction.}
-  \begin{itemize}
-    \item \cref{sec:learning-graphes} --- il revient comme
-      \textbf{contrainte}: vraisemblance elliptique pénalisée, contrainte à un
-      modèle factoriel de rang faible;
-    \item \cref{sec:learning-frechet} --- il revient comme \textbf{correction
-      asymptotique}: la moyenne de Fréchet des covariances empiriques est
-      biaisée, la théorie des matrices aléatoires fournit le terme correctif.
-  \end{itemize}
-  \item \textbf{Où cela va.} Le \cref{ch:spdnet}, qui suit, ira au terme: plus
-    aucune vraisemblance, une réponse issue de paramètres appris, un critère
-    qui sera une erreur de classification. Ce chapitre-ci est le pas
-    intermédiaire, celui où le modèle a cessé de juger sans cesser d'estimer.
-    \wip{Intro: la fenêtre}{Une phrase à écrire ici: le modèle ne disparaît
-    pas non plus au \cref{ch:spdnet}, il y revient par la fenêtre sous la
-    forme du choix d'une moyenne --- mais c'est l'affaire de ce chapitre-là.}
-  \item \textbf{Ce que le chapitre ne fait pas.} Il ne paraphrase pas les deux
-    articles, reproduits p.~\paperpage{ECML23} et \paperpage{ICML24}: il pose
-    les modèles, énonce les résultats et renvoie aux articles pour les
-    démonstrations, les variantes et le détail des campagnes numériques.
-\end{itemize}
+Dans ce chapitre, la seconde de ces fonctions disparaît. Ce que l'on cherche
+est un objet que le modèle ne sait pas évaluer: un graphe que l'on souhaite
+pouvoir lire, une partition que l'on souhaite voir coïncider avec une vérité
+terrain. Aucune vraisemblance ne mesure la lisibilité d'un graphe, et aucune
+probabilité de fausse alarme ne mesure la qualité d'une partition. Le régime
+où la dimension $\Nvar$ est du même ordre que le nombre d'observations $\Nobs$
+interviendra aussi, comme le mécanisme par lequel les estimateurs se
+dégradent. Le modèle statistique
+reste cependant utile pour construire l'estimateur, et nous l'utiliserons de
+deux façons. Dans la \cref{sec:learning-graphes}, il intervient comme une
+contrainte: la
+vraisemblance d'une distribution elliptique, pénalisée, est restreinte à un
+modèle factoriel de rang faible. Dans la \cref{sec:learning-frechet}, il
+intervient comme une correction asymptotique: la moyenne de Fréchet des
+covariances empiriques est biaisée, et la théorie des matrices aléatoires
+fournit de quoi corriger la distance qu'elle minimise.
 
-\paragraph{Ce qu'il faut avoir en tête.} Ce chapitre se lit sans revenir à la
-\cref{pt:context}. Les quatre appuis:
-\begin{itemize}
-  \item la covariance empirique quand $\Nobs$ n'écrase plus $\Nvar$
-    (\cref{sec:context-covariance-regularized-estimation}) --- point de départ
-    des deux sections;
-  \item les distributions elliptiques et la $M$-estimation
-    (\cref{sec:context-distributions-reel}) --- toute la modélisation de la
-    \cref{sec:learning-graphes};
-  \item le cône $\SPD{\Nvar}$, sa métrique affine invariante, sa distance
-    (\cref{sec:context-riemann-spd,prop:context-riemann-distspd}) et la
-    moyenne de Fréchet (\cref{def:context-riemann-frechet}) --- l'objet même
-    de la \cref{sec:learning-frechet};
-  \item l'optimisation riemannienne
-    (\cref{sec:context-riemann-optimization}) --- le seul outil que les deux
-    travaux partagent au niveau algorithmique.
-\end{itemize}
+Au \cref{ch:spdnet}, aucune vraisemblance n'intervient plus: la sortie y est
+produite par des paramètres appris et évaluée par une erreur de
+classification, et le modèle n'apparaît plus qu'à travers le choix d'une
+moyenne.
 
-Deux notions nouvelles sont introduites ici, au strict nécessaire, et non dans
-l'état des lieux: les modèles graphiques gaussiens
-(\cref{sec:learning-graphes}) et la théorie des matrices aléatoires
-(\cref{subsec:learning-rmt}). Aucune des deux n'est mobilisée ailleurs dans le
-mémoire.
+Comme pour le chapitre précédent, nous ne reprenons pas le détail des deux
+articles, reproduits \papersloc{} p.~\paperpage{ECML23} et \paperpage{ICML24}. Nous posons
+les modèles, énonçons les résultats et renvoyons aux articles pour les
+démonstrations, les variantes et le détail des campagnes numériques. Le
+chapitre peut se lire sans revenir à l'état des lieux du volume~II, et nous rappelons
+sur place les objets nécessaires. Quatre d'entre eux sont mobilisés: la
+covariance empirique lorsque $\Nobs$ n'est plus grand devant
+$\Nvar$\sideref{sec:context-covariance-regularized-estimation}{Estimation
+régularisée}, point de départ des deux sections; les distributions
+elliptiques et la $M$-estimation, sur lesquelles repose la modélisation de la
+\cref{sec:learning-graphes}; le cône $\SPD{\Nvar}$ muni de sa métrique affine
+invariante et la moyenne de Fréchet qui en découle, objet même de la
+\cref{sec:learning-frechet}; enfin l'optimisation riemannienne, qui est le
+seul outil que les deux travaux partagent au niveau
+algorithmique\sideref[0.6cm]{sec:context-riemann-optimization}{Optimisation
+riemannienne}. Deux notions sont en revanche introduites ici, au strict
+nécessaire, plutôt que dans l'état des lieux: les modèles graphiques gaussiens
+et la théorie des matrices aléatoires, que rien d'autre dans le mémoire ne
+mobilise.
 
-\section{Cadre commun: quand le critère sort du modèle}
-\label{sec:learning-cadre}
+\section{Apprendre un graphe: vraisemblance elliptique pénalisée et modèle factoriel}
+\label{sec:learning-graphes}
 
-\begin{itemize}
-  \item section écrite pour ce mémoire, absente des deux articles;
-  \item c'est elle qui fait du chapitre autre chose qu'une juxtaposition: ce
-    que les deux travaux ont en commun est un \emph{énoncé de modélisation},
-    pas une coïncidence de vocabulaire.
-\end{itemize}
+\begin{contributions}
+  Cette section reprend \fullcite{ECML23}, reproduit \papersloc{} p.~\paperpage{ECML23}.
+\end{contributions}
 
-\subsection{Deux tâches, un même déplacement}
-\label{subsec:learning-taches}
+Ce travail a été publié à la conférence \textsc{ecml pkdd} en 2023, avec le
+soutien du projet ANR MASSILIA. Les modèles graphiques
+et l'analyse factorielle sont deux outils classiques de la statistique
+multivariée, qui reposent l'un et l'autre sur une structure de la matrice de
+covariance ou de son inverse, mais que les méthodes d'apprentissage de
+graphes n'exploitent pas conjointement. L'article propose une famille
+d'algorithmes, les modèles factoriels graphiques, qui apprennent un graphe en
+imposant à la covariance une structure « rang faible plus diagonale », et qui
+remplacent la vraisemblance gaussienne par celle d'une distribution
+elliptique afin de résister aux données à queues lourdes. Le problème
+pénalisé et contraint qui en résulte est résolu de manière unifiée par
+optimisation riemannienne. J'ai contribué à l'implémentation des
+algorithmes d'optimisation, dont le code est public\footnote{\url{https://github.com/ahippert/graphfactormodel}.},
+ainsi qu'à la définition des expériences numériques.
 
-Point de départ commun à tout le mémoire: des observations multivariées, dont
-on résume la structure de second ordre par une covariance. Ce qui change ici
-est \emph{ce que l'on en fait}.
+Nous rappelons d'abord le lien entre un graphe et la matrice de précision,
+puis les deux insuffisances de l'approche gaussienne standard qui motivent le
+travail. Nous posons ensuite le problème, présentons sa résolution et
+discutons les résultats obtenus sur données réelles.
+
+\subsection{Du graphe à la matrice de précision}
+\label{subsec:learning-graphe-precision}
+
+La tâche considérée dans cette section est la suivante.
 
 \begin{definition}[{Apprentissage d'un graphe de dépendances}]
 \label{def:learning-tache-graphe}
@@ -117,6 +123,412 @@ est \emph{ce que l'on en fait}.
   $\graph=(\vertexset,\edgeset)$ à $\Nvar$ sommets, un par variable, dont les
   arêtes traduisent les dépendances conditionnelles entre variables.
 \end{definition}
+
+Le lien entre un graphe et une matrice passe par l'inverse de la covariance,
+comme le précise la définition suivante.
+
+\begin{definition}[{Modèle graphique gaussien}]
+\label{def:learning-ggm}
+  Soit $\x=[x_1,\dots,x_{\Nvar}]^\T\sim\gaussian(\vector{0},\MCov)$ et
+  $\Precision=\inv{\MCov}$ sa \textbf{matrice de précision}. Le champ de Markov
+  gaussien associé est le graphe non orienté à $\Nvar$ sommets dans lequel une
+  arête relie les sommets $\ivar$ et $\ivarbis$ si et seulement si les
+  variables $x_\ivar$ et $x_\ivarbis$ sont conditionnellement dépendantes
+  sachant toutes les autres \sidecite[1.0cm]{dempster1972covariance,lauritzen1996graphical}.
+\end{definition}
+
+\begin{property}[{Support de la précision et arêtes}]
+\label{prop:learning-support}
+  Avec les notations de la \cref{def:learning-ggm},
+  \begin{equation}
+    \mathrm{corr}\!\left(x_\ivar x_\ivarbis \mid x_{\intrange{1}{\Nvar}\setminus\{\ivar,\ivarbis\}}\right)
+    =
+    -\frac{[\Precision]_{\ivar\ivarbis}}{\sqrt{[\Precision]_{\ivar\ivar}[\Precision]_{\ivarbis\ivarbis}}} .
+    \label{eq:learning-corr-partielle}
+  \end{equation}
+  Une entrée non nulle de $\Precision$ hors diagonale équivaut donc à une arête
+  du graphe, et apprendre le graphe revient à estimer le support de la matrice
+  de précision.
+\end{property}
+
+L'approche standard consiste à estimer $\Precision$ par maximum de
+vraisemblance régularisé, c'est-à-dire à résoudre:
+\begin{equation}
+  \max_{\Precision\in\SPD{\Nvar}}
+  \;
+  \log\Det(\Precision)-\trace{\SCM\Precision}-\regparam\,\penfun(\Precision),
+  \label{eq:learning-glasso}
+\end{equation}
+avec $\penfun$ une pénalité favorisant la parcimonie et $\regparam\in\R_+$ un
+paramètre de régularisation. Le choix $\penfun=\norm{\cdot}_1$ conduit à
+l'algorithme \algname{glasso} \sidecite[0cm]{friedman2008sparse}, qui fait
+référence dans le domaine.
+
+\subsection{Deux insuffisances}
+\label{subsec:learning-insuffisances}
+
+La formulation \cref{eq:learning-glasso} appelle deux objections, et ce sont
+elles qui motivent le travail.
+
+La première tient à l'hypothèse gaussienne. La vraisemblance de
+\cref{eq:learning-glasso} est celle du modèle gaussien, dont nous avons
+souligné la fragilité face aux distributions à queues
+lourdes\sideref{def:context-distributions-elliptical}{Distributions
+elliptiques}. Or les données pour lesquelles on cherche un graphe, qu'il
+s'agisse de réponses catégorielles, de séries financières ou de séries de
+déplacements géodésiques, ne sont en général pas gaussiennes, et quelques
+observations atypiques suffisent à déplacer des arêtes. Le remède est
+celui du \cref{ch:robust-detection}, où le fouillis était décrit par un
+mélange d'échelles gaussiennes (\cref{def:detection-msg}). Ce modèle est un
+cas particulier de distribution elliptique, et nous utilisons ici la famille
+elliptique réelle dans son ensemble, dont la log-vraisemblance négative
+s'écrit:
+\begin{equation}
+  \loss(\MCov)
+  \;\propto\;
+  \frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}
+  \rho\!\left(\x_\iobs^\T\inv{\MCov}\x_\iobs\right)
+  +\frac{1}{2}\log\Det(\MCov),
+  \qquad
+  \rho(t)=-\log\densgen(t),
+  \label{eq:learning-nll-elliptique}
+\end{equation}
+et qui redonne le cas gaussien pour $\densgen(t)=\exp(-t/2)$
+\sidecite[0cm]{vogel2011elliptical}. Dans les expériences, le générateur
+retenu est celui de la loi $t$ de Student à $\dof=5$ degrés de liberté,
+$\densgen(t)=(1+t/\dof)^{-(\dof+\Nvar)/2}$.
+
+La seconde objection tient à l'absence de structure. Lorsque $\Nobs\simeq\Nvar$
+ou $\Nobs<\Nvar$, la covariance empirique qui alimente
+\cref{eq:learning-glasso} n'est plus fiable, et la parcimonie seule ne suffit
+pas à compenser ce manque de données. Il faut réduire le nombre de paramètres
+à estimer, et la façon canonique de le faire est de supposer que les données
+sont engendrées par un modèle linéaire de faible dimension.
+
+\begin{definition}[{Modèle factoriel de rang faible}]
+\label{def:learning-facteur}
+  On dit que $\x$ suit un modèle factoriel de rang $\Nrank$ lorsque
+  $\x=\Factormat\vector{s}+\vector{\epsilon}$, avec
+  $\Factormat\in\R^{\Nvar\times\Nrank}$ et $\vector{s}$, $\vector{\epsilon}$
+  indépendants. La covariance est alors de la forme
+  $\MCov=\Lowrank+\Diagpart$, où
+  $\Lowrank=\Factormat\,\E[\vector{s}\vector{s}^\T]\Factormat^\T$ appartient à
+  l'ensemble $\PSDrank{\Nvar}{\Nrank}$ des matrices semi-définies positives de
+  rang $\Nrank$, et $\Diagpart\in\Diagpos{\Nvar}$. On note
+  \begin{equation}
+    \Factorman{\Nvar}{\Nrank}
+    =
+    \left\{\MCov=\Lowrank+\Diagpart,\;
+    \Lowrank\in\PSDrank{\Nvar}{\Nrank},\;
+    \Diagpart\in\Diagpos{\Nvar}\right\}
+    \label{eq:learning-factorman}
+  \end{equation}
+  l'ensemble des matrices « rang faible plus diagonale ».
+\end{definition}
+
+Ce modèle fait passer la dimension du problème d'estimation de
+$\Nvar(\Nvar+1)/2$ à $\Nvar(\Nrank+1)-\Nrank(\Nrank-3)/2$. Pour $\Nvar=33$ et
+$\Nrank=10$, valeurs du jeu \texttt{animals} de la
+\cref{subsec:learning-graphe-resultats}, on passe ainsi de $561$ à $328$
+paramètres. Pour l'apprentissage de graphes, le modèle factoriel a en
+outre la propriété suivante.
+
+\begin{property}[{Rang et composantes connexes}]
+\label{prop:learning-composantes}
+  Dans les modèles à contrainte laplacienne, une matrice de précision de rang
+  $\Nrank$ correspond à un graphe à $\Nvar-\Nrank$ composantes connexes
+  \sidecite[1.5cm]{kumar2020unified}.
+\end{property}
+
+Une contrainte imposée pour des raisons d'estimation devient ainsi une
+contrainte interprétable: la structure spectrale gouverne le nombre de
+groupes que le graphe fera apparaître. Les méthodes concurrentes qui
+cherchent des graphes à plusieurs composantes exigent que ce nombre soit fixé
+a priori\footnote{C'est le cas de \algname{sgl} \cite{kumar2020unified} et de
+sa version pour la loi $t$ de Student, \algname{stgl}
+\cite{cardoso2021graphical}.}, alors qu'il découle ici du rang.
+
+\subsection{Le problème posé, et pourquoi il est difficile}
+\label{subsec:learning-probleme-graphe}
+
+En combinant les deux remèdes, le problème d'apprentissage s'écrit:
+\begin{equation}
+  \min_{\MCov\in\SPD{\Nvar}}
+  \;
+  \loss(\MCov)+\regparam\,\penfun(\MCov)
+  \qquad\text{sous contrainte}\qquad
+  \MCov\in\Factorman{\Nvar}{\Nrank},
+  \label{eq:learning-probleme-gfm}
+\end{equation}
+avec $\loss$ la log-vraisemblance négative \cref{eq:learning-nll-elliptique}
+et, pour pénalité, une fonction appliquée élément par élément à la matrice de
+précision:
+\begin{equation}
+  \penfun(\MCov)=\sum_{\ivar\neq\ivarbis}\penaltyelem\!\left([\inv{\MCov}]_{\ivar\ivarbis}\right),
+  \qquad
+  \penaltyelem(t)=\varepsilon\log\cosh(t/\varepsilon).
+  \label{eq:learning-penalite}
+\end{equation}
+La fonction $\penaltyelem$ est une approximation lisse de la valeur absolue,
+qui la retrouve lorsque $\varepsilon\to0$. La lissité est requise par le cadre
+d'optimisation retenu, et les résultats sont peu sensibles au choix de
+$\varepsilon$ pourvu qu'il soit petit\footnote{Les expériences utilisent
+$\varepsilon=10^{-12}$, et des valeurs allant jusqu'à $10^{-6}$ donnent des
+résultats semblables.}. Selon que l'on retient ou non la contrainte de rang
+et que l'on prend un générateur gaussien ou elliptique, on obtient quatre
+variantes, notées \algname{ggm}, \algname{ggfm}, \algname{egm} et
+\algname{egfm}, le \algname{f} désignant la présence du modèle factoriel.
+
+Aucun des ingrédients de \cref{eq:learning-probleme-gfm} n'est nouveau pris
+isolément, puisque les modèles graphiques elliptiques comme les modèles
+factoriels existent déjà. La difficulté tient à leur réunion. En effet, la
+vraisemblance \cref{eq:learning-nll-elliptique} et la contrainte
+\cref{eq:learning-factorman} portent sur la covariance, tandis que la
+pénalité \cref{eq:learning-penalite} porte sur son inverse. Les schémas de
+descente par coordonnées de type \algname{glasso} ne savent pas traiter des
+termes exprimés dans ces deux représentations à la fois. La réponse habituelle
+consiste à dédoubler les variables et à recourir à un algorithme
+\algname{admm}, qui résout alors un problème approché et ajoute ses propres
+paramètres de réglage.
+
+\subsection{Résolution par optimisation riemannienne}
+\label{subsec:learning-resolution-graphe}
+
+La contribution de \cite{ECML23} est de traiter
+\cref{eq:learning-probleme-gfm} directement, en tirant parti du fait que
+$\Factorman{\Nvar}{\Nrank}$ est une sous-variété lisse de $\SPD{\Nvar}$. Le
+problème contraint devient alors un problème sans contrainte posé sur une
+variété, auquel les outils de l'optimisation
+riemannienne\sideref{sec:context-riemann-optimization}{Optimisation
+riemannienne} s'appliquent sans approximation ni paramètre supplémentaire.
+
+Commençons par le cas où la contrainte de rang est relâchée, qui sert de
+brique de base. Sur $\SPD{\Nvar}$, les ingrédients sont ceux de l'état des
+lieux: la métrique affine invariante\sideref[0.6cm]{def:context-riemann-metriquenaturelle}{Métrique
+affine invariante}, le transport parallèle qui lui est
+associé, et la rétraction du second ordre suivante, qui garantit que les
+itérées restent définies positives:
+\begin{equation}
+  \Retr_{\MCov}(\tvec)=\MCov+\tvec+\tfrac{1}{2}\tvec\inv{\MCov}\tvec.
+  \label{eq:learning-retraction-spd}
+\end{equation}
+Le gradient riemannien s'obtient à partir du gradient euclidien par la
+relation $\Rgrad f(\MCov)=\MCov\,\symop(\nabla f(\MCov))\,\MCov$, ce qui
+donne le résultat suivant\sideref[-0.3cm]{prop:context-riemann-gradientspd}{Gradient
+riemannien sur $\SPD{\Nvar}$}.
+
+\begin{proposition}[{Gradient riemannien de la vraisemblance elliptique}]
+\label{prop:learning-gradient-nll}
+  Le gradient riemannien de $\loss$ en $\MCov\in\SPD{\Nvar}$ vaut
+  \begin{equation}
+    \Rgrad\loss(\MCov)
+    =
+    \frac{1}{2}\MCov
+    -\frac{1}{2\Nobs}\sum_{\iobs=1}^{\Nobs}
+    \weight\!\left(\x_\iobs^\T\inv{\MCov}\x_\iobs\right)\x_\iobs\x_\iobs^\T,
+    \qquad
+    \weight(t)=-2\frac{\densgen'(t)}{\densgen(t)},
+    \label{eq:learning-gradient-nll}
+  \end{equation}
+  et celui de la pénalité \cref{eq:learning-penalite} a pour entrées
+  $[\Rgrad\penfun(\MCov)]_{\ivar\ivarbis}=\penaltyelem'([\inv{\MCov}]_{\ivar\ivarbis})$
+  hors diagonale, et $0$ sur la diagonale.
+\end{proposition}
+
+On remarquera que la fonction $\weight$ de \cref{eq:learning-gradient-nll} est
+exactement celle de la $M$-estimation\sideref{subsec:context-robust-m-estimation}{$M$-estimation}:
+elle vaut $\weight(t)=1$ dans le cas gaussien et
+$\weight(t)=(\dof+\Nvar)/(\dof+t)$ pour la loi $t$ de Student. La robustesse
+provient donc de la même pondération des observations par leur distance de
+Mahalanobis que celle de l'estimateur de Tyler utilisé au
+\cref{ch:robust-detection}.
+
+Pour le modèle factoriel, toute matrice de $\Factorman{\Nvar}{\Nrank}$
+s'écrit $\MCov=\mat{V}\mat{\Lambda}\mat{V}^\T+\Diagpart$ avec $\mat{V}$ sur la
+variété de Stiefel\sideref[-0.3cm]{def:context-riemann-stiefel}{Variété de Stiefel}, $\mat{\Lambda}\in\SPD{\Nrank}$ et
+$\Diagpart\in\Diagpos{\Nvar}$. Cette paramétrisation n'est pas unique,
+puisque $(\mat{V}\mat{O},\mat{O}^\T\mat{\Lambda}\mat{O},\Diagpart)$ décrit la
+même matrice pour toute matrice orthogonale $\mat{O}$, et la géométrie
+adaptée est donc celle d'une variété quotient. Nous reprenons celle des
+matrices semi-définies positives de rang fixe
+\sidecite[-0.4cm]{bonnabel2009riemannian,bouchard2021lowrank}, combinée à la
+géométrie affine invariante du cône diagonal. Le détail de la construction
+(espaces horizontaux, projections, transport et rétraction sur le quotient)
+est dans l'article, et nous n'en retenons ici que l'effet pratique. Une
+itération du gradient conjugué riemannien ne demande que la décomposition en
+valeurs singulières tronquée du facteur de rang faible, là où les méthodes
+concurrentes à contrainte laplacienne demandent la décomposition complète du
+laplacien ou de la matrice d'adjacence à chaque itération. Pour $\Niter$
+itérations, le coût passe ainsi de $\bigO(\Niter\Nvar^3)$ à
+$\bigO(\Niter(\Nvar\Nrank^2+\Nrank^3))$\footnote{Il faut y ajouter le calcul
+de la covariance empirique, en $\bigO(\Nobs\Nvar^2)$, qui doit être refait à
+chaque itération dans le cas elliptique puisque les poids changent. Il ne
+s'agit toutefois que de produits matriciels, aisément parallélisables.}.
+Comme au \cref{ch:robust-detection}, la structure sert à mieux estimer, et
+elle permet aussi de calculer moins.
+
+\subsection{Ce que la structure apporte}
+\label{subsec:learning-graphe-resultats}
+
+L'article valide d'abord les méthodes sur données simulées, par des courbes
+\textsc{roc} de détection d'arêtes pour plusieurs modèles de graphes
+aléatoires\footnote{Erd\H{o}s-Rényi, Barabási-Albert, Watts-Strogatz et
+graphes géométriques aléatoires; ces résultats figurent dans le matériel
+supplémentaire de l'article.}. Les méthodes proposées s'y comparent
+favorablement à l'existant lorsque le nombre d'échantillons est limité. Ces
+graphes simulés n'induisent cependant pas toujours une covariance de rang
+faible, et le modèle factoriel n'y améliore pas systématiquement les
+performances. Nous nous concentrons donc sur les données réelles. En l'absence de vérité terrain, les graphes
+appris y sont jugés par leur modularité\footnote{La modularité $\modularity$
+mesure la séparabilité d'un graphe en sous-composantes; plus elle est élevée,
+plus les groupes sont nets \cite{newman2006modularity}.} et par inspection
+visuelle. Les méthodes proposées sont comparées à \algname{glasso} et
+\algname{ngl} \cite{ying2020nonconvex}, qui produisent des graphes connexes,
+ainsi qu'à \algname{sgl} et \algname{stgl}, qui imposent le nombre de
+composantes.
+
+Le premier jeu de données, \texttt{animals} \cite{lake2010discovering},
+associe à chacun de $\Nvar=33$ animaux les réponses binaires à $\Nobs=102$
+questions comme « a-t-il des dents? » ou « est-il venimeux? ». Il s'agit donc
+de données catégorielles, franchement non gaussiennes. La
+\cref{fig:learning-animals} présente les graphes obtenus. Les modèles
+factoriels \algname{ggfm} et \algname{egfm}, de rang $10$, atteignent une
+modularité de $0{,}79$ et $0{,}80$, comparable à celle de \algname{sgl}
+($0{,}74$) et de \algname{stgl} ($0{,}84$), alors que ces deux dernières
+méthodes ont reçu le nombre de composantes à trouver ($8$). Les modèles
+factoriels n'ont reçu aucune information de ce type: le nombre de groupes y
+découle du rang, comme l'annonçait la \cref{prop:learning-composantes}. La
+contrainte de structure tient donc lieu de supervision, ce qui est la thèse
+de cette section. Les modèles sans contrainte de rang restent en deçà, avec des
+modularités de $0{,}54$ pour \algname{ggm} et $0{,}44$ pour \algname{egm},
+proches de celle de \algname{glasso} ($0{,}56$).
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\linewidth]{gfx/chapter-learning/ecml23/animals.png}
+  \caption[Graphes appris sur le jeu \texttt{animals}]{Graphes appris sur le
+    jeu \texttt{animals} par les différentes méthodes, avec leur modularité
+    $\modularity$. Le rang des modèles factoriels (\algname{ggfm},
+    \algname{egfm}) est fixé à $10$; le nombre de composantes imposé à
+    \algname{sgl} et \algname{stgl} est fixé à $8$. Les couleurs sont
+    obtenues par un algorithme de détection de communautés et ne servent qu'à
+    la lecture. Figure reprise de \cite{ECML23}.}
+  \label{fig:learning-animals}
+\end{figure}
+\wipfig{Graphes \texttt{animals} (ECML23, fig.~1)}{Capture de l'article, À
+REFAIRE. Relancer le code de \texttt{ahippert/graphfactormodel} sous qanat;
+réduire à quatre panneaux (\algname{glasso}, \algname{stgl}, \algname{egm},
+\algname{egfm}) en deux lignes pour rester lisible à 12,5~cm, et franciser
+les étiquettes.}
+
+Le second jeu de données est plus parlant, parce que la structure qu'il
+révèle peut être confrontée à une connaissance physique. Il s'agit des
+déplacements verticaux journaliers enregistrés par $\Nvar=22$ récepteurs
+\textsc{gnss} de l'observatoire volcanologique du Piton de la Fournaise, à La
+Réunion, de janvier 2014 à mars 2017, soit $\Nobs=1106$ observations. Sur
+cette période, les éruptions du volcan ont provoqué des mouvements parfois
+brusques, de sorte que les séries présentent des sauts que le modèle gaussien
+décrit mal. La \cref{fig:learning-gnss} montre que tous les graphes appris
+se répartissent essentiellement en trois groupes: deux de part et d'autre du
+cratère sommital, à l'ouest et à l'est, et un troisième qui s'étend des
+basses altitudes jusqu'au littoral et rassemble les récepteurs peu ou pas
+déplacés. La séparation entre les groupes ouest et est correspond à
+l'asymétrie des déplacements observée lors des quatre éruptions de 2015, de
+part et d'autre des fissures éruptives orientées nord-sud. Elle est mieux
+mise en évidence par les modèles factoriels, en particulier par
+\algname{egfm}, ce que l'on peut attribuer à leur meilleure robustesse aux
+changements brusques. Les graphes produits par \algname{ggm}, \algname{egm}
+et \algname{stgl} sont semblables, mais comportent des connexions parasites
+entre le flanc ouest du cratère et les récepteurs du littoral.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\linewidth]{gfx/chapter-learning/ecml23/gnss.png}
+  \caption[Graphes appris sur le réseau \textsc{gnss} du Piton de la
+    Fournaise]{Graphes appris sur les déplacements verticaux du réseau
+    \textsc{gnss} du Piton de la Fournaise, avec leur modularité
+    $\modularity$. Le nombre de composantes imposé à \algname{stgl} est fixé
+    à $3$, le rang des modèles factoriels à $4$, et le nombre de degrés de
+    liberté de la loi $t$ à $\dof=5$. L'étoile rouge du panneau (a) indique
+    le cratère sommital. Fond de carte \textcopyright~WEBOBS/IPGP. Figure reprise
+    de \cite{ECML23}.}
+  \label{fig:learning-gnss}
+\end{figure}
+\wipfig{Graphes \textsc{gnss} (ECML23, fig.~2)}{Capture de l'article, À
+REFAIRE. Les données ont été fournies par V.~Pinel: vérifier qu'elles peuvent
+être rejouées. Garder trois panneaux au plus (\algname{stgl}, \algname{ggfm},
+\algname{egfm}) et rendre lisibles les noms de stations cités dans le texte.}
+
+L'article considère enfin un jeu de plus grande dimension, \texttt{concepts},
+qui associe à $\Nvar=1000$ concepts les réponses à $\Nobs=218$ questions
+sémantiques. On est alors dans le régime $\Nobs<\Nvar$, et seuls les modèles
+factoriels y produisent des graphes interprétables. Le graphe obtenu par
+\algname{ggfm}, reproduit en \cref{fig:learning-concepts}, se compose de
+sous-graphes qui correspondent chacun à une catégorie de concepts (outils,
+parties du corps, véhicules, aliments, etc.), reliés entre eux par quelques
+nœuds aux sens multiples. Les méthodes qui demandent de fixer le nombre de
+composantes y sont difficiles à employer, car ce nombre est inconnu.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.85\linewidth]{gfx/chapter-learning/ecml23/concepts.png}
+  \caption[Graphe appris sur le jeu \texttt{concepts}]{Graphe appris par
+    \algname{ggfm} sur le jeu \texttt{concepts} ($\Nvar=1000$, $\Nobs=218$),
+    avec $\Nrank=10$ et $\regparam=3{,}5$. Les composantes noire et orange
+    sont déconnectées du reste; les nœuds isolés ont été retirés pour la
+    lisibilité. Figure reprise de \cite{ECML23}.}
+  \label{fig:learning-concepts}
+\end{figure}
+\wipfig{Graphe \texttt{concepts} (ECML23, fig.~3)}{Capture de l'article, À
+REFAIRE ou à supprimer: la figure est peu lisible à cette taille. Si elle est
+conservée, ne garder que les étiquettes de quelques nœuds par groupe.}
+
+La modularité mesure la séparabilité d'un graphe, sans indiquer si les
+groupes obtenus ont un sens. Sur les données \textsc{gnss}, la pertinence de
+la séparation ouest-est s'apprécie par la connaissance des éruptions de 2015,
+extérieure au modèle, comme annoncé en introduction.
+
+\section{Corriger la moyenne: matrices aléatoires et moyenne de Fréchet}
+\label{sec:learning-frechet}
+
+\begin{contributions}
+  Cette section reprend \fullcite{ICML24}, reproduit \papersloc{} p.~\paperpage{ICML24}.
+\end{contributions}
+
+Dans la section précédente, la covariance empirique était estimée avec peu
+d'échantillons, et ce manque était compensé par une structure imposée à la
+covariance. Il arrive cependant que l'on ne dispose d'aucune structure de ce
+type, et l'on peut alors chercher à décrire précisément l'erreur commise par
+la covariance empirique pour la compenser. Ce second travail suit cette
+voie. Il porte en outre sur une collection de covariances, que l'on cherche à
+comparer et à regrouper, alors que le premier travail lisait la structure
+d'une seule covariance. Les deux travaux partagent le cône $\SPD{\Nvar}$,
+sa métrique affine invariante et la descente de gradient riemannienne.
+
+Ce travail a été publié à \textsc{icml} en 2024, avec le soutien de
+l'institut DATAIA. Il prolonge les travaux de \cite{couillet2019distances},
+qui ont construit des estimateurs consistants des distances entre
+covariances lorsque la dimension et le nombre d'échantillons croissent
+ensemble, et ceux de \cite{tiomoko2019improved}, qui s'en servaient pour
+estimer une covariance. L'article apporte trois contributions: une version
+améliorée de l'estimateur de covariance de \cite{tiomoko2019improved}; une
+moyenne de Fréchet corrigée par la théorie des matrices aléatoires, qui en
+est l'apport principal; et l'adaptation à cette moyenne des algorithmes de
+classification au plus proche centroïde et des $\Nclass$-moyennes. J'ai
+réalisé toute la partie numérique de l'article, c'est-à-dire
+l'implémentation\footnote{\url{https://github.com/AmmarMian/icml-rmt-2024}.},
+le choix des expériences et celui des jeux de données réels, \textsc{eeg} et
+hyperspectraux.
+
+Nous présentons d'abord la tâche de partitionnement et le rôle qu'y joue la
+moyenne de Fréchet. Nous introduisons ensuite les résultats de théorie des
+matrices aléatoires nécessaires, puis la distance corrigée et la moyenne qui
+en découle, avant de discuter les résultats numériques.
+
+\subsection{Classer et partitionner avec des moyennes}
+\label{subsec:learning-centroides}
+
+La tâche considérée dans cette section est la suivante.
 
 \begin{definition}[{Partitionnement d'une collection de covariances}]
 \label{def:learning-tache-partition}
@@ -127,54 +539,60 @@ est \emph{ce que l'on en fait}.
   $\Nclass$ groupes, qui regroupe les covariances semblables.
 \end{definition}
 
-\begin{itemize}
-  \item en apparence sans rapport: l'un lit la structure interne d'une seule
-    covariance, l'autre organise une collection entière;
-  \item un trait commun les sépare pourtant tous deux du
-    \cref{ch:robust-detection}, et ce trait commande tout ce qui suit.
-\end{itemize}
+Chaque collection est résumée par sa covariance empirique
+$\SCM_\imat=\frac{1}{\Nobs}\X_\imat\X_\imat^\T$, et ce sont ces matrices que
+l'on souhaite regrouper, ou classer lorsque des étiquettes sont disponibles. La méthode de référence sur le cône $\SPD{\Nvar}$ est d'une grande
+simplicité\sideref{def:context-riemann-frechet}{Moyenne de Fréchet}.
 
-\begin{remark}[{Le critère n'est plus dans le modèle}]
-\label{rem:learning-critere}
-  \begin{itemize}
-    \item dans les deux archétypes du \cref{ch:robust-detection}
-      (\cref{def:detection-archetype-cible,def:detection-archetype-egalite}), le
-      modèle remplit deux fonctions: il fournit l'estimateur (vraisemblance ou
-      $M$-estimation) \emph{et} le critère qui juge la décision (loi sous
-      $\hypothesis_0$, seuil, $\pfa$, cfar);
-    \item que la dispersion y soit paramètre de nuisance ou paramètre testé n'y
-      change rien --- c'est même l'unique point commun des deux archétypes;
-    \item ici la seconde fonction tombe: modularité, accord avec une lecture
-      experte, accord avec une vérité terrain, aucune n'est une fonction de la
-      vraisemblance ni ne s'écrit dans le paramètre du modèle;
-    \item l'estimateur continue d'en venir --- mais rien, dans le modèle, ne
-      dit plus s'il fait l'affaire.
-  \end{itemize}
-  \leavevmode
-\end{remark}
+\begin{definition}[{Classification au plus proche centroïde}]
+\label{def:learning-centroide}
+  Phase d'apprentissage: pour chaque classe $\iclass\in\intrange{1}{\Nclass}$,
+  on calcule la moyenne de Fréchet des covariances de cette classe,
+  \begin{equation}
+    \Fmeanclass{\iclass}
+    =
+    \argmin_{\MCov\in\SPD{\Nvar}}
+    \sum_{\imat\,:\,\classlabel_\imat=\iclass}
+    \geodist^2(\MCov,\SCM_\imat).
+    \label{eq:learning-centroide-fit}
+  \end{equation}
+  Phase de décision: une covariance $\SCM$ non étiquetée reçoit l'étiquette
+  \begin{equation}
+    \classlabel
+    =
+    \argmin_{\iclass\in\intrange{1}{\Nclass}}
+    \;
+    \geodist^2(\Fmeanclass{\iclass},\SCM).
+    \label{eq:learning-centroide-predict}
+  \end{equation}
+\end{definition}
 
-Conséquence: tant que le modèle certifie sa propre sortie, il suffit de le
-résoudre; dès qu'il ne la certifie plus, il faut se demander \emph{où} il
-échoue et le corriger là. Reste à dire précisément ce qui échoue.
+Le partitionnement en $\Nclass$ groupes suit le même schéma, à ceci près que
+les étiquettes sont inconnues. On alterne alors une étape d'affectation
+\cref{eq:learning-centroide-predict} et une étape de recalcul des centroïdes
+\cref{eq:learning-centroide-fit}, exactement comme pour l'algorithme des
+$\Nclass$-moyennes euclidien
+\sidecite[-1.4cm]{barachant2011multiclass,congedo2015approximate}.
 
-\subsection{Ce que le régime dimensionnel casse}
+Ces deux algorithmes n'ont qu'un seul ingrédient statistique, la moyenne de
+Fréchet, le reste consistant à comparer des distances. La qualité de la
+classification ou de la partition dépend donc entièrement de celle de cet
+estimateur, et un biais de la moyenne se répercute sur la classification. La
+sous-section suivante montre qu'un tel biais apparaît dès que $\Nvar$ est du
+même ordre que $\Nobs$.
+
+\subsection{Ce que le régime dimensionnel fait à la moyenne}
 \label{subsec:learning-rmt}
 
-% Cette sous-section est le contexte minimal de theorie des matrices
-% aleatoires. Elle est ecrite ici plutot qu'en \cref{pt:context} parce que rien
-% d'autre dans le memoire ne s'en sert. Elle suit l'ordre de la presentation
-% HCERES: regime, Marchenko-Pastur, modele spike, puis la consequence sur les
-% distances --- qui est la seule chose dont la \cref{sec:learning-frechet} a
-% reellement besoin.
+% Contexte minimal de theorie des matrices aleatoires, ecrit ici plutot qu'en
+% \cref{pt:context} parce que rien d'autre dans le memoire ne s'en sert.
 
-\begin{itemize}
-  \item la \cref{sec:context-covariance-regularized-estimation} a signalé la
-    dégradation de la scm quand $\Nvar$ approche $\Nobs$, par le
-    conditionnement: lecture juste mais grossière --- elle dit que l'estimateur
-    devient instable, pas \emph{comment};
-  \item la théorie des matrices aléatoires le dit exactement, et c'est ce qui
-    permet de \emph{corriger} plutôt que de régulariser à l'aveugle.
-\end{itemize}
+La covariance empirique se dégrade lorsque $\Nvar$ approche $\Nobs$, ce que
+l'on mesure d'ordinaire par son
+conditionnement\sideref{sec:context-covariance-regularized-estimation}{Estimation
+régularisée}. Cette lecture indique que l'estimateur devient instable, sans dire de
+quelle manière. La théorie des matrices aléatoires décrit exactement cette
+dégradation, et permet ainsi de corriger l'estimateur.
 
 \begin{definition}[{Régime des matrices aléatoires}]
 \label{def:learning-regime-rmt}
@@ -195,17 +613,22 @@ résoudre; dès qu'il ne la certifie plus, il faut se demander \emph{où} il
 
 \begin{remark}[{Pourquoi ce régime plutôt que l'autre}]
 \label{rem:learning-pourquoi-regime}
-  Le régime classique fait de la covariance empirique un estimateur consistant,
-  et c'est sur lui que reposent les garanties usuelles. Il décrit mal les
-  situations de ce chapitre. Dans le partitionnement hyperspectral de la
-  \cref{subsec:learning-hyperspectral}, la covariance d'un pixel est estimée
-  sur une fenêtre spatiale de quelques dizaines d'échantillons pour une
-  dizaine de bandes après réduction; dans les données \textsc{eeg}, la
-  situation est du même ordre. Le rapport $\Nvar/\Nobs$ n'y est pas
-  négligeable, et le traiter comme s'il l'était revient à supposer résolu le
-  seul problème réellement présent. La \cref{def:learning-regime-rmt} n'est pas
-  une abstraction: c'est le régime de travail effectif.
+  Le régime classique fait de la covariance empirique un estimateur
+  consistant, et les garanties usuelles reposent sur lui. Il décrit toutefois
+  mal certaines des situations de cette section. Dans le
+  partitionnement hyperspectral de la \cref{subsec:learning-hyperspectral},
+  la covariance associée à un pixel est estimée sur une fenêtre spatiale de
+  $25$ à $121$ pixels, pour $5$ à $24$ bandes conservées après réduction de
+  dimension. Le rapport $\Nvar/\Nobs$ n'y est pas négligeable, et le traiter
+  comme s'il l'était revient à ignorer la principale difficulté du problème.
+  Les données \textsc{eeg} considérées dans \cite{ICML24} offrent au contraire
+  un contre-exemple utile: les essais y sont assez longs pour que le régime
+  classique s'applique, et nous verrons que la correction n'y apporte presque
+  rien.
 \end{remark}
+
+Le résultat fondateur de la théorie porte sur le cas le plus simple, celui
+d'une covariance égale à l'identité.
 
 \begin{property}[{Loi de Mar\v{c}enko-Pastur}]
 \label{prop:learning-marchenko-pastur}
@@ -226,43 +649,37 @@ résoudre; dès qu'il ne la certifie plus, il faut se demander \emph{où} il
   \end{equation}
 \end{property}
 
-\begin{remark}[{Ce que cette loi dit vraiment}]
-\label{rem:learning-lecture-mp}
-  La \cref{fig:learning-marchenko} donne à voir l'énoncé, qui mérite d'être lu
-  lentement, car il est plus fort qu'il n'en a l'air. La vraie covariance est l'identité: \emph{toutes} ses valeurs propres
-  valent $1$. Celles de son estimateur, elles, s'étalent sur tout l'intervalle
-  $[(1-\sqrt{\cratio})^2,(1+\sqrt{\cratio})^2]$, et cet étalement ne disparaît
-  pas quand on ajoute des données --- il ne dépend que de $\cratio$. À
-  $\cratio=1/2$, le spectre observé couvre $[0{,}09;\,2{,}91]$ là où la vérité
-  est un point; à $\cratio=1$, il couvre $[0,4]$. Le biais n'est donc ni du
-  bruit ni un artefact de petit échantillon: c'est un phénomène déterministe,
-  parfaitement décrit, et donc parfaitement corrigible. C'est ce dernier point
-  qui fait toute la différence avec la régularisation par rétrécissement de la
-  \cref{sec:context-covariance-regularized-estimation}, laquelle contracte le
-  spectre sans savoir de combien.
-\end{remark}
+La \cref{fig:learning-marchenko} illustre cet énoncé. La vraie covariance est l'identité, de sorte que toutes ses
+valeurs propres valent $1$. Celles de son estimateur s'étalent en revanche sur
+l'intervalle $[(1-\sqrt{\cratio})^2,(1+\sqrt{\cratio})^2]$, et cet étalement
+ne se résorbe pas lorsque l'on ajoute des données à rapport $\cratio$ fixé.
+Pour $\cratio=1/2$, le spectre observé couvre $[0{,}09;\,2{,}91]$ alors que le
+spectre vrai est réduit à un point; pour $\cratio=1$, il couvre $[0,4]$. Ce
+biais est un phénomène déterministe, décrit par
+\cref{eq:learning-marchenko-pastur}, et peut donc être corrigé. La
+régularisation par rétrécissement contracte quant à elle le spectre vers un
+multiple de l'identité, sans tenir compte de l'ampleur de l'étalement.
 
 \begin{figure}[htb]
   \centering
   \input{gfx/generated/learning_marchenko_pastur/marchenko/plot.tex}
   \provMarchenkoQR[1cm]
-  \caption[Loi de Mar\v{c}enko-Pastur]{Ce que le régime dimensionnel fait à un
+  \caption[Loi de Mar\v{c}enko-Pastur]{Effet du régime dimensionnel sur un
     spectre. Pour chacun des trois rapports de concentration, l'histogramme
     rassemble les valeurs propres des matrices de covariance empiriques de
     $400$ tirages en dimension $\Nvar=200$, et la courbe est la densité
     \cref{eq:learning-marchenko-pastur}. La vraie covariance est l'identité
-    dans les trois cas: son spectre est le trait vertical, un point unique.
-    Seul le nombre d'observations change d'un panneau à l'autre --- $\Nobs$
-    vaut $2000$, $400$ puis $200$ --- et c'est lui seul qui gouverne
-    l'étalement. À $\cratio=1$, un spectre constamment égal à $1$ est observé
-    étalé sur $[0,4]$. \provMarchenko}
+    dans les trois cas, et son spectre est le trait vertical. Seul le nombre
+    d'observations change d'un panneau à l'autre, $\Nobs$ valant $2000$, $400$
+    puis $200$, et c'est lui qui gouverne l'étalement. À $\cratio=1$, un
+    spectre constamment égal à $1$ est observé étalé sur $[0,4]$.
+    \provMarchenko}
   \label{fig:learning-marchenko}
 \end{figure}
 
-Le modèle blanc n'est évidemment pas celui des applications: les covariances
-que l'on manipule ont une structure. Le modèle de référence est alors le
-\textbf{modèle à pics} (\emph{spiked model}), qui superpose quelques directions
-énergétiques à un fond isotrope.
+Les covariances que l'on manipule en pratique ont évidemment une structure.
+Le modèle de référence est alors le \textbf{modèle à pics} (\emph{spiked
+model}), qui superpose quelques directions énergétiques à un fond isotrope.
 
 \begin{property}[{Déplacement des pics}]
 \label{prop:learning-spiked}
@@ -282,13 +699,14 @@ que l'on manipule ont une structure. Le modèle de référence est alors le
   noyé dans le fond et n'est plus discernable.
 \end{property}
 
-Deux enseignements en découlent, et ce sont eux qui portent toute la
-\cref{sec:learning-frechet}. D'abord, le biais est \emph{explicite}: la
+On peut en tirer deux enseignements, sur lesquels repose la suite de la
+section. Le premier est que le biais est explicite: la
 \cref{eq:learning-spiked} donne le déplacement en fonction de $\cratio$ et de
-la valeur propre vraie, donc on peut l'inverser. Ensuite, ce biais affecte tout
-ce qui se calcule à partir du spectre --- et la distance affine invariante de
-la \cref{prop:context-riemann-distspd} en fait précisément partie, puisqu'elle
-ne dépend que des valeurs propres généralisées du couple.
+la valeur propre vraie, et l'on peut donc l'inverser. Le second est que ce
+biais affecte tout ce qui se calcule à partir du spectre. La distance affine
+invariante en fait partie\sideref{prop:context-riemann-distspd}{Distance
+géodésique sur $\SPD{\Nvar}$}, puisqu'elle ne dépend que des valeurs propres
+généralisées du couple de matrices considéré.
 
 \begin{property}[{Non-consistance de la distance empirique}]
 \label{prop:learning-distance-biaisee}
@@ -304,17 +722,421 @@ ne dépend que des valeurs propres généralisées du couple.
   Un estimateur consistant $\distrmt^2(\MCov_0,\SCM)$ de $\geodist^2(\MCov_0,\MCov)$
   peut en revanche être construit à partir des seules quantités observables
   $\cratio$ et $\{\eig_\ivar(\MCov_0^{-1}\SCM)\}$
-  \sidecite[1.5cm]{couillet2019distances}.
+  \sidecite[0cm]{couillet2019distances}.
 \end{property}
 
-Voilà le point exact où le modèle cesse de suffire, et voilà aussi la forme que
-prend son retour. Il ne s'agit pas de renoncer à la distance riemannienne, ni
-de la remplacer par une heuristique: il s'agit d'en estimer la valeur vraie à
-partir de données bruitées, en utilisant la connaissance précise que l'on a du
-bruit. C'est une correction, au sens le plus littéral.
+Comme la moyenne de Fréchet est le minimiseur d'une somme de distances
+\cref{eq:learning-centroide-fit}, elle hérite de ce biais. Nous conservons
+donc la distance riemannienne, et en estimons la valeur vraie à partir des
+données en exploitant la description de la déformation du spectre que
+fournit la théorie.
 
-\subsection{Deux façons de faire revenir le modèle}
-\label{subsec:learning-deux-facons}
+
+\subsection{La distance corrigée}
+\label{subsec:learning-distance-corrigee}
+
+La distance affine invariante est aussi la distance associée à la métrique
+de Fisher du modèle gaussien\sideref{prop:context-geometry-fishergauss}{Métrique
+de Fisher du modèle gaussien}, d'où le nom de distance de Fisher employé dans
+l'article. Dans toute cette section, nous en employons la version
+normalisée:
+\begin{equation}
+  \geodist^2(\MCov_0,\MCov_1)
+  =
+  \frac{1}{2\Nvar}\norm{\logm(\MCov_0^{-1/2}\MCov_1\MCov_0^{-1/2})}_\frob^2,
+  \label{eq:learning-distance-normalisee}
+\end{equation}
+c'est-à-dire la distance de l'état des lieux divisée par $2\Nvar$. Cette
+normalisation ne change pas les minimiseurs, et donc pas la
+\cref{def:learning-centroide}, mais elle est nécessaire pour que la quantité
+admette une limite lorsque $\Nvar\to\infty$.
+
+\begin{proposition}[{Distance de Fisher corrigée par la théorie des matrices aléatoires}]
+\label{prop:learning-distance-corrigee}
+  Soient $\MCov_0\in\SPD{\Nvar}$ une matrice déterministe, $\SCM$ la
+  covariance empirique de $\MCov$ sur $\Nobs$ observations, et
+  $\eigvec=[\eig_1,\dots,\eig_{\Nvar}]^\T$ les valeurs propres de
+  $\MCov_0^{-1}\SCM$. On note $\rmtaux$ le vecteur des valeurs propres de
+  $\Eigmat-\frac{1}{\Nobs}\sqrt{\eigvec}\sqrt{\eigvec}^\T$, où
+  $\Eigmat=\Diag(\eigvec)$ et la racine est prise élément par élément,
+  $\vector{q}\in\R^{\Nvar}$ le vecteur d'entrées
+  $q_\ivar=\log(\eig_\ivar)/\eig_\ivar$, et $\mat{Q}\in\R^{\Nvar\times\Nvar}$
+  la matrice d'entrées
+  \begin{equation}
+    Q_{\ivar\ivarbis}
+    =
+    \frac{\eig_\ivar\log(\eig_\ivar/\eig_\ivarbis)-(\eig_\ivar-\eig_\ivarbis)}{(\eig_\ivar-\eig_\ivarbis)^2}
+    \quad\text{si } \ivar\neq\ivarbis,
+    \qquad
+    Q_{\ivar\ivar}=\frac{1}{2\eig_\ivar}.
+    \label{eq:learning-correction-Q}
+  \end{equation}
+  Alors la quantité
+  \begin{multline}
+    \distrmt^2(\MCov_0,\SCM)
+    =
+    \frac{1}{\Nvar}\sum_{\ivar=1}^{\Nvar}
+    \left[\tfrac{1}{2}\log^2\eig_\ivar+\log\eig_\ivar\right]
+    \\
+    -\frac{1}{\Nvar}(\eigvec-\rmtaux)^\T
+    \left[\mat{Q}\ones{\Nvar}+\frac{1-\cratio}{\cratio}\vector{q}\right]
+    -\frac{1-\cratio}{2\cratio}\log^2(1-\cratio)
+    \label{eq:learning-distance-corrigee}
+  \end{multline}
+  est un estimateur consistant de $\geodist^2(\MCov_0,\MCov)$ dans le régime
+  \cref{eq:learning-regime-rmt}
+  \sidecite[1.5cm]{couillet2019distances}:
+  \begin{equation}
+    \distrmt^2(\MCov_0,\SCM)
+    \;\xrightarrow[\Nvar/\Nobs\to\cratio]{}\;
+    \geodist^2(\MCov_0,\MCov).
+    \label{eq:learning-consistance}
+  \end{equation}
+\end{proposition}
+
+Retenons surtout la forme de \cref{eq:learning-distance-corrigee}. Le premier terme est, à un décalage près, la distance empirique
+naïve, et tout le reste constitue le correctif. Ce correctif ne fait
+intervenir que des quantités observables: le rapport $\cratio=\Nvar/\Nobs$,
+que l'on connaît, et le spectre $\eigvec$, que l'on mesure. La correction ne
+demande pas de connaître $\MCov$ et peut donc être calculée en pratique.
+
+Il faut toutefois relever une condition, qui jouera un rôle central dans la
+suite: le résultat suppose que $\MCov_0$ est déterministe, ou du moins
+indépendante des données $\X$ qui ont servi à former $\SCM$. Lorsque
+$\MCov_0$ est construite à partir de $\X$, l'estimateur perd sa pertinence et
+peut même prendre des valeurs négatives\footnote{Le cas extrême est
+$\MCov_0=\SCM$, pour lequel $\eigvec=\ones{\Nvar}$.}.
+
+\subsection{Un premier usage: l'estimation d'une covariance}
+\label{subsec:learning-covariance-rmt}
+
+Une première idée consiste à se servir de $\distrmt^2$ pour estimer une
+covariance, en minimisant $\MCov_0\mapsto\distrmt^2(\MCov_0,\SCM)$ sur
+$\SPD{\Nvar}$. Cette approche avait été proposée dans
+\cite{tiomoko2019improved}, et se heurte précisément à la condition
+d'indépendance: au fil des itérations, l'itérée dépend de plus en plus de
+$\X$, et l'estimateur de distance cesse d'être informatif.
+\cite{tiomoko2019improved} contournait la difficulté en minimisant le carré
+de $\distrmt^2$ et en restreignant la recherche aux valeurs propres, les
+vecteurs propres étant ceux de $\SCM$. Nous avons préféré garder le coût
+d'origine et la recherche sur tout $\SPD{\Nvar}$, en partant d'une
+initialisation indépendante de $\X$\footnote{L'identité, ou mieux
+l'estimateur rétréci de \cite{LedoitWolf2004}. La covariance empirique est
+évidemment exclue, et l'estimateur de rétrécissement non linéaire de
+\cite{ledoit2020analytical} ne convient généralement pas non plus.} et en
+arrêtant la descente dès que $\distrmt^2$ passe sous le seuil $-\alpha/\Nvar$,
+en deçà duquel il n'est plus informatif, avec $\alpha=10$ fixé par validation
+croisée sur données simulées.
+
+Les simulations de l'article montrent cependant que cet estimateur ne fait
+pas mieux que le rétrécissement non linéaire de
+\cite{ledoit2020analytical}, pour un coût plus élevé. Ce résultat négatif
+s'explique: lorsqu'il n'y a qu'une seule matrice, la dépendance entre
+l'itérée et les données est inévitable, et la distance corrigée perd sa
+pertinence avant que l'itérée n'ait atteint un bon estimateur. Le cas de la
+moyenne est différent, comme nous allons le voir.
+
+\subsection{La moyenne corrigée et son gradient}
+\label{subsec:learning-moyenne-corrigee}
+
+L'idée tient en une substitution, qui consiste à remplacer $\geodist^2$ par
+$\distrmt^2$ dans la définition même de la moyenne de Fréchet.
+
+\begin{definition}[{Moyenne de Fréchet corrigée}]
+\label{def:learning-frechet-rmt}
+  Étant données $\Nmat$ covariances empiriques
+  $\{\SCM_\imat\}_{\imat=1}^{\Nmat}$, on appelle moyenne de Fréchet corrigée
+  tout minimiseur de
+  \begin{equation}
+    \Fmeanrmt
+    \in
+    \argmin_{\MCov\in\SPD{\Nvar}}
+    \;
+    h(\MCov)
+    =
+    \frac{1}{\Nmat}\sum_{\imat=1}^{\Nmat}
+    \distrmt^2(\MCov,\SCM_\imat).
+    \label{eq:learning-frechet-rmt}
+  \end{equation}
+\end{definition}
+
+La fonction $h$ approche le coût que l'on minimiserait si l'on connaissait
+les vraies covariances $\{\MCov_\imat\}$. La question de l'indépendance se
+pose à nouveau, puisque l'itérée dépend de chacune des $\X_\imat$. Mais cette
+dépendance est cette fois répartie sur $\Nmat$ jeux de données indépendants
+entre eux, et l'on peut s'attendre à ce que l'itérée reste suffisamment
+indépendante de chacun d'eux dès que $\Nmat$ est assez grand. En pratique,
+les simulations montrent que c'est le cas même pour de petites valeurs de
+$\Nmat$, la moyenne corrigée faisant mieux que la moyenne usuelle des
+covariances empiriques dès $\Nmat=2$.
+
+La \cref{def:learning-frechet-rmt} est immédiate à écrire mais nettement
+moins à résoudre. La moyenne de Fréchet ordinaire dispose d'une condition
+d'optimalité de forme close\sideref{eq:context-riemann-frechetopt}{Condition
+d'optimalité de la moyenne de Fréchet}, qui conduit directement à
+l'algorithme de point fixe usuel. Il n'existe rien de tel ici, car
+$\distrmt^2$ n'est pas la distance associée à une métrique riemannienne mais
+un estimateur d'une telle distance. Le problème \cref{eq:learning-frechet-rmt}
+reste toutefois un problème d'optimisation sur $\SPD{\Nvar}$, que nous
+résolvons par descente de gradient
+riemannienne\sideref[1.2cm]{sec:context-riemann-optimization}{Optimisation
+riemannienne} avec la rétraction \cref{eq:learning-retraction-spd}. Le calcul du gradient
+de $h$ constitue la contribution technique de l'article. Il s'obtient
+en deux temps. Le coût ne dépend d'abord de $\MCov$ qu'à travers le spectre
+de $\MCov^{-1/2}\SCM_\imat\MCov^{-1/2}$, ce qui permet de ramener le calcul
+sur le cône des matrices diagonales.
+
+\begin{proposition}[{Réduction au spectre}]
+\label{prop:learning-gradient-reduction}
+  Soit $f_\imat(\MCov)=g(\Eigmat_\imat)$ où
+  $\MCov^{-1/2}\SCM_\imat\MCov^{-1/2}=\Unit_\imat\Eigmat_\imat\Unit_\imat^\T$
+  est une décomposition spectrale. Alors
+  \begin{equation}
+    \Rgrad f_\imat(\MCov)
+    =
+    -\MCov^{1/2}\Unit_\imat\,
+    \inv{\Eigmat_\imat}\,\Rgrad g(\Eigmat_\imat)\,
+    \Unit_\imat^\T\MCov^{1/2},
+    \label{eq:learning-gradient-reduction}
+  \end{equation}
+  où $\Rgrad g(\Eigmat_\imat)$ est le gradient riemannien de $g$ en
+  $\Eigmat_\imat$ dans $\Diagpos{\Nvar}$, muni de la métrique affine
+  invariante.
+\end{proposition}
+
+Il reste ensuite à calculer $\Rgrad g$, c'est-à-dire à dériver
+\cref{eq:learning-distance-corrigee} par rapport aux valeurs propres.
+L'expression obtenue est longue mais entièrement explicite: elle fait
+intervenir trois matrices dont les entrées sont des fonctions des
+$\eig_\ivar$ et de $\Nobs$, ainsi que les éléments propres de
+$\Eigmat-\frac{1}{\Nobs}\sqrt{\eigvec}\sqrt{\eigvec}^\T$, et nous renvoyons à
+l'article pour sa forme exacte. Le gradient du coût complet s'en déduit par
+moyenne, $\Rgrad h(\MCov)=\frac{1}{\Nmat}\sum_\imat\Rgrad f_\imat(\MCov)$, et
+l'on obtient l'\cref{alg:learning-frechet-rmt}. Le coût d'une itération est du
+même ordre que pour la moyenne de Fréchet usuelle: dans les deux cas, les
+opérations dominantes sont une décomposition de Cholesky de l'itérée et
+$\Nmat$ décompositions spectrales, la correction n'en ajoutant que $\Nmat$
+autres, de même taille.
+
+\begin{algorithm}[htb]
+  \caption{Moyenne de Fréchet corrigée par la théorie des matrices aléatoires}
+  \label{alg:learning-frechet-rmt}
+  \begin{algorithmic}[1]
+    \Require $\{\X_\imat\}_{\imat=1}^{\Nmat}$ dans $\R^{\Nvar\times\Nobs}$,
+      point initial $\MCov_0$, tolérance $\varepsilon>0$, budget $\Niter$
+    \For{$\imat\in\intrange{1}{\Nmat}$}
+      \State $\SCM_\imat\gets\frac{1}{\Nobs}\X_\imat\X_\imat^\T$
+    \EndFor
+    \Repeat
+      \State calculer $\Rgrad h(\MCov_\iiter)$ par
+        \cref{eq:learning-gradient-reduction}
+      \State calculer le pas $t_\iiter$ par recherche linéaire
+      \State $\MCov_{\iiter+1}\gets\Retr_{\MCov_\iiter}\!\left(-t_\iiter\Rgrad h(\MCov_\iiter)\right)$
+      \State $\iiter\gets\iiter+1$
+    \Until{$\geodist^2(\MCov_\iiter,\MCov_{\iiter-1})<\varepsilon$ ou $\iiter>\Niter$}
+    \Ensure $\Fmeanrmt=\MCov_\iiter$
+  \end{algorithmic}
+\end{algorithm}
+
+La moyenne corrigée s'insère ensuite telle quelle dans la
+\cref{def:learning-centroide}, en remplaçant $\geodist^2$ par $\distrmt^2$
+dans les deux phases. Pour le partitionnement, qui est très sensible à
+l'initialisation des centroïdes, nous lançons l'algorithme depuis plusieurs
+initialisations et conservons celle dont l'inertie, mesurée avec $\distrmt^2$,
+est la plus favorable.
+
+\begin{remark}[{Dériver à la main}]
+\label{rem:learning-deriver-main}
+  Le \cref{ch:spdnet} reprendra le même geste: l'objet géométriquement
+  adapté n'a pas de forme close, sa minimisation est itérative, et le travail
+  consiste à en dériver le gradient explicitement. Les raisons diffèrent
+  toutefois. Au \cref{ch:spdnet}, il s'agira d'économiser la mémoire d'un
+  graphe de calcul qui conserverait toutes les itérées. Ici, il s'agit de
+  disposer d'un algorithme.
+\end{remark}
+
+\subsection{Ce que la correction apporte}
+\label{subsec:learning-mse}
+
+Le premier critère est interne: il s'agit de mesurer à quelle distance de la
+vraie moyenne se trouve la moyenne estimée. Nous utilisons pour cela
+l'erreur quadratique moyenne sur données simulées, pour lesquelles la vérité
+est connue. Ce critère mesure directement le mécanisme décrit en
+\cref{subsec:learning-rmt}. Le protocole est le suivant. Une moyenne vraie
+$\Fmean$ de conditionnement $100$ est tirée aléatoirement, puis $\Nmat$
+covariances $\MCov_\imat$ dont elle est la moyenne de Fréchet sont obtenues
+en la perturbant le long de directions tangentes de moyenne
+nulle\footnote{Plus précisément,
+$\MCov_\imat=\Fmean^{1/2}\expm(\mat{\xi}_\imat)\Fmean^{1/2}$, où les
+$\mat{\xi}_\imat$ sont des matrices symétriques gaussiennes de variance
+$0{,}1$, recentrées pour que leur somme soit nulle.}. On simule enfin, pour
+chaque $\imat$, $\Nobs$ observations gaussiennes de covariance $\MCov_\imat$.
+La moyenne corrigée est comparée aux moyennes de Fréchet usuelles calculées
+sur plusieurs estimateurs de covariance: la covariance empirique, les
+rétrécissements linéaires de Ledoit-Wolf \cite{LedoitWolf2004} et
+\algname{oas}, et le rétrécissement non linéaire de
+\cite{ledoit2020analytical}.
+
+\begin{figure}[htb]
+  \centering
+  \input{gfx/generated/learning_frechet_mse/mse/plot.tex}
+  \provMseQR[1cm]
+  \caption[Erreur d'estimation de la moyenne de Fréchet]{Erreur quadratique
+    moyenne de l'estimation de la moyenne de Fréchet, en dimension
+    $\Nvar=64$, sur $100$ tirages, la moyenne vraie ayant un conditionnement
+    de $100$. Les moyennes de Fréchet des covariances empiriques, des
+    covariances rétrécies linéairement (Ledoit-Wolf, \algname{oas}) et des
+    covariances rétrécies non linéairement sont comparées à la moyenne
+    corrigée \cref{eq:learning-frechet-rmt}. Les bandes sont les
+    interpercentiles $5/95$. À gauche, l'erreur en fonction du nombre
+    d'échantillons $\Nobs$ par covariance, à $\Nmat=10$ matrices; à droite,
+    en fonction du nombre de matrices $\Nmat$, à $\Nobs=128$ échantillons.
+    \provMse}
+  \label{fig:learning-mse}
+\end{figure}
+
+Les deux panneaux de la \cref{fig:learning-mse} ne disent pas la même chose.
+Sur le panneau de gauche, l'erreur de toutes les méthodes décroît lorsque
+$\Nobs$ augmente, et la moyenne corrigée reste la plus faible sur tout
+l'intervalle. Elle gagne $8{,}1$~dB sur la covariance empirique à $\Nobs=65$,
+lorsque dimension et nombre d'échantillons sont presque égaux, et l'écart
+tombe à $2{,}2$~dB à $\Nobs=300$. L'écart diminue avec $\cratio=\Nvar/\Nobs$, ce qui est
+conforme au mécanisme décrit en \cref{subsec:learning-rmt}.
+
+Le panneau de droite est plus surprenant, car on s'attendrait à ce
+qu'accumuler des matrices compense le manque d'échantillons. L'erreur de la
+moyenne des covariances empiriques décroît d'abord, puis plafonne: elle vaut
+$12{,}7$~dB à $\Nmat=3$ et $8{,}2$~dB à $\Nmat=100$, l'essentiel de la baisse
+étant acquis dès $\Nmat=20$. Celle de la moyenne corrigée continue en
+revanche de décroître, jusqu'à $-4{,}3$~dB. L'écart entre les deux méthodes
+passe ainsi de $1{,}4$~dB à $\Nmat=3$ à $12{,}5$~dB à $\Nmat=100$, et il
+s'élargit à mesure que $\Nmat$ augmente.
+
+\begin{remark}[{Pourquoi moyenner ne suffit pas}]
+\label{rem:learning-moyenner-ne-suffit-pas}
+  Moyenner réduit la variance mais laisse le biais intact. Or les $\Nmat$
+  covariances empiriques partagent le même déplacement spectral, décrit par
+  la \cref{prop:learning-spiked}, qui ne dépend que de $\cratio$ et non du
+  tirage. Ce déplacement survit donc à la moyenne. Au-delà d'un certain
+  $\Nmat$, la variance est devenue négligeable et il ne reste que lui: c'est
+  là que les méthodes se séparent, et seule la correction permet de
+  continuer à progresser. Ce régime, où l'on dispose de beaucoup de matrices
+  mal estimées, est précisément celui du partitionnement hyperspectral, où
+  chaque pixel fournit une covariance estimée sur une petite fenêtre.
+\end{remark}
+
+La position des méthodes concurrentes n'est pas non plus accidentelle. Le
+rétrécissement linéaire est le moins bon des estimateurs comparés, et son
+erreur ne décroît presque pas, ni avec $\Nobs$ ni avec $\Nmat$. Le
+rétrécissement non linéaire fait mieux et suit de près la covariance
+empirique. Ces méthodes régularisent chaque covariance avant de moyenner, et
+corrigent donc un objet intermédiaire, tandis que la méthode proposée corrige
+la distance que la moyenne minimise. Contracter chaque spectre vers un
+multiple de l'identité rapproche chaque matrice de cette cible, mais
+introduit dans toutes le même biais de contraction, que la moyenne conserve
+là encore\footnote{Le rétrécissement linéaire est d'autant plus pénalisé que
+la moyenne vraie est loin de l'identité, ce qui est le cas ici avec un
+conditionnement de $100$, et c'est aussi ce que l'on observe sur les données
+réelles.}.
+
+\subsection{Partitionnement hyperspectral}
+\label{subsec:learning-hyperspectral}
+
+L'erreur quadratique est un critère interne, calculable seulement sur
+données simulées. Sur données réelles, la méthode est évaluée par la qualité
+de la partition produite. Nous avons donc confronté la méthode à deux applications réelles,
+que j'ai choisies pour se placer de part et d'autre du régime de la
+\cref{def:learning-regime-rmt}.
+
+La première est la classification d'essais \textsc{eeg} d'imagerie motrice,
+sur quatre jeux de données publics accessibles par la plateforme
+\textsc{moabb}, avec le classifieur au plus proche centroïde de la
+\cref{def:learning-centroide}. Les essais y sont assez longs pour que
+$\Nobs$ soit grand devant $\Nvar$, et la moyenne corrigée devient alors
+pratiquement équivalente à la moyenne usuelle. Les deux méthodes ont des performances comparables, la moyenne
+corrigée l'emportant de peu sur trois des quatre jeux, tandis que les deux
+estimateurs rétrécis sont nettement en retrait\footnote{Sur le jeu
+\texttt{GrosseWentrup2009}, le rétrécissement non linéaire n'a même pas
+fourni de matrices définies positives.}. Le surcoût de la correction n'est
+pas justifié dans ce cas, et nous renvoyons à l'article pour le détail.
+
+La seconde application est le partitionnement d'images hyperspectrales, sur
+les quatre scènes classiques \texttt{Indian Pines}, \texttt{Salinas},
+\texttt{Pavia} et \texttt{KSC}. La chaîne de traitement est la suivante: les
+données sont centrées par la moyenne globale de l'image, réduites à $\Nvar$
+canaux par analyse en composantes principales, puis une covariance est
+estimée sur une fenêtre glissante de $\Nobs$ pixels autour de chaque pixel.
+L'algorithme des $\Nclass$-moyennes riemanniennes est alors appliqué à ces
+covariances, et la partition obtenue est alignée sur la vérité terrain par
+une affectation linéaire optimale. Avec $\Nvar=16$ canaux et une fenêtre $5\times5$, on a
+$\cratio=0{,}64$. Le nombre de matrices par classe est en outre très élevé,
+puisqu'il y en a une par pixel.
+
+\begin{table}[htb]
+  \centering
+  \small
+  \begin{tabular}{@{}llcccccc@{}}
+    \toprule
+    & & \multicolumn{2}{c}{scm} & \multicolumn{2}{c}{Ledoit-Wolf} & \multicolumn{2}{c}{corrigée} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+    $\Nvar$ & $\Nobs$ & préc. & mIoU & préc. & mIoU & préc. & mIoU \\
+    \midrule
+    \multicolumn{8}{@{}l}{\texttt{Indian Pines}} \\
+    $5$  & $5\times5$   & $0{,}385$ & $0{,}278$ & $0{,}302$ & $0{,}204$ & $\mathbf{0{,}454}$ & $\mathbf{0{,}367}$ \\
+    $16$ & $5\times5$   & $0{,}357$ & $0{,}229$ & $0{,}316$ & $0{,}215$ & $\mathbf{0{,}413}$ & $\mathbf{0{,}284}$ \\
+    $24$ & $7\times7$   & $0{,}377$ & $0{,}253$ & $0{,}359$ & $0{,}248$ & $\mathbf{0{,}453}$ & $\mathbf{0{,}285}$ \\
+    \multicolumn{8}{@{}l}{\texttt{Salinas}} \\
+    $5$  & $5\times5$   & $0{,}542$ & $0{,}382$ & $0{,}402$ & $0{,}252$ & $\mathbf{0{,}777}$ & $\mathbf{0{,}631}$ \\
+    $10$ & $7\times7$   & $0{,}525$ & $0{,}340$ & $0{,}449$ & $0{,}303$ & $\mathbf{0{,}746}$ & $\mathbf{0{,}532}$ \\
+    $16$ & $11\times11$ & $0{,}497$ & $0{,}317$ & $0{,}404$ & $0{,}244$ & $\mathbf{0{,}632}$ & $\mathbf{0{,}461}$ \\
+    \multicolumn{8}{@{}l}{\texttt{Pavia}} \\
+    $5$  & $5\times5$   & $0{,}629$ & $0{,}378$ & $0{,}615$ & $0{,}319$ & $\mathbf{0{,}819}$ & $\mathbf{0{,}549}$ \\
+    \multicolumn{8}{@{}l}{\texttt{KSC}} \\
+    $5$  & $5\times5$   & $0{,}263$ & $0{,}167$ & $0{,}247$ & $0{,}169$ & $\mathbf{0{,}377}$ & $\mathbf{0{,}222}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption[Partitionnement d'images hyperspectrales]{Partitionnement
+    d'images hyperspectrales par $\Nclass$-moyennes riemanniennes: précision
+    globale et moyenne des intersections sur unions (mIoU) après alignement
+    sur la vérité terrain. Les zones non étiquetées participent au
+    partitionnement mais sont exclues de l'évaluation. Dix initialisations
+    pour \texttt{Indian Pines}, cinq pour les autres scènes. Le
+    rétrécissement non linéaire, numériquement instable sur ces données, n'a
+    pas été retenu. Résultats repris de \cite{ICML24}.}
+  \label{tab:learning-hyperspectral}
+\end{table}
+\wipfig{Cartes de partitionnement hyperspectral}{À FAIRE: l'article ne
+contient que le \cref{tab:learning-hyperspectral}. Le run qanat
+\texttt{hs\_clustering/run\_26} des slides HCERES produit les cartes vérité
+terrain / scm / Ledoit-Wolf / corrigée sur \texttt{Indian Pines}; il faut les
+données en local. Si la figure est faite, elle remplace le tableau ou le
+complète, et c'est elle qui doit fermer la section.}
+
+Le \cref{tab:learning-hyperspectral} montre que la moyenne corrigée
+l'emporte sur toutes les scènes et pour toutes les configurations, avec des
+gains de précision allant de $5$ à $8$ points sur \texttt{Indian Pines} à plus de
+$23$ points sur \texttt{Salinas}. Le gain observé en simulation se retrouve donc sur la qualité de la
+partition. Avec les résultats sur données \textsc{eeg}, ces résultats sont
+conformes à la \cref{fig:learning-mse}: la correction n'apporte presque rien
+lorsque $\Nobs$ est grand devant $\Nvar$, et beaucoup lorsque $\cratio$ est
+appréciable et que $\Nmat$ est grand.
+
+\section{Bilan}
+\label{sec:learning-bilan}
+
+Ce chapitre a présenté deux travaux menés en collaboration, sans
+encadrement. Le premier, avec Alexandre Hippert-Ferrer, Florent Bouchard,
+Titouan Vayer et Arnaud Breloy, a construit un cadre d'apprentissage de
+graphes qui combine une vraisemblance elliptique, une pénalité de parcimonie
+et une contrainte de rang faible, résolu sans approximation par optimisation
+riemannienne. Il produit des graphes aussi lisibles que ceux des méthodes qui
+imposent le nombre de composantes, sans qu'il soit besoin de le leur fournir,
+pour un coût par itération qui croît linéairement avec la dimension. Le
+second, avec Florent Bouchard, Malik Tiomoko, Guillaume Ginolhac et Frédéric
+Pascal, a proposé une moyenne de Fréchet qui reste juste lorsque les
+covariances moyennées sont mal estimées, avec les algorithmes de
+classification et de partitionnement qui en découlent. Les deux articles sont
+reproduits \papersloc{} p.~\paperpage{ECML23} et p.~\paperpage{ICML24}.
 
 \begin{table}[htb]
   \centering
@@ -348,703 +1170,36 @@ bruit. C'est une correction, au sens le plus littéral.
   \caption[Les deux façons de faire revenir le modèle]{Les deux sections du
     chapitre en regard. La dernière ligne est la seule chose que les deux
     travaux partagent au niveau algorithmique: dans les deux cas, le problème
-    est posé sur une variété et résolu par descente riemannienne
-    (\cref{sec:context-riemann-optimization}).}
+    est posé sur une variété et résolu par descente riemannienne.}
   \label{tab:learning-deux-facons}
 \end{table}
 
-Le \cref{tab:learning-deux-facons} met les deux travaux en regard.
-\begin{itemize}
-  \item le critère qui sort du modèle ne laisse pas le praticien sans
-    ressource: il l'oblige à choisir \emph{où} injecter ce qu'il sait;
-  \item contraindre l'espace de recherche, ou corriger l'estimateur dans un
-    espace inchangé: deux stratégies distinctes;
-  \item les deux passent par la même boîte à outils riemannienne --- c'est ce
-    qui fait que ces travaux, menés avec des équipes différentes et publiés
-    dans des lieux différents, se lisent ensemble.
-\end{itemize}
+Le \cref{tab:learning-deux-facons} met les deux travaux en regard. Dans les deux cas, le résultat est évalué par un critère extérieur au
+modèle statistique: la modularité et la lecture experte d'un graphe, ou
+l'accord d'une partition avec une vérité terrain. Le modèle intervient dans
+le premier travail comme une contrainte, qui restreint l'espace de recherche
+à des covariances de structure connue, et dans le second comme une
+correction, qui compense un biais de forme connue. Le choix entre ces deux
+usages dépend de la connaissance disponible, selon que l'on dispose d'une
+structure à imposer ou d'un biais à quantifier. Le résultat négatif obtenu
+pour l'estimation d'une covariance unique montre en outre que la correction
+n'est efficace que lorsque la dépendance entre l'itérée et les données est
+répartie sur un grand nombre de matrices.
 
-\section{Apprendre un graphe: vraisemblance elliptique pénalisée et modèle factoriel}
-\label{sec:learning-graphes}
+Plusieurs questions restent ouvertes. La moyenne corrigée repose sur une
+distance établie pour des données gaussiennes, et son extension aux
+distributions elliptiques permettrait de la rapprocher du premier travail.
+Sa limite principale reste le cas où les matrices sont peu nombreuses, la
+dépendance entre la moyenne et chaque jeu de données n'étant alors plus
+négligeable. Du côté des graphes, le rang est encore choisi à la main, et le
+relier à un critère de sélection de modèle donnerait une portée plus
+automatique au lien entre rang et nombre de composantes.
 
-\begin{contributions}
-  Cette section reprend \fullcite{ECML23}, reproduit p.~\paperpage{ECML23}.
-\end{contributions}
+Le \cref{ch:spdnet} considère des réseaux de neurones opérant sur des
+matrices définies positives, dont les paramètres sont appris sans modèle
+statistique explicite. Nous y verrons que le choix d'une moyenne à
+l'intérieur du réseau correspond à un choix de modèle statistique.
 
-\subsection{Du graphe à la matrice de précision}
-\label{subsec:learning-graphe-precision}
-
-Le pont entre un graphe et une matrice passe par l'inverse de la covariance.
-
-\begin{definition}[{Modèle graphique gaussien}]
-\label{def:learning-ggm}
-  Soit $\x=[x_1,\dots,x_{\Nvar}]^\T\sim\gaussian(\vector{0},\MCov)$ et
-  $\Precision=\inv{\MCov}$ sa \textbf{matrice de précision}. Le champ de Markov
-  gaussien associé est le graphe non orienté à $\Nvar$ sommets dans lequel une
-  arête relie les sommets $\ivar$ et $\ivarbis$ si et seulement si les
-  variables $x_\ivar$ et $x_\ivarbis$ sont conditionnellement dépendantes
-  sachant toutes les autres \sidecite[1.0cm]{dempster1972covariance,lauritzen1996graphical}.
-\end{definition}
-
-\begin{property}[{Support de la précision et arêtes}]
-\label{prop:learning-support}
-  Avec les notations de la \cref{def:learning-ggm},
-  \begin{equation}
-    \mathrm{corr}\!\left(x_\ivar x_\ivarbis \mid x_{\intrange{1}{\Nvar}\setminus\{\ivar,\ivarbis\}}\right)
-    =
-    -\frac{[\Precision]_{\ivar\ivarbis}}{\sqrt{[\Precision]_{\ivar\ivar}[\Precision]_{\ivarbis\ivarbis}}} .
-    \label{eq:learning-corr-partielle}
-  \end{equation}
-  Une entrée non nulle de $\Precision$ hors diagonale équivaut donc à une arête
-  du graphe: \emph{apprendre le graphe, c'est estimer le support de la matrice
-  de précision}.
-\end{property}
-
-L'approche standard estime $\Precision$ par maximum de vraisemblance
-régularisé,
-\begin{equation}
-  \max_{\Precision\in\SPD{\Nvar}}
-  \;
-  \log\Det(\Precision)-\trace{\SCM\Precision}-\regparam\,\penfun(\Precision),
-  \label{eq:learning-glasso}
-\end{equation}
-avec $\penfun$ une pénalité de parcimonie et $\regparam\in\R_+$ un paramètre de
-régularisation. Le choix $\penfun=\norm{\cdot}_1$ donne \algname{glasso}
-\sidecite[0cm]{friedman2008sparse}, référence du domaine.
-
-\subsection{Deux insuffisances}
-\label{subsec:learning-insuffisances}
-
-Deux objections à \cref{eq:learning-glasso}, et ce sont elles qui motivent tout
-le travail.
-
-\paragraph{L'hypothèse gaussienne.}
-\begin{itemize}
-  \item la vraisemblance de \cref{eq:learning-glasso} est celle du modèle
-    gaussien, dont la fragilité aux queues lourdes est le fil conducteur du
-    \cref{ch:context-distributions};
-  \item les données pour lesquelles on veut un graphe --- réponses
-    catégorielles, séries financières, séries géodésiques --- ne sont pas
-    gaussiennes, et une seule observation atypique suffit à déplacer des
-    arêtes;
-  \item remède déjà employé au \cref{ch:robust-detection}: passer à la famille
-    elliptique (\cref{def:context-distributions-elliptical}), de
-    log-vraisemblance négative
-\end{itemize}
-\begin{equation}
-  \loss(\MCov)
-  \;\propto\;
-  \frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}
-  \rho\!\left(\x_\iobs^\T\inv{\MCov}\x_\iobs\right)
-  +\frac{1}{2}\log\Det(\MCov),
-  \qquad
-  \rho(t)=-\log\densgen(t),
-  \label{eq:learning-nll-elliptique}
-\end{equation}
-qui redonne le cas gaussien pour $\densgen(t)=\exp(-t/2)$
-\sidecite[0cm]{vogel2011elliptical}. Générateur retenu dans les expériences: la
-$t$ de Student à $\dof=5$ degrés de liberté.
-
-\paragraph{L'absence de structure.}
-\begin{itemize}
-  \item le régime dimensionnel, sous la forme rencontrée en
-    \cref{sec:context-covariance-regularized-estimation}: à
-    $\Nobs\simeq\Nvar$ ou $\Nobs<\Nvar$, la scm qui alimente
-    \cref{eq:learning-glasso} n'est plus fiable;
-  \item la parcimonie seule ne compense pas: il faut réduire le nombre de
-    paramètres;
-  \item façon canonique de le faire: supposer les données engendrées par un
-    modèle linéaire de faible dimension.
-\end{itemize}
-
-\begin{definition}[{Modèle factoriel de rang faible}]
-\label{def:learning-facteur}
-  On dit que $\x$ suit un modèle factoriel de rang $\Nrank$ lorsque
-  $\x=\Factormat\vector{s}+\vector{\epsilon}$, avec
-  $\Factormat\in\R^{\Nvar\times\Nrank}$ et $\vector{s}$, $\vector{\epsilon}$
-  indépendants. La covariance est alors de la forme
-  $\MCov=\Lowrank+\Diagpart$, où
-  $\Lowrank=\Factormat\,\E[\vector{s}\vector{s}^\T]\Factormat^\T$ appartient à
-  l'ensemble $\PSDrank{\Nvar}{\Nrank}$ des matrices semi-définies positives de
-  rang $\Nrank$, et $\Diagpart\in\Diagpos{\Nvar}$. On note
-  \begin{equation}
-    \Factorman{\Nvar}{\Nrank}
-    =
-    \left\{\MCov=\Lowrank+\Diagpart,\;
-    \Lowrank\in\PSDrank{\Nvar}{\Nrank},\;
-    \Diagpart\in\Diagpos{\Nvar}\right\}
-    \label{eq:learning-factorman}
-  \end{equation}
-  l'ensemble des matrices « rang faible plus diagonale ».
-\end{definition}
-
-\begin{remark}[{Le gain en paramètres}]
-\label{rem:learning-gain-parametres}
-  \begin{itemize}
-    \item la dimension du problème passe de $\Nvar(\Nvar+1)/2$ à
-      $\Nvar(\Nrank+1)-\Nrank(\Nrank-3)/2$;
-    \item pour $\Nvar=33$, $\Nrank=10$ (jeu \texttt{animals} de la
-      \cref{subsec:learning-graphe-resultats}): de $561$ à $328$ paramètres;
-    \item gain réel sans être spectaculaire --- et ce n'est pas là l'intérêt
-      principal du modèle factoriel. La \cref{prop:learning-composantes} donne
-      la vraie raison.
-  \end{itemize}
-  \leavevmode
-\end{remark}
-
-\begin{property}[{Rang et composantes connexes}]
-\label{prop:learning-composantes}
-  Dans les modèles à contrainte laplacienne, une matrice de précision de rang
-  $\Nrank$ correspond à un graphe à $\Nvar-\Nrank$ composantes connexes
-  \sidecite[1.5cm]{kumar2020unified}.
-\end{property}
-
-\begin{itemize}
-  \item cet énoncé transforme une contrainte de calcul en contrainte
-    \emph{interprétable}: la structure spectrale imposée pour des raisons
-    d'estimation gouverne le nombre de groupes que le graphe fera apparaître;
-  \item les méthodes concurrentes exigent que ce nombre soit fixé a priori;
-    ici il découle du rang.
-\end{itemize}
-
-\subsection{Le problème posé, et pourquoi il est difficile}
-\label{subsec:learning-probleme-graphe}
-
-En combinant les deux remèdes, le problème d'apprentissage s'écrit
-\begin{equation}
-  \min_{\MCov\in\SPD{\Nvar}}
-  \;
-  \loss(\MCov)+\regparam\,\penfun(\MCov)
-  \qquad\text{sous contrainte}\qquad
-  \MCov\in\Factorman{\Nvar}{\Nrank},
-  \label{eq:learning-probleme-gfm}
-\end{equation}
-avec $\loss$ la vraisemblance elliptique \cref{eq:learning-nll-elliptique} et,
-pour pénalité, une fonction élément par élément appliquée à la
-\emph{précision}:
-\begin{equation}
-  \penfun(\MCov)=\sum_{\ivar\neq\ivarbis}\penaltyelem\!\left([\inv{\MCov}]_{\ivar\ivarbis}\right).
-  \label{eq:learning-penalite}
-\end{equation}
-
-\begin{remark}[{La difficulté est dans le mélange}]
-\label{rem:learning-difficulte}
-  \begin{itemize}
-    \item aucun ingrédient n'est neuf isolément: modèles graphiques elliptiques
-      et modèles factoriels existent;
-    \item ce qui résiste est leur \emph{réunion}: la vraisemblance
-      \cref{eq:learning-nll-elliptique} et la contrainte
-      \cref{eq:learning-factorman} portent sur la \textbf{covariance}, la
-      pénalité \cref{eq:learning-penalite} sur son \textbf{inverse};
-    \item aucun schéma de descente coordonnée à la \algname{glasso} ne sait
-      traiter des termes exprimés dans les deux représentations;
-    \item réponse habituelle: fractionnement de variables et \algname{admm},
-      qui résout un problème \emph{approché} et ajoute ses propres paramètres
-      de réglage.
-  \end{itemize}
-  \leavevmode
-\end{remark}
-
-\subsection{Résolution par optimisation riemannienne}
-\label{subsec:learning-resolution-graphe}
-
-\begin{itemize}
-  \item la contribution de \fullcite{ECML23} est de traiter
-    \cref{eq:learning-probleme-gfm} \textbf{directement}, en tirant parti du
-    fait que $\Factorman{\Nvar}{\Nrank}$ est une sous-variété lisse de
-    $\SPD{\Nvar}$;
-  \item le problème contraint devient un problème \emph{libre} sur une
-    variété: la machinerie de la \cref{sec:context-riemann-optimization}
-    s'applique sans approximation ni paramètre supplémentaire.
-\end{itemize}
-
-Sur $\SPD{\Nvar}$ --- contrainte de rang relâchée --- les trois ingrédients
-sont ceux du \cref{ch:context-riemann}: métrique affine invariante
-\cref{eq:context-riemann-metriqueaffine}, transport parallèle
-\cref{eq:context-riemann-transportspd}, et rétraction du second ordre
-\begin{equation}
-  \Retr_{\MCov}(\tvec)=\MCov+\tvec+\tfrac{1}{2}\tvec\inv{\MCov}\tvec,
-  \label{eq:learning-retraction-spd}
-\end{equation}
-qui garantit la positivité des itérées. Le gradient riemannien s'obtient du
-gradient euclidien par
-$\Rgrad f(\MCov)=\MCov\,\symop(\nabla f(\MCov))\,\MCov$.
-
-\begin{proposition}[{Gradient riemannien de la vraisemblance elliptique}]
-\label{prop:learning-gradient-nll}
-  Le gradient riemannien de $\loss$ en $\MCov\in\SPD{\Nvar}$ vaut
-  \begin{equation}
-    \Rgrad\loss(\MCov)
-    =
-    \frac{1}{2}\MCov
-    -\frac{1}{2\Nobs}\sum_{\iobs=1}^{\Nobs}
-    \weight\!\left(\x_\iobs^\T\inv{\MCov}\x_\iobs\right)\x_\iobs\x_\iobs^\T,
-    \qquad
-    \weight(t)=-2\frac{\densgen'(t)}{\densgen(t)},
-    \label{eq:learning-gradient-nll}
-  \end{equation}
-  et celui de la pénalité \cref{eq:learning-penalite} a pour entrées
-  $[\Rgrad\penfun(\MCov)]_{\ivar\ivarbis}=\penaltyelem'([\inv{\MCov}]_{\ivar\ivarbis})$
-  hors diagonale, et $0$ sur la diagonale.
-\end{proposition}
-
-\begin{remark}[{La fonction de poids, encore}]
-\label{rem:learning-poids}
-  \begin{itemize}
-    \item $\weight$ de \cref{eq:learning-gradient-nll} est exactement celle de
-      la $M$-estimation de la \cref{subsec:context-robust-m-estimation}:
-      $\weight(t)=1$ dans le cas gaussien,
-      $\weight(t)=(\dof+\Nvar)/(\dof+t)$ pour la $t$ de Student;
-    \item la robustesse ne vient d'aucun mécanisme nouveau: c'est la même
-      pondération des observations par leur distance de Mahalanobis que celle
-      qui produit l'estimateur de Tyler au \cref{ch:robust-detection};
-    \item exemple net de ce que le mémoire cherche à montrer: le même objet ---
-      ici une fonction de poids --- sert à décider dans un chapitre et à
-      apprendre dans un autre.
-  \end{itemize}
-  \leavevmode
-\end{remark}
-
-Pour le modèle factoriel, la géométrie retenue est celle des matrices
-semi-définies positives de rang fixe
-\sidecite[-0.4cm]{bonnabel2009riemannian,bouchard2021lowrank}, combinée à celle
-du cône diagonal. Le détail --- paramétrisation, projections, rétraction sur
-$\Factorman{\Nvar}{\Nrank}$ --- est dans l'article; on retient ici son effet
-pratique.
-
-\begin{remark}[{Le vrai gain est algorithmique}]
-\label{rem:learning-gain-algorithmique}
-  \begin{itemize}
-    \item une itération ne demande que la \textsc{svd} tronquée du facteur de
-      rang faible, là où les méthodes à contrainte laplacienne concurrentes
-      demandent la décomposition complète du laplacien ou de l'adjacence à
-      chaque itération;
-    \item le goulot passe de $\bigO(\Nvar^3)$ à $\bigO(\Nvar\Nrank^2)$;
-    \item comme au \cref{ch:robust-detection}, la structure ne sert pas
-      seulement à mieux estimer: elle sert aussi à calculer moins.
-  \end{itemize}
-  \leavevmode
-\end{remark}
-
-\subsection{Ce que la structure achète}
-\label{subsec:learning-graphe-resultats}
-
-% ============================ TODO texte (~2 paragraphes) ===========================
-% Discussion des resultats. Le materiau chiffre est dans l'article (fig. 1 et 2)
-% et les figures ne sont PAS rejouees ici (cf. la convention annoncee plus bas):
-%  - jeu `animals` (Osherson/Lake--Tenenbaum): \Nvar = 33 animaux, \Nobs = 102
-%    questions binaires, donc des donnees categorielles franchement non
-%    gaussiennes. Modularites relevees dans l'article: glasso 0,56; ngl 0,38;
-%    sgl 0,74; stgl 0,84; ggm 0,54; ggfm 0,79; egm 0,44; egfm 0,80. Rang fixe
-%    a 10 pour les modeles factoriels, 8 composantes imposees pour sgl/stgl.
-%  - LE POINT A MARTELER: ggfm et egfm atteignent la modularite de sgl et stgl
-%    SANS qu'on leur donne le nombre de composantes --- celui-ci decoule du
-%    rang (\cref{prop:learning-composantes}). C'est exactement la these de la
-%    section: la contrainte remplace la supervision.
-%  - jeu GNSS (reseau de stations du Piton de la Fournaise, 33 stations):
-%    verifier la description exacte dans l'article avant d'ecrire, et dire ce
-%    que le graphe appris donne a voir (regroupement geographique des stations
-%    du sommet vs. celles de la base).
-%  - Ne PAS terminer sur la modularite: c'est un critere de substitution. Dire
-%    que le juge final reste la lecture experte du graphe, ce qui illustre
-%    exactement la remarque « Le critere n'est plus dans le modele ».
-% ====================================================================================
-
-\begin{remark}[{Pourquoi aucune figure ici}]
-\label{rem:learning-pas-de-figure}
-  \begin{itemize}
-    \item les graphes appris sur \texttt{animals} et \textsc{gnss} sont dans
-      l'article reproduit, p.~\paperpage{ECML23};
-    \item la règle annoncée au chapitre
-      \hyperref[ch:commentlire]{\emph{Comment lire ce mémoire}} veut que toute
-      figure de simulation porte sa ligne de provenance et son expérience
-      rejouable; recopier une figure d'article sans cette chaîne en afficherait
-      la forme sans la garantie.
-  \end{itemize}
-  \leavevmode
-\end{remark}
-
-\section{Corriger la moyenne: matrices aléatoires et moyenne de Fréchet}
-\label{sec:learning-frechet}
-
-\begin{contributions}
-  Cette section reprend \fullcite{ICML24}, reproduit p.~\paperpage{ICML24}.
-\end{contributions}
-
-\subsection{Classer et partitionner avec des moyennes}
-\label{subsec:learning-centroides}
-
-Commencer par la tâche, car c'est elle qui fait apparaître l'objet à corriger:
-$\Nmat$ collections d'observations $\{\X_\imat\}_{\imat=1}^{\Nmat}$, chacune
-résumée par sa covariance empirique
-$\SCM_\imat=\frac{1}{\Nobs}\X_\imat\X_\imat^\T$, à classer ou à regrouper. La
-méthode de référence sur le cône est d'une simplicité désarmante.
-
-\begin{definition}[{Classification au plus proche centroïde}]
-\label{def:learning-centroide}
-  Phase d'apprentissage: pour chaque classe $\iclass\in\intrange{1}{\Nclass}$,
-  on calcule la moyenne de Fréchet des covariances de cette classe,
-  \begin{equation}
-    \Fmeanclass{\iclass}
-    =
-    \argmin_{\MCov\in\SPD{\Nvar}}
-    \sum_{\imat\,:\,\classlabel_\imat=\iclass}
-    \geodist^2(\MCov,\SCM_\imat).
-    \label{eq:learning-centroide-fit}
-  \end{equation}
-  Phase de décision: une covariance $\SCM$ non étiquetée reçoit l'étiquette
-  \begin{equation}
-    \classlabel
-    =
-    \argmin_{\iclass\in\intrange{1}{\Nclass}}
-    \;
-    \geodist^2(\Fmeanclass{\iclass},\SCM).
-    \label{eq:learning-centroide-predict}
-  \end{equation}
-\end{definition}
-
-Le partitionnement en $\Nclass$ groupes suit le même schéma, à ceci près que
-les étiquettes sont inconnues: on alterne une étape d'affectation
-\cref{eq:learning-centroide-predict} et une étape de recalcul des centroïdes
-\cref{eq:learning-centroide-fit}, exactement comme les $\Nclass$-moyennes
-euclidiennes \sidecite[0cm]{barachant2011multiclass,congedo2015approximate}.
-
-\begin{remark}[{Tout repose sur la moyenne}]
-\label{rem:learning-tout-repose}
-  \begin{itemize}
-    \item ces deux algorithmes n'ont qu'un seul ingrédient statistique: la
-      moyenne de Fréchet de la \cref{def:context-riemann-frechet}. Le reste est
-      de la comparaison de distances;
-    \item la qualité de la classification ou de la partition est donc
-      entièrement gouvernée par celle de cet estimateur: s'il est biaisé, tout
-      l'est;
-    \item c'est là que la \cref{prop:learning-distance-biaisee} devient un
-      problème pratique et non une curiosité asymptotique.
-  \end{itemize}
-  \leavevmode
-\end{remark}
-
-\subsection{La distance corrigée}
-\label{subsec:learning-distance-corrigee}
-
-\begin{remark}[{Une normalisation à signaler}]
-\label{rem:learning-normalisation}
-  \begin{itemize}
-    \item cette section emploie la distance affine invariante
-      \emph{normalisée},
-      $\geodist^2(\MCov_0,\MCov_1)=\frac{1}{2\Nvar}\norm{\logm(\MCov_0^{-1/2}\MCov_1\MCov_0^{-1/2})}_\frob^2$,
-      soit \cref{eq:context-riemann-distspd} divisée par $2\Nvar$;
-    \item sans effet sur les minimiseurs, donc sur la
-      \cref{def:learning-centroide};
-    \item indispensable en revanche pour que la quantité admette une limite
-      dans le régime \cref{eq:learning-regime-rmt}, où $\Nvar\to\infty$. Les
-      formules qui suivent la supposent en place.
-  \end{itemize}
-  \leavevmode
-\end{remark}
-
-\begin{proposition}[{Distance de Fisher corrigée par la théorie des matrices aléatoires}]
-\label{prop:learning-distance-corrigee}
-  Soient $\MCov_0\in\SPD{\Nvar}$, $\SCM$ la covariance empirique de $\MCov$ sur
-  $\Nobs$ observations, et
-  $\eigvec=[\eig_1,\dots,\eig_{\Nvar}]^\T$ les valeurs propres de
-  $\MCov_0^{-1}\SCM$. Alors
-  \begin{multline}
-    \distrmt^2(\MCov_0,\SCM)
-    =
-    \frac{1}{\Nvar}\sum_{\ivar=1}^{\Nvar}
-    \left[\tfrac{1}{2}\log^2\eig_\ivar+\log\eig_\ivar\right]
-    \\
-    -(\eigvec-\rmtaux)^\T
-    \left[\frac{1}{\Nvar}\mat{Q}\ones{\Nvar}+\frac{1-\cratio}{\cratio}\vector{q}\right]
-    -\frac{1-\cratio}{2\cratio}\log^2(1-\cratio),
-    \label{eq:learning-distance-corrigee}
-  \end{multline}
-  où $\rmtaux$, $\mat{Q}$ et $\vector{q}$ sont des quantités auxiliaires
-  entièrement déterminées par $\cratio$ et $\eigvec$, est un estimateur
-  consistant de $\geodist^2(\MCov_0,\MCov)$ dans le régime
-  \cref{eq:learning-regime-rmt}
-  \sidecite[1.5cm]{couillet2019distances}:
-  \begin{equation}
-    \distrmt^2(\MCov_0,\SCM)
-    \;\xrightarrow[\Nvar/\Nobs\to\cratio]{}\;
-    \geodist^2(\MCov_0,\MCov).
-    \label{eq:learning-consistance}
-  \end{equation}
-\end{proposition}
-
-\begin{remark}[{Comment lire cette formule}]
-\label{rem:learning-lecture-correction}
-  \begin{itemize}
-    \item le détail des quantités auxiliaires est dans l'article; ce qui compte
-      est la \emph{forme} de \cref{eq:learning-distance-corrigee};
-    \item premier terme: la distance empirique naïve, à un décalage près. Tout
-      le reste est du correctif;
-    \item le correctif ne fait intervenir que des quantités \textbf{observables}
-      --- le rapport $\cratio=\Nvar/\Nobs$, que l'on connaît, et le spectre
-      $\eigvec$, que l'on mesure. Rien n'exige de connaître $\MCov$;
-    \item c'est ce qui rend la correction utilisable: elle transforme une
-      connaissance théorique du biais en une opération sur les données;
-    \item le correctif s'évanouit quand $\cratio\to0$: la formule contient
-      l'ancienne comme cas limite.
-  \end{itemize}
-  \leavevmode
-\end{remark}
-
-\subsection{La moyenne corrigée et son gradient}
-\label{subsec:learning-moyenne-corrigee}
-
-L'idée tient en une substitution: remplacer $\geodist^2$ par $\distrmt^2$ dans
-la définition même de la moyenne de Fréchet.
-
-\begin{definition}[{Moyenne de Fréchet corrigée}]
-\label{def:learning-frechet-rmt}
-  Étant données $\Nmat$ covariances empiriques
-  $\{\SCM_\imat\}_{\imat=1}^{\Nmat}$, on appelle moyenne de Fréchet corrigée
-  tout minimiseur de
-  \begin{equation}
-    \Fmeanrmt
-    \in
-    \argmin_{\MCov\in\SPD{\Nvar}}
-    \;
-    \frac{1}{\Nmat}\sum_{\imat=1}^{\Nmat}
-    \distrmt^2(\MCov,\SCM_\imat).
-    \label{eq:learning-frechet-rmt}
-  \end{equation}
-\end{definition}
-
-\begin{remark}[{Une substitution qui coûte cher}]
-\label{rem:learning-substitution-couteuse}
-  \begin{itemize}
-    \item la \cref{def:learning-frechet-rmt} est immédiate à écrire, beaucoup
-      moins à résoudre;
-    \item la moyenne de Fréchet ordinaire dispose d'une condition d'optimalité
-      de forme close \cref{eq:context-riemann-frechetopt}, qui donne
-      directement le point fixe usuel;
-    \item rien de tel ici: $\distrmt^2$ n'est pas la distance d'une métrique
-      riemannienne, c'est un \emph{estimateur} d'une distance;
-    \item \cref{eq:learning-frechet-rmt} reste un problème d'optimisation sur
-      $\SPD{\Nvar}$, et c'est la voie retenue: descente riemannienne avec la
-      rétraction \cref{eq:learning-retraction-spd};
-    \item ce qui manque alors est le gradient --- c'est lui la contribution
-      technique de l'article.
-  \end{itemize}
-  \leavevmode
-\end{remark}
-
-Le gradient s'obtient en deux temps. D'abord, le coût ne dépend de $\MCov$ qu'à
-travers le spectre de $\MCov^{-1/2}\SCM_\imat\MCov^{-1/2}$, ce qui ramène le
-calcul sur le cône diagonal.
-
-\begin{proposition}[{Réduction au spectre}]
-\label{prop:learning-gradient-reduction}
-  Soit $f_\imat(\MCov)=g(\Eigmat_\imat)$ où
-  $\MCov^{-1/2}\SCM_\imat\MCov^{-1/2}=\Unit_\imat\Eigmat_\imat\Unit_\imat^\T$
-  est une décomposition spectrale. Alors
-  \begin{equation}
-    \Rgrad f_\imat(\MCov)
-    =
-    -\MCov^{1/2}\Unit_\imat\,
-    \inv{\Eigmat_\imat}\,\Rgrad g(\Eigmat_\imat)\,
-    \Unit_\imat^\T\MCov^{1/2},
-    \label{eq:learning-gradient-reduction}
-  \end{equation}
-  où $\Rgrad g(\Eigmat_\imat)$ est le gradient riemannien de $g$ en
-  $\Eigmat_\imat$ dans $\Diagpos{\Nvar}$.
-\end{proposition}
-
-Reste à calculer $\Rgrad g$, c'est-à-dire à dériver
-\cref{eq:learning-distance-corrigee} par rapport aux valeurs propres.
-\begin{itemize}
-  \item expression longue mais entièrement close, faisant intervenir trois
-    matrices $\mat{A}$, $\mat{B}$, $\mat{C}$ dont les entrées sont des
-    fonctions explicites des $\eig_\ivar$ et de $\Nobs$; elle est à
-    p.~\paperpage{ICML24};
-  \item le gradient du coût complet en découle par moyenne,
-    $\Rgrad h(\MCov)=\frac{1}{\Nmat}\sum_\imat\Rgrad f_\imat(\MCov)$;
-  \item l'\cref{alg:learning-frechet-rmt} s'écrit alors sans difficulté.
-\end{itemize}
-
-\begin{algorithm}[htb]
-  \caption{Moyenne de Fréchet corrigée par la théorie des matrices aléatoires}
-  \label{alg:learning-frechet-rmt}
-  \begin{algorithmic}[1]
-    \Require $\{\X_\imat\}_{\imat=1}^{\Nmat}$ dans $\R^{\Nvar\times\Nobs}$,
-      point initial $\MCov_0$, tolérance $\varepsilon>0$, budget $\Niter$
-    \For{$\imat\in\intrange{1}{\Nmat}$}
-      \State $\SCM_\imat\gets\frac{1}{\Nobs}\X_\imat\X_\imat^\T$
-    \EndFor
-    \Repeat
-      \State calculer $\Rgrad h(\MCov_\iiter)$ par
-        \cref{eq:learning-gradient-reduction}
-      \State calculer le pas $t_\iiter$ par recherche linéaire
-      \State $\MCov_{\iiter+1}\gets\Retr_{\MCov_\iiter}\!\left(-t_\iiter\Rgrad h(\MCov_\iiter)\right)$
-      \State $\iiter\gets\iiter+1$
-    \Until{$\geodist^2(\MCov_\iiter,\MCov_{\iiter-1})<\varepsilon$ ou $\iiter>\Niter$}
-    \Ensure $\Fmeanrmt=\MCov_\iiter$
-  \end{algorithmic}
-\end{algorithm}
-
-\begin{remark}[{Dériver à la main, encore}]
-\label{rem:learning-deriver-main}
-  \begin{itemize}
-    \item le \cref{ch:spdnet} reprendra le même geste et le même argument:
-      l'objet géométriquement juste n'a pas de forme close, sa minimisation est
-      itérative, et le travail consiste à en dériver le gradient explicitement
-      plutôt qu'à laisser la différentiation automatique parcourir les itérées;
-    \item la raison n'y sera pas la même: là-bas, économiser la mémoire d'un
-      graphe de calcul qui stockerait toutes les itérées; ici, plus simplement,
-      avoir un algorithme du tout;
-    \item le constat, lui, est identique --- un des rares fils qui traverse les
-      deux chapitres au niveau technique et non au niveau des idées.
-  \end{itemize}
-  \leavevmode
-\end{remark}
-
-\subsection{Ce que la correction achète}
-\label{subsec:learning-mse}
-
-Premier critère, \emph{interne}: à quelle distance de la vraie moyenne se
-trouve la moyenne estimée? Erreur quadratique moyenne sur données synthétiques,
-où la vérité est connue. C'est le critère qui mesure le \emph{mécanisme} décrit
-en \cref{subsec:learning-rmt}.
-
-\begin{figure}[htb]
-  \centering
-  \input{gfx/generated/learning_frechet_mse/mse/plot.tex}
-  \provMseQR[1cm]
-  \caption[Erreur d'estimation de la moyenne de Fréchet]{Erreur quadratique
-    moyenne de l'estimation de la moyenne de Fréchet, en dimension
-    $\Nvar=64$, sur $100$ tirages, la moyenne vraie ayant un conditionnement
-    de $100$. Cinq estimateurs: la moyenne de Fréchet des scm, celle des
-    covariances rétrécies linéairement (Ledoit-Wolf, \algname{oas}), celle des
-    covariances rétrécies non linéairement, et la moyenne corrigée
-    \cref{eq:learning-frechet-rmt}. Les bandes sont les interpercentiles
-    $5/95$. À gauche, l'erreur en fonction du nombre d'échantillons $\Nobs$
-    par covariance, à $\Nmat=10$ matrices; à droite, en fonction du nombre de
-    matrices $\Nmat$, à $\Nobs=128$ échantillons. \provMse}
-  \label{fig:learning-mse}
-\end{figure}
-
-Les deux panneaux de la \cref{fig:learning-mse} ne disent pas la même chose, et
-c'est le second qui porte l'argument.
-\textbf{Panneau de gauche --- contre $\Nobs$.}
-\begin{itemize}
-  \item l'erreur de toutes les méthodes décroît quand $\Nobs$ augmente, et la
-    moyenne corrigée reste la plus faible sur tout l'intervalle;
-  \item elle gagne $8{,}1$~dB sur la scm à $\Nobs=65$ --- dimension et nombre
-    d'échantillons presque égaux --- et l'écart tombe à $2{,}2$~dB à
-    $\Nobs=300$;
-  \item signature d'un \emph{biais de régime} et non d'une variance: ce que la
-    correction rattrape est ce que $\cratio=\Nvar/\Nobs$ mesure, et cela
-    s'efface quand $\cratio$ devient négligeable;
-  \item ce panneau confirme le mécanisme de la \cref{subsec:learning-rmt}. Il
-    ne surprendra personne.
-\end{itemize}
-
-\textbf{Panneau de droite --- contre $\Nmat$.} C'est lui qui porte l'argument,
-et il est contre-intuitif: on s'attendrait à ce qu'accumuler des matrices
-compense le manque d'échantillons.
-\begin{itemize}
-  \item l'erreur de la scm décroît d'abord puis \emph{plafonne}:
-    $12{,}7$~dB à $\Nmat=3$, $8{,}2$~dB à $\Nmat=100$, l'essentiel de la
-    baisse acquis dès $\Nmat=20$;
-  \item celle de la moyenne corrigée continue de descendre, jusqu'à
-    $-4{,}3$~dB;
-  \item l'écart entre les deux passe de $1{,}4$~dB à $\Nmat=3$ à $12{,}5$~dB à
-    $\Nmat=100$: il ne se referme pas, il \textbf{s'ouvre}.
-\end{itemize}
-referme pas, il \emph{s'ouvre}.
-\begin{remark}[{Pourquoi moyenner ne suffit pas}]
-\label{rem:learning-moyenner-ne-suffit-pas}
-  \begin{itemize}
-    \item moyenner réduit la variance, pas le biais;
-    \item les $\Nmat$ covariances empiriques ne sont pas indépendantes dans
-      leur erreur: elles partagent le déplacement spectral de la
-      \cref{prop:learning-spiked}, qui ne dépend que de $\cratio$ et non du
-      tirage. Ce déplacement survit intact à la moyenne;
-    \item passé un certain $\Nmat$, la variance a disparu et il ne reste que
-      lui: c'est là que les méthodes se séparent, et que la correction devient
-      le seul recours;
-    \item le régime « beaucoup de matrices mal estimées » est exactement celui
-      du partitionnement hyperspectral, où chaque pixel fournit une covariance
-      sur une petite fenêtre.
-  \end{itemize}
-  \leavevmode
-\end{remark}
-
-Un mot sur les concurrents, dont la position n'est pas accidentelle.
-\begin{itemize}
-  \item le rétrécissement linéaire (Ledoit-Wolf, \algname{oas}) est \emph{le
-    plus mauvais} des cinq, et son erreur ne décroît presque pas --- ni avec
-    $\Nobs$, ni avec $\Nmat$;
-  \item le rétrécissement non linéaire fait mieux et suit la scm de près;
-  \item différence de \textbf{nature} et non de degré: ces méthodes
-    régularisent chaque covariance \emph{avant} de moyenner --- elles corrigent
-    un objet dont on ne veut pas --- là où la méthode proposée corrige la
-    \emph{distance} que la moyenne minimise;
-  \item contracter chaque spectre vers un multiple de l'identité rapproche
-    chaque matrice de la cible, mais introduit dans toutes le même biais de
-    contraction, que la moyenne conserve là encore.
-\end{itemize}
-
-\subsection{Partitionnement hyperspectral}
-\label{subsec:learning-hyperspectral}
-
-L'erreur quadratique est un critère \emph{interne}, et l'on a dit plus haut ---
-remarque \emph{Le critère n'est plus dans le modèle} --- que ce n'est pas celui
-qui juge réellement ce chapitre. Le juge est en aval: la partition produite.
-
-% ============================ TODO texte (~2 paragraphes) ===========================
-% Resultats de partitionnement. L'article couvre \textsc{eeg} et
-% hyperspectral; la section peut se limiter a l'hyperspectral, qui est le
-% terrain du memoire, et renvoyer a l'article pour l'\textsc{eeg}.
-% Materiau disponible: le run qanat `hs_clustering/run_26` des slides HCERES
-% existe deja (Indian Pines, pca_dim dans {5,10,12,16,24}, window_size dans
-% {5,7}, n_init=10, seed=1234) et produit les cartes gt / SCM-Kmeans /
-% LWF-Kmeans / RMT-Kmeans.
-% DECISION A PRENDRE: soit on rejoue ce run sous qanat pour en faire une
-% quatrieme figure du memoire (il faut les donnees Indian Pines en local), soit
-% on renvoie a l'article. Si on le rejoue, c'est LA figure qui porte la these
-% du chapitre, et elle merite alors de fermer la section.
-% Points a dire dans tous les cas:
-%  - la chaine complete: fenetre spatiale -> scm par pixel -> pca -> K-moyennes
-%    riemanniennes; c'est la que \Nvar/\Nobs se lit concretement;
-%  - le gain se maintient en aval de l'estimation, donc le biais de la moyenne
-%    n'etait pas une subtilite theorique;
-%  - refermer sur la remarque « Le critere n'est plus dans le modele »: c'est
-%    que le critere qui juge le travail apparait.
-% ====================================================================================
-
-\section{Bilan}
-\label{sec:learning-bilan}
-
-\wip{Bilan ch. apprentissage: les deux mouvements}{Environ 4 paragraphes.
-Nommer les personnes avec leur statut exact (aucun nom n'apparaît dans le
-chapitre en dehors du bloc \emph{contributions}), en rappelant que ni l'une ni
-l'autre collaboration n'est un encadrement. Dire ce qui a été construit, en
-clair et sans équations: d'un côté un cadre d'apprentissage de graphes qui
-n'exige plus qu'on lui donne le nombre de composantes, de l'autre une moyenne
-de Fréchet qui reste juste quand les covariances sont mal estimées. Pointer les
-articles reproduits par leur folio (ECML23 p.~\pageref{paper:ECML23}, ICML24
-p.~\pageref{paper:ICML24}). Dire où cela continue --- la piste rmt reparaît au
-\cref{ch:perspectives}.}
-
-\wip{Bilan ch. apprentissage: la science}{Environ 3 paragraphes, à écrire APRÈS
-le bloc précédent. C'est ici que le chapitre doit dépasser les deux articles,
-qui ne se citent pas l'un l'autre et ne se savent pas parents. Trois choses à
-dire: (i) la thèse du chapitre, reformulée à la lumière de ce qui précède ---
-le modèle ne disparaît pas quand le critère sort, il change de rôle et devient
-contrainte ou correction; (ii) le fait que ces deux rôles ne sont pas
-interchangeables, et ce qui décide de l'un ou de l'autre (a-t-on une structure
-à imposer, ou un biais à quantifier?); (iii) la transition vers le
-\cref{ch:spdnet}, à écrire au futur: il n'y restera plus ni contrainte ni
-correction, mais seulement la géométrie --- et le choix d'une moyenne y
-redeviendra, par un détour, un choix de modèle statistique.}
-
-\joinedpapers{%
-  Les deux travaux dont rend compte ce chapitre sont reproduits ci-après dans
-  leur version publiée.
-  \joinedpaper[ECML23]{\citeauthor{ECML23}, \citetitle{ECML23}}{papers/ECML23_graphical_factor_models.pdf}
-  \joinedpaper[ICML24]{\citeauthor{ICML24}, \citetitle{ICML24}}{papers/ICML24_rmt_frechet_mean.pdf}
-}
+% Articles reproduits : deplaces dans FrontBackmatter/Articles.tex (partie IV,
+% volume II). Ici, une note de fin de chapitre dit ou les trouver.
+\articlesnote{art:learning}

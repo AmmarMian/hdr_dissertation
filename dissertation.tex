@@ -45,6 +45,15 @@
 % ********************************************************************
 % Beginning of document
 %*******************************************************
+% Dans un volume, \input plutot que \include : un seul .aux par volume. Avec
+% \include, les fichiers communs aux deux volumes (pages de garde,
+% bibliographie) et les chapitres (aussi ecrits par `just build`) partageraient
+% leur .aux entre les compilations, et les renvois de l'autre volume, lus par
+% xr, changeraient selon la derniere compilation lancee.
+% Exception : `just chapter` (brouillon, \HDRDRAFT) a besoin de \include pour
+% que \includeonly agisse ; il compile sous un autre nom de travail
+% (draft-volN), si bien que les .aux des volumes ne sont pas touches.
+\newcommand{\hdrinclude}[1]{\ifdefined\HDRDRAFT\include{#1}\else\clearpage\input{#1}\clearpage\fi}
 \begin{document}
 
 
@@ -57,11 +66,15 @@
 %********************************************************************
 % Frontmatter
 %*******************************************************
-\include{FrontBackmatter/DirtyTitlepage}
-\include{FrontBackmatter/Titleback}
-% \cleardoublepage\include{FrontBackmatter/Dedication}
-\cleardoublepage\include{FrontBackmatter/Abstract}
-\cleardoublepage\include{FrontBackmatter/Acknowledgments}
+\hdrinclude{FrontBackmatter/DirtyTitlepage}
+\hdrinclude{FrontBackmatter/Titleback}
+% \cleardoublepage\hdrinclude{FrontBackmatter/Dedication}
+\ifhdrvolI
+\cleardoublepage\hdrinclude{FrontBackmatter/Abstract}
+\cleardoublepage\hdrinclude{FrontBackmatter/Acknowledgments}
+\else
+\cleardoublepage\hdrinclude{FrontBackmatter/VolumeII}
+\fi
 %********************************************************************
 % Mainmatter
 %*******************************************************
@@ -83,25 +96,80 @@
 % Elle pose la question scientifique; \cref{ch:commentlire} dit seulement
 % comment circuler dans le document. Les deux ne doivent pas se recouvrir.
 %*******************************************************
-\cleardoublepage\include{FrontBackmatter/Introduction}
+% ---------------------------- volume I -----------------------------
+\ifhdrvolI
+\cleardoublepage\hdrinclude{FrontBackmatter/Introduction}
 
 %******************************************************************
 % Mode d'emploi du memoire (chapitre non numerote)
 %*******************************************************
-\cleardoublepage\include{FrontBackmatter/CommentLire}
+\cleardoublepage\hdrinclude{FrontBackmatter/CommentLire}
 
 %******************************************************************
 % Part 1 - CV
 %*******************************************************
 \part{Curriculum Vitae}\label{pt:cv}
-\include{Chapters/0-CurriculumVitae}
+% Le CV est un chapitre (liserés de tranche, tour de progression) mais son
+% numero n'est pas affiche : les chapitres de contribution sont numerotes 1 a 4.
+\ctnochapnumtrue
+\let\hdrsavedthechapter\thechapter \let\hdrsavedthesection\thesection
+\let\hdrsavedchaptermarkformat\chaptermarkformat
+\renewcommand{\thechapter}{}\renewcommand{\thesection}{\arabic{section}}
+\renewcommand*{\chaptermarkformat}{}
+\hdrinclude{Chapters/0-CurriculumVitae}
+\ctnochapnumfalse
+\let\thechapter\hdrsavedthechapter \let\thesection\hdrsavedthesection
+\let\chaptermarkformat\hdrsavedchaptermarkformat
 
 %******************************************************************
-% Part 2 - Etat des lieux sur la covariance
+% Part 2 - Contributions
+%*******************************************************
+\cleardoublepage
+\ctparttext{\ctinitial{C}{ette} deuxi\`eme partie pr\'esente les contributions scientifiques
+proprement dites. Elles s'appuient sur les outils rassembl\'es dans l'\'etat des
+lieux du volume~II, vers lequel elles renvoient au moment o\`u elles s'en servent:
+sa lecture pr\'ealable n'est donc pas n\'ecessaire.}
+\part{Contributions}\label{pt:contributions}
+\hdrinclude{Chapters/5-Detection}
+\hdrinclude{Chapters/6-Apprentissage}
+\hdrinclude{Chapters/7-SPDNet}
+\hdrinclude{Chapters/8-Perspectives}
+
+%******************************************************************
+% Conclusion generale (chapitre non numerote)
+% Placee avant la partie d'etat des lieux, qui est de lecture facultative:
+% le memoire proprement dit se referme ici.
+% A ecrire d'une traite avec FrontBackmatter/Introduction: elle referme ce que
+% l'introduction ouvre. Elle dit ce qui est acquis et ce qui ne l'est pas;
+% \cref{ch:perspectives} dit ce que l'on va faire.
+%*******************************************************
+\cleardoublepage\hdrinclude{FrontBackmatter/Conclusion}
+\fi % volume I
+
+% ---------------------------- volume II ----------------------------
+\ifhdrvolII
+% Compteur interne a 3 et 4 (couleurs, liserés), affiche I et II
+\setcounter{part}{2}
+\makeatletter
+\renewcommand{\thepart}{\expandafter\@slowromancap\romannumeral\numexpr\value{part}-2\relax @}
+% babel-french ecrit « Troisieme partie » depuis la valeur du compteur
+\RenewDocumentCommand\FB@partname{}{%
+  \ifFBPartNameFull
+    \csname ordinal\romannumeral\numexpr\value{part}-2\relax\endcsname\space
+    \partnameord\FB@emptypart
+  \else Partie\fi}
+\makeatother
+%******************************************************************
+% Part 3 - Etat des lieux sur la covariance
+% Placee apres les contributions et la conclusion: c'est une partie de
+% reference, de lecture facultative, vers laquelle pointent les \sideref.
 %*******************************************************
 \cleardoublepage
 % TODO: verifier la terminologie riemannienne statistiques en francais
-\ctparttext{Cette premi\`ere partie d\'eveloppe et illustre la notion principale de
+\ctparttext{\ctinitial{C}{ette} premi\`ere partie est un \'etat des lieux, de lecture
+facultative: les chapitres de contribution du volume~I y renvoient chaque
+fois qu'ils empruntent un outil, et elle peut se lire comme un ouvrage de
+r\'ef\'erence. Elle d\'eveloppe et illustre la notion principale de
 cette dissertation : la matrice de covariance. Le \cref{ch:context-definition} en
 donne une d\'efinition li\'ee aux statistiques multivari\'ees, sous laquelle elle
 mesure une notion de corr\'elation entre variables observ\'ees, puis s'int\'eresse
@@ -128,47 +196,34 @@ riemannienne statistique, qui lie naturellement distributions de probabilit\'e e
 g\'eom\'etrie diff\'erentielle \`a l'aide de la matrice d'information de Fisher.
 }
 \part{\'Etat des lieux sur la covariance}\label{pt:context}
-\include{Chapters/1-Covariance}
-\include{Chapters/2-Distributions}
-\include{Chapters/3-Riemann}
-\include{Chapters/4-GeometrieInformation}
+\hdrinclude{Chapters/1-Covariance}
+\hdrinclude{Chapters/2-Distributions}
+\hdrinclude{Chapters/3-Riemann}
+\hdrinclude{Chapters/4-GeometrieInformation}
 
 %******************************************************************
-% Part 3 - Contributions
+% Part 4 - Articles reproduits, groupes par chapitre de contribution
 %*******************************************************
-\cleardoublepage
-\ctparttext{Cette troisi\`eme partie pr\'esente les contributions scientifiques
-proprement dites, qui mettent \`a l'\oe uvre les outils rassembl\'es dans la
-\cref{pt:context}.}
-\part{Contributions}\label{pt:contributions}
-\include{Chapters/5-Detection}
-\include{Chapters/6-Apprentissage}
-\include{Chapters/7-SPDNet}
-\include{Chapters/8-Perspectives}
+\cleardoublepage\hdrinclude{FrontBackmatter/Articles}
+\fi % volume II
 
-%******************************************************************
-% Conclusion generale (chapitre non numerote)
-% A ecrire d'une traite avec FrontBackmatter/Introduction: elle referme ce que
-% l'introduction ouvre. Elle dit ce qui est acquis et ce qui ne l'est pas;
-% \cref{ch:perspectives} dit ce que l'on va faire.
-%*******************************************************
-\cleardoublepage\include{FrontBackmatter/Conclusion}
 
 % ********************************************************************
 % Backmatter
 %*******************************************************
 \appendix
 %\renewcommand{\thechapter}{\alph{chapter}}
-\cleardoublepage
-\part{Appendix}
+% (l'ancienne partie « Appendix », qui ne contenait que la bibliographie, est
+% retiree : la partie IV est desormais celle des articles reproduits)
 %********************************************************************
 % Other Stuff in the Back
 %*******************************************************
 \pdfbookmark[-1]{Back Matter}{back} % Dummy part bookmark for back matter
-\cleardoublepage\include{FrontBackmatter/Bibliography}
-\cleardoublepage\include{FrontBackmatter/Declaration}
-\cleardoublepage\include{FrontBackmatter/Colophon}
-\clearpage\include{FrontBackmatter/BackPage}
+\cleardoublepage\hdrinclude{FrontBackmatter/Bibliography}
+\ifhdrvolI\cleardoublepage\hdrinclude{FrontBackmatter/Declaration}\fi
+\cleardoublepage\hdrinclude{FrontBackmatter/Colophon}
+\clearpage\hdrinclude{FrontBackmatter/BackPage}
 
 
 \end{document}
+

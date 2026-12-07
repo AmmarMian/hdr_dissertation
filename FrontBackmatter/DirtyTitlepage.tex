@@ -68,6 +68,13 @@
   \node[anchor=base west,text=black!75] at ($(O)+(\L,\tpT+35)$)
     {\fontsize{13}{16}\selectfont Des statistiques multivariées
      à l'apprentissage profond};
+  % --- volume (deux livres) : sous le sous-titre, dans la couleur d'accent
+  \ifnum\HDRVOLUME>0
+  \node[anchor=base west,text=ctaccent] at ($(O)+(\L,\tpT+47)$)
+    {\small\textls[60]{\scshape volume \ifnum\HDRVOLUME=1 i\else ii\fi}%
+     \enspace·\enspace\itshape\ifnum\HDRVOLUME=1 Synthèse des travaux%
+     \else État des lieux et articles reproduits\fi};
+  \fi
   % --- illustration
   \node[anchor=\tpFigAnchor] at ($(O)+(\tpFigX,\tpFigY)$) {\usebox{\vdgbox}};
   \node[anchor=\tpCapAnchor,text=black!45] at ($(O)+(\tpCapX,\tpCapY)$)

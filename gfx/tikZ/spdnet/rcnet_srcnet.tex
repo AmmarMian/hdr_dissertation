@@ -1,53 +1,44 @@
-% Les deux facons de former la matrice a partir d'un ResNet: RCNet ne garde que
-% la derniere couche, SRCNet empile une partie des sorties de chacune des
-% couches apres interpolation a une taille commune.
+\figprepare
+% Les deux facons de former la matrice a partir d'un ResNet : RCNet ne garde
+% que la derniere couche, SRCNet empile une partie des sorties de chaque
+% couche apres interpolation. Les prises de SRCNet sont l'objet (figA).
 % Utilise dans la \cref{sec:spdnet-covpool-archi}.
 \input{gfx/tikZ/spdnet/style.tex}
-\begin{tikzpicture}[spdnet, node distance=4mm]
+\begin{tikzpicture}[spdnet, node distance=3.5mm]
 
-  % ---------------------------- colonne gauche : RCNet ----------------------
+  % ------------------------------ RCNet -------------------------------------
   \begin{scope}
-    \node[snarrow, seuclbox] (r1) {couche 1};
-    \node[snarrow, seuclbox, below=of r1] (r2) {couche 2};
-    \node[below=2mm of r2] (rd) {$\vdots$};
-    \node[snarrow, seuclbox, below=2mm of rd] (rl) {couche $\ilayer$};
-    \node[snarrow, splainbox, below=6mm of rl] (rt)
-      {$\Tstack\in\R^{\Nfilter\times h_\ilayer w_\ilayer}$};
-    \node[snarrow, smeanbox, below=of rt] (rc) {$\CovPooled\in\SPD{\Nfilter}$};
-
-    \foreach \a/\b in {r1/r2, r2/rd, rd/rl} \draw[sarrow] (\a) -- (\b);
-    \draw[sarrow] (rl) -- node[stiny, right] {$\Nfilter$ filtres} (rt);
-    \draw[sarrow] (rt) -- (rc);
-
-    \node[slabel, sstiefel, above=3mm of r1] {\textbf{\layername{rcnet}}};
-    \node[stiny, slayer, below=3mm of rc, align=center, text width=34mm]
-      {seule la dernière couche est utilisée};
+    \node[shead] (rh) {\layername{rcnet}};
+    \node[sbox, snarrow, below=3mm of rh] (r1) {couche 1};
+    \node[sbox, snarrow, below=of r1] (r2) {couche 2};
+    \node[below=2mm of r2, text=figline, inner sep=0pt] (rd) {$\vdots$};
+    \node[sbox, snarrow, below=2mm of rd] (rl) {couche $\ilayer$};
+    \node[sbox, snarrow, below=7mm of rl] (rt) {$\Tstack\in\R^{\Nfilter\times h_\ilayer w_\ilayer}$};
+    \node[sbox, snarrow, below=of rt] (rc) {$\CovPooled\in\SPD{\Nfilter}$};
+    \foreach \a/\b in {r1/r2, r2/rd, rd/rl, rt/rc} \draw[sarrow] (\a) -- (\b);
+    \draw[sarrowA] (rl) -- node[snoteA, right=1.5mm] {$\Nfilter=64$ cartes} (rt);
+    \node[snote, below=2.5mm of rc, align=center, text width=34mm]
+      {dernière couche seule};
   \end{scope}
 
-  % ---------------------------- colonne droite : SRCNet ---------------------
-  \begin{scope}[xshift=46mm]
-    \node[snarrow, seuclbox] (s1) {couche 1};
-    \node[snarrow, seuclbox, below=of s1] (s2) {couche 2};
-    \node[below=2mm of s2] (sd) {$\vdots$};
-    \node[snarrow, seuclbox, below=2mm of sd] (sl) {couche $\ilayer$};
-    \node[snarrow, splainbox, below=6mm of sl] (st)
-      {$\Tstack\in\R^{\ilayer\bar{\Nfilter}\times M_h M_w}$};
-    \node[snarrow, smeanbox, below=of st] (sc) {$\CovPooled\in\SPD{\ilayer\bar{\Nfilter}}$};
-
-    \foreach \a/\b in {s1/s2, s2/sd, sd/sl} \draw[sarrow] (\a) -- (\b);
-    \draw[sarrow] (st) -- (sc);
-
-    % Les prises sur chaque couche, ramenees vers l'empilement.
-    \coordinate (tap) at ([xshift=8mm]s1.east);
+  % ------------------------------ SRCNet ------------------------------------
+  \begin{scope}[xshift=50mm]
+    \node[shead] (sh) {\layername{srcnet}};
+    \node[sbox, snarrow, below=3mm of sh] (s1) {couche 1};
+    \node[sbox, snarrow, below=of s1] (s2) {couche 2};
+    \node[below=2mm of s2, text=figline, inner sep=0pt] (sd) {$\vdots$};
+    \node[sbox, snarrow, below=2mm of sd] (sl) {couche $\ilayer$};
+    \node[sbox, snarrow, below=7mm of sl] (st) {$\Tstack\in\R^{\ilayer\bar{\Nfilter}\times M_hM_w}$};
+    \node[sbox, snarrow, below=of st] (sc) {$\CovPooled\in\SPD{\ilayer\bar{\Nfilter}}$};
+    \foreach \a/\b in {s1/s2, s2/sd, sd/sl, st/sc} \draw[sarrow] (\a) -- (\b);
+    \coordinate (bus) at ([xshift=5mm]s1.east);
     \foreach \n in {s1,s2,sl}
-      \draw[sarrow, sback] (\n.east) -- ++(4mm,0) |- ([yshift=2mm]st.east);
-    \node[stiny, sback, anchor=west, align=left, text width=24mm]
-      at ([xshift=6mm,yshift=6mm]sl.east)
-      {$\bar{\Nfilter}$ sorties par couche, interpolées};
-
-    \node[slabel, sstiefel, above=3mm of s1] {\textbf{\layername{srcnet}}};
-    \node[stiny, slayer, below=3mm of sc, align=center, text width=34mm]
-      {les $\ilayer$ couches sont empilées};
+      \draw[draw=figA, line width=.8pt] (\n.east) -- (\n.east-|bus);
+    \draw[sarrowA] (s1.east-|bus) |- (st.east);
+    \node[snoteA, anchor=north west, text width=22mm] at ([xshift=1.5mm]s2.east-|bus)
+      {$\bar{\Nfilter}=32$ cartes par couche, interpolées};
+    \node[snote, below=2.5mm of sc, align=center, text width=34mm]
+      {les $\ilayer$ couches empilées};
   \end{scope}
 
 \end{tikzpicture}
