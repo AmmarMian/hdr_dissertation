@@ -23,11 +23,11 @@ travail le plus récent présenté dans ce mémoire.
 
 \begin{contributions}
   Ce chapitre rend compte des travaux suivants, dont les versions publiées sont
-  reproduites en fin de chapitre:
+  reproduites dans le volume~II, à partir de la p.~\pageref{art:spdnet}:
   \begin{itemize}
     \item \fullcite{JSTARS25};
     \item \fullcite{IGARSS24};
-    \item \fullcite{PREP26b};
+    \item \fullcite{SP27};
     \item \fullcite{EUSIPCO26b}.
   \end{itemize}
 \end{contributions}
@@ -77,7 +77,7 @@ robustesse d'un modèle du second ordre face à des données rares, à des
 étiquettes erronées et à un changement des conditions d'acquisition.
 
 Comme aux chapitres précédents, je ne reprends pas le détail des articles,
-reproduits \papersloc{} p.~\paperpage{JSTARS25}, \paperpage{PREP26b},
+reproduits \papersloc{} p.~\paperpage{JSTARS25}, \paperpage{SP27},
 \paperpage{EUSIPCO26a} et \paperpage{EUSIPCO26b}. Le chapitre peut se lire sans
 revenir à l'état des lieux du volume~II. Plusieurs objets ont déjà été rencontrés dans
 les deux chapitres précédents et ne sont pas présentés à nouveau: la métrique
@@ -241,7 +241,7 @@ régularisée}.
   expériences de la \cref{sec:spdnet-batchnorm-resultats} sont très mal
   conditionnées, avec des nombres de conditionnement moyens de
   $9{,}1\times10^{5}$, $6{,}0\times10^{6}$ et $1{,}2\times10^{7}$ selon le jeu
-  de données \cite{PREP26b}. Dans ce régime, le seuil $\reeigeps$ fixe aussi
+  de données \cite{SP27}. Dans ce régime, le seuil $\reeigeps$ fixe aussi
   l'amplitude des gradients des couches spectrales, qui font intervenir les
   inverses des écarts entre valeurs propres (\cref{prop:spdnet-gradevd}).
 \end{remark}
@@ -747,7 +747,7 @@ $256$, est le plus lent des modèles comparés.
 \label{sec:spdnet-batchnorm}
 
 \begin{contributions}
-  Cette section reprend \fullcite{PREP26b}.
+  Cette section reprend \fullcite{SP27}.
 \end{contributions}
 
 La section précédente a montré qu'une matrice de covariance peut servir de
@@ -1192,7 +1192,7 @@ la moyenne géométrique en demande deux à chaque itération du point fixe. Ce
 dernier point explique aussi le comportement de la différentiation
 automatique, qui doit conserver les $\Niterm$ itérées pour pouvoir
 rétropropager. Les démonstrations sont données dans les matériels
-supplémentaires de \cite{PREP26b}.
+supplémentaires de \cite{SP27}.
 
 \subsection{Invariances et complexité}
 \label{sec:spdnet-batchnorm-cout}
@@ -1287,10 +1287,10 @@ apporté par les formules explicites porte donc sur la mémoire.
     les moyennes géométrique et \textsc{gah}, avec rétropropagation explicite
     (traits pleins) ou différentiation automatique (tirets), en fonction de la
     taille des matrices, de la taille du batch et du nombre de couches. Figure
-    reprise de \cite{PREP26b}.}
+    reprise de \cite{SP27}.}
   \label{fig:spdnet-bn-cout}
 \end{figure}
-\wipfig{Normalisation par batch: coût de la rétropropagation (PREP26b,
+\wipfig{Normalisation par batch: coût de la rétropropagation (SP27,
 fig.~5 à 7)}{Capture de l'article, À REFAIRE. Remplacer par l'expérience
 \texttt{batchnorm\_cost} de \texttt{simulations\_hdr/3-deeplearning}, déjà
 écrite et exécutée, qui mesure la mémoire retenue par le graphe
@@ -1339,7 +1339,7 @@ rassemblés dans le \cref{tab:spdnet-bn-resultats}.
     temps d'apprentissage jusqu'à convergence (en minutes) selon la moyenne
     utilisée dans la normalisation, moyennés sur cinq initialisations, et pic
     de mémoire \textsc{gpu} pour trois des moyennes. Valeurs reprises de
-    \cite{PREP26b}, tableaux~2 à~4.}
+    \cite{SP27}, tableaux~2 à~4.}
   \label{tab:spdnet-bn-resultats}
 \end{table}
 
@@ -1729,7 +1729,7 @@ master~2 de Thibault Pautrel co-encadré avec Florent Bouchard et Guillaume
 Ginolhac, a proposé deux méthodes d'agrégation qui permettent l'apprentissage
 fédéré d'un réseau \SPDnet{} quel que soit l'optimiseur des clients. Les
 articles sont reproduits \papersloc{} p.~\paperpage{JSTARS25},
-\paperpage{PREP26b}, \paperpage{EUSIPCO26a} et \paperpage{EUSIPCO26b}. Ils ne
+\paperpage{SP27}, \paperpage{EUSIPCO26a} et \paperpage{EUSIPCO26b}. Ils ne
 couvrent pas tout le travail mené: le premier a été précédé de deux versions
 préliminaires \cite{GRETSI23b,IGARSS24}, et la version conférence du deuxième
 \cite{EUSIPCO26a} introduit une moyenne paramétrée et apprise, que je

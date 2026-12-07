@@ -74,3 +74,4 @@ volume[12].figlist
 volume[12].makefile
 *-blx.bib
 draft-vol[12].*
+.preview/

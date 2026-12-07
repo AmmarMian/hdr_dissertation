@@ -1,0 +1,75 @@
+\figprepare
+% Detection de cible : vue de dessus de l'antenne et des anneaux en distance
+% (a), puis la fenetre glissante deroulee en distance (b). Style « planche »
+% (design-tikz.tex). Utilise dans la \cref{subsec:detection-archetypes}.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  % rayon interieur de l'anneau #1 (anneaux de 0,36 cm a partir de 1 cm)
+  \def\rin#1{(1.0+0.36*(#1-1))}
+  % secteur d'anneau entre les rayons #2 et #3, de 30 a 150 degres
+  \def\ring[#1]#2#3{\path[#1] (30:#2) arc[start angle=30, end angle=150, radius=#2]
+      -- (150:#3) arc[start angle=150, end angle=30, radius=#3] -- cycle;}
+
+  % ============================================================ a. vue de dessus
+  \begin{scope}[yshift=2.3cm]
+    \pltitle{a}{Antenne et cellules en distance}{13.1}{4.75}
+    \begin{scope}[shift={(6.55,0.35)}]
+      % anneaux : secondaires, garde, cellule sous test
+      \foreach \i in {1,2,3,7,8,9}
+        \ring[pl secondary]{{\rin{\i}}}{{\rin{\i}+0.36}}
+      \foreach \i in {4,6}
+        \ring[pl guardcell]{{\rin{\i}}}{{\rin{\i}+0.36}}
+      \ring[pl cut]{{\rin{5}}}{{\rin{5}+0.36}}
+      % grille des directions balayees
+      \foreach \a in {40,50,...,140}
+        \draw[draw=plencre!35, line width=.25pt, dash pattern=on .8pt off 1.4pt] (\a:1.0) -- (\a:4.24);
+      % direction testee et cible
+      \draw[pl beamedge, line width=.6pt, -{Latex[length=4pt,width=2.6pt]}] (65:0.35) -- (65:4.6);
+      \draw[pl guide] (90:0.35) -- (90:1.0);
+      \draw[plencre!70, line width=.3pt] (90:0.75) arc[start angle=90, end angle=65, radius=0.75];
+      \node[pl label, font=\footnotesize] at (78:0.95) {$\doa$};
+      \node[pl target] (cible) at (65:2.62) {};
+      \node[pl label, anchor=west, text=cttheorem!70!plencre] at (65:4.6) {$\steering(\doa)$};
+      % antenne lineaire
+      \foreach \k in {-3.5,-2.5,...,3.5}
+        \draw[pl elem] (0.2*\k-0.07,-0.07) rectangle ++(0.14,0.14);
+      \coordinate (O) at (0,0);
+      % rappels
+      \plcallout[anchor=east]{149:3.70}{-4.4,1.35}{données secondaires}
+      \draw[pl leader] (-4.4,1.35) -- (149:1.54); \fill[plencre] (149:1.54) circle (.6pt);
+      \plcallout[anchor=west]{31:2.26}{4.4,1.35}{cellules de garde}
+      \draw[pl leader] (4.4,1.35) -- (31:2.98); \fill[plencre] (31:2.98) circle (.6pt);
+      \plcallout[anchor=east, pl labelA]{128:2.62}{-4.4,3.1}{cellule sous test $\x$}
+      \plcallout[anchor=west]{cible}{4.4,2.55}{cible}
+      \plcallout[anchor=west]{50:4.1}{4.4,3.6}{directions balayées}
+      \plcallout[anchor=west]{0.75,0}{4.4,0.2}{antenne de $\vdim$ capteurs}
+    \end{scope}
+  \end{scope}
+
+  % ============================================================ b. fenetre glissante
+  \begin{scope}
+    \pltitle{b}{Fenêtre glissante en distance}{13.1}{1.65}
+    \def\w{0.95}
+    \begin{scope}[shift={(1.33,0.35)}]
+      \foreach \i in {0,...,3}  \path[pl secondary] (\i*\w,0) rectangle ++(\w,0.6);
+      \foreach \i in {7,...,10} \path[pl secondary] (\i*\w,0) rectangle ++(\w,0.6);
+      \path[pl guardcell] (4*\w,0) rectangle ++(\w,0.6);
+      \path[pl guardcell] (6*\w,0) rectangle ++(\w,0.6);
+      \path[pl cut] (5*\w,0) rectangle ++(\w,0.6);
+      \node[fill=white, inner sep=1pt, text=ctdefinition] at (5.5*\w,0.3) {$\x$};
+      \node[font=\footnotesize] at (0.5*\w,0.3) {$\x_1$};
+      \node at (2*\w,0.3) {$\cdots$};
+      \node[font=\footnotesize] at (3.5*\w,0.3) {$\x_{\Nobs/2}$};
+      \node at (9*\w,0.3) {$\cdots$};
+      \node[font=\footnotesize] at (7.5*\w,0.3) {$\x_{\Nobs/2+1}$};
+      \node[font=\footnotesize] at (10.5*\w,0.3) {$\x_{\Nobs}$};
+      \draw[pl brace] (0,0.72) -- (4*\w,0.72);
+      \draw[pl brace] (7*\w,0.72) -- (11*\w,0.72);
+      \node[pl label, anchor=south] at (2*\w,0.86) {données secondaires};
+      \node[pl label, anchor=south] at (9*\w,0.86) {données secondaires};
+      \node[pl label, anchor=north] at (4.5*\w,-0.05) {garde};
+      \node[pl label, anchor=north] at (6.5*\w,-0.05) {garde};
+      \draw[pl track] (-0.6,-0.45) -- (11*\w+0.6,-0.45);
+      \node[pl label, anchor=west] at (11*\w+0.65,-0.45) {distance};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}

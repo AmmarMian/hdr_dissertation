@@ -15,6 +15,7 @@ Il faut une distribution TeX avec `latexmk`, ainsi que `just` et `make`.
 |---|---|
 | `just build` | compile les deux volumes avec les articles joints (`papers/`) |
 | `just build-nopapers` | compile les deux volumes sans les articles |
+| `just volume 1` | compile un seul volume (renvois vers l'autre lus depuis son `.aux`) |
 | `just chapter 5-Detection` | brouillon rapide d'un ou plusieurs chapitres d'un même volume (`draft-volN.pdf`) |
 | `just figures` | régénère `gfx/generated/figures.toml` et `figures_parameters.tex` à partir des `prov.json` |
 | `just clean` | supprime les fichiers de compilation |

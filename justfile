@@ -25,6 +25,12 @@ build-nopapers: (mode "\\def\\NOPAPERS{1}") _volumes
 # ancien nom de `build`
 volumes: build
 
+# Un seul volume, p. ex. `just volume 1` (renvois vers l'autre lus depuis son .aux)
+volume n: (mode "")
+    latexmk {{latexmk_flags}} volume{{n}}.tex
+    make -f volume{{n}}.makefile
+    latexmk {{latexmk_flags}} volume{{n}}.tex
+
 [private]
 _volumes:
     latexmk {{latexmk_flags}} volume2.tex

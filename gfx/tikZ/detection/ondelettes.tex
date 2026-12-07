@@ -1,0 +1,61 @@
+\figprepare
+% Des ondelettes a la structure de Kronecker : le domaine spectro-angulaire
+% d'un pixel est decoupe en sous-bandes (a), d'ou une covariance separable
+% entre polarisation et sous-bandes (b). Style « planche » (design-tikz.tex).
+% Utilise dans la \cref{subsec:detection-online-riemann}.
+\begin{tikzpicture}[x=1cm, y=1cm, planche,
+    grille/.style={draw=plencre!70, line width=.3pt}]
+  % ============================================================ a.
+  \begin{scope}[yshift=3.95cm]
+    \pltitle{a}{Du pixel aux sous-bandes}{13.1}{2.95}
+    % domaine spectro-angulaire, quatre sous-bandes
+    \foreach \i/\j/\t/\n in {0/0/10/3, 1/0/18/4, 0/1/26/1, 1/1/34/2}
+      \path[fill=cttheorem!\t, draw=cttheorem!70!plencre, line width=.4pt]
+        (0.5+1.15*\i,0.35+1.0*\j) rectangle ++(1.15,1.0)
+        node[midway, font=\footnotesize, text=plencre] {\n};
+    \draw[pl track] (0.5,0.12) -- (2.95,0.12) node[pl label, anchor=north east] at (2.95,0.1) {fréquence};
+    \draw[pl track] (0.27,0.35) -- (0.27,2.5);
+    \node[pl label, rotate=90, anchor=south] at (0.2,1.35) {angle de visée};
+    % paquets d'ondelettes
+    \draw[pl arrow] (3.2,1.35) -- (4.6,1.35) node[midway, pl label, anchor=south] {ondelettes};
+    % pixel transforme : 3 polarisations x 4 sous-bandes
+    \begin{scope}[shift={(5.3,0.55)}]
+      \foreach \r in {0,1,2} \foreach \c in {0,...,3}
+        \path[fill=ctproperty!12, grille] (0.42*\c,0.42*\r) rectangle ++(0.42,0.42);
+      \foreach \r/\lab in {2/\textsc{hh}, 1/\textsc{hv}, 0/\textsc{vv}}
+        \node[font=\scriptsize, anchor=east, text=plencre] at (-0.05,0.42*\r+0.21) {\lab};
+      \foreach \c in {0,...,3}
+        \node[font=\scriptsize, anchor=south, text=plencre] at (0.42*\c+0.21,1.27) {\the\numexpr\c+1\relax};
+      \draw[pl brace] (0,1.55) -- (1.68,1.55);
+      \node[pl label, anchor=south] at (0.84,1.68) {sous-bandes};
+    \end{scope}
+    % vectorisation
+    \draw[pl arrow] (7.3,1.35) -- (8.7,1.35) node[midway, pl label, anchor=south] {vectorisation};
+    \begin{scope}[shift={(9.1,0.15)}]
+      \foreach \k in {0,...,11}
+        \path[fill=ctproperty!12, grille] (0,0.19*\k) rectangle ++(0.3,0.19);
+      \node[anchor=west, font=\small] at (0.45,1.14) {$\x\in\C^{12}$};
+    \end{scope}
+  \end{scope}
+
+  % ============================================================ b.
+  \begin{scope}
+    \pltitle{b}{Une covariance séparable}{13.1}{2.75}
+    \def\kmat#1#2#3#4{% coin, taille, nombre de cases, couleur
+      \path[fill=#4, grille] #1 rectangle ++(#2,#2);
+      \foreach \k in {1,...,\numexpr#3-1\relax} {
+        \draw[draw=plencre!25, line width=.2pt] #1 ++(#2*\k/#3,0) -- ++(0,#2);
+        \draw[draw=plencre!25, line width=.2pt] #1 ++(0,#2*\k/#3) -- ++(#2,0);
+      }}
+    \kmat{(0.6,0.3)}{2.0}{12}{ctproperty!10}
+    \node at (3.0,1.3) {$=$};
+    \kmat{(3.6,0.85)}{0.9}{3}{ctproperty!22}
+    \node at (4.95,1.3) {$\otimes$};
+    \kmat{(5.5,0.7)}{1.2}{4}{cttheorem!20}
+    \node[pl label, anchor=north] at (1.6,0.25) {$\MScatter$, \ $12\times12$};
+    \node[pl label, anchor=north] at (4.05,0.8) {polarisation};
+    \node[pl label, anchor=north] at (6.1,0.65) {sous-bandes};
+    \node[pl label, anchor=west, font=\footnotesize] at (7.6,1.3)
+      {$3^2+4^2-1=24$ paramètres réels\\au lieu de $12^2=144$};
+  \end{scope}
+\end{tikzpicture}

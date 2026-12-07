@@ -1,0 +1,50 @@
+\figprepare
+% Principe de la detection en ligne : hors ligne, l'arrivee d'une image
+% oblige a reprendre le point fixe sur toutes les dates (a) ; en ligne, on
+% met a jour l'estimee precedente par un pas de gradient naturel (b).
+% Style « planche » (design-tikz.tex). Utilise dans la
+% \cref{sec:detection-online-change-detection}.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  % petite pile d'image a d canaux, coin bas gauche en #1 ; #2 = n pour la nouvelle
+  \def\mini#1#2{%
+    \begin{scope}[shift={#1}]
+      \foreach \k in {0,1,2}
+        \path[fill=ctproperty!10, draw=plencre!80, line width=.4pt]
+          (0,0.11*\k) -- (0.75,0.11*\k) -- (0.95,0.11*\k+0.35) -- (0.2,0.11*\k+0.35) -- cycle;
+      \ifx#2n
+        \path[draw=ctdefinition, line width=.8pt]
+          (0,0.22) -- (0.75,0.22) -- (0.95,0.57) -- (0.2,0.57) -- cycle;
+      \fi
+    \end{scope}}
+
+  % ============================================================ a. hors ligne
+  \begin{scope}[yshift=3.15cm]
+    \pltitle{a}{Hors ligne : tout reprendre à chaque image}{13.1}{1.75}
+    \mini{(0.1,0.55)}{o}  \node[font=\footnotesize] at (0.58,0.3) {$1$};
+    \mini{(1.25,0.55)}{o} \node[font=\footnotesize] at (1.73,0.3) {$2$};
+    \node at (2.6,0.75) {$\cdots$};
+    \mini{(3.0,0.55)}{o}  \node[font=\footnotesize] at (3.48,0.3) {$\Ntime$};
+    \mini{(4.15,0.55)}{n} \node[font=\footnotesize, text=ctdefinition] at (4.63,0.3) {$\Ntime+1$};
+    \draw[pl brace] (5.3,1.25) -- (5.3,0.25);
+    \node[pl box] (pf) at (7.75,0.75) {point fixe sur les $\Ntime+1$ dates\\[1pt]
+      \textit{données brutes de toutes les dates}};
+    \node[pl box] (ta) at (11.6,0.75) {$\hat{\param}^{(\Ntime+1)}$, \ $\DetectorStat_{1:\Ntime+1}$};
+    \draw[pl arrow] (5.5,0.75) -- (pf);
+    \draw[pl arrow] (pf) -- (ta);
+  \end{scope}
+
+  % ============================================================ b. en ligne
+  \begin{scope}
+    \pltitle{b}{En ligne : une mise à jour par image}{13.1}{1.95}
+    \node[pl box] (mem) at (1.55,1.15) {$\hat{\param}^{(\Ntime)}$\\[1pt]\textit{seule l'estimée est gardée}};
+    \mini{(1.07,-0.05)}{n} \node[font=\footnotesize, text=ctdefinition, anchor=west] at (2.1,0.12) {image $\Ntime+1$};
+    \node[pl box] (pas) at (6.6,0.75) {un pas de gradient naturel\\[1pt]
+      \textit{sur la variété des paramètres}};
+    \node[pl box] (tb) at (11.6,0.75) {$\hat{\param}^{(\Ntime+1)}$, \ $\DetectorStat_{1:\Ntime+1}$};
+    \draw[pl arrow] (mem.east) -- (pas.west |- mem.east);
+    \draw[pl arrow] (3.9,0.15) -- (pas.west |- 0,0.15);
+    \draw[pl arrow] (pas) -- (tb);
+    \draw[pl arrow, dash pattern=on 2pt off 1.5pt] (tb.south) |- (0.05,-0.45) |- (mem.west);
+    \node[pl label, anchor=north] at (8.0,-0.47) {date suivante};
+  \end{scope}
+\end{tikzpicture}

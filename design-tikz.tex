@@ -121,3 +121,63 @@
 % bibliotheque tikz babel, plus generale, casse les \addplot coordinates
 % places dans un argument, comme ceux des \subfloat).
 \newcommand{\figprepare}{\ifdefined\shorthandoff\shorthandoff{!}\fi}
+
+% ---------------------------------------------------------------------
+% Style « planche » (gravure rehaussee), retenu le 2026-12-07 pour les
+% schemas de situation du chapitre detection et les suivants.
+% Principes : encre chaude ; matieres (sol, fond) en hachures d'encre sur
+% lavis ocre ; ce qui est emis et recu (faisceau, eau, fauchee) en lavis
+% outremer ; la seule cellule dont on lit x en hachures vermillon ;
+% annotations en italique du texte reliees par un trait de rappel ; titres
+% de bande en IM Fell, lettre en vermillon, suivis d'un filet.
+% Bac a sable des variantes : design/sandbox-figures/.
+% ---------------------------------------------------------------------
+\definecolor{plencre}{HTML}{2B2622}
+\tikzset{
+  planche/.style={draw=plencre, line width=.35pt, line join=round, line cap=round},
+  pl ground/.style={fill=ctproperty!10, postaction={pattern={Lines[angle=45,distance=2.6pt,line width=.22pt]}, pattern color=plencre!55}},
+  pl groundline/.style={draw=plencre, line width=.6pt},
+  pl clutter/.style={draw=plencre!60, line width=.25pt},
+  pl water/.style={fill=cttheorem!5},
+  pl surface/.style={draw=plencre, line width=.55pt},
+  pl hull/.style={fill=white, draw=plencre, line width=.6pt},
+  pl mast/.style={draw=plencre, line width=.6pt},
+  pl elem/.style={fill=white, draw=plencre, line width=.45pt},
+  pl beam/.style={fill=cttheorem!8, draw=cttheorem!70!plencre, line width=.35pt},
+  pl beamedge/.style={draw=cttheorem!70!plencre, line width=.35pt},
+  pl cell/.style={draw=cttheorem!40, line width=.25pt},
+  pl cut/.style={fill=ctdefinition!12, postaction={pattern={Lines[angle=-45,distance=1.6pt,line width=.3pt]}, pattern color=ctdefinition}, draw=ctdefinition, line width=.7pt},
+  pl cutfloor/.style={draw=ctdefinition, line width=1.6pt},
+  pl solid/.style={fill=plencre},
+  pl target/.style={circle, fill=plencre, inner sep=0pt, minimum size=3.6pt},
+  pl swath/.style={fill=cttheorem!6},
+  pl footprint/.style={fill=cttheorem!14, postaction={pattern={Lines[angle=0,distance=1.6pt,line width=.22pt]}, pattern color=cttheorem!70}, draw=cttheorem!80, line width=.4pt},
+  pl track/.style={draw=plencre, line width=.45pt, -{Latex[length=4pt,width=2.6pt]}},
+  pl guide/.style={draw=plencre!60, line width=.3pt, dash pattern=on 1.5pt off 1.3pt},
+  pl panel/.style={fill=cttheorem!25, draw=plencre, line width=.35pt},
+  pl leader/.style={draw=plencre!70, line width=.3pt},
+  pl label/.style={font=\footnotesize\itshape, text=plencre, inner sep=1.5pt, align=left},
+  pl labelA/.style={text=ctdefinition},
+}
+% \plcallout[options du noeud]{objet}{position de l'etiquette}{texte}
+\def\plcallout[#1]#2#3#4{%
+  \fill[plencre] (#2) circle (.6pt);
+  \draw[pl leader] (#2) -- (#3);
+  \node[pl label, #1] at (#3) {#4};}
+% \pltitle{lettre}{titre}{largeur}{hauteur} : titre de bande et filet
+\newcommand{\pltitle}[4]{%
+  \node[anchor=south west, inner sep=0pt, text=ctdefinition] (pltitle) at (0,#4)
+    {\cttitlefont\small #1.~\textcolor{plencre}{#2}};
+  \coordinate (pltitleend) at (#3,0);
+  \draw[draw=plencre!60, line width=.3pt] ([xshift=5pt,yshift=2.2pt]pltitle.base east)
+    -- ([yshift=2.2pt]pltitle.base east -| pltitleend);}
+% complements « planche » : cellules de garde et donnees secondaires
+\tikzset{
+  pl guardcell/.style={fill=white, postaction={pattern={Lines[angle=45,distance=2.2pt,line width=.25pt]}, pattern color=plencre!50}, draw=plencre!70, line width=.4pt},
+  pl secondary/.style={fill=cttheorem!14, draw=cttheorem!70!plencre, line width=.4pt},
+  pl brace/.style={draw=plencre!70, line width=.35pt, decorate, decoration={brace, amplitude=4pt}},
+}
+\tikzset{
+  pl box/.style={draw=plencre, line width=.45pt, fill=white, inner xsep=5pt, inner ysep=4pt, align=center, font=\footnotesize, text=plencre},
+  pl arrow/.style={draw=plencre, line width=.45pt, -{Latex[length=4pt,width=2.6pt]}, shorten <=2pt, shorten >=2pt},
+}

@@ -1,0 +1,49 @@
+\figprepare
+% Multi-pings : le porteur avance, les P pings voient la meme cible ; apres
+% recalage, les P vecteurs sont concatenes. Style « planche »
+% (design-tikz.tex). Utilise dans la \cref{sec:detection-fls}.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \pltitle{a}{Pings successifs et concaténation}{13.1}{3.85}
+  % eau, fond, surface
+  \def\fond(#1){0.35+0.05*sin(80*#1)+0.03*sin(210*#1)}
+  \fill[cttheorem!5] plot[variable=\u, domain=0:8.7, samples=50] (\u,{\fond(\u)}) -- (8.7,2.6) -- (0,2.6) -- cycle;
+  \path[pl ground] plot[variable=\u, domain=0:8.7, samples=50] (\u,{\fond(\u)}) -- (8.7,0) -- (0,0) -- cycle;
+  \draw[pl groundline] plot[variable=\u, domain=0:8.7, samples=50] (\u,{\fond(\u)});
+  \draw[pl surface] (0,2.6) -- (8.7,2.6);
+  % cible a mi-eau
+  \coordinate (cible) at (7.6,1.35);
+  % P positions du porteur
+  \foreach \xx/\p/\op in {0.2/1/45, 1.85/2/70, 3.5/{\Nping}/100} {
+    \begin{scope}[shift={(\xx,0)}]
+      \path[fill=cttheorem!10, fill opacity=.8, draw=cttheorem!70!plencre, draw opacity=\op/100, line width=.35pt]
+        (1.0,2.3) -- ($(cible)+(0,0.24)$) -- ($(cible)+(0,-0.24)$) -- cycle;
+      \path[pl hull, draw opacity=\op/100] (0,2.85) -- (1.2,2.85) -- (1.05,2.35) -- (0.08,2.35) -- cycle;
+      \node[font=\footnotesize, text=plencre] at (0.6,3.05) {$\p$};
+    \end{scope}}
+  \node at (3.0,3.05) {$\cdots$};
+  \draw[pl track] (0.2,3.35) -- (4.9,3.35);
+  \path[pl cut] (cible) circle (0.22);
+  \fill[plencre] (cible) circle (0.07);
+  \plcallout[anchor=north]{$(cible)+(0,-0.22)$}{7.6,0.85}{cible}
+  \node[pl label, anchor=west] at (5.0,3.35) {déplacement du porteur};
+
+  % recalage et concatenation
+  \draw[pl arrow] (8.85,1.4) -- (10.05,1.4) node[midway, pl label, anchor=south] {recalage};
+  \begin{scope}[shift={(10.3,0.15)}]
+    \foreach \k/\lab in {3/{\x_1}, 2/{\x_2}, 0/{\x_{\Nping}}}
+      \path[pl secondary] (0,0.62*\k) rectangle ++(0.5,0.55);
+    \foreach \k/\lab in {3/{\x_1}, 2/{\x_2}, 0/{\x_{\Nping}}}
+      \node[anchor=west, font=\footnotesize] at (0.6,0.62*\k+0.27) {$\lab\in\C^{\Nsensor}$};
+    \node at (0.25,0.62+0.3) {$\vdots$};
+    \node[anchor=south, font=\footnotesize] at (0.25,4*0.62) {$\x\in\C^{\Nsensor\Nping}$};
+  \end{scope}
+
+  % ============================================================ b. donnees reelles
+  \begin{scope}[yshift=-1.1cm]
+    \pltitle{b}{Intégration cohérente sur données réelles}{13.1}{0}
+    \node[anchor=north, inner sep=0pt] (img) at (6.55,-0.35)
+      {\includegraphics[width=8.6cm]{gfx/chapter-detection/sonar/coh_integration.pdf}};
+    \node[pl label, anchor=south] at ($(img.north west)!.27!(img.north east)$) {ping 1};
+    \node[pl label, anchor=south] at ($(img.north west)!.76!(img.north east)$) {pings 1 à $\Nping=5$ sommés};
+  \end{scope}
+\end{tikzpicture}

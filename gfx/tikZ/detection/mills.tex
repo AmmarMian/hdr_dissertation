@@ -1,0 +1,54 @@
+\figprepare
+% Croix de Mills du SEAPIX : face active (a) et origine de la phase du
+% vecteur directionnel (b). Style « planche » (design-tikz.tex).
+% Utilise dans la \cref{subsec:detection-mills-modele}.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+
+  % ============================================================ a. face active
+  \begin{scope}
+    \pltitle{a}{Face active}{6.3}{4.35}
+    \coordinate (c) at (3.0,2.05);
+    \def\pas{0.23}
+    % antenne 1, horizontale ; antenne 2, verticale ; capteur central commun
+    \foreach \k in {-8,...,-1,1,2,...,8} {
+      \path[pl elem, fill=cttheorem!22] ($(c)+(\k*\pas-0.08,-0.08)$) rectangle ++(0.16,0.16);
+      \path[pl elem, fill=ctproperty!22] ($(c)+(-0.08,\k*\pas-0.08)$) rectangle ++(0.16,0.16);
+    }
+    \path[pl elem, fill=plencre] ($(c)+(-0.08,-0.08)$) rectangle ++(0.16,0.16);
+    % rappels
+    \plcallout[anchor=west]{$(c)+(7*\pas,0.08)$}{4.55,3.0}{antenne 1, horizontale\\azimut $\doa_1$}
+    \plcallout[anchor=east]{$(c)+(-0.08,5*\pas)$}{2.35,3.25}{antenne 2,\\verticale\\élévation $\doa_2$}
+    \plcallout[anchor=east]{$(c)+(-0.06,-0.06)$}{1.75,0.75}{capteur\\central\\commun}
+    \node[pl label, anchor=north west] at (3.55,1.1) {$\Nsensor=64$ capteurs\\par antenne};
+  \end{scope}
+
+  % ============================================================ b. onde plane
+  \begin{scope}[xshift=7.0cm]
+    \pltitle{b}{Onde plane sur une antenne}{6.1}{4.35}
+    \def\pas{0.8}
+    \coordinate (A) at (2.9,0.75); \coordinate (B) at (3.7,0.75);
+    \coordinate (u) at (0.574,0.819); \coordinate (v) at (-0.819,0.574);
+    % fronts d'onde (le premier passe par B)
+    \begin{scope}
+      \clip (0,0.3) rectangle (6.1,4.05);
+      \foreach \k in {0,1,2,3}
+        \draw[pl beamedge] ($(B)+\k*0.8*(u)-2.2*(v)$) -- ($(B)+\k*0.8*(u)+3.0*(v)$);
+    \end{scope}
+    \draw[pl beamedge, line width=.6pt, -{Latex[length=4pt,width=2.6pt]}]
+      ($(B)+3.55*(u)$) -- ($(B)+2.45*(u)$);
+    \node[pl label, anchor=south east, text=cttheorem!70!plencre] at ($(B)+3.05*(u)+(-0.05,0.12)$) {onde plane};
+    % antenne lineaire
+    \foreach \k in {-3,...,3}
+      \path[pl elem, fill=cttheorem!22] ($(2.9,0.75)+(\k*\pas-0.08,-0.08)$) rectangle ++(0.16,0.16);
+    % normale, angle, difference de marche
+    \draw[pl guide] (B) -- ++(0,1.6);
+    \draw[plencre!70, line width=.3pt] ($(B)+(0,1.05)$) arc[start angle=90, end angle=55, radius=1.05];
+    \node[pl label] at ($(B)+(72:1.3)$) {$\doa_1$};
+    \draw[plencre, line width=1.1pt] (A) -- ($(A)+0.459*(u)$);
+    \draw[plencre!70, line width=.3pt, dash pattern=on 1.2pt off 1pt] ($(A)+0.459*(u)$) -- (B);
+    \draw[plencre!70, line width=.3pt, {Bar[width=3pt]}-{Bar[width=3pt]}] ($(A)+(0,-0.22)$) -- ($(B)+(0,-0.22)$);
+    \node[pl label, anchor=north, inner sep=1pt] at ($(A)!.5!(B)+(0,-0.24)$) {$d$};
+    \plcallout[anchor=south]{$(A)+0.23*(u)$}{1.0,1.45}{différence\\de marche $d\sin\doa_1$}
+    \node[pl label, anchor=north] at (2.9,0.05) {déphasage $2\pi\frac{d}{\wavelength}\sin\doa_1$ entre capteurs voisins};
+  \end{scope}
+\end{tikzpicture}

@@ -38,6 +38,7 @@ for t, k, b in ents:
 # halkey -> (newkey, category)
 MAP = [
     # --- journaux ---
+    ('gallet:hal-05742151',      'SP27',      'journal'),
     ('wang:hal-05321266',        'SP26',      'journal'),
     ('jafuno:hal-04902720',      'JSTARS25',  'journal'),
     ('mian:hal-04694905',        'SP24',      'journal'),
@@ -151,8 +152,13 @@ for cat, label in cats:
             lines = [l for l in lines if not l.startswith('  TITLE =')]
             lines.insert(2, '  TITLE = {{%s}},' % TITLE_OVERRIDE[newk])
         if newk == 'CHAP22':
-            # HAL ne renseigne pas l'editeur pour ce chapitre.
+            # HAL ne renseigne pas l'editeur pour ce chapitre, et omet deux
+            # auteurs : la liste est celle de la version anglaise (CHAP21a).
             lines.append('  PUBLISHER = {{Wiley}},')
+            lines = [l for l in lines if not l.startswith('  AUTHOR =')]
+            lines.insert(1, "  AUTHOR = {Mian, Ammar and Ginolhac, Guillaume and "
+                            "Ovarlez, Jean-Philippe and Breloy, Arnaud and "
+                            "Pascal, Fr{\\'e}d{\\'e}ric},")
         if newk == 'JOE26':
             lines[0] = '@article{JOE26,'
             lines = [l for l in lines if not l.startswith('  NOTE =')]

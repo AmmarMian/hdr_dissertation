@@ -1,0 +1,47 @@
+\figprepare
+% Detection de changements : une meme fenetre suivie sur T dates d'une serie
+% d'images a d canaux (diversite polarimetrique). Style « planche »
+% (design-tikz.tex). Utilise dans la \cref{subsec:detection-archetypes}.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \def\tw{2.2}\def\dx{0.6}\def\dy{1.0}\def\gap{0.27}
+  % parallelogramme du plan image, decale de #1 en hauteur
+  \def\plan#1{(0,#1) -- (\tw,#1) -- (\tw+\dx,#1+\dy) -- (\dx,#1+\dy) -- cycle}
+  % point du plan superieur : #1 fraction en x, #2 fraction en profondeur
+  \def\pp#1#2{(#1*\tw+#2*\dx,2*\gap+#2*\dy)}
+  % pile de d = 3 canaux a l'abscisse #1, date #2, #3 = c si changement
+  \def\pile#1#2#3{%
+    \begin{scope}[shift={(#1,0)}]
+      \foreach \k in {0,1} \path[fill=ctproperty!7, draw=plencre!70, line width=.4pt] \plan{\k*\gap};
+      \path[fill=ctproperty!10, draw=plencre, line width=.45pt] \plan{2*\gap};
+      \foreach \f in {.2,.4,.6,.8} {
+        \draw[draw=plencre!18, line width=.25pt] \pp{\f}{0} -- \pp{\f}{1};
+        \draw[draw=plencre!18, line width=.25pt] \pp{0}{\f} -- \pp{1}{\f};
+      }
+      \ifx#3c
+        \path[fill=ctproperty!45, draw=ctproperty!70!plencre, line width=.4pt]
+          \pp{.48}{.2} -- \pp{.95}{.15} -- \pp{.9}{.85} -- \pp{.55}{.7} -- cycle;
+        \path \pp{.82}{.5} coordinate (parcelle);
+      \fi
+      % fenetre de N pixels, traversant les canaux
+      \path[pl cut, line width=.55pt] \pp{.4}{.4} -- \pp{.6}{.4} -- \pp{.6}{.6} -- \pp{.4}{.6} -- cycle;
+      \draw[ctdefinition, line width=.35pt, dash pattern=on 1.2pt off 1pt]
+        \pp{.4}{.4} -- ++(0,-2*\gap) \pp{.6}{.4} -- ++(0,-2*\gap);
+      \path \pp{.5}{.6} coordinate (w#2);
+      \node[anchor=north, inner sep=2pt, font=\small] at (0.5*\tw+0.3,-0.12) {$\itime=#2$};
+    \end{scope}}
+
+  \pile{1.2}{1}{n}
+  \pile{4.07}{2}{n}
+  \pile{6.94}{3}{c}
+  \node at (10.02,0.8) {$\cdots$};
+  \pile{10.3}{\Ntime}{n}
+  % diversite : d canaux
+  \draw[pl brace] (1.1,0.02) -- (1.1,2*\gap+0.02);
+  \node[pl label, anchor=east] at (1.0,\gap) {$\vdim$ canaux};
+  % rappels
+  \plcallout[anchor=west, pl labelA]{w1}{2.6,2.15}{$\{\x_\iobs^{(1)}\}_{\iobs=1}^{\Nobs}$, \ $\x_\iobs^{(1)}\in\C^\vdim$}
+  \plcallout[anchor=west]{parcelle}{9.3,2.15}{parcelle modifiée}
+  % axe du temps
+  \draw[pl track] (0,-0.75) -- (13.1,-0.75);
+  \node[pl label, anchor=south east] at (13.1,-0.72) {temps};
+\end{tikzpicture}
