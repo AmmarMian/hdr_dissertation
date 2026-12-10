@@ -1,0 +1,32 @@
+{
+  "git_sha": "147a8ce",
+  "script": "scripts/sar_maps.py",
+  "args": {
+    "window_size": 7,
+    "wavelet": true,
+    "wavelet_R": 2,
+    "wavelet_L": 2,
+    "scene": "SDelta_28518_02 seg. 1, l.150-350 c.300-500",
+    "dates": "68 x 1, 5, 10 (palindrome)",
+    "step_rule": "armijo",
+    "alpha_0": 1.0,
+    "iter_max_h1": 30,
+    "backend": "torch-cuda",
+    "offline": "run 20261209 (commit 8727b4a)",
+    "online_kronecker": "commit a6c4b1b",
+    "online_robust": "commit 147a8ce (Armijo from alpha_0/t, HPD guard)",
+    "scenes": "SanAnd_26524_03 seg. 4, scenes 1 and 2, T = 4 and 20 (palindrome)",
+    "table": "compare_maps.py --against-truth / --against-offline"
+  },
+  "hdr": {
+    "id": "scenes-enligne",
+    "exp": "sar_det_uavsar",
+    "run_id": "20261210_final",
+    "commit_sha": "147a8cec2dddc51e4f165b1cb29f63c26471c3af",
+    "sha_short": "147a8ce",
+    "run_date": "2026-12-10",
+    "run_month": "2026-12",
+    "seed": "deterministic",
+    "embed_npy": false
+  }
+}

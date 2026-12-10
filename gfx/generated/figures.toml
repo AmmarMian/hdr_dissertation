@@ -113,6 +113,13 @@ run_date  = "2026-12-10"
 seed      = "42"
 embed_npy = false
 
+[figures.protocole]
+exp       = "learning_hyperspectral_rmt"
+sha       = "4384c53"
+run_date  = "2026-12-10"
+seed      = "10 graines"
+embed_npy = false
+
 [figures.whuhi-grille]
 exp       = "learning_hyperspectral_rmt"
 sha       = "ae6f286"
@@ -150,7 +157,14 @@ embed_npy = false
 
 [figures.enligne-uavsar]
 exp       = "sar_det_uavsar"
-sha       = "59f98aa"
+sha       = "147a8ce"
+run_date  = "2026-12-10"
+seed      = "deterministic"
+embed_npy = false
+
+[figures.scenes-enligne]
+exp       = "sar_det_uavsar"
+sha       = "147a8ce"
 run_date  = "2026-12-10"
 seed      = "deterministic"
 embed_npy = false

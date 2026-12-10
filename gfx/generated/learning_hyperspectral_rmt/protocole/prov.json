@@ -1,0 +1,26 @@
+{
+  "git_sha": "4384c53",
+  "script": "3-learning/hyperspectral-rmt/main.py",
+  "args": {
+    "scene": "indianpines, salinas",
+    "n_features": 5,
+    "window_size": 5,
+    "stride": "1 (Indian Pines), 3 (Salinas)",
+    "n_init": "10 (Indian Pines), 5 (Salinas)",
+    "seeds": "42,123,456,789,1011,1213,1415,1617,1819,2021",
+    "conditions": "P-raw, P-centred, R-base, R-rmt",
+    "tests": "paired Wilcoxon signed-rank, collect_protocol.py"
+  },
+  "hdr": {
+    "id": "protocole",
+    "exp": "learning_hyperspectral_rmt",
+    "run_id": "protocole_rmt_20261210",
+    "commit_sha": "4384c5331086f022526e8a11603b13f2cf07ebbc",
+    "sha_short": "4384c53",
+    "run_date": "2026-12-10",
+    "run_month": "2026-12",
+    "seed": "10 graines",
+    "embed_npy": false,
+    "host": "ame, lst-pa55"
+  }
+}

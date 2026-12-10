@@ -1110,18 +1110,7 @@ terrain / scm / Ledoit-Wolf / corrigée sur \texttt{Indian Pines}; il faut les
 données en local. Si la figure est faite, elle remplace le tableau ou le
 complète, et c'est elle qui doit fermer la section.}
 
-% TODO texte: paragraphe a reecrire apres le protocole de validation
-% (\cref{subsec:learning-reprise}) : l'ecart de 23 points sur Salinas tient au
-% centrage des fenetres des methodes de reference ; a conditions egales, un a
-% deux points (graine 42). Le tableau sera remplace par la reproduction appariee.
-Le \cref{tab:learning-hyperspectral} montre que la moyenne corrigée
-l'emporte sur toutes les scènes et pour toutes les configurations, avec des
-gains de précision allant de $5$ à $8$ points sur \texttt{Indian Pines} à plus de
-$23$ points sur \texttt{Salinas}. Le gain observé en simulation se retrouve donc sur la qualité de la
-partition. Avec les résultats sur données \textsc{eeg}, ces résultats sont
-conformes à la \cref{fig:learning-mse}: la correction n'apporte presque rien
-lorsque $\Nobs$ est grand devant $\Nvar$, et beaucoup lorsque $\cratio$ est
-appréciable et que $\Nmat$ est grand.
+Dans \cite{ICML24}, la moyenne corrigée l'emporte ainsi sur toutes les scènes et pour toutes les configurations, avec des gains de précision allant de $5$ à $8$ points sur \texttt{Indian Pines} à plus de $23$ points sur \texttt{Salinas}. Ces écarts ne résistent pas à une reprise où toutes les méthodes passent par la même chaîne de traitement: la \cref{subsec:learning-reprise} montre qu'ils tiennent pour l'essentiel à une différence de prétraitement entre les méthodes, et qu'à chaîne égale le gain de la correction devient inférieur au point et n'est plus significatif.
 
 \subsection{Reprendre les expériences hyperspectrales}
 \label{subsec:learning-reprise}
@@ -1176,14 +1165,66 @@ Pour établir ce résultat, j'ai fixé avant de lancer les calculs un protocole 
   \item à fenêtres identiques, la moyenne corrigée fait mieux que la meilleure des autres méthodes;
   \item le seul protocole des $\Nclass$-moyennes publié modifie la précision de la moyenne corrigée.
 \end{itemize}
-% TODO experiences: resultats du protocole (runs qanat
-% learning_hyperspectral_rmt 97-..., ame ; fin prevue le 2026-12-11).
-% Donner pour chaque hypothese difference moyenne, ecart type et p-valeur ;
-% passer la figure en moyenne +- ecart type sur 10 graines (les deux scenes),
-% puis REMPLACER le \cref{tab:learning-hyperspectral} par la reproduction
-% appariee, avec la grille WHU-Hi de lst-pa55 pour les grands c (0,32 a 0,48).
+Les « chaînes publiées » sont ici des reproductions dans mon code: les méthodes de référence y sont calculées sur des fenêtres centrées, avec l'initialisation et l'arrêt des $\Nclass$-moyennes de \texttt{pyriemann}, et la moyenne corrigée sur des fenêtres non centrées, avec l'arrêt du code publié. Pour \texttt{Indian Pines}, on prend toutes les fenêtres et dix initialisations par graine, pour \texttt{Salinas} une fenêtre sur trois dans chaque direction et cinq initialisations.
 
-Ce constat ne touche pas les résultats sur données simulées de la \cref{fig:learning-mse}, où toutes les méthodes reçoivent les mêmes covariances et où la vérité est connue. Il ne devrait pas non plus toucher la classification \textsc{eeg}: la même asymétrie existait dans le code, mais les signaux y sont filtrés en bande avant le calcul des covariances, si bien que la moyenne de chaque essai est presque nulle et que $\SCM_{\mathrm{c}}\simeq\SCM$. Il change en revanche la lecture du \cref{tab:learning-hyperspectral}: à $\cratio=0{,}2$, le gain de la correction sur une partition réelle est de l'ordre du point, ce qui reste cohérent avec la \cref{fig:learning-mse}, où l'écart entre les méthodes se resserre lorsque $\cratio$ diminue.
+Le \cref{tab:learning-protocole} donne la précision moyenne et l'écart type sur les dix graines, pour chaque méthode et chaque condition. Les deux chaînes publiées reproduisent l'écart de \texttt{Salinas}: la moyenne corrigée y dépasse la covariance empirique de $0{,}24\pm0{,}03$, sur les dix graines ($p=0{,}001$), pour $0{,}235$ dans \cite{ICML24}. Sur \texttt{Indian Pines}, l'écart n'est que de $0{,}03\pm0{,}05$, avec sept graines sur dix en faveur de la correction ($p=0{,}05$), pour $0{,}07$ publié. Le centrage dégrade toutes les méthodes sur les deux scènes, de $0{,}22$ à $0{,}25$ sur \texttt{Salinas} et de $0{,}05$ à $0{,}08$ sur \texttt{Indian Pines}, avec la plus petite $p$-valeur possible pour dix graines ($p=0{,}001$, et $0{,}002$ pour la covariance empirique sur \texttt{Indian Pines}). À fenêtres identiques et non centrées, la moyenne corrigée ne fait pas significativement mieux que la meilleure des autres méthodes, ici la covariance empirique: l'écart vaut $+0{,}003\pm0{,}022$ sur \texttt{Indian Pines} et $+0{,}004\pm0{,}020$ sur \texttt{Salinas} ($p=0{,}28$ dans les deux cas). Avec des fenêtres centrées, elle gagne un à deux points, $+0{,}012\pm0{,}025$ sur \texttt{Indian Pines} face au rétrécissement non linéaire ($p=0{,}08$) et $+0{,}017\pm0{,}013$ sur \texttt{Salinas} face à la covariance empirique ($p=0{,}007$). Enfin, le protocole des $\Nclass$-moyennes publié ne change pas la précision de la moyenne corrigée ($-0{,}004$, $p=0{,}82$, et $+0{,}003$, $p=0{,}63$).
+
+L'écart publié sur \texttt{Salinas} tient donc entièrement au centrage, qui ne touchait que les méthodes de référence, ce qui confirme sur dix graines ce que l'ablation montrait sur une seule. Sur \texttt{Indian Pines}, où le centrage coûte moins, l'écart reproduit est plus faible que l'écart publié, et je n'en ai pas cherché la raison. Seize tests ont été menés: avec une correction de Bonferroni, au seuil $0{,}05/16\simeq0{,}003$, seuls l'écart des chaînes publiées sur \texttt{Salinas} et l'effet du centrage restent significatifs.
+
+\begin{table}[htb]
+  \centering
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    chaîne, fenêtres & covariance empirique & Ledoit-Wolf & non linéaire & corrigée \\
+    \midrule
+    \multicolumn{5}{@{}l}{\texttt{Indian Pines}} \\
+    appariée, non centrées & $0{,}434\pm0{,}021$ & $0{,}389\pm0{,}018$ & $0{,}429\pm0{,}020$ & $0{,}437\pm0{,}024$ \\
+    appariée, centrées & $0{,}372\pm0{,}014$ & $0{,}305\pm0{,}010$ & $0{,}376\pm0{,}019$ & $0{,}388\pm0{,}021$ \\
+    publiée, références & $0{,}405\pm0{,}023$ & $0{,}308\pm0{,}004$ & -- & -- \\
+    publiée, corrigée & -- & -- & -- & $0{,}433\pm0{,}027$ \\
+    \multicolumn{5}{@{}l}{\texttt{Salinas}} \\
+    appariée, non centrées & $0{,}731\pm0{,}020$ & $0{,}646\pm0{,}023$ & $0{,}715\pm0{,}031$ & $0{,}735\pm0{,}025$ \\
+    appariée, centrées & $0{,}495\pm0{,}014$ & $0{,}401\pm0{,}016$ & $0{,}485\pm0{,}017$ & $0{,}511\pm0{,}015$ \\
+    publiée, références & $0{,}498\pm0{,}020$ & $0{,}402\pm0{,}014$ & -- & -- \\
+    publiée, corrigée & -- & -- & -- & $0{,}737\pm0{,}024$ \\
+    \bottomrule
+  \end{tabular}
+  \provProtocoleQR
+  \caption[Protocole de validation sur \texttt{Indian Pines} et \texttt{Salinas}]{Précision globale des $\Nclass$-moyennes riemanniennes selon la chaîne de traitement et le centrage des fenêtres, moyenne et écart type sur dix graines. $\Nvar=5$, fenêtre $5\times5$; toutes les fenêtres et dix initialisations pour \texttt{Indian Pines}, une fenêtre sur trois et cinq initialisations pour \texttt{Salinas}. Les chaînes publiées sont reproduites dans le même code. \provProtocole}
+  \label{tab:learning-protocole}
+\end{table}
+
+J'ai enfin repris la chaîne appariée, à fenêtres non centrées, sur trois scènes récentes acquises par drone, \texttt{LongKou}, \texttt{HanChuan} et \texttt{HongHu} \sidecite{zhong2020whu}, à une résolution de $4$ à $46$~cm, avec $9$, $16$ et $22$ classes. En faisant varier la fenêtre de $5\times5$ à $9\times9$ pixels, le rapport $\cratio$ va de $0{,}07$ à $0{,}48$. On prend une fenêtre sur trois à cinq dans chaque direction selon la taille de la scène, cinq initialisations et dix graines. Le \cref{tab:learning-whuhi} montre que la moyenne corrigée ne fait mieux que la covariance empirique dans aucune configuration: l'écart moyen apparié va de $-0{,}062$ à $+0{,}005$, et la correction est derrière sur \texttt{HongHu} pour les trois fenêtres, y compris à $\cratio=0{,}48$. Elle a en revanche la plus faible dispersion entre graines dans la plupart des configurations. Ce résultat ne va pas dans le sens de la \cref{fig:learning-mse}, où l'avantage de la correction croît avec $\cratio$, et je n'en ai pas d'explication.
+
+\begin{table}[htb]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}ccccccc@{}}
+    \toprule
+    fenêtre & $\cratio$ & scm & Ledoit-Wolf & non linéaire & corrigée & écart (graines) \\
+    \midrule
+    \multicolumn{7}{@{}l}{\texttt{LongKou}, $\Nvar=8$} \\
+    $5\times5$ & $0{,}32$ & $0{,}607\pm0{,}017$ & $0{,}574\pm0{,}034$ & $0{,}602\pm0{,}031$ & $0{,}577\pm0{,}045$ & $-0{,}030$ (3) \\
+    $7\times7$ & $0{,}16$ & $0{,}597\pm0{,}027$ & $0{,}543\pm0{,}028$ & $0{,}603\pm0{,}029$ & $0{,}589\pm0{,}035$ & $-0{,}008$ (6) \\
+    $9\times9$ & $0{,}10$ & $0{,}612\pm0{,}019$ & $0{,}539\pm0{,}026$ & $0{,}672\pm0{,}054$ & $0{,}616\pm0{,}011$ & $+0{,}005$ (5) \\
+    \multicolumn{7}{@{}l}{\texttt{HanChuan}, $\Nvar=6$} \\
+    $5\times5$ & $0{,}24$ & $0{,}484\pm0{,}052$ & $0{,}415\pm0{,}031$ & $0{,}505\pm0{,}033$ & $0{,}488\pm0{,}020$ & $+0{,}004$ (6) \\
+    $7\times7$ & $0{,}12$ & $0{,}503\pm0{,}034$ & $0{,}422\pm0{,}030$ & $0{,}504\pm0{,}033$ & $0{,}491\pm0{,}008$ & $-0{,}013$ (5) \\
+    $9\times9$ & $0{,}07$ & $0{,}537\pm0{,}028$ & $0{,}456\pm0{,}027$ & $0{,}530\pm0{,}030$ & $0{,}488\pm0{,}030$ & $-0{,}049$ (1) \\
+    \multicolumn{7}{@{}l}{\texttt{HongHu}, $\Nvar=12$} \\
+    $5\times5$ & $0{,}48$ & $0{,}447\pm0{,}032$ & $0{,}359\pm0{,}015$ & $0{,}407\pm0{,}017$ & $0{,}420\pm0{,}013$ & $-0{,}028$ (3) \\
+    $7\times7$ & $0{,}24$ & $0{,}464\pm0{,}029$ & $0{,}386\pm0{,}014$ & $0{,}455\pm0{,}042$ & $0{,}432\pm0{,}015$ & $-0{,}032$ (2) \\
+    $9\times9$ & $0{,}15$ & $0{,}497\pm0{,}029$ & $0{,}411\pm0{,}020$ & $0{,}457\pm0{,}022$ & $0{,}436\pm0{,}012$ & $-0{,}061$ (0) \\
+    \bottomrule
+  \end{tabular}
+  \provWhuhiGrilleQR
+  \caption[Partitionnement des scènes WHU-Hi]{Précision globale de la chaîne appariée, fenêtres non centrées, sur les scènes WHU-Hi, moyenne et écart type sur dix graines, cinq initialisations; une fenêtre sur trois (\texttt{LongKou}), quatre (\texttt{HanChuan}) ou cinq (\texttt{HongHu}) dans chaque direction. Dernière colonne: écart moyen apparié entre moyenne corrigée et covariance empirique, et nombre de graines sur dix où il est positif. \provWhuhiGrille}
+  \label{tab:learning-whuhi}
+\end{table}
+
+Ce constat ne touche pas les résultats sur données simulées de la \cref{fig:learning-mse}, où toutes les méthodes reçoivent les mêmes covariances et où la vérité est connue. Il ne devrait pas non plus toucher la classification \textsc{eeg}: la même asymétrie existait dans le code, mais les signaux y sont filtrés en bande avant le calcul des covariances, si bien que la moyenne de chaque essai est presque nulle et que $\SCM_{\mathrm{c}}\simeq\SCM$. Il change en revanche la lecture du \cref{tab:learning-hyperspectral}: à $\cratio=0{,}2$ et à chaîne égale, la correction n'apporte pas de gain significatif sur une partition réelle.
 
 \begin{remark}[{Ce que l'ablation dit des expériences numériques}]
 \label{rem:learning-lecons}
