@@ -1,0 +1,53 @@
+% Ablation de l'ecart publie sur Salinas (ICML24, d = 5, fenetre 5x5).
+% Donnees : gfx/generated/learning_hyperspectral_rmt/ablation-salinas/data.dat
+% (qanat Mac run 58, ablation.sh + collect_ablation.py, graine 42). Lignes :
+% 0 A_ours, 1 B_points, 2 C_norevive, 3 D_points_norevive, 4 E_pyriemann,
+% 5 F_icmlrmt, 6 G_centred, 7 H_centred_pyriemann, 8 I_centred.
+% TODO experiences: passer a moyenne +- ecart type sur 10 graines (protocole
+% pre-enregistre, runs ame learning_hyperspectral_rmt 97-...).
+\pgfplotstableread[col sep=tab]{gfx/generated/learning_hyperspectral_rmt/ablation-salinas/data.dat}\ablationtable
+\begin{tikzpicture}[
+  x=18.57cm, y=-.62cm, font=\footnotesize,
+  scm/.style={circle, draw=plencre, fill=white, line width=.6pt, inner sep=0pt, minimum size=5pt},
+  rmt/.style={circle, fill=ctdefinition, draw=white, line width=.4pt, inner sep=0pt, minimum size=5.6pt},
+  lien/.style={draw=plencre!35, line width=.8pt},
+  rangee/.style={anchor=east, text=plencre, inner sep=0pt},
+]
+  \def\xo{0.45}
+  % axe et graduations
+  \foreach \v in {0.45,0.50,...,0.801} {
+    \draw[draw=plencre!15, line width=.35pt] (\v-\xo,1.1) -- (\v-\xo,8.6);
+    \node[text=plencre!70, anchor=north] at (\v-\xo,8.7) {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,use comma]{\v}};
+  }
+  \node[anchor=north, text=plencre] at (0.175,9.25) {précision globale sur \texttt{Salinas}};
+  % valeurs publiees
+  \draw[c rival] (0.542-\xo,0.5) -- (0.542-\xo,8.6);
+  \draw[c rival, draw=ctdefinition] (0.777-\xo,0.5) -- (0.777-\xo,8.6);
+  \node[anchor=south, text=plencre, font=\scriptsize\itshape] at (0.542-\xo,0.45) {covariance empirique, publié};
+  \node[anchor=south, text=ctdefinition, font=\scriptsize\itshape] at (0.777-\xo,0.45) {corrigée, publié};
+  % bandes
+  \node[anchor=west, font=\footnotesize\scshape, text=plencre] at (-0.30,1.0) {fenêtres non centrées};
+  \node[anchor=west, font=\footnotesize\scshape, text=plencre] at (-0.30,6.6) {fenêtres centrées};
+  % rangees : y, libelle, ligne de data.dat pour la scm, pour la moyenne corrigee (-1 : non mesuree)
+  \foreach \y/\lab/\rs/\rr in {
+      1.6/{protocole de référence}/0/0,
+      2.4/{départ sur des pixels tirés au hasard}/1/1,
+      3.2/{groupes vidés abandonnés}/2/-1,
+      4.0/{les deux précédents}/3/-1,
+      4.8/{$\Nclass$-moyennes de \texttt{pyriemann}}/4/4,
+      5.6/{protocole publié de la moyenne corrigée}/5/5,
+      7.4/{protocole de référence}/6/8,
+      8.2/{$\Nclass$-moyennes de \texttt{pyriemann}}/7/-1} {
+    \node[rangee] at (-0.012,\y) {\lab};
+    \pgfplotstablegetelem{\rs}{scm_acc}\of\ablationtable \let\valS\pgfplotsretval
+    \ifnum\rr>-1
+      \pgfplotstablegetelem{\rr}{rmt_acc}\of\ablationtable \let\valR\pgfplotsretval
+      \draw[lien] (\valS-\xo,\y) -- (\valR-\xo,\y);
+    \fi
+    \node[scm] at (\valS-\xo,\y) {};
+    \ifnum\rr>-1 \node[rmt] at (\valR-\xo,\y) {}; \fi
+  }
+  % rappel de lecture
+  \node[scm, label={[text=plencre]right:moyenne des covariances empiriques}] at (-0.28,10.3) {};
+  \node[rmt, label={[text=ctdefinition]right:moyenne corrigée \eqref{eq:learning-frechet-rmt}}] at (0.08,10.3) {};
+\end{tikzpicture}

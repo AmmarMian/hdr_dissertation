@@ -151,17 +151,50 @@
 \newcommand{\ctinitial}[2]{\lettrine[lines=3,loversize=0.06,lraise=0,findent=2pt,nindent=0.2em]{#1}{#2}}
 
 % ---------------------------------------------------------------------
-% 7. Blocs sans boite: etiquette verticale en marge gauche et filet
-%    « DEF 1.2 » (abreviation gothique, numero gothique plus petit), lue de
-%    bas en haut; la tete « Definition 1.2 (titre) » reste sur sa ligne.
+% 7. Blocs sans boite: tete « Definition 1.2 (titre) » coloree, filet dans
+%    la gouttiere, et lettrine historiee (choix du 2026-12-10, variante U
+%    de design/sandbox-blocks, remontee en tete le meme jour) : a gauche du
+%    filet, alignee sur le haut du bloc, un cartouche lave de la couleur
+%    porte l'initiale gothique de la famille sur l'embleme de Melencolia I
+%    qui lui revient. Sur un bloc coupe, elle ne va que sur le premier morceau.
 % ---------------------------------------------------------------------
-\newcommand{\ctabbr@definition}{DEF}
-\newcommand{\ctabbr@property}{PTE}
-\newcommand{\ctabbr@theorem}{THM}
-\newcommand{\ctabbr@proposition}{PRO}
-\newcommand{\ctabbr@lemma}{LEM}
-\newcommand{\ctabbr@remark}{REM}
-\newcommand{\ctabbr@contributions}{PUB}
+% Une initiale par famille (proposition et propriete ne partagent pas le P)
+\newcommand{\ctinit@definition}{D}
+\newcommand{\ctinit@property}{Q}
+\newcommand{\ctinit@theorem}{T}
+\newcommand{\ctinit@proposition}{P}
+\newcommand{\ctinit@lemma}{L}
+\newcommand{\ctinit@remark}{R}
+\newcommand{\ctinit@contributions}{C}
+% Emblemes (attributs de Melencolia I), dessines dans [-1,1]^2 ; em = trait,
+% emc = aplat, regles par la lettrine.
+\newcommand{\ctemb@definition}{% compas
+  \draw[emc,em] (0,1.05) circle (.16);
+  \draw[em,line width=.55pt] (0,.9) -- (-.42,-1.05) (0,.9) -- (.42,-1.05);
+  \draw[em] (-.62,-.55) arc[start angle=205,end angle=335,radius=.68];}
+\newcommand{\ctemb@proposition}{% carre magique, diagonale en couleur
+  \foreach \i in {0,...,3}{\fill[emc] (-.9+.45*\i,.45-.45*\i) rectangle ++(.45,.45);}
+  \draw[em] (-.9,-.9) grid[step=.45] (.9,.9);}
+\newcommand{\ctemb@theorem}{% rhomboedre tronque
+  \path[emc] (-.55,.55) -- (0,.95) -- (.55,.55) -- (0,.2) -- cycle;
+  \draw[em] (-.55,.55) -- (0,.95) -- (.55,.55) -- (.75,-.35) -- (0,-1) -- (-.75,-.35) -- cycle
+    (-.55,.55) -- (0,.2) -- (.55,.55) (0,.2) -- (0,-1) (-.75,-.35) -- (0,.2);}
+\newcommand{\ctemb@lemma}{% echelle
+  \draw[em] (-.4,-1.05) -- (-.25,1.05) (.4,-1.05) -- (.55,1.05);
+  \foreach \y in {-.7,-.25,.2,.65}{\draw[em] (-.37+.07*\y,\y) -- (.43+.07*\y,\y);}}
+\newcommand{\ctemb@property}{% balance
+  \draw[em] (0,1) -- (0,-1) (-.45,-1) -- (.45,-1) (-.8,.65) -- (.8,.65)
+    (-.8,.65) -- (-1,.05) (-.8,.65) -- (-.6,.05) (.8,.65) -- (1,.05) (.8,.65) -- (.6,.05);
+  \path[emc,em] (-1.02,.05) arc[start angle=180,end angle=360,radius=.22] -- cycle;
+  \draw[em] (.58,.05) arc[start angle=180,end angle=360,radius=.22] -- cycle;}
+\newcommand{\ctemb@remark}{% sablier
+  \draw[em] (-.6,1) -- (.6,1) (-.6,-1) -- (.6,-1);
+  \path[emc] (-.18,-.55) -- (.18,-.55) -- (.45,-.9) -- (-.45,-.9) -- cycle;
+  \draw[em] (-.5,.9) .. controls (-.5,.3) and (-.08,.2) .. (-.08,0) .. controls (-.08,-.2) and (-.5,-.3) .. (-.5,-.9)
+            (.5,.9) .. controls (.5,.3) and (.08,.2) .. (.08,0) .. controls (.08,-.2) and (.5,-.3) .. (.5,-.9);}
+\newcommand{\ctemb@contributions}{% cloche
+  \path[emc,em] (-.75,-.6) .. controls (-.5,-.5) and (-.55,.9) .. (0,.85) .. controls (.55,.9) and (.5,-.5) .. (.75,-.6) -- cycle;
+  \draw[em] (0,.85) -- (0,1.05); \path[emc] (0,-.78) circle (.13);}
 \newcommand{\ctblockline}{black}
 \newcommand{\ctblockfam}{definition}
 \newcommand{\ctblocknum}{}
@@ -173,22 +206,40 @@
   {\normalfont\color{ct#1}\bfseries\thmt@thmname\ifx\ct@num\@empty\else~\ct@num\fi}%
   \ifx\thmt@optarg\@empty\else\hspace{0.4em}{\normalfont\color{black!70}\itshape(\thmt@optarg)}\fi
   \par\nobreak\vspace{3pt}\noindent\ignorespaces}
-\newcommand{\ctlabelnode}{%
-  \node[overlay,rotate=90,anchor=south east,inner sep=0pt,text=\ctblockline]
-    at ($(O|-P)+(-12pt,-0.5pt)$)
-    {{\initgoth\fontsize{12.5}{12.5}\selectfont\csname ctabbr@\ctblockfam\endcsname}%
-     \ifx\ctblocknum\empty\else\hspace{3.5pt}{\initgoth\fontsize{8.5}{8.5}\selectfont\ctblocknum}\fi};}
-% overlay: filet et etiquette sont hors du cadre (sinon mdframed decale le bloc)
+% Lettrine : cartouche de 19 pt, bord droit a 10 pt du texte (le filet est
+% a 7 pt), haut aligne sur celui du bloc. Pas de « ! » de calc
+% (partway) : le francais le rend actif dans le corps du document.
+\newlength{\ctcartw}\setlength{\ctcartw}{19pt}
+\newcommand{\ctlettrine}{%
+  \begin{scope}[overlay]
+    \coordinate (cR) at ($(O|-P)+(-10pt,-\ctcartw)$);
+    \coordinate (cL) at ($(cR)+(-\ctcartw,\ctcartw)$);
+    \fill[\ctblockline!8] (cL) rectangle (cR);
+    \begin{scope}
+      \clip (cL) rectangle (cR);
+      \begin{scope}[shift={($(cR)+(-.5\ctcartw,.5\ctcartw)$)},x=7.2pt,y=7.2pt,
+          em/.style={draw=\ctblockline!50,line width=.3pt},
+          emc/.style={fill=\ctblockline!22}]
+        \csname ctemb@\ctblockfam\endcsname
+      \end{scope}
+    \end{scope}
+    \draw[\ctblockline,line width=.5pt] (cL) rectangle (cR);
+    \draw[\ctblockline,line width=.25pt] ($(cL)+(1.2pt,-1.2pt)$) rectangle ($(cR)+(-1.2pt,1.2pt)$);
+    \node[anchor=base,inner sep=0pt,text=\ctblockline,font=\initgoth\fontsize{17}{17}\selectfont]
+      at ($(cR)+(-.5\ctcartw,3.6pt)$) {\csname ctinit@\ctblockfam\endcsname};
+  \end{scope}}
+% overlay: filet et lettrine sont hors du cadre (sinon mdframed decale le bloc)
 \tikzset{ctgutter/.style={line width=0.5pt,overlay}}
+\newcommand{\ctgutterrule}{\draw[ctgutter,\ctblockline] ($(O|-P)+(-7pt,0)$) -- ($(O)+(-7pt,0)$);}
 \mdfdefinestyle{classicthesisplain}{hidealllines=true,backgroundcolor=white,
   userdefinedwidth=\linewidth,align=left,linewidth=0pt,
   leftmargin=0pt,rightmargin=0pt,innerleftmargin=0pt,innerrightmargin=0pt,
   innertopmargin=0pt,innerbottommargin=0pt,
   skipabove=1.2\baselineskip,skipbelow=1.2\baselineskip,nobreak=false,
-  singleextra={\draw[ctgutter,\ctblockline] ($(O|-P)+(-7pt,0)$) -- ($(O)+(-7pt,0)$);\ctlabelnode},
-  firstextra={\draw[ctgutter,\ctblockline] ($(O|-P)+(-7pt,0)$) -- ($(O)+(-7pt,0)$);\ctlabelnode},
-  middleextra={\draw[ctgutter,\ctblockline] ($(O|-P)+(-7pt,0)$) -- ($(O)+(-7pt,0)$);},
-  secondextra={\draw[ctgutter,\ctblockline] ($(O|-P)+(-7pt,0)$) -- ($(O)+(-7pt,0)$);}}
+  singleextra={\ctgutterrule\ctlettrine},
+  firstextra={\ctgutterrule\ctlettrine},
+  middleextra={\ctgutterrule},
+  secondextra={\ctgutterrule}}
 
 % ---------------------------------------------------------------------
 % 8. Etat de la pagination: partie, type de page, pages par chapitre

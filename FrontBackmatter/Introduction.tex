@@ -153,6 +153,31 @@
 %      autant: c'est un element differenciant, il faut l'assumer comme tel.
 % ====================================================================================
 
+% ============ TODO texte (~0,5 page) --- REFAIRE SES PROPRES TRAVAUX ==============
+% Demande du 2026-12-10 : dire dans l'introduction l'interet d'avoir rejoue,
+% pour ce memoire, ses propres articles avec un code repris de bout en bout.
+% A relier au credo (b) ci-dessus, mais avec les faits, pas comme principe :
+%  - detection en ligne (\cref{subsec:detection-online-implementation}) : la
+%    lente convergence publiee dans SP24 (des centaines de dates) tenait au
+%    point de depart de l'estimee ; avec le depart au point fixe, la version en
+%    ligne rejoint la version hors ligne des la 4e date (AUC 0,949 contre
+%    0,947 sur la scene 1). Plus : normalisation du depart oubliee, pas sans
+%    garde-fou qui diverge sur images reelles, plafond des textures qui
+%    dependait du decoupage en tuiles ;
+%  - partitionnement hyperspectral (\cref{subsec:learning-reprise}) : les 23
+%    points publies dans ICML24 sur Salinas venaient du centrage des fenetres,
+%    applique par defaut aux methodes de reference seulement ; a conditions
+%    egales, un a deux points ;
+%  - ce que cela dit : chaque erreur donnait des courbes plausibles, aucune
+%    n'etait visible sur les simulations de validation ; une experience ne
+%    valide que ce qu'on lui soumet ; une comparaison n'est juste que si toutes
+%    les methodes passent par le meme code ; les tests (independance au
+%    decoupage, references multi-materiel) et la provenance imprimee sous
+%    chaque figure sont ce qui a permis de les trouver.
+% Ton : constat sans auto-flagellation ; c'est un argument POUR l'HDR (savoir
+% revenir sur ses resultats), et une transition vers les perspectives.
+% ====================================================================================
+
 % ============ TODO texte (~1 page) --- MOUVEMENTS 7 ET 8: PLAN ET PREMIERE PERSONNE
 % (7) Annoncer la structure, Y COMPRIS ce qu'elle a d'inhabituel.
 %

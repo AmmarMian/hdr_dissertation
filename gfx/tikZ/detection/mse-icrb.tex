@@ -1,0 +1,88 @@
+\figprepare
+% Estimation recursive a structure de Kronecker. Style « courbes ».
+% Lignes 1-2 : distance riemannienne au carre vs T, K (nu=1), a=3, b=4, N=13, 1000 tirages
+%   (run sar_mc_kron_mse run_36) ; ligne 2 = zoom sur T de 2 a 19, cadres en
+%   ligne 1. Rapport a la borne a T=2 / 1000 : A hors ligne 1,16 / 1,07,
+%   en ligne 3,88 / 1,01 ; B 1,16 / 1,09 et 3,43 / 1,03 ; tau 1,16 / 1,00 et
+%   22,0 / 1,19.
+% Ligne 3 : erreur totale vs N a T=25, Kronecker vs libre (run
+%   sar_mc_kron_struct run_37) ; rapport libre/Kronecker 5,9 (N=4) a 2,3 (N=70).
+\pgfplotstableread{gfx/generated/sar_mc_kron_mse/mse-icrb/data.dat}\mse
+\pgfplotstableread{gfx/generated/sar_mc_kron_struct/structure-vs-n/data.dat}\struc
+% Borne en trait fin pointille (on ne sait pas a priori qu'elle est dessous) ;
+% legende plutot qu'etiquettes directes (demande du 2026-12-09).
+\tikzset{c borne/.style={plencre, line width=.6pt, densely dotted}}
+\begin{tikzpicture}
+\begin{groupplot}[courbes, group style={group size=3 by 2, horizontal sep=5mm, y descriptions at=edge left,
+    vertical sep=16mm, group name=mse}, scale only axis,
+    width=3.3cm, height=2.9cm, xmode=log, ymode=log,
+    every axis plot/.append style={line width=1pt}]
+  % ---------------- haut : toute la plage ----------------
+  \nextgroupplot[title={$\delta^2(\widehat{\Kronleft},\Kronleft)$}, ylabel={$\delta^2$},
+    xmin=1.6, xmax=1300, ymin=8e-5, ymax=25,
+    legend style={at={(1,1)}, anchor=north east, draw=none, fill=white, fill opacity=.85,
+      text opacity=1, font=\scriptsize, inner sep=1pt, row sep=-1pt},
+    legend cell align=left]
+  \addplot[c borne] table[x=T, y=A_icrb]{\mse};
+  \addplot[c rival] table[x=T, y=A_offline]{\mse};
+  \addplot[c nous] table[x=T, y=A_online]{\mse};
+  \draw[c rappel] (axis cs:1.8,.0065) rectangle (axis cs:21,20);
+  \legend{borne \eqref{eq:detection-online-icrb-composantes}, hors ligne \eqref{eq:detection-online-mle}, en ligne \eqref{eq:detection-online-sgd}}
+  \nextgroupplot[title={$\delta^2(\widehat{\Kronright},\Kronright)$}, xmin=1.6, xmax=1300, ymin=8e-5, ymax=25]
+  \addplot[c borne] table[x=T, y=B_icrb]{\mse};
+  \addplot[c rival] table[x=T, y=B_offline]{\mse};
+  \addplot[c nous] table[x=T, y=B_online]{\mse};
+  \draw[c rappel] (axis cs:1.8,.0065) rectangle (axis cs:21,20);
+  \nextgroupplot[title={$\delta^2(\widehat{\vector{\texture}},\vector{\texture})$}, xmin=1.6, xmax=1300, ymin=8e-5, ymax=25]
+  \addplot[c borne] table[x=T, y=tau_icrb]{\mse};
+  \addplot[c rival] table[x=T, y=tau_offline]{\mse};
+  \addplot[c nous] table[x=T, y=tau_online]{\mse};
+  \draw[c rappel] (axis cs:1.8,.0065) rectangle (axis cs:21,20);
+  % ---------------- milieu : zoom T = 2 .. 19 ----------------
+  \nextgroupplot[height=1.9cm, xmin=1.8, xmax=21, ymin=.0065, ymax=20, xlabel={$\Ntime$},
+    ylabel={$\delta^2$}, xtick={2,5,10,20}, xticklabels={2,5,10,20},
+    ytick={.01,1}, yticklabels={0{,}01,1}]
+  \addplot[c borne] table[x=T, y=A_icrb]{\mse};
+  \addplot[c rival] table[x=T, y=A_offline]{\mse};
+  \addplot[c nous] table[x=T, y=A_online]{\mse};
+  \nextgroupplot[height=1.9cm, xmin=1.8, xmax=21, ymin=.0065, ymax=20, xlabel={$\Ntime$},
+    xtick={2,5,10,20}, xticklabels={2,5,10,20}]
+  \addplot[c borne] table[x=T, y=B_icrb]{\mse};
+  \addplot[c rival] table[x=T, y=B_offline]{\mse};
+  \addplot[c nous] table[x=T, y=B_online]{\mse};
+  \nextgroupplot[height=1.9cm, xmin=1.8, xmax=21, ymin=.0065, ymax=20, xlabel={$\Ntime$},
+    xtick={2,5,10,20}, xticklabels={2,5,10,20}]
+  \addplot[c borne] table[x=T, y=tau_icrb]{\mse};
+  \addplot[c rival] table[x=T, y=tau_offline]{\mse};
+  \addplot[c nous] table[x=T, y=tau_online]{\mse};
+\end{groupplot}
+% ---------------- bas : structure contre dispersion libre ----------------
+\begin{axis}[courbes, name=struc, at={(mse c1r2.outer south west)}, anchor=outer north west, yshift=-9mm,
+    scale only axis, width=7.5cm, height=2.9cm, xmode=log, ymode=log,
+    xlabel={$\Nobs$}, ylabel={$\delta^2_\Manifold$},
+    legend style={at={(1.03,1)}, anchor=north west, draw=none, font=\scriptsize,
+      inner sep=1pt, row sep=-1pt}, legend cell align=left,
+    xmin=3.6, xmax=78, xtick={4,6,9,13,20,30,45,70}, xticklabels={4,6,9,13,20,30,45,70},
+    ymin=.0035, ymax=.18, ytick={.005,.01,.02,.05,.1},
+    yticklabels={0{,}005,0{,}01,0{,}02,0{,}05,0{,}1},
+    every axis plot/.append style={line width=1pt}]
+  \addplot[c borne] table[x=N, y=full_icrb]{\struc};
+  \addplot[c rival] table[x=N, y=full]{\struc};
+  \addplot[c nous] table[x=N, y=kron]{\struc};
+  \addplot[c borne, forget plot] table[x=N, y=kron_icrb]{\struc};
+  \legend{bornes \eqref{eq:detection-online-icrb}, $\HPDdet{\vdim}$, $\HPDdet{\dimleft}\times\HPDdet{\dimright}$}
+  \draw[c rappel] (axis cs:13,.0094) -- (axis cs:13,.0418);
+  \node[c chiffre, anchor=west] at (axis cs:13.5,.02) {$\times4{,}5$};
+\end{axis}
+% titres de ligne : « a. titre ———— »
+\tikzset{c titre ligne/.style={font=\small, text=plencre, anchor=base west, inner sep=0pt}}
+\coordinate (f0) at ([yshift=6mm]mse c1r1.outer north west);
+\coordinate (f1) at ($(mse c1r1.outer south west)!.5!(mse c1r2.outer north west)$);
+\coordinate (f2) at ($(mse c1r2.outer south west)!.5!(struc.outer north west)$);
+\foreach \f/\t in {f0/{\textbf{a.}~$\delta^2$ en fonction de $\Ntime$},
+    f1/{\textbf{b.}~agrandissement, $\Ntime\leq20$},
+    f2/{\textbf{c.}~$\delta^2_\Manifold$ en fonction de $\Nobs$, $\Ntime=25$}}{
+  \node[c titre ligne] (t\f) at (\f) {\t};
+  \draw[plencre!30, line width=.4pt] ([xshift=2mm, yshift=.6ex]t\f.base east) -- ([yshift=.6ex]t\f.base east -| mse c3r1.outer east);
+}
+\end{tikzpicture}

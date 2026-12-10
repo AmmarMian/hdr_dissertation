@@ -142,7 +142,8 @@
 \PassOptionsToPackage{dvipsnames}{xcolor} % Because loading tikz load xcolir without the option
 \usepackage{tikz}
 \usepackage{pgfplots} % External TikZ/PGF support (thanks to Andreas Nautsch)
-\usepgfplotslibrary{groupplots}
+\usepackage{pgfplotstable} % \pgfplotstablecreatecol (bandes de la figure de puissance)
+\usepgfplotslibrary{groupplots,fillbetween}
 \usetikzlibrary{external,calc,arrows.meta,positioning,decorations.markings,fit,backgrounds,patterns.meta,decorations.pathreplacing}
 % Le nom des figures externalisees est positionnel (prefixe + figureN). Avec un
 % \includeonly (voir `just chapter`), N ne designe plus la meme figure: reutiliser
@@ -239,6 +240,88 @@
 \NewDocumentCommand{\sideref}{O{0pt} m m}{%
   \marginnote{\leavevmode\vbox{\fontsize{7.5pt}{8.5pt}\selectfont\baselineskip=8.5pt\noindent\ctmarginragged\hbadness=10000{\color{ctcite}\ctmarginrule}{\color{ctcite}\fontsize{6pt}{6pt}\selectfont\faReply}\hspace{0.4em}#3: \cref{#2}, p.~\pageref{#2}.\par}}[#1]%
 }
+% ---------------------------------------------------------------------
+% Legendes des figures en marge (decision du 2026-12-09). Le corps de la
+% figure est mis en boite, la legende composee a la largeur de la marge ;
+% elle s'aligne sur le bas de la figure, ou sur son haut si elle est plus
+% longue que la figure. Le code QR de provenance (\provXQR) et les
+% parametres du run (\provX) passent sous la legende. Dans la legende, \sidecite et \sideref se replient en texte.
+% Les tableaux gardent leur legende ordinaire.
+% ---------------------------------------------------------------------
+\makeatletter
+\newsavebox{\ctfigbody}
+\newsavebox{\ctcapbox}
+\newif\ifctinfig
+\newif\ifctfigopen
+\newif\ifctcapset
+\newcommand{\ctfigqr}{}
+\newlength{\ctcapH}\newlength{\ctcapC}
+\DeclareCaptionFont{ctmargin}{\fontsize{7.5pt}{8.5pt}\selectfont}
+\newcommand{\ctmargincaptionstyle}{%
+  \captionsetup{format=plain, font=ctmargin, labelfont={sc},
+    labelsep=newline, justification=raggedright, singlelinecheck=off,
+    skip=0pt, position=bottom}}
+\NewDocumentCommand{\ctsidecaption}{o m}{%
+  \global\setbox\ctcapbox\vbox{\hsize\marginparwidth \linewidth\hsize
+    \ctmargincaptionstyle
+    \RenewDocumentCommand{\sidecite}{o o o m}{\IfNoValueTF{##3}{\parencite{##4}}{\parencite[##2][##3]{##4}}}%
+    \RenewDocumentCommand{\sideref}{O{0pt} m m}{}%
+    \gdef\ctfigparams{}\ctincaptrue
+    \IfNoValueTF{#1}{\ctorigcaption{#2}}{\ctorigcaption[#1]{#2}}%
+    \ctincapfalse
+    \ifx\ctfigqr\@empty\else
+      \par\vskip5pt\provQR{\ctfigqr}\par\vskip1pt\noindent\provStyle{Code}\par\fi
+    \ifx\ctfigparams\@empty\else
+      \begingroup\raggedright
+      \def\provStyle##1{{\fontsize{5.5pt}{6.4pt}\selectfont\color{gray}\ttfamily\noindent##1\par}}%
+      \ctfigparams\endgroup\fi
+    \xdef\ctcap@lbl{\unexpanded\expandafter{\@currentlabel}}%
+    \xdef\ctcap@href{\unexpanded\expandafter{\@currentHref}}%
+    \xdef\ctcap@counter{\unexpanded\expandafter{\@currentcounter}}%
+    \ifdefined\cref@currentlabel
+      \xdef\ctcap@cref{\unexpanded\expandafter{\cref@currentlabel}}\fi}%
+  \global\ctcapsettrue
+  \let\@currentlabel\ctcap@lbl \let\@currentHref\ctcap@href \let\@currentcounter\ctcap@counter
+  \ifdefined\cref@currentlabel\let\cref@currentlabel\ctcap@cref\fi}
+\NewDocumentCommand{\ctfigprovqr}{O{0pt} m}{%
+  \ifctcapset\ctorigprovMarginQR[#1]{#2}\else\gdef\ctfigqr{#2}\fi}
+\newcommand{\ctfigopen}{%
+  \global\ctfigopentrue\global\ctcapsetfalse\gdef\ctfigqr{}%
+  \setbox\ctfigbody\vbox\bgroup
+  \ifx\caption\ctsidecaption\else\let\ctorigcaption\caption\fi \let\caption\ctsidecaption
+  \ifx\provMarginQR\ctfigprovqr\else\let\ctorigprovMarginQR\provMarginQR\fi \let\provMarginQR\ctfigprovqr}
+\newcommand{\ctfigclose}{%
+  \par\egroup
+  \ifctcapset
+    \ctcapH=\dimexpr\ht\ctfigbody+\dp\ctfigbody\relax
+    \ctcapC=\dimexpr\ht\ctcapbox+\dp\ctcapbox\relax
+    \box\ctfigbody
+    \par\nointerlineskip\noindent
+    \ifdim\ctcapC<\ctcapH
+      \marginnote{\vbox to 0pt{\vss\box\ctcapbox}}[0pt]%
+    \else
+      % Legende plus haute que la figure : alignee sur le haut de la figure,
+      % elle descend dans la marge le long du texte qui suit. On ne reserve
+      % plus la difference sous la figure (2026-12-10) : cela laissait un
+      % grand blanc vertical dans le corps du texte apres chaque figure.
+      \marginnote{\vbox to 0pt{\vss\box\ctcapbox}}[\dimexpr\ctcapC-\ctcapH\relax]%
+    \fi
+    \par\global\ctcapsetfalse
+  \else\box\ctfigbody\fi}
+\AddToHook{env/figure/begin}{\ctinfigtrue}
+\g@addto@macro\@floatboxreset{\ifctinfig\ifctfigopen\else\expandafter\expandafter\expandafter\ctfigopen\fi\fi}
+\AddToHook{env/figure/end}{\ifctfigopen\global\ctfigopenfalse\ctfigclose\fi}
+\AddToHook{env/figure*/begin}{\ctinfigtrue}
+\AddToHook{env/figure*/end}{\ifctfigopen\global\ctfigopenfalse\ctfigclose\fi}
+
+% Provenance : \provX (legende) confie ses parametres a \provRecord, qui les
+% place sous le code QR quand la legende est en marge, et les compose sur
+% place ailleurs.
+\newif\ifctincap
+\newcommand{\ctfigparams}{}
+\newcommand{\provRecord}[1]{\ifctincap\g@addto@macro\ctfigparams{\par\vskip2pt#1}\else#1\fi}
+\makeatother
+
 % Les citations dans le corps du texte sont toujours parenthesees, de maniere a
 % rester coherentes avec le rendu de \sidecite ci-dessus, qui s'appuie sur
 % \parencite. \citet et \citep (mode natbib) ne sont pas affectes.

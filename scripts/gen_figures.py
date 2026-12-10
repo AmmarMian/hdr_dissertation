@@ -7,6 +7,10 @@ from pathlib import Path
 
 DOCS_BASE_URL = "https://ammarmian.fr/simulations_hdr"
 INFRA_PARAMS = {"storage_path", "export_path", "output_dir"}
+# Options d'execution sans effet sur le resultat : absentes de la marge.
+RUN_OPTIONS = {"backend", "n_workers", "export", "show_interactive", "debug",
+               "chunk_size", "batch", "export_tikz", "quiet", "log_debug",
+               "report_memory", "splitting", "iteration_chunk"}
 
 
 def to_camel(fig_id: str) -> str:
@@ -66,6 +70,9 @@ def main():
         r"\providecommand{\provLink}[2]{\href{#1}{#2}}",
         r"\providecommand{\provQR}[1]{\protect\qrcode[height=1cm]{#1}}",
         r"\providecommand{\provMarginQR}[2][0pt]{\marginnote{\centering\provQR{#2}\\[2pt]\provStyle{Code}}[#1]}",
+        r"% \provX passe \provXFull a \provRecord : sous le code QR quand la",
+        r"% legende est en marge, compose sur place sinon.",
+        r"\providecommand{\provRecord}[1]{#1}",
         "",
     ]
 
@@ -95,13 +102,14 @@ def main():
         items = [
             ("sha", tex_escape(sha)),
             ("date", tex_escape(run_date)),
+            ("run", tex_escape(str(run_id))),
         ]
         if seed and seed != "deterministic":
             items.append(("seed", tex_escape(seed)))
 
         run_args = d.get("args", {})
         for key, value in run_args.items():
-            if key in INFRA_PARAMS or key == "seed":
+            if key in INFRA_PARAMS or key in RUN_OPTIONS or key == "seed":
                 continue
             items.append((tex_escape(key), tex_escape(str(value))))
 
@@ -110,7 +118,11 @@ def main():
             for k, v in items
         )
         tex_lines.append(
-            r"\providecommand{" + "\\" + cmd_name + "}"
+            r"\DeclareRobustCommand{" + "\\" + cmd_name + "}"
+            + r"{\provRecord{" + "\\" + cmd_name + "Full}}"
+        )
+        tex_lines.append(
+            r"\providecommand{" + "\\" + cmd_name + "Full}"
             + r"{\provStyle{" + inner + "}}"
         )
         tex_lines.append(

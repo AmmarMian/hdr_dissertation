@@ -1,0 +1,60 @@
+\figprepare
+% Pd-RSB, fouillis gaussien (colonne de gauche) et K (droite), dispersion
+% connue (haut) et estimee (bas). Style « courbes » (design-tikz.tex).
+% Donnees : runs sonar_pd_snr run_20261207 (gaussien) et run_20261207_k (K),
+% tables data.dat exportees des .npz.
+% RSB a Pd = 0,8 -- gaussien : M-NMF-G -11,72 ; MIMO-MF -11,85 ; SA-2 -11,95 ;
+% SA-1 -3,00 ; TYL -8,66 ; SCM -8,60.
+% K : M-NMF-G -13,72 ; MIMO-MF -7,66 ; SA-2 -12,11 ; SA-1 -2,92 ; TYL -11,00 ;
+% SCM -9,60.
+\pgfplotstableread{gfx/generated/sonar_pd_snr/pd-rsb/data.dat}\pdG
+\pgfplotstableread{gfx/generated/sonar_pd_snr/pd-rsb-k/data.dat}\pdK
+\begin{tikzpicture}
+\begin{groupplot}[pd rsb, group style={group size=2 by 2, horizontal sep=6mm,
+    vertical sep=15mm, y descriptions at=edge left, x descriptions at=edge bottom},
+    width=.53\textwidth, height=4.9cm, xmin=-25, xmax=5, xtick={-25,-20,...,5}]
+  \nextgroupplot[title={fouillis gaussien}]
+  \node[c etiq, font=\small\itshape, rotate=90, anchor=south] at (rel axis cs:-.25,.5) {dispersion connue};
+  \addplot[c repere, forget plot] coordinates {(-25,.8)(5,.8)};
+  \addplot[c tiers] table[x=snr,y=SA1]{\pdG};
+  \addplot[c second] table[x=snr,y=SA2]{\pdG};
+  \addplot[c rival] table[x=snr,y=MIMOMF]{\pdG};
+  \addplot[c nous] table[x=snr,y=MNMFG]{\pdG};
+  \draw[c rappel] (axis cs:-14,.47) -- (axis cs:-16.5,.56)
+    node[c etiq, anchor=south east, align=right]{\textcolor{ctdefinition}{trvg},\\[-1pt]
+    \textcolor{plencre}{MIMO-MF},\\[-1pt]\textcolor{plencre!55}{antenne 2}};
+  \node[c etiq, text=plencre!60, anchor=north west] at (axis cs:-3,.6) {antenne 1};
+  \nextgroupplot[title={fouillis K}]
+  \addplot[c repere, forget plot] coordinates {(-25,.8)(5,.8)};
+  \addplot[c tiers] table[x=snr,y=SA1]{\pdK};
+  \addplot[c second] table[x=snr,y=SA2]{\pdK};
+  \addplot[c rival] table[x=snr,y=MIMOMF]{\pdK};
+  \addplot[c nous] table[x=snr,y=MNMFG]{\pdK};
+  \cecart*{-13.72}{-12.11}{.8}{1.08}{1,6~dB}
+  \cecart{-13.72}{-7.66}{.8}{1.2}{6,1~dB}
+  \draw[c rappel] (axis cs:-20,.49) -- (axis cs:-22,.68) node[c etiq, anchor=south, text=ctdefinition]{trvg};
+  \draw[c rappel] (axis cs:-16,.61) -- (axis cs:-17,.46) node[c etiq, anchor=north, text=plencre!55]{antenne 2};
+  \node[c etiq, text=plencre!60, anchor=north west] at (axis cs:-3,.6) {antenne 1};
+  \node[c etiq, text=plencre, anchor=south] at (axis cs:-17,.04) {MIMO-MF};
+  \nextgroupplot
+  \node[c etiq, font=\small\itshape, rotate=90, anchor=south] at (rel axis cs:-.25,.5) {dispersion estimée};
+  \addplot[c repere, forget plot] coordinates {(-25,.8)(5,.8)};
+  \addplot[c fantome] table[x=snr,y=MNMFG]{\pdG};
+  \addplot[c rival] table[x=snr,y=MANMFGSCM]{\pdG};
+  \addplot[c nous] table[x=snr,y=MANMFGTYL]{\pdG};
+  \cecart{-11.72}{-8.66}{.8}{1.08}{3,1~dB}
+  \node[c etiq, text=plencre!55, anchor=east] at (axis cs:-14.6,.55) {connue};
+  \node[c etiq, anchor=west, align=left] at (axis cs:-10.4,.4)
+    {\textcolor{ctdefinition}{deux textures}\\[-1pt]\textcolor{plencre}{${}\approx{}$scm}};
+  \nextgroupplot
+  \addplot[c repere, forget plot] coordinates {(-25,.8)(5,.8)};
+  \addplot[c fantome] table[x=snr,y=MNMFG]{\pdK};
+  \addplot[c rival] table[x=snr,y=MANMFGSCM]{\pdK};
+  \addplot[c nous] table[x=snr,y=MANMFGTYL]{\pdK};
+  \cecart*{-13.72}{-11.00}{.8}{1.08}{2,7~dB}
+  \cecart{-13.72}{-9.60}{.8}{1.2}{4,1~dB}
+  \draw[c rappel] (axis cs:-20,.49) -- (axis cs:-22,.68) node[c etiq, anchor=south, text=plencre!55]{connue};
+  \draw[c rappel] (axis cs:-16,.53) -- (axis cs:-14,.32) node[c etiq, anchor=north west, text=ctdefinition]{deux textures};
+  \draw[c rappel] (axis cs:-12,.70) -- (axis cs:-9,.5) node[c etiq, anchor=north west, text=plencre]{scm};
+\end{groupplot}
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+\figprepare
+% Cartes de detection hors ligne sur la serie UAVSAR SDelta_28518_02 seg. 1
+% (500x800, 68 dates, p=3, fenetre 7x7). Run sar_det_uavsar run_20261209,
+% images produites par scripts/sar_maps.py : log10 de la statistique, borne aux
+% centiles 2 et 99,5 de chaque carte, palette inferno ; bornes et graduations de
+% chaque echelle dans echelles.tex.
+\input{gfx/generated/sar_det_uavsar/cartes-uavsar/echelles.tex}
+\providecommand{\cuechelle}[5]{% #1..#4 = min, max, ticks, labels (echelles.tex), #5 = ancre nord-ouest
+  \begin{axis}[at={#5}, anchor=north west, hide axis, scale only axis,
+      width=.485\textwidth, height=1pt, colormap name=inferno,
+      point meta min=#1, point meta max=#2, colorbar horizontal,
+      colorbar style={width=.485\textwidth, height=2.2mm, xtick={#3}, xticklabels={#4},
+        xticklabel style={font=\footnotesize, text=plencre}, tick style={plencre, line width=.4pt},
+        tick align=outside, xticklabel pos=lower, major tick length=2pt, xticklabel style={yshift=-3pt}, axis line style={plencre, line width=.4pt},
+        at={(0,0)}, anchor=north west}]
+    \addplot[draw=none] coordinates {(0,0)};
+  \end{axis}}
+\begin{tikzpicture}[every node/.style={inner sep=0pt}]
+  \node[anchor=north west] (g) at (0,0)
+    {\includegraphics[width=.485\textwidth, interpolate=false]{gfx/generated/sar_det_uavsar/cartes-uavsar/gaussian.png}};
+  \node[anchor=north west] (r) at ([xshift=.03\textwidth]g.north east)
+    {\includegraphics[width=.485\textwidth, interpolate=false]{gfx/generated/sar_det_uavsar/cartes-uavsar/dcg.png}};
+  \node[c etiq, font=\small\itshape, anchor=south west] at ([yshift=3pt]g.north west) {gaussien \eqref{eq:detection-cd-glrt-gaussien}\upshape, \tempsGaussian~s};
+  \node[c etiq, font=\small\itshape, anchor=south west] at ([yshift=3pt]r.north west) {robuste \eqref{eq:detection-cd-glrt-mt}\upshape, \tempsDcg~s};
+  \expandafter\cuechelle\echelleGaussian{([yshift=-4pt]g.south west)}
+  \expandafter\cuechelle\echelleDcg{([yshift=-4pt]r.south west)}
+\end{tikzpicture}

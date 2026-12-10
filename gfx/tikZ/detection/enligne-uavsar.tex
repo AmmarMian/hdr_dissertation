@@ -1,0 +1,66 @@
+\figprepare
+% Cartes hors ligne / en ligne sur la zone 200x200 de la serie UAVSAR
+% (p=12 apres ondelettes, fenetre 7x7 -> 94x94), T = 68 x (1, 5, 10) en
+% palindrome. Run sar_det_uavsar run_20261209, sauf le Kronecker en ligne
+% (run_20261210, pas fixe alpha_0=1, demarrage MM corrige) ; images, echelles et rho de
+% Spearman (en ligne vs hors ligne) produits par scripts/sar_maps.py.
+% Chaque paire hors ligne / en ligne partage l'echelle de la carte hors ligne.
+\input{gfx/generated/sar_det_uavsar/enligne-uavsar/echelles.tex}
+\providecommand{\uvechelle}[6]{% #1..#4 = min, max, ticks, labels ; #5 ancre nord-ouest ; #6 largeur
+  \begin{axis}[at={#5}, anchor=north west, hide axis, scale only axis,
+      width=#6, height=1pt, colormap name=inferno,
+      point meta min=#1, point meta max=#2, colorbar horizontal,
+      colorbar style={width=#6, height=2mm, xtick={#3}, xticklabels={#4},
+        xticklabel style={font=\scriptsize, text=plencre, yshift=-2pt}, tick style={plencre, line width=.4pt},
+        tick align=outside, xticklabel pos=lower, major tick length=2pt,
+        axis line style={plencre, line width=.4pt}, at={(0,0)}, anchor=north west}]
+    \addplot[draw=none] coordinates {(0,0)};
+  \end{axis}}
+\providecommand{\uvcarte}[1]{\IfFileExists{#1}%
+  {\includegraphics[width=\uvw, height=\uvw, interpolate=false]{#1}}%
+  {{\setlength{\fboxsep}{0pt}\color{plencre!40}\fbox{\parbox[c][\dimexpr\uvw-.8pt][c]{\dimexpr\uvw-.8pt}{\centering\scriptsize\itshape\color{plencre!60}calcul en cours}}}}}
+\def\uvw{.2\textwidth}
+\tikzset{c titre ligne/.style={font=\small, text=plencre, anchor=base west, inner sep=0pt}}
+\begin{tikzpicture}[every node/.style={inner sep=0pt}]
+  \def\gx{.03\textwidth}\def\gp{.06\textwidth}
+  % ---- a. T = 68 ----
+  \coordinate (r0) at (0,{-0*(\uvw+.16\textwidth)});
+  \node[c titre ligne] (t0) at ([yshift=6mm]r0) {\textbf{a.}~$\Ntime=68$};
+  \node[anchor=north west] (m00) at ($(r0)+(0,0)$) {\uvcarte{gfx/generated/sar_det_uavsar/enligne-uavsar/off_dcg_r1.png}};
+  \node[anchor=north west] (m01) at ($(r0)+(\uvw+\gx,0)$) {\uvcarte{gfx/generated/sar_det_uavsar/enligne-uavsar/on_dcg_r1.png}};
+  \node[anchor=north west] (m02) at ($(r0)+(2*\uvw+\gx+\gp,0)$) {\uvcarte{gfx/generated/sar_det_uavsar/enligne-uavsar/off_kronecker_r1.png}};
+  \node[anchor=north west] (m03) at ($(r0)+(3*\uvw+2*\gx+\gp,0)$) {\uvcarte{gfx/generated/sar_det_uavsar/enligne-uavsar/on_kronecker_r1.png}};
+  \ifcsname rhoRobI\endcsname\node[anchor=south east, fill=white, fill opacity=.85, text opacity=1, inner sep=1.5pt, font=\scriptsize] at (m01.south east) {$\rho={\csname rhoRobI\endcsname}$};\fi
+  \ifcsname rhoKroI\endcsname\node[anchor=south east, fill=white, fill opacity=.85, text opacity=1, inner sep=1.5pt, font=\scriptsize] at (m03.south east) {$\rho={\csname rhoKroI\endcsname}$};\fi
+  \expandafter\uvechelle\echelleRobI{([yshift=-3pt]m00.south west)}{2*\uvw+\gx}
+  \expandafter\uvechelle\echelleKroI{([yshift=-3pt]m02.south west)}{2*\uvw+\gx}
+  % ---- b. T = 340 ----
+  \coordinate (r1) at (0,{-1*(\uvw+.16\textwidth)});
+  \node[c titre ligne] (t1) at ([yshift=6mm]r1) {\textbf{b.}~$\Ntime=340$};
+  \node[anchor=north west] (m10) at ($(r1)+(0,0)$) {\uvcarte{gfx/generated/sar_det_uavsar/enligne-uavsar/off_dcg_r5.png}};
+  \node[anchor=north west] (m11) at ($(r1)+(\uvw+\gx,0)$) {\uvcarte{gfx/generated/sar_det_uavsar/enligne-uavsar/on_dcg_r5.png}};
+  \node[anchor=north west] (m12) at ($(r1)+(2*\uvw+\gx+\gp,0)$) {\uvcarte{gfx/generated/sar_det_uavsar/enligne-uavsar/off_kronecker_r5.png}};
+  \node[anchor=north west] (m13) at ($(r1)+(3*\uvw+2*\gx+\gp,0)$) {\uvcarte{gfx/generated/sar_det_uavsar/enligne-uavsar/on_kronecker_r5.png}};
+  \ifcsname rhoRobV\endcsname\node[anchor=south east, fill=white, fill opacity=.85, text opacity=1, inner sep=1.5pt, font=\scriptsize] at (m11.south east) {$\rho={\csname rhoRobV\endcsname}$};\fi
+  \ifcsname rhoKroV\endcsname\node[anchor=south east, fill=white, fill opacity=.85, text opacity=1, inner sep=1.5pt, font=\scriptsize] at (m13.south east) {$\rho={\csname rhoKroV\endcsname}$};\fi
+  \expandafter\uvechelle\echelleRobV{([yshift=-3pt]m10.south west)}{2*\uvw+\gx}
+  \expandafter\uvechelle\echelleKroV{([yshift=-3pt]m12.south west)}{2*\uvw+\gx}
+  % ---- c. T = 680 ----
+  \coordinate (r2) at (0,{-2*(\uvw+.16\textwidth)});
+  \node[c titre ligne] (t2) at ([yshift=6mm]r2) {\textbf{c.}~$\Ntime=680$};
+  \node[anchor=north west] (m20) at ($(r2)+(0,0)$) {\uvcarte{gfx/generated/sar_det_uavsar/enligne-uavsar/off_dcg_r10.png}};
+  \node[anchor=north west] (m21) at ($(r2)+(\uvw+\gx,0)$) {\uvcarte{gfx/generated/sar_det_uavsar/enligne-uavsar/on_dcg_r10.png}};
+  \node[anchor=north west] (m22) at ($(r2)+(2*\uvw+\gx+\gp,0)$) {\uvcarte{gfx/generated/sar_det_uavsar/enligne-uavsar/off_kronecker_r10.png}};
+  \node[anchor=north west] (m23) at ($(r2)+(3*\uvw+2*\gx+\gp,0)$) {\uvcarte{gfx/generated/sar_det_uavsar/enligne-uavsar/on_kronecker_r10.png}};
+  \ifcsname rhoRobX\endcsname\node[anchor=south east, fill=white, fill opacity=.85, text opacity=1, inner sep=1.5pt, font=\scriptsize] at (m21.south east) {$\rho={\csname rhoRobX\endcsname}$};\fi
+  \ifcsname rhoKroX\endcsname\node[anchor=south east, fill=white, fill opacity=.85, text opacity=1, inner sep=1.5pt, font=\scriptsize] at (m23.south east) {$\rho={\csname rhoKroX\endcsname}$};\fi
+  \expandafter\uvechelle\echelleRobX{([yshift=-3pt]m20.south west)}{2*\uvw+\gx}
+  \expandafter\uvechelle\echelleKroX{([yshift=-3pt]m22.south west)}{2*\uvw+\gx}
+  \foreach \i in {0,1,2}{
+    \draw[plencre!30, line width=.4pt] ([xshift=2mm, yshift=.6ex]t\i.base east) -- ([yshift=.6ex]t\i.base east -| m\i3.north east);}
+  % en-tetes de colonnes, une seule fois au-dessus de la ligne a
+  \foreach \j/\t in {0/hors ligne, 1/en ligne, 2/hors ligne, 3/en ligne}{
+    \node[c etiq, font=\scriptsize\itshape, anchor=base] at ([yshift=13mm]m0\j.north) {\t};}
+  \node[c etiq, font=\small, anchor=base] at ([yshift=18mm]$(m00.north)!.5!(m01.north)$) {$\HPDdet{\vdim}$, trvg \eqref{eq:detection-cd-glrt-mt}};
+  \node[c etiq, font=\small, anchor=base] at ([yshift=18mm]$(m02.north)!.5!(m03.north)$) {$\HPDdet{\dimleft}\times\HPDdet{\dimright}$, trvg \eqref{eq:detection-online-glrt}};
+\end{tikzpicture}

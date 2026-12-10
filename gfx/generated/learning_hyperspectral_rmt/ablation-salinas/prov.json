@@ -1,0 +1,26 @@
+{
+  "git_sha": "8acfc2a",
+  "script": "3-learning/hyperspectral-rmt/ablation.sh",
+  "args": {
+    "scene": "salinas",
+    "n_features": 5,
+    "window_size": 5,
+    "stride": 3,
+    "n_init": 5,
+    "n_classes": 16,
+    "seed": 42,
+    "conditions": "init labels/points, empty clusters revived/dropped, tol 1e-3/1e-6, windows centred or not",
+    "table": "collect_ablation.py"
+  },
+  "hdr": {
+    "id": "ablation-salinas",
+    "exp": "learning_hyperspectral_rmt",
+    "run_id": "ablation_salinas_seed42",
+    "commit_sha": "8acfc2a3fd74888f34a5b30f8d99f37b286345c2",
+    "sha_short": "8acfc2a",
+    "run_date": "2026-12-10",
+    "run_month": "2026-12",
+    "seed": "42",
+    "embed_npy": false
+  }
+}

@@ -28,7 +28,7 @@ trait.
 
 Ce chapitre propose quatre choses pour s'y retrouver: une carte des dépendances
 entre les chapitres, quelques parcours de lecture selon le profil du lecteur, un
-rappel des conventions typographiques et de reproductibilité employées dans tout
+rappel des conventions typographiques, de reproductibilité et de mesure des temps de calcul employées dans tout
 le document, et enfin la table des notations.
 
 \section*{Carte des dépendances}
@@ -194,6 +194,20 @@ suivante: chaque expérience est décrite par un fichier de configuration et
 exécutée sous \texttt{qanat}\footnote{Un outil de gestion d'expériences numérique écrit par votre serviteur: \url{https://github.com/ammarmian/qanat}}, qui enregistre le commit, les paramètres et les
 sorties; l'exécution exporte la figure en PGFPlots\sidecite{feuersanger_pgfplots} ainsi qu'un fichier de provenance; celui-ci est enfin traduit en commandes \LaTeX{} que la légende appelle. La ligne grise n'est donc pas recopiée à la main: elle est engendrée en
 même temps que la figure, et ne peut pas se désynchroniser d'elle.
+
+\paragraph{Temps de calcul.} Sauf mention contraire, les temps de calcul
+rapportés dans ce mémoire ont été mesurés sur ma machine de calcul: un
+processeur Intel Core i7-14700K (20 cœurs, 28 fils d'exécution), 128~Go de
+mémoire vive et une carte graphique NVIDIA RTX 4000 Ada (20~Go), sous Ubuntu
+24.04, avec PyTorch 2.15 (CUDA 13.2) et NumPy 2.3. Une mesure porte sur
+l'exécution complète du programme, lancement et chargement des données compris,
+et suit toujours le même protocole: l'outil
+\texttt{hyperfine}\footnote{\url{https://github.com/sharkdp/hyperfine}}
+enchaîne 5 exécutions de chauffe, non comptées, qui amènent les caches disque,
+la compilation à la volée et les pilotes dans leur régime stationnaire, puis 10
+exécutions mesurées, dont on rapporte la moyenne et l'écart type. Les scripts
+de mesure sont dans le dépôt de
+simulations\footnote{\url{https://github.com/AmmarMian/simulations_hdr/tree/main/2-detection/sar_experiments/benchmarks}}.
 
 Les figures explicatives, elles --- schémas de géométrie, illustrations de
 définitions --- sont dessinées directement en Ti\emph{k}Z et ne portent pas de

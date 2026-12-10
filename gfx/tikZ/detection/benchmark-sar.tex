@@ -1,0 +1,54 @@
+\figprepare
+% Temps de calcul d'une carte de detection de changements (scene 1 recadree
+% 1200x600, 4 dates, fenetre 7x7), ame : 28 coeurs / RTX 4000 Ada.
+% Run sar_bench_time run_20261209, hyperfine 10 mesures apres 5 de chauffe.
+% Diagramme en points (Cleveland) : CPU plein, GPU creux, echelle log.
+\pgfplotstableread{gfx/generated/sar_bench_time/benchmark-sar/data.dat}\bench
+\begin{tikzpicture}
+\begin{axis}[courbes, width=.82\textwidth, height=5.2cm,
+    xmode=log, xmin=1, xmax=130, log basis x=10,
+    xtick={1,2,5,10,20,50,100}, xticklabels={1,2,5,10,20,50,100},
+    xlabel={temps par carte (s), échelle log.},
+    ymin=.4, ymax=7.8, ytick={7,6,4,3,1},
+    yticklabels={{gaussien, $\vdim=3$}, {gaussien, $\vdim=12$},
+      {robuste, $\vdim=3$}, {robuste, $\vdim=12$}, {Kronecker, $\vdim=12$}},
+    y axis line style={draw=none}, ytick style={draw=none},
+    yticklabel style={font=\footnotesize\itshape},
+    clip=false]
+  % repères horizontaux discrets
+  \draw[plencre!10, line width=.3pt] (axis cs:1,7) -- (axis cs:130,7);
+  \draw[plencre!10, line width=.3pt] (axis cs:1,6) -- (axis cs:130,6);
+  \draw[plencre!10, line width=.3pt] (axis cs:1,4) -- (axis cs:130,4);
+  \draw[plencre!10, line width=.3pt] (axis cs:1,3) -- (axis cs:130,3);
+  \draw[plencre!10, line width=.3pt] (axis cs:1,1) -- (axis cs:130,1);
+  % segment GPU -> CPU
+  \addplot[plencre!45, line width=.8pt, forget plot]
+    coordinates {(1.487,7)(2.119,7)};
+  \addplot[plencre!45, line width=.8pt, forget plot]
+    coordinates {(2.372,6)(3.206,6)};
+  \addplot[plencre!45, line width=.8pt, forget plot]
+    coordinates {(17.101,4)(78.708,4)};
+  \addplot[plencre!45, line width=.8pt, forget plot]
+    coordinates {(10.486,3)(87.914,3)};
+  \addplot[plencre!45, line width=.8pt, forget plot]
+    coordinates {(29.971,1)(57.530,1)};
+  % CPU : plein, avec ecart type
+  \addplot[only marks, mark=*, mark size=2.2pt, plencre,
+    error bars/.cd, x dir=both, x explicit,
+    error bar style={plencre, line width=.4pt}, error mark options={rotate=90, mark size=1.5pt}]
+    table[x=cpu, y=y, x error=cpusd]{\bench};
+  % GPU : creux
+  \addplot[only marks, mark=*, mark size=2.2pt, draw=plencre, fill=white, line width=.7pt]
+    table[x=gpu, y=y]{\bench};
+  % etiquettes directes sur la ligne ou les points sont les plus ecartes
+  \node[c etiq, anchor=south] at (axis cs:17.101,4.15) {GPU};
+  \node[c etiq, anchor=south] at (axis cs:78.708,4.15) {CPU};
+  % colonne : gain du GPU
+  \node[c etiq, anchor=south] at (axis cs:200,7.55) {gain GPU};
+  \node[c chiffre] at (axis cs:200,7) {$\times$1,4};
+  \node[c chiffre] at (axis cs:200,6) {$\times$1,4};
+  \node[c chiffre] at (axis cs:200,4) {$\times$4,6};
+  \node[c chiffre] at (axis cs:200,3) {$\times$8,4};
+  \node[c chiffre] at (axis cs:200,1) {$\times$1,9};
+\end{axis}
+\end{tikzpicture}

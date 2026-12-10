@@ -1,0 +1,159 @@
+% Bac a sable : variantes de mise en forme des blocs (definition, propriete,
+% proposition, remarque). Compiler depuis la racine du depot :
+%   pdflatex -output-directory=design/sandbox-blocks design/sandbox-blocks/variantes.tex
+% Une page par variante, meme extrait. A : actuel (etiquette gothique).
+\documentclass[twoside,openright,headinclude,footinclude,BCOR=5mm,paper=a4,
+  fontsize=10.5pt]{scrbook}
+\def\NOPAPERS{1}\def\HDRVOLUME{1}
+\input{classicthesis-config}
+\input{Notations.tex}
+\tikzexternaldisable
+\makeatletter
+
+% ------------------------------------------------------------------ outils
+\newcommand{\ctrulegutter}{\draw[ctgutter,\ctblockline] ($(O|-P)+(-7pt,0)$) -- ($(O)+(-7pt,0)$);}
+\newcommand{\ctsetblock}[4]{% single/first, middle/second, last, skips
+  \mdfdefinestyle{classicthesisplain}{hidealllines=true,backgroundcolor=white,
+    userdefinedwidth=\linewidth,align=left,linewidth=0pt,
+    leftmargin=0pt,rightmargin=0pt,innerleftmargin=0pt,innerrightmargin=0pt,
+    innertopmargin=0pt,innerbottommargin=#4,
+    skipabove=1.2\baselineskip,skipbelow=1.2\baselineskip,nobreak=false,
+    singleextra={#1#3},firstextra={#1},middleextra={#2},secondextra={#2#3}}}
+% tete ordinaire : « Definition 1.2 (titre) » en gras colore
+\newcommand{\cthead@std}[1]{%
+  \gdef\ctblockbg{white}\gdef\ctblockline{ct#1}\gdef\ctblockfam{#1}%
+  \leavevmode
+  \edef\ct@num{\@ifundefined{the#1}{}{\csname the#1\endcsname}}%
+  \xdef\ctblocknum{\ct@num}%
+  {\normalfont\color{ct#1}\bfseries\thmt@thmname\ifx\ct@num\@empty\else~\ct@num\fi}%
+  \ifx\thmt@optarg\@empty\else\hspace{0.4em}{\normalfont\color{black!70}\itshape(\thmt@optarg)}\fi
+  \par\nobreak\vspace{3pt}\noindent\ignorespaces}
+\let\ctlabelnode@goth\ctlabelnode
+
+% ---------------------------------------------------------------- variantes
+% A. Actuel : filet dans la gouttiere + etiquette gothique tournee
+\newcommand{\varA}{\let\ctmarginhead\cthead@std\let\ctlabelnode\ctlabelnode@goth
+  \ctsetblock{\ctrulegutter\ctlabelnode}{\ctrulegutter}{}{0pt}}
+
+% B. Filet seul : on retire l'etiquette, rien d'autre
+\newcommand{\varB}{\let\ctmarginhead\cthead@std
+  \ctsetblock{\ctrulegutter}{\ctrulegutter}{}{0pt}}
+
+% C. Numero suspendu : « 1.2 » dans la gouttiere, en gras de la fonte du texte,
+%    aligne sur la tete ; le filet part sous le numero.
+\newcommand{\cthead@C}[1]{%
+  \gdef\ctblockline{ct#1}\gdef\ctblockfam{#1}\leavevmode
+  \edef\ct@num{\@ifundefined{the#1}{}{\csname the#1\endcsname}}\xdef\ctblocknum{\ct@num}%
+  {\normalfont\color{ct#1}\bfseries\thmt@thmname}%
+  \ifx\thmt@optarg\@empty\else\hspace{0.4em}{\normalfont\color{black!70}\itshape(\thmt@optarg)}\fi
+  \par\nobreak\vspace{3pt}\noindent\ignorespaces}
+\newcommand{\ctnumnode}{%
+  \node[overlay,anchor=north east,inner sep=0pt,text=\ctblockline,font=\normalfont\bfseries]
+    at ($(O|-P)+(-4pt,-1pt)$) {\ifx\ctblocknum\empty\textbullet\else\ctblocknum\fi};}
+\newcommand{\ctrulegutterC}{\draw[ctgutter,\ctblockline] ($(O|-P)+(-7pt,-14pt)$) -- ($(O)+(-7pt,0)$);}
+\newcommand{\varC}{\let\ctmarginhead\cthead@C
+  \ctsetblock{\ctnumnode\ctrulegutterC}{\ctrulegutter}{}{0pt}}
+
+% D. Filets ouverts (Tschichold) : pas de filet vertical ; la tete se prolonge
+%    par un filet fin jusqu'a la marge droite, un filet court ferme le bloc.
+\newcommand{\cthead@D}[1]{%
+  \gdef\ctblockline{ct#1}\gdef\ctblockfam{#1}\leavevmode
+  \edef\ct@num{\@ifundefined{the#1}{}{\csname the#1\endcsname}}\xdef\ctblocknum{\ct@num}%
+  {\normalfont\color{ct#1}\bfseries\thmt@thmname\ifx\ct@num\@empty\else~\ct@num\fi}%
+  \ifx\thmt@optarg\@empty\else\hspace{0.4em}{\normalfont\color{black!70}\itshape(\thmt@optarg)}\fi
+  \hspace{0.6em}{\color{ct#1}\leaders\hrule height 2.75pt depth -2.35pt\hfill}%
+  \par\nobreak\vspace{3pt}\noindent\ignorespaces}
+\newcommand{\ctcloseD}{\draw[overlay,\ctblockline,line width=.4pt]
+  ($(P|-O)+(-2.5em,0)$) -- (P|-O);}
+\newcommand{\varD}{\let\ctmarginhead\cthead@D
+  \ctsetblock{}{}{\ctcloseD}{5pt}}
+
+% E. Pictogramme par famille dans la gouttiere, filet dessous.
+\newcommand{\cticon@definition}{\faIcon{bookmark}}
+\newcommand{\cticon@property}{\faIcon{tag}}
+\newcommand{\cticon@proposition}{\faIcon{check}}
+\newcommand{\cticon@theorem}{\faIcon{star}}
+\newcommand{\cticon@lemma}{\faIcon{puzzle-piece}}
+\newcommand{\cticon@remark}{\faIcon[regular]{comment}}
+\newcommand{\cticon@contributions}{\faIcon{book}}
+\newcommand{\cticonnode}{%
+  \node[overlay,anchor=north,inner sep=0pt,text=\ctblockline,font=\fontsize{7pt}{7pt}\selectfont]
+    at ($(O|-P)+(-7pt,-1.5pt)$) {\csname cticon@\ctblockfam\endcsname};}
+\newcommand{\ctrulegutterE}{\draw[ctgutter,\ctblockline] ($(O|-P)+(-7pt,-12pt)$) -- ($(O)+(-7pt,0)$);}
+\newcommand{\varE}{\let\ctmarginhead\cthead@std
+  \ctsetblock{\cticonnode\ctrulegutterE}{\ctrulegutter}{}{0pt}}
+
+% F. Repere suspendu et marque de fin : un petit carre plein colore dans la
+%    gouttiere a hauteur de tete, aucun filet, un carre vide en fin de bloc.
+\newcommand{\ctsqnode}{%
+  \node[overlay,anchor=east,inner sep=0pt,fill=\ctblockline,minimum size=4pt]
+    at ($(O|-P)+(-5pt,-4.6pt)$) {};}
+\newcommand{\ctendF}{%
+  \node[overlay,anchor=south east,inner sep=0pt,draw=\ctblockline,line width=.5pt,minimum size=4.5pt]
+    at ($(P|-O)+(0,1pt)$) {};}
+\newcommand{\varF}{\let\ctmarginhead\cthead@std
+  \ctsetblock{\ctsqnode}{}{\ctendF}{0pt}}
+
+% G. Tete en marge interieure : le nom de famille et le numero dans la
+%    gouttiere, au fer a droite, en gras colore ; la tete du bloc ne garde
+%    que le titre. Filet fin sous le nom.
+\newcommand{\cthead@G}[1]{%
+  \gdef\ctblockline{ct#1}\gdef\ctblockfam{#1}\leavevmode
+  \edef\ct@num{\@ifundefined{the#1}{}{\csname the#1\endcsname}}\xdef\ctblocknum{\ct@num}%
+  \xdef\ctblockname{\thmt@thmname}%
+  \ifx\thmt@optarg\@empty\else{\normalfont\color{ct#1}\itshape\thmt@optarg}\par\nobreak\vspace{3pt}\noindent\fi
+  \ignorespaces}
+\newcommand{\ctnameGnode}{%
+  \node[overlay,anchor=north east,inner sep=0pt,text=\ctblockline,align=right,
+    font=\normalfont\fontsize{8pt}{9pt}\selectfont]
+    at ($(O|-P)+(-8pt,-1.2pt)$) {\textbf{\ctblockname}\ifx\ctblocknum\empty\else\\\ctblocknum\fi};}
+\newcommand{\varG}{\let\ctmarginhead\cthead@G
+  \ctsetblock{\ctnameGnode}{}{}{0pt}}
+\makeatother
+
+% --------------------------------------------------------------- extrait
+\newcommand{\extrait}[2]{%
+\cleardoublepage
+\section*{#1}
+{\small\itshape #2\par}\bigskip
+On a alors recours au modèle de gaussienne composée déterministe, qui laisse la puissance libre d'une observation à l'autre. On le rappelle ici sous la forme employée dans tout le chapitre, celle d'un mélange d'échelles gaussiennes:
+
+\begin{definition}[{Mélange d'échelles gaussiennes}]
+  Un vecteur $\z\in\C^{\vdim}$ suit un mélange d'échelles gaussiennes (\emph{mixture of scaled Gaussian}, msg) lorsqu'il admet la représentation
+  \begin{equation*}
+    \z \overset{d}{=} \sqrt{\texture}\,\speckle,
+    \qquad
+    \speckle\sim\cgaussian\left(\vector{0},\,\powerscale^2\MCov\right),
+  \end{equation*}
+  où le \emph{speckle} $\speckle$ est un vecteur gaussien complexe circulaire de matrice de covariance $\MCov\in\HPD{\vdim}$, et où la \emph{texture} $\texture\in\R_*^+$ est un paramètre déterministe inconnu, propre à chaque observation.
+\end{definition}
+
+L'intérêt de ce modèle est double: au prix de paramètres supplémentaires, il autorise une puissance différente pour chaque observation, tout en conservant une structure de corrélation commune.
+
+\begin{remark}[{Deux écarts, une même indétermination}]
+  Ces deux écarts au modèle gaussien homogène appellent deux réponses distinctes. L'hétérogénéité se traite en amont, dans l'estimation: chaque donnée secondaire est pondérée par l'inverse de sa puissance. L'homogénéité partielle se traite en aval, dans la statistique de test, que l'on normalise par la puissance de l'observation testée.
+\end{remark}
+
+Le modèle des données étant posé, les trois travaux du chapitre se rangent sous deux problèmes de test seulement.
+
+\begin{proposition}[{Équivalence asymptotique}]
+  Soient $\Nobs$ observations i.i.d., et $n_{\mathrm{r}}$ le nombre de paramètres \emph{réels} contenus dans $\paramtest$. Sous des conditions de régularité usuelles, lorsque $\Nobs\to\infty$, sous $\hypothesis_0$, $2\ln\statGLRT$, $\statRao$ et $\statWald$ convergent en loi vers $\chisquared_{n_{\mathrm{r}}}$.
+\end{proposition}
+
+\begin{property}[{Espace tangent et projection}]
+  Le cône étant un ouvert de $\Sym{\Nvar}$, l'espace tangent est $\Tangent{\MCov}{\SPD{\Nvar}}=\Sym{\Nvar}$ en tout point, et la projection orthogonale de $\mat{Z}\in\R^{\Nvar\times\Nvar}$ sur celui-ci est la simple symétrisation
+  $\projman_{\MCov}(\mat{Z})=\symop(\mat{Z})\eqdef\tfrac{1}{2}(\mat{Z}+\mat{Z}^\T)$.
+\end{property}
+
+Ces propriétés valent pour les deux archétypes de test.
+}
+
+\begin{document}
+\setcounter{chapter}{1}
+\varA\extrait{A. Actuel}{Filet dans la gouttière et étiquette gothique tournée (DEF 1.1).}
+\varB\extrait{B. Filet seul}{L'étiquette gothique est retirée ; la tête colorée et le filet suffisent à identifier la famille.}
+\varC\extrait{C. Numéro suspendu}{Le numéro sort dans la gouttière, en gras de la fonte du texte, aligné sur la tête ; le filet part dessous. Remarque non numérotée : une puce.}
+\varD\extrait{D. Filets ouverts}{Pas de filet vertical : la tête se prolonge par un filet fin, un filet court ferme le bloc à droite.}
+\varE\extrait{E. Pictogramme}{Un pictogramme par famille en tête de filet (signet, coche, bulle, étiquette).}
+\varF\extrait{F. Repère et marque de fin}{Un carré plein dans la gouttière à hauteur de tête, un carré vide en fin de bloc, aucun filet.}
+\end{document}

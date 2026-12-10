@@ -1,0 +1,246 @@
+% Bac a sable : variantes de rendu des courbes Pd-RSB (chapitre detection).
+% Memes donnees partout (run K du 2026-12-07, data/k.dat ; data/gauss.dat pour
+% la derniere page), memes fontes et palette que le manuscrit.
+% Donnees : python export_data.py <simulations_hdr>/results/sonar_pd_snr
+% Compiler : pdflatex variantes.tex
+\documentclass[10.5pt]{article}
+\usepackage[a4paper,inner=25mm,textwidth=132mm,top=25mm,textheight=240mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[p,osf,scale=1.05]{Baskervaldx}
+\usepackage[baskervaldx,vvarbb]{newtxmath}
+\usepackage{imfellEnglish}\renewcommand{\familydefault}{\rmdefault}
+\usepackage{microtype,xcolor,caption,pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta}
+\pgfplotsset{compat=1.18}
+\captionsetup{font=small,labelfont=sc,labelsep=endash}
+\linespread{1.08}
+\definecolor{ctdefinition}{HTML}{B3261E}  % vermillon
+\definecolor{ctproperty}{HTML}{B8620B}    % ocre
+\definecolor{cttheorem}{HTML}{1D4E9E}     % outremer
+\definecolor{ctlemma}{HTML}{0B7A75}       % sarcelle
+\definecolor{ctremark}{HTML}{5A6470}      % ardoise
+\definecolor{encre}{HTML}{2B2622}
+\newcommand{\cttitlefont}{\usefont{T1}{IMFELLEnglish-TLF}{regular}{n}}
+\newcommand{\pd}{P_{\mathrm{d}}}
+\newcommand{\variante}[2]{\clearpage\noindent{\cttitlefont\Large Variante #1}\hfill{\small\itshape #2}\par\medskip}
+\newcommand{\legende}[1]{\captionof{figure}{$\pd$ en fonction du RSB, à $P_{\mathrm{fa}}=10^{-2}$, en fouillis K-distribué ($\nu=0{,}5$). #1}}
+\newcommand{\Kdat}{data/k.dat}
+
+% --- familles : une teinte par test, un trait par connaissance de la dispersion
+\tikzset{
+  fam G/.style={color=ctdefinition}, fam R/.style={color=cttheorem},
+  fam I/.style={color=ctlemma},      fam S1/.style={color=ctproperty!70},
+  fam S2/.style={color=ctproperty},  fam MF/.style={color=encre},
+  cov known/.style={solid}, cov tyl/.style={dash pattern=on 3.2pt off 1.6pt},
+  cov scm/.style={dash pattern=on .9pt off 1.3pt},
+}
+\pgfplotsset{
+  % axes communs : RSB et Pd, en francais, chiffres du texte
+  pd axis/.style={
+    xlabel={RSB (dB)}, ylabel={$\pd$},
+    xmin=-25, xmax=5, ymin=0, ymax=1,
+    xtick={-25,-20,...,5}, ytick={0,0.2,...,1},
+    yticklabel style={/pgf/number format/.cd, fixed, precision=1, use comma},
+    label style={font=\small}, tick label style={font=\footnotesize},
+  },
+}
+
+\begin{document}
+
+% ======================================================================= A
+\variante{A}{Gravure : encre, deux axes, filets horizontaux, traits pleins}
+Encre chaude au lieu du noir, axes réduits à la gauche et au bas, graduations
+sortantes, filets horizontaux très pâles pour lire $\pd$ sans grille. Traits à
+1~pt au lieu de 0,6~pt; une teinte par test, un tracé par dispersion. Légende
+sous la figure, en trois colonnes.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[pd axis, width=\textwidth, height=6.2cm,
+  axis lines*=left, axis line style={encre, line width=.45pt},
+  tick style={encre, line width=.45pt}, tick align=outside, major tick length=2.5pt,
+  ymajorgrids, grid style={encre!9, line width=.35pt},
+  every axis plot/.append style={line width=1pt},
+  legend columns=3, legend cell align=left,
+  legend style={at={(0.5,-0.22)}, anchor=north, draw=none, font=\footnotesize,
+                /tikz/every even column/.append style={column sep=1.2em}},
+  ]
+  \addplot[fam G, cov known] table[x=snr,y=MNMFG]{\Kdat}; \addlegendentry{trvg}
+  \addplot[fam R, cov known] table[x=snr,y=MNMFR]{\Kdat}; \addlegendentry{Rao}
+  \addplot[fam I, cov known] table[x=snr,y=MNMFI]{\Kdat}; \addlegendentry{M-NMF-I}
+  \addplot[fam S1, cov known] table[x=snr,y=SA1]{\Kdat}; \addlegendentry{antenne 1}
+  \addplot[fam S2, cov known] table[x=snr,y=SA2]{\Kdat}; \addlegendentry{antenne 2}
+  \addplot[fam MF, cov known] table[x=snr,y=MIMOMF]{\Kdat}; \addlegendentry{MIMO-MF}
+  \addplot[fam G, cov tyl] table[x=snr,y=MANMFGTYL]{\Kdat}; \addlegendentry{trvg, Tyler}
+  \addplot[fam R, cov tyl] table[x=snr,y=MANMFRTYL]{\Kdat}; \addlegendentry{Rao, Tyler}
+  \addplot[fam G, cov scm] table[x=snr,y=MANMFGSCM]{\Kdat}; \addlegendentry{trvg, scm}
+  \addplot[fam R, cov scm] table[x=snr,y=MANMFRSCM]{\Kdat}; \addlegendentry{Rao, scm}
+  \addplot[fam G, cov known, forget plot] table[x=snr,y=MNMFG]{\Kdat};
+\end{axis}
+\end{tikzpicture}
+\legende{Traits pleins: dispersion connue; tirets: estimateur à deux textures; pointillés: scm.}
+\end{center}
+
+% ======================================================================= B
+\variante{B}{Étiquetage direct : cadre réduit à l'étendue des données, pas de légende}
+Sans légende: chaque courbe porte son nom, dans sa couleur, là où elle est
+isolée. Le Rao, indiscernable du trvg sur toute la plage, n'est plus tracé (la
+légende de figure le dit). Axes réduits à l'étendue des données, à la Tufte, et
+traits plus forts (1,3~pt).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[pd axis, width=\textwidth, height=6.5cm,
+  axis x line*=bottom, axis y line*=left, axis line style={encre!70, line width=.4pt},
+  tick style={encre!70}, tick align=outside, major tick length=2pt,
+  enlargelimits=false, xmin=-25.5, ymin=-0.03, clip=false,
+  every axis plot/.append style={line width=1.3pt},
+  nodes near coords style={font=\footnotesize\itshape},
+  ]
+  \addplot[fam S1, cov known] table[x=snr,y=SA1]{\Kdat};
+  \addplot[fam MF, cov known] table[x=snr,y=MIMOMF]{\Kdat};
+  \addplot[fam S2, cov known] table[x=snr,y=SA2]{\Kdat};
+  \addplot[fam G, cov scm] table[x=snr,y=MANMFGSCM]{\Kdat};
+  \addplot[fam G, cov tyl] table[x=snr,y=MANMFGTYL]{\Kdat};
+  \addplot[fam G, cov known] table[x=snr,y=MNMFG]{\Kdat};
+  \begin{scope}[font=\footnotesize\itshape]
+    \draw[encre!60, line width=.3pt] (axis cs:-14.636,0.7575) -- (axis cs:-17.6,.97)
+      node[anchor=east, inner sep=1.5pt, text=ctdefinition] {trvg, dispersion connue};
+    \fill[ctdefinition] (axis cs:-14.636,0.7575) circle (1.1pt);
+    \draw[encre!60, line width=.3pt] (axis cs:-14.636,0.6685) -- (axis cs:-17.6,.87)
+      node[anchor=east, inner sep=1.5pt, text=ctproperty] {antenne 2 seule};
+    \fill[ctproperty] (axis cs:-14.636,0.6685) circle (1.1pt);
+    \draw[encre!60, line width=.3pt] (axis cs:-14.636,0.6095) -- (axis cs:-17.6,.77)
+      node[anchor=east, inner sep=1.5pt, text=ctdefinition] {Tyler à deux textures};
+    \fill[ctdefinition] (axis cs:-14.636,0.6095) circle (1.1pt);
+    \draw[encre!60, line width=.3pt] (axis cs:-14.636,0.551) -- (axis cs:-17.6,.67)
+      node[anchor=east, inner sep=1.5pt, text=ctdefinition] {scm};
+    \fill[ctdefinition] (axis cs:-14.636,0.551) circle (1.1pt);
+    \node[anchor=north west, text=ctproperty!70] at (axis cs:-4,0.62) {antenne 1 seule};
+    \node[anchor=south, text=encre] at (axis cs:-14,0.06) {MIMO-MF};
+  \end{scope}
+\end{axis}
+\end{tikzpicture}
+\legende{Le test de Rao, indiscernable du trvg, n'est pas tracé; M-NMF-I non plus.}
+\end{center}
+
+% ======================================================================= C
+\variante{C}{Petits multiples : un panneau par connaissance de la dispersion}
+Les dix courbes sont réparties en trois panneaux de même échelle: dispersion
+connue, estimateur à deux textures, scm. Dans les panneaux adaptatifs, la
+courbe à dispersion connue reste en gris comme référence: la perte se lit
+d'un coup d'œil. Plus de tirets ni de pointillés.
+\begin{center}
+\begin{tikzpicture}
+\begin{groupplot}[pd axis,
+  group style={group size=3 by 1, horizontal sep=4mm, y descriptions at=edge left},
+  width=.385\textwidth, height=5.2cm, xtick={-20,-10,0},
+  axis lines*=left, axis line style={encre!80, line width=.4pt},
+  tick style={encre!80}, tick align=outside, major tick length=2pt,
+  ymajorgrids, grid style={encre!8},
+  title style={font=\small\itshape, yshift=-3pt},
+  every axis plot/.append style={line width=1.1pt},
+  ]
+  \nextgroupplot[title={dispersion connue}]
+  \addplot[fam MF] table[x=snr,y=MIMOMF]{\Kdat};
+  \addplot[fam S1] table[x=snr,y=SA1]{\Kdat};
+  \addplot[fam S2] table[x=snr,y=SA2]{\Kdat};
+  \addplot[fam G] table[x=snr,y=MNMFG]{\Kdat};
+  \nextgroupplot[title={deux textures}]
+  \addplot[gray!45, line width=2.4pt] table[x=snr,y=MNMFG]{\Kdat};
+  \addplot[fam R] table[x=snr,y=MANMFRTYL]{\Kdat};
+  \addplot[fam G] table[x=snr,y=MANMFGTYL]{\Kdat};
+  \nextgroupplot[title={scm}]
+  \addplot[gray!45, line width=2.4pt] table[x=snr,y=MNMFG]{\Kdat};
+  \addplot[fam R] table[x=snr,y=MANMFRSCM]{\Kdat};
+  \addplot[fam G] table[x=snr,y=MANMFGSCM]{\Kdat};
+\end{groupplot}
+\end{tikzpicture}
+
+\smallskip
+{\footnotesize
+\tikz\draw[ctdefinition,line width=1.1pt](0,0)--(4mm,0); trvg\quad
+\tikz\draw[cttheorem,line width=1.1pt](0,0)--(4mm,0); Rao\quad
+\tikz\draw[ctproperty,line width=1.1pt](0,0)--(4mm,0); antenne 2\quad
+\tikz\draw[ctproperty!70,line width=1.1pt](0,0)--(4mm,0); antenne 1\quad
+\tikz\draw[encre,line width=1.1pt](0,0)--(4mm,0); MIMO-MF\quad
+\tikz\draw[gray!45,line width=2.4pt](0,0)--(4mm,0); trvg, dispersion connue}
+\legende{De gauche à droite: dispersion connue, estimateur à deux textures, scm.}
+\end{center}
+
+% ======================================================================= D
+\variante{D}{Accent : la comparaison du texte en couleur, le reste en gris}
+Toutes les courbes en gris fin; seules celles dont parle le paragraphe sont en
+couleur et épaisses. Un filet pointillé à $\pd=0{,}8$ et des points aux
+croisements donnent les chiffres cités, avec des rappels en italique dans le
+style des planches.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[pd axis, width=\textwidth, height=6.5cm,
+  axis lines*=left, axis line style={encre, line width=.4pt},
+  tick style={encre}, tick align=outside, major tick length=2.2pt, clip=false,
+  ]
+  \addplot[gray!40, line width=.5pt] table[x=snr,y=MNMFR]{\Kdat};
+  \addplot[gray!40, line width=.5pt] table[x=snr,y=MNMFI]{\Kdat};
+  \addplot[gray!40, line width=.5pt] table[x=snr,y=SA1]{\Kdat};
+  \addplot[gray!40, line width=.5pt] table[x=snr,y=SA2]{\Kdat};
+  \addplot[gray!40, line width=.5pt] table[x=snr,y=MANMFRTYL]{\Kdat};
+  \addplot[gray!40, line width=.5pt] table[x=snr,y=MANMFRSCM]{\Kdat};
+  \draw[encre!50, line width=.35pt, dash pattern=on 1.2pt off 1.4pt]
+    (axis cs:-15,0.8) -- (axis cs:5,0.8);
+  \addplot[fam G, line width=1.4pt] table[x=snr,y=MNMFG]{\Kdat};
+  \addplot[fam G, line width=1.4pt, cov tyl] table[x=snr,y=MANMFGTYL]{\Kdat};
+  \addplot[cttheorem, line width=1.4pt, cov tyl] table[x=snr,y=MANMFGSCM]{\Kdat};
+  \addplot[encre, line width=1.4pt] table[x=snr,y=MIMOMF]{\Kdat};
+  \fill[ctdefinition] (axis cs:-13.72,0.8) circle (1.5pt);
+  \fill[ctdefinition] (axis cs:-11.00,0.8) circle (1.5pt);
+  \fill[cttheorem] (axis cs:-9.60,0.8) circle (1.5pt);
+  \fill[encre] (axis cs:-7.66,0.8) circle (1.5pt);
+  \begin{scope}[font=\footnotesize\itshape]
+    \draw[encre!60, line width=.3pt] (axis cs:-13.72,0.8) -- (axis cs:-18.5,0.95)
+      node[anchor=east, inner sep=1.5pt, text=ctdefinition]{trvg, $-13{,}7$~dB};
+    \draw[encre!60, line width=.3pt] (axis cs:-11.0,0.8) -- (axis cs:-18.5,0.84)
+      node[anchor=east, inner sep=1.5pt, text=ctdefinition]{deux textures, $-11{,}0$};
+    \draw[encre!60, line width=.3pt] (axis cs:-9.6,0.8) -- (axis cs:-2,0.45)
+      node[anchor=west, inner sep=1.5pt, text=cttheorem]{scm, $-9{,}6$};
+    \draw[encre!60, line width=.3pt] (axis cs:-7.66,0.8) -- (axis cs:-2,0.62)
+      node[anchor=west, inner sep=1.5pt, text=encre]{MIMO-MF, $-7{,}7$};
+  \end{scope}
+\end{axis}
+\end{tikzpicture}
+\legende{En couleur, les courbes commentées dans le texte; en gris, les autres détecteurs.}
+\end{center}
+
+% ======================================================================= E
+\variante{E}{Classique encadré : cadre complet, grille, marqueurs}
+Le rendu des revues (SIAM, IEEE) mais soigné: cadre fin, graduations
+rentrantes, grille majeure très pâle, un marqueur tous les 5~dB pour
+distinguer les courbes même en noir et blanc. Légende en colonne à droite.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[pd axis, width=.74\textwidth, height=6.2cm,
+  axis line style={encre!80, line width=.4pt}, tick style={encre!80},
+  tick align=inside, major tick length=2.5pt,
+  grid=major, grid style={encre!8},
+  every axis plot/.append style={line width=.9pt, mark size=1.6pt, mark repeat=5,
+    mark options={solid, fill=white}},
+  legend pos=outer north east, legend cell align=left,
+  legend style={draw=none, font=\footnotesize, row sep=-1pt},
+  ]
+  \addplot[fam G, mark=*] table[x=snr,y=MNMFG]{\Kdat}; \addlegendentry{trvg}
+  \addplot[fam R, mark=square*] table[x=snr,y=MNMFR]{\Kdat}; \addlegendentry{Rao}
+  \addplot[fam I, mark=triangle*] table[x=snr,y=MNMFI]{\Kdat}; \addlegendentry{M-NMF-I}
+  \addplot[fam S1, mark=diamond*] table[x=snr,y=SA1]{\Kdat}; \addlegendentry{antenne 1}
+  \addplot[fam S2, mark=pentagon*] table[x=snr,y=SA2]{\Kdat}; \addlegendentry{antenne 2}
+  \addplot[fam MF, mark=x] table[x=snr,y=MIMOMF]{\Kdat}; \addlegendentry{MIMO-MF}
+  \addplot[fam G, cov tyl, mark=o] table[x=snr,y=MANMFGTYL]{\Kdat}; \addlegendentry{trvg, Tyler}
+  \addplot[fam R, cov tyl, mark=square] table[x=snr,y=MANMFRTYL]{\Kdat}; \addlegendentry{Rao, Tyler}
+  \addplot[fam G, cov scm, mark=o] table[x=snr,y=MANMFGSCM]{\Kdat}; \addlegendentry{trvg, scm}
+  \addplot[fam R, cov scm, mark=square] table[x=snr,y=MANMFRSCM]{\Kdat}; \addlegendentry{Rao, scm}
+  \addplot[fam G, mark=*, forget plot] table[x=snr,y=MNMFG]{\Kdat};
+\end{axis}
+\end{tikzpicture}
+\legende{Marqueurs pleins: dispersion connue; vides: estimée.}
+\end{center}
+
+\end{document}

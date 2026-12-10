@@ -106,6 +106,13 @@ run_date  = "2026-08-27"
 seed      = "42"
 embed_npy = false
 
+[figures.ablation-salinas]
+exp       = "learning_hyperspectral_rmt"
+sha       = "8acfc2a"
+run_date  = "2026-12-10"
+seed      = "42"
+embed_npy = false
+
 [figures.marchenko]
 exp       = "learning_marchenko_pastur"
 sha       = "3acd057"
@@ -113,10 +120,45 @@ run_date  = "2026-08-27"
 seed      = "42"
 embed_npy = false
 
+[figures.benchmark-sar]
+exp       = "sar_bench_time"
+sha       = "8727b4a"
+run_date  = "2026-12-09"
+seed      = "deterministic"
+embed_npy = false
+
+[figures.cartes-uavsar]
+exp       = "sar_det_uavsar"
+sha       = "8727b4a"
+run_date  = "2026-12-09"
+seed      = "deterministic"
+embed_npy = false
+
+[figures.depart-enligne]
+exp       = "sar_det_uavsar"
+sha       = "680b015"
+run_date  = "2026-12-10"
+seed      = "deterministic"
+embed_npy = false
+
+[figures.enligne-uavsar]
+exp       = "sar_det_uavsar"
+sha       = "59f98aa"
+run_date  = "2026-12-10"
+seed      = "deterministic"
+embed_npy = false
+
+[figures.serie-uavsar]
+exp       = "sar_det_uavsar"
+sha       = "8727b4a"
+run_date  = "2026-12-09"
+seed      = "deterministic"
+embed_npy = false
+
 [figures.mse-icrb]
 exp       = "sar_mc_kron_mse"
-sha       = "9512517"
-run_date  = "2026-08-25"
+sha       = "313dbaf"
+run_date  = "2026-12-10"
 seed      = "42"
 embed_npy = false
 
@@ -129,15 +171,22 @@ embed_npy = false
 
 [figures.puissance-gaussien]
 exp       = "sar_mc_power"
-sha       = "9512517"
-run_date  = "2026-08-25"
+sha       = "c3b50e2"
+run_date  = "2026-12-10"
 seed      = "42"
 embed_npy = false
 
 [figures.puissance-k]
 exp       = "sar_mc_power"
-sha       = "9512517"
-run_date  = "2026-08-25"
+sha       = "c3b50e2"
+run_date  = "2026-12-10"
+seed      = "42"
+embed_npy = false
+
+[figures.fls-pd-rsb]
+exp       = "sonar_fls_pd_snr"
+sha       = "8727b4a"
+run_date  = "2026-12-09"
 seed      = "42"
 embed_npy = false
 
@@ -149,6 +198,13 @@ seed      = "42"
 embed_npy = false
 
 [figures.pd-rsb]
+exp       = "sonar_pd_snr"
+sha       = "a5d445d"
+run_date  = "2026-12-07"
+seed      = "42"
+embed_npy = false
+
+[figures.pd-rsb-k]
 exp       = "sonar_pd_snr"
 sha       = "a5d445d"
 run_date  = "2026-12-07"

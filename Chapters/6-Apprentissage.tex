@@ -91,8 +91,7 @@ mobilise.
   Cette section reprend \fullcite{ECML23}, reproduit \papersloc{} p.~\paperpage{ECML23}.
 \end{contributions}
 
-Ce travail a été publié à la conférence \textsc{ecml pkdd} en 2023, avec le
-soutien du projet ANR MASSILIA. Les modèles graphiques
+Ce travail a été publié à la conférence \textsc{ecml pkdd} en 2023. Les modèles graphiques
 et l'analyse factorielle sont deux outils classiques de la statistique
 multivariée, qui reposent l'un et l'autre sur une structure de la matrice de
 covariance ou de son inverse, mais que les méthodes d'apprentissage de
@@ -505,8 +504,7 @@ comparer et à regrouper, alors que le premier travail lisait la structure
 d'une seule covariance. Les deux travaux partagent le cône $\SPD{\Nvar}$,
 sa métrique affine invariante et la descente de gradient riemannienne.
 
-Ce travail a été publié à \textsc{icml} en 2024, avec le soutien de
-l'institut DATAIA. Il prolonge les travaux de \cite{couillet2019distances},
+Ce travail a été publié à \textsc{icml} en 2024. Il prolonge les travaux de \cite{couillet2019distances},
 qui ont construit des estimateurs consistants des distances entre
 covariances lorsque la dimension et le nombre d'échantillons croissent
 ensemble, et ceux de \cite{tiomoko2019improved}, qui s'en servaient pour
@@ -1112,6 +1110,10 @@ terrain / scm / Ledoit-Wolf / corrigée sur \texttt{Indian Pines}; il faut les
 données en local. Si la figure est faite, elle remplace le tableau ou le
 complète, et c'est elle qui doit fermer la section.}
 
+% TODO texte: paragraphe a reecrire apres le protocole de validation
+% (\cref{subsec:learning-reprise}) : l'ecart de 23 points sur Salinas tient au
+% centrage des fenetres des methodes de reference ; a conditions egales, un a
+% deux points (graine 42). Le tableau sera remplace par la reproduction appariee.
 Le \cref{tab:learning-hyperspectral} montre que la moyenne corrigée
 l'emporte sur toutes les scènes et pour toutes les configurations, avec des
 gains de précision allant de $5$ à $8$ points sur \texttt{Indian Pines} à plus de
@@ -1120,6 +1122,73 @@ partition. Avec les résultats sur données \textsc{eeg}, ces résultats sont
 conformes à la \cref{fig:learning-mse}: la correction n'apporte presque rien
 lorsque $\Nobs$ est grand devant $\Nvar$, et beaucoup lorsque $\cratio$ est
 appréciable et que $\Nmat$ est grand.
+
+\subsection{Reprendre les expériences hyperspectrales}
+\label{subsec:learning-reprise}
+
+Les résultats du \cref{tab:learning-hyperspectral} proviennent de deux chaînes de traitement distinctes: les méthodes de référence passaient par la bibliothèque \texttt{pyriemann}, et la moyenne corrigée par un code écrit pour l'occasion. Pour ce mémoire, j'ai réimplémenté toute la chaîne dans un seul code, où la covariance empirique, Ledoit-Wolf et la moyenne corrigée suivent exactement les mêmes étapes, seul l'estimateur de la moyenne changeant d'une méthode à l'autre. Cette reprise n'a pas reproduit l'écart publié, et l'on décrit ici comment la cause en a été isolée.
+
+\subsubsection{Données et protocole}
+
+On s'intéresse à la scène \texttt{Salinas}, acquise par le capteur \textsc{aviris} au-dessus de la vallée de Salinas, en Californie: $512\times217$ pixels à $3{,}7$~m de résolution, $204$ bandes spectrales après retrait des bandes d'absorption de l'eau, et une vérité terrain de $16$ classes de cultures. La chaîne est celle décrite en \cref{subsec:learning-hyperspectral}: centrage par la moyenne globale de l'image, réduction à $\Nvar=5$ canaux par analyse en composantes principales, puis une covariance par fenêtre glissante de $5\times5$ pixels, centrée sur un pixel sur trois dans chaque direction, soit $\Nobs=25$ et $\cratio=0{,}2$, réglage du \cref{tab:learning-hyperspectral}. L'algorithme des $\Nclass$-moyennes riemanniennes est lancé avec $\Nclass=16$ et cinq initialisations, et l'on garde la partition de plus faible inertie. La partition est ensuite alignée sur la vérité terrain par une affectation optimale des groupes aux classes, et l'on mesure la précision globale, c'est-à-dire la proportion de pixels étiquetés correctement classés, les pixels non étiquetés étant exclus de l'évaluation.
+
+Dans ces conditions, et pour la graine 42, la moyenne corrigée atteint une précision de $0{,}728$, contre $0{,}720$ pour la moyenne des covariances empiriques. L'écart est inférieur à un point, quand le \cref{tab:learning-hyperspectral} en annonce $23$.
+
+\subsubsection{Ce qui distinguait les deux chaînes}
+
+En comparant les deux codes de \cite{ICML24}, on relève quatre différences, que j'ai rendues réglables dans l'implémentation reprise:
+\begin{itemize}
+  \item l'initialisation des $\Nclass$-moyennes, par des étiquettes tirées au hasard pour la moyenne corrigée, par $\Nclass$ pixels tirés au hasard dans \texttt{pyriemann};
+  \item le sort d'un groupe qui se vide en cours d'itération, abandonné dans les deux cas, alors que mon implémentation le relançait;
+  \item le critère d'arrêt, $10^{-3}$ pour la moyenne corrigée et $10^{-6}$ dans \texttt{pyriemann};
+  \item le centrage de chaque fenêtre sur sa propre moyenne avant le calcul de la covariance.
+\end{itemize}
+Le dernier point demande une précision. Pour une fenêtre de $\Nobs$ pixels $\x_1,\dots,\x_\Nobs$ de moyenne $\bar{\x}$, les covariances non centrée et centrée s'écrivent:
+\begin{equation}
+  \SCM=\frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}\x_\iobs\x_\iobs^\T,
+  \qquad
+  \SCM_{\mathrm{c}}=\frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}(\x_\iobs-\bar{\x})(\x_\iobs-\bar{\x})^\T
+  =\SCM-\bar{\x}\bar{\x}^\T.
+  \label{eq:learning-centrage}
+\end{equation}
+Les données étant centrées par la moyenne globale de l'image, $\bar{\x}$ est l'écart entre le spectre moyen de la fenêtre et celui de l'image, et $\SCM$ le conserve sous la forme du terme de rang un $\bar{\x}\bar{\x}^\T$, que $\SCM_{\mathrm{c}}$ retire. Or la fonction \texttt{Covariances} de \texttt{pyriemann} centre chaque fenêtre par défaut, et les méthodes de référence de \cite{ICML24} utilisaient donc $\SCM_{\mathrm{c}}$, tandis que la moyenne corrigée était calculée sur $\SCM$\footnote{Centrer retire aussi un degré de liberté. Lorsque les fenêtres sont centrées, l'implémentation reprise calcule donc la correction avec $\cratio=\Nvar/(\Nobs-1)$.}.
+
+\subsubsection{Ablation sur \texttt{Salinas}}
+
+Pour mesurer la part de chacune de ces différences, on part de la chaîne appariée décrite plus haut et on les introduit une à une, puis par paires, pour les deux moyennes et avec la même graine. La \cref{fig:learning-ablation} donne la précision obtenue dans chaque configuration, avec en regard les valeurs publiées.
+
+\begin{figure}[t]
+  \centering
+  \input{gfx/tikZ/learning/ablation-salinas.tex}
+  \provAblationSalinasQR
+  \caption[Ablation de l'écart publié sur \texttt{Salinas}]{Précision globale du partitionnement de \texttt{Salinas} selon le traitement des fenêtres et le protocole des $\Nclass$-moyennes. $\circ$: moyenne de Fréchet des covariances empiriques; $\bullet$: moyenne corrigée \eqref{eq:learning-frechet-rmt}. Tirets verticaux: valeurs publiées dans \cite{ICML24}. $\Nvar=5$, fenêtre $5\times5$, $\Nclass=16$, cinq initialisations, graine 42. \provAblationSalinas}
+  \label{fig:learning-ablation}
+\end{figure}
+
+On remarque tout d'abord que les choix propres aux $\Nclass$-moyennes ne déplacent la précision que de quelques points. Partir de pixels tirés au hasard améliore les deux méthodes, qui passent à $0{,}755$ et $0{,}780$, abandonner les groupes vidés ne change rien, et le protocole publié de la moyenne corrigée la place à $0{,}735$. Le centrage, en revanche, fait tomber la covariance empirique de $0{,}720$ à $0{,}514$, et la moyenne corrigée subit la même chute, à $0{,}492$. Ce résultat s'explique par le fait que les cultures de \texttt{Salinas} se distinguent d'abord par leur spectre moyen, que le centrage retire de chaque covariance. La valeur publiée de la covariance empirique, $0{,}542$, se situe ainsi au niveau des fenêtres centrées, et celle de la moyenne corrigée, $0{,}777$, au niveau des fenêtres non centrées initialisées par des pixels tirés au hasard. L'écart publié de $23$ points mesure donc, pour l'essentiel, la différence entre fenêtres centrées et non centrées, et il se réduit à un ou deux points en faveur de la correction lorsque les deux méthodes reçoivent les mêmes fenêtres. Ces chiffres reposent cependant sur une seule graine.
+
+\subsubsection{Protocole de validation}
+
+Pour établir ce résultat, j'ai fixé avant de lancer les calculs un protocole sur deux scènes, \texttt{Salinas} et \texttt{Indian Pines}, au même réglage $\Nvar=5$ et fenêtre $5\times5$, et sur dix graines. Il compare quatre conditions: la chaîne appariée avec des fenêtres non centrées, la même avec des fenêtres centrées, et les deux chaînes de \cite{ICML24} reproduites à l'identique. La graine fixant les partitions initiales, les quatre conditions sont appariées graine par graine, et chacune des hypothèses suivantes est tranchée par un test de rangs signés de Wilcoxon sur les dix différences appariées:
+\begin{itemize}
+  \item les deux chaînes de \cite{ICML24} reproduisent l'écart publié;
+  \item le centrage dégrade la précision de chaque méthode;
+  \item à fenêtres identiques, la moyenne corrigée fait mieux que la meilleure des autres méthodes;
+  \item le seul protocole des $\Nclass$-moyennes publié modifie la précision de la moyenne corrigée.
+\end{itemize}
+% TODO experiences: resultats du protocole (runs qanat
+% learning_hyperspectral_rmt 97-..., ame ; fin prevue le 2026-12-11).
+% Donner pour chaque hypothese difference moyenne, ecart type et p-valeur ;
+% passer la figure en moyenne +- ecart type sur 10 graines (les deux scenes),
+% puis REMPLACER le \cref{tab:learning-hyperspectral} par la reproduction
+% appariee, avec la grille WHU-Hi de lst-pa55 pour les grands c (0,32 a 0,48).
+
+Ce constat ne touche pas les résultats sur données simulées de la \cref{fig:learning-mse}, où toutes les méthodes reçoivent les mêmes covariances et où la vérité est connue. Il ne devrait pas non plus toucher la classification \textsc{eeg}: la même asymétrie existait dans le code, mais les signaux y sont filtrés en bande avant le calcul des covariances, si bien que la moyenne de chaque essai est presque nulle et que $\SCM_{\mathrm{c}}\simeq\SCM$. Il change en revanche la lecture du \cref{tab:learning-hyperspectral}: à $\cratio=0{,}2$, le gain de la correction sur une partition réelle est de l'ordre du point, ce qui reste cohérent avec la \cref{fig:learning-mse}, où l'écart entre les méthodes se resserre lorsque $\cratio$ diminue.
+
+\begin{remark}[{Ce que l'ablation dit des expériences numériques}]
+\label{rem:learning-lecons}
+  L'écart publié venait d'une valeur par défaut. Personne n'a décidé de centrer les fenêtres des méthodes de référence et pas celles de la moyenne corrigée: \texttt{pyriemann} et le code écrit pour la correction faisaient chacun un choix raisonnable, et aucun des deux n'était écrit nulle part. Une expérience numérique repose sur des dizaines de choix de ce genre, et une comparaison n'est juste que si toutes les méthodes passent par le même code, à l'estimateur près. Un gain de plus de $20$ points sur une partition réelle, pour une correction qui ne réduit l'erreur quadratique que de $2{,}2$~dB en simulation à un rapport $\cratio$ voisin, aurait d'ailleurs dû éveiller les soupçons.
+\end{remark}
 
 \section{Bilan}
 \label{sec:learning-bilan}

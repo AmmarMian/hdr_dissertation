@@ -1,0 +1,18 @@
+% Figure de reference : Pd-RSB en fouillis K, six courbes, etiquetage direct.
+% \def\axstyle{ax encre} avant \input.
+\begin{tikzpicture}
+\begin{axis}[\axstyle, pd axis, width=\textwidth, height=5.6cm]
+  \addplot[cD, known] table[x=snr,y=SA1]{\Kdat};
+  \addplot[cR, known] table[x=snr,y=MIMOMF]{\Kdat};
+  \addplot[cC, known] table[x=snr,y=SA2]{\Kdat};
+  \addplot[cB, scm] table[x=snr,y=MANMFGSCM]{\Kdat};
+  \addplot[cA, tyl] table[x=snr,y=MANMFGTYL]{\Kdat};
+  \addplot[cA, known] table[x=snr,y=MNMFG]{\Kdat};
+  \draw[leader] (axis cs:-14.64,.7575) -- (axis cs:-17.6,.97) node[lab, anchor=east, text=cA]{trvg, dispersion connue};
+  \draw[leader] (axis cs:-14.64,.6685) -- (axis cs:-17.6,.87) node[lab, anchor=east, text=cC]{antenne 2 seule};
+  \draw[leader] (axis cs:-14.64,.6095) -- (axis cs:-17.6,.77) node[lab, anchor=east, text=cA]{Tyler à deux textures};
+  \draw[leader] (axis cs:-14.64,.551) -- (axis cs:-17.6,.67) node[lab, anchor=east, text=cB]{scm};
+  \node[lab, anchor=north west, text=cD] at (axis cs:-4,0.6) {antenne 1 seule};
+  \node[lab, anchor=south, text=cR] at (axis cs:-14,0.06) {MIMO-MF};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,229 @@
+% Bac a sable : style maison des courbes du memoire (suite de variantes.tex).
+% 1. quatre styles d'axes, 2. quatre palettes, 3. le style candidat sur
+% d'autres types de figures. Etiquetage direct partout (variante B retenue
+% comme viable pour les figures importantes).
+% Donnees : python export_data.py <simulations_hdr>/results/sonar_pd_snr
+%           python extract_tex.py      (reprend les figures deja generees)
+% Compiler : pdflatex maison.tex
+\documentclass[10.5pt]{article}
+\usepackage[a4paper,inner=25mm,textwidth=132mm,top=22mm,textheight=250mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[p,osf,scale=1.05]{Baskervaldx}
+\usepackage[baskervaldx,vvarbb]{newtxmath}
+\usepackage{imfellEnglish}\renewcommand{\familydefault}{\rmdefault}
+\usepackage{microtype,xcolor,caption,pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\captionsetup{font=small,labelfont=sc,labelsep=endash}
+\linespread{1.08}
+\definecolor{ctdefinition}{HTML}{B3261E}
+\definecolor{ctproperty}{HTML}{B8620B}
+\definecolor{cttheorem}{HTML}{1D4E9E}
+\definecolor{ctlemma}{HTML}{0B7A75}
+\definecolor{ctremark}{HTML}{5A6470}
+\definecolor{encre}{HTML}{2B2622}
+\newcommand{\cttitlefont}{\usefont{T1}{IMFELLEnglish-TLF}{regular}{n}}
+\newcommand{\pd}{P_{\mathrm{d}}}
+\pgfplotstableread{data/k.dat}\Kdat
+\newcommand{\partie}[1]{\clearpage\noindent{\cttitlefont\LARGE #1}\par\medskip}
+\newcommand{\essai}[2]{\par\bigskip\filbreak\noindent{\cttitlefont\large #1}\hfill{\small\itshape #2}\par\nopagebreak\smallskip}
+
+% ---------------------------------------------------------------- palettes
+% Roles, pas couleurs : cA = notre methode, cB = le concurrent principal,
+% cC / cD = references secondaires, cR = borne ou cas clairvoyant.
+\newcommand{\palette}[1]{\csname palette#1\endcsname}
+\newcommand{\paletteblocs}{% 1. couleurs des blocs du manuscrit
+  \colorlet{cA}{ctdefinition}\colorlet{cB}{cttheorem}\colorlet{cC}{ctproperty}
+  \colorlet{cD}{ctlemma}\colorlet{cR}{encre}}
+\newcommand{\paletteassourdie}{% 2. les memes, cassees a l'encre (lithographie)
+  \colorlet{cA}{ctdefinition!62!encre}\colorlet{cB}{cttheorem!50!encre}
+  \colorlet{cC}{ctproperty!55!encre}\colorlet{cD}{ctlemma!45!encre}\colorlet{cR}{encre!70}}
+\newcommand{\paletteaccent}{% 3. encre en valeurs, un seul accent pour notre methode
+  \colorlet{cA}{ctdefinition}\colorlet{cB}{encre}\colorlet{cC}{encre!55}
+  \colorlet{cD}{encre!35}\colorlet{cR}{encre!80}}
+\newcommand{\palettedeux}{% 4. deux encres : nous en vermillon, les autres en outremer
+  \colorlet{cA}{ctdefinition}\colorlet{cB}{cttheorem}\colorlet{cC}{cttheorem!55}
+  \colorlet{cD}{cttheorem!35}\colorlet{cR}{encre!70}}
+\paletteblocs
+
+% ---------------------------------------------------------------- axes
+\tikzset{
+  known/.style={solid}, tyl/.style={dash pattern=on 3.2pt off 1.6pt},
+  scm/.style={dash pattern=on .9pt off 1.3pt},
+  lab/.style={font=\footnotesize\itshape, inner sep=1.5pt},
+  leader/.style={draw=encre!55, line width=.3pt},
+}
+\pgfplotsset{
+  base/.style={label style={font=\small}, tick label style={font=\footnotesize},
+    every axis plot/.append style={line width=1.1pt}, clip=false,
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/use comma},
+    xticklabel style={/pgf/number format/use comma}},
+  % 1. encre : deux axes, graduations sortantes, filets horizontaux pales
+  ax encre/.style={base, axis lines*=left, axis line style={encre, line width=.45pt},
+    tick style={encre, line width=.45pt}, tick align=outside, major tick length=2.5pt,
+    ymajorgrids, grid style={encre!9, line width=.35pt}},
+  % 2. axes decales : detaches des donnees, sans filets
+  ax decale/.style={base, separate axis lines, axis x line*=bottom, axis y line*=left,
+    x axis line style={encre!80, line width=.4pt, yshift=-6pt},
+    y axis line style={encre!80, line width=.4pt, xshift=-6pt},
+    xtick style={encre!80, yshift=-6pt}, ytick style={encre!80, xshift=-6pt},
+    xticklabel style={yshift=-6pt}, yticklabel style={xshift=-6pt},
+    xlabel style={yshift=-6pt}, ylabel style={yshift=6pt},
+    tick align=outside, major tick length=2.2pt},
+  % 3. sans axes : seulement des filets, la ligne de base plus marquee
+  ax nu/.style={base, axis lines*=left, axis line style={draw=none},
+    tick style={draw=none}, ymajorgrids, grid style={encre!16, line width=.35pt},
+    xticklabel style={yshift=-1pt},
+    extra y ticks={0}, extra y tick style={grid style={encre, line width=.55pt}},
+    extra y tick labels={}},
+  % 4. filets pointilles : axe des x seul, repères en pointillés
+  ax filets/.style={base, axis lines*=left, separate axis lines,
+    x axis line style={encre, line width=.45pt}, y axis line style={draw=none},
+    xtick style={encre}, ytick style={draw=none}, tick align=outside,
+    major tick length=2.5pt, ymajorgrids,
+    grid style={encre!35, line width=.35pt, dash pattern=on .6pt off 1.8pt}},
+  pd axis/.style={xlabel={RSB (dB)}, ylabel={$\pd$}, xmin=-25, xmax=5, ymin=0, ymax=1,
+    xtick={-25,-20,...,5}, ytick={0,0.2,...,1}},
+}
+
+% Figure de reference : pdfig.tex, axes choisis par \axstyle
+\newcommand{\pdfigure}[1]{\def\axstyle{#1}\input{pdfig}}
+
+\begin{document}
+
+% ======================================================================
+\partie{1. Axes}
+Même figure, même palette (couleurs des blocs), étiquetage direct. Seul le
+traitement des axes change.
+
+\essai{Encre}{deux axes, graduations sortantes, filets pâles}
+\pdfigure{ax encre}
+
+\essai{Axes décalés}{détachés des données de 5~pt, sans filets}
+\pdfigure{ax decale}
+
+\essai{Sans axes}{filets seuls, ligne de base marquée}
+\pdfigure{ax nu}
+
+\essai{Filets pointillés}{axe des abscisses seul, repères pointillés}
+\pdfigure{ax filets}
+
+% ======================================================================
+\partie{2. Palettes}
+Mêmes axes (encre), même figure. Les couleurs portent des rôles: notre
+méthode, le concurrent principal, deux références secondaires, le cas
+clairvoyant.
+
+\essai{Couleurs des blocs}{vermillon, outremer, ocre, sarcelle, encre}
+{\paletteblocs\pdfigure{ax encre}}
+
+\essai{Encres assourdies}{les mêmes, cassées à l'encre, comme une lithographie}
+{\paletteassourdie\pdfigure{ax encre}}
+
+\essai{Encre et un accent}{tout en valeurs d'encre, notre méthode seule en vermillon}
+{\paletteaccent\pdfigure{ax encre}}
+
+\essai{Deux encres}{nous en vermillon, tous les autres en dégradé d'outremer}
+{\palettedeux\pdfigure{ax encre}}
+
+% ======================================================================
+\partie{3. Autres types de figures}
+Style candidat appliqué partout: axes encre, couleurs des blocs, étiquetage
+direct. Données des figures déjà dans le manuscrit.
+
+\essai{Petits multiples}{Pd-RSB, une colonne par connaissance de la dispersion}
+\begin{tikzpicture}
+\begin{groupplot}[ax encre, pd axis, group style={group size=3 by 1, horizontal sep=5mm,
+    y descriptions at=edge left}, width=.385\textwidth, height=4.8cm, xtick={-20,-10,0},
+    title style={font=\small\itshape, yshift=-2pt}]
+  \nextgroupplot[title={dispersion connue}]
+  \addplot[cD] table[x=snr,y=SA1]{\Kdat};
+  \addplot[cR] table[x=snr,y=MIMOMF]{\Kdat};
+  \addplot[cC] table[x=snr,y=SA2]{\Kdat};
+  \addplot[cA] table[x=snr,y=MNMFG]{\Kdat};
+  \node[lab, text=cA, anchor=south east] at (axis cs:-16,.66) {trvg};
+  \node[lab, text=cC, anchor=north west] at (axis cs:-17,.42) {ant.\,2};
+  \node[lab, text=cD, anchor=north west] at (axis cs:-6,.5) {ant.\,1};
+  \node[lab, text=cR, anchor=south] at (axis cs:-19,.02) {MIMO-MF};
+  \nextgroupplot[title={deux textures}]
+  \addplot[encre!18, line width=2.6pt] table[x=snr,y=MNMFG]{\Kdat};
+  \addplot[cA] table[x=snr,y=MANMFGTYL]{\Kdat};
+  \node[lab, text=encre!45, anchor=south east] at (axis cs:-16,.66) {connue};
+  \node[lab, text=cA, anchor=north west] at (axis cs:-15,.45) {trvg};
+  \nextgroupplot[title={scm}]
+  \addplot[encre!18, line width=2.6pt] table[x=snr,y=MNMFG]{\Kdat};
+  \addplot[cA] table[x=snr,y=MANMFGSCM]{\Kdat};
+  \node[lab, text=encre!45, anchor=south east] at (axis cs:-16,.66) {connue};
+  \node[lab, text=cA, anchor=north west] at (axis cs:-14,.4) {trvg};
+\end{groupplot}
+\end{tikzpicture}
+
+\essai{Puissance en fonction de T}{fouillis gaussien, échelle log en abscisse}
+\begin{tikzpicture}
+\begin{axis}[ax encre, width=\textwidth, height=5cm, xmode=log, log basis x=10,
+    xlabel={$T$}, ylabel={puissance}, ymin=0, ymax=1, xmin=2, xmax=49,
+    xtick={2,5,10,20,49}, xticklabels={2,5,10,20,49}, ytick={0,0.2,...,1}]
+  \addplot[cR, line width=.4pt, dash pattern=on 1pt off 1.5pt] coordinates {(2,0.01)(49,0.01)};
+  \addplot[cB, tyl] table{data/powg_p0_c3.dat};
+  \addplot[cB, known] table{data/powg_p0_c2.dat};
+  \addplot[cA, tyl] table{data/powg_p0_c1.dat};
+  \addplot[cA, known] table{data/powg_p0_c0.dat};
+  \node[lab, text=cA, anchor=west] at (axis cs:49,.999) {Kronecker};
+  \node[lab, text=cA, anchor=west] at (axis cs:49,.86) {Kronecker, en ligne};
+  \node[lab, text=cB, anchor=west] at (axis cs:49,.29) {non structuré};
+  \node[lab, text=cB, anchor=west] at (axis cs:49,.20) {non structuré, en ligne};
+  \node[lab, text=cR, anchor=south east] at (axis cs:49,.01) {$P_{\mathrm{fa}}$};
+\end{axis}
+\end{tikzpicture}
+
+\essai{Erreur et borne, log-log}{erreur sur $A$, $B$ et $\tau$ en fonction de $T$}
+\begin{tikzpicture}
+\begin{groupplot}[ax encre, group style={group size=3 by 1, horizontal sep=12mm},
+    width=.385\textwidth, height=4.6cm, xmode=log, ymode=log, xlabel={$T$},
+    ymajorgrids=false, xtick={10,100,1000}, title style={font=\small, yshift=-2pt}]
+  \nextgroupplot[title={$\delta^2(\widehat A,A)$}]
+  \addplot[cB] table{data/mse_p0_c1.dat};
+  \addplot[cA] table{data/mse_p0_c0.dat};
+  \addplot[encre, line width=.7pt, dash pattern=on .8pt off 1.6pt] table{data/mse_p0_c2.dat};
+  \node[lab, text=cB, anchor=south west] at (axis cs:3,.3) {en ligne};
+  \node[lab, text=cA, anchor=north east, align=right] at (axis cs:60,.0009) {hors ligne,\\[-1pt]\textcolor{encre}{sur l'ICRB}};
+  \nextgroupplot[title={$\delta^2(\widehat B,B)$}]
+  \addplot[cB] table{data/mse_p1_c1.dat};
+  \addplot[cA] table{data/mse_p1_c0.dat};
+  \addplot[encre, line width=.7pt, dash pattern=on .8pt off 1.6pt] table{data/mse_p1_c2.dat};
+  \nextgroupplot[title={$\delta^2(\widehat\tau,\tau)$}]
+  \addplot[cB] table{data/mse_p2_c1.dat};
+  \addplot[cA] table{data/mse_p2_c0.dat};
+  \addplot[encre, line width=.7pt, dash pattern=on .8pt off 1.6pt] table{data/mse_p2_c2.dat};
+\end{groupplot}
+\end{tikzpicture}
+
+\essai{Convergence, semi-log}{écart au minimum en fonction des itérations}
+\begin{tikzpicture}
+\begin{axis}[ax encre, width=\textwidth, height=5cm, ymode=log, xlabel={itération},
+    ylabel={$L-L^\star$}, xmin=0, xmax=60, ymin=1e-14, ymax=10,
+    ytick={1e-12,1e-8,1e-4,1}, ymajorgrids]
+  \addplot[cB] table[restrict x to domain=0:60]{data/conv_p0_c2.dat};
+  \addplot[cC] table{data/conv_p0_c1.dat};
+  \addplot[cA] table{data/conv_p0_c0.dat};
+  \node[lab, text=cA, anchor=east] at (axis cs:9,1e-9) {point fixe};
+  \node[lab, text=cC, anchor=west] at (axis cs:21,1e-6) {gradient riemannien};
+  \node[lab, text=cB, anchor=south east] at (axis cs:60,.12) {gradient euclidien projeté};
+\end{axis}
+\end{tikzpicture}
+
+\essai{Histogramme et densité}{valeurs propres de la scm et loi de Marchenko-Pastur, $c=0{,}1$}
+\begin{tikzpicture}
+\begin{axis}[ax encre, width=\textwidth, height=5cm, xlabel={$\lambda$}, ylabel={densité},
+    ymin=0, xmin=0, xmax=2, ymajorgrids=false]
+  \addplot[ybar interval, fill=cB!16, draw=none] table{data/mp_p0_hist.dat};
+  \addplot[cA, line width=1.1pt] table{data/mp_p0_c0.dat};
+  \addplot[cR, line width=.6pt, dash pattern=on 2pt off 1.5pt] table{data/mp_p0_c1.dat};
+  \node[lab, text=cB!80!encre] at (axis cs:1.0,.4) {valeurs propres de la scm};
+  \node[lab, text=cA, anchor=west] at (axis cs:1.4,1.05) {loi de Marchenko-Pastur};
+  \node[lab, text=cR, anchor=south west] at (axis cs:1,1.3) {spectre vrai};
+\end{axis}
+\end{tikzpicture}
+
+\end{document}

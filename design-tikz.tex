@@ -181,3 +181,52 @@
   pl box/.style={draw=plencre, line width=.45pt, fill=white, inner xsep=5pt, inner ysep=4pt, align=center, font=\footnotesize, text=plencre},
   pl arrow/.style={draw=plencre, line width=.45pt, -{Latex[length=4pt,width=2.6pt]}, shorten <=2pt, shorten >=2pt},
 }
+
+% ---------------------------------------------------------------------
+% Courbes de resultats, retenu le 2026-12-09 (bac a sable :
+% design/sandbox-pdsnr/audace.tex, « figure de reference »).
+% Regles : quatre courbes au plus par panneau ; gris d'encre partout, le
+% vermillon pour la seule methode qu'on defend ; la comparaison cle codee
+% deux fois (couleur et trait) ; la reference clairvoyante en fantome ;
+% etiquetage direct en italique, sans legende ; les ecarts cites dans le
+% texte portes au-dessus du panneau, mesures a l'axe.
+% ---------------------------------------------------------------------
+\pgfplotsset{
+  courbes/.style={
+    axis lines*=left, axis line style={plencre, line width=.45pt},
+    tick style={plencre, line width=.45pt}, tick align=outside, major tick length=2.5pt,
+    label style={font=\small, text=plencre}, tick label style={font=\footnotesize, text=plencre},
+    title style={font=\small\itshape, text=plencre},
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/use comma},
+    every axis plot/.append style={line width=1.1pt},
+    clip=true, clip mode=individual},
+  % Pd en fonction du RSB ; la place au-dessus du panneau recoit les ecarts
+  pd rsb/.style={courbes, xlabel={RSB (dB)}, ylabel={$\pdet$}, ymin=0, ymax=1,
+    ytick={0,.2,.4,.6,.8,1}, title style={yshift=34pt}},
+}
+\tikzset{
+  c nous/.style={ctdefinition, line width=1.6pt},
+  c fantome/.style={plencre!14, line width=4.5pt, line cap=round},
+  c rival/.style={plencre, line width=1pt, dash pattern=on 3.5pt off 1.8pt},
+  c second/.style={plencre!50, line width=.8pt, dash pattern=on .9pt off 1.4pt},
+  c tiers/.style={plencre!35, line width=.8pt},
+  c repere/.style={plencre!40, line width=.35pt},
+  c chute/.style={plencre!40, line width=.35pt, densely dotted},
+  c ecart/.style={plencre, line width=.45pt, {Bar[width=4pt]}-{Bar[width=4pt]}},
+  c chiffre/.style={font=\footnotesize, text=plencre, inner sep=1.5pt},
+  c etiq/.style={font=\footnotesize\itshape, inner sep=1.5pt},
+  c rappel/.style={draw=plencre!55, line width=.3pt},
+  c point/.style={circle, inner sep=0pt, minimum size=3.2pt},
+}
+% Ecart mesure a Pd = y0 entre deux RSB, porte en hauteur h au-dessus du
+% panneau : \cecart{x1}{x2}{y0}{h}{texte} ; chiffre au-dessus du crochet.
+% \cecart* pour un crochet court : chiffre a gauche, hors des chutes.
+\NewDocumentCommand{\cecart}{s}{\IfBooleanTF{#1}{\cecartbase{pos=0, left}}{\cecartbase{midway, above}}}
+\newcommand{\cecartbase}[6]{%
+  \draw[c chute] (axis cs:#2,#4) -- (axis cs:#2,#5) (axis cs:#3,#4) -- (axis cs:#3,#5);
+  \draw[c ecart] (axis cs:#2,#5) -- node[c chiffre, #1]{#6} (axis cs:#3,#5);}
+
+% Marqueurs des diagrammes en points, pour les legendes ecrites en texte.
+% (pas de \tikz ici : en legende, le « ; » est actif sous babel francais.)
+\DeclareRobustCommand{\cpointplein}{\textcolor{plencre}{\scalebox{1.3}{$\bullet$}}}
+\DeclareRobustCommand{\cpointcreux}{\textcolor{plencre}{\scalebox{1.3}{$\circ$}}}

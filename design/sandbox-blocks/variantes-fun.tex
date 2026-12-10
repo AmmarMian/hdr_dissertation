@@ -1,0 +1,190 @@
+% Bac a sable : variantes de mise en forme des blocs (definition, propriete,
+% proposition, remarque). Compiler depuis la racine du depot :
+%   pdflatex -output-directory=design/sandbox-blocks design/sandbox-blocks/variantes-fun.tex
+% Variantes « fun », dans l esprit gravure / imprimerie ancienne du memoire.
+\documentclass[twoside,openright,headinclude,footinclude,BCOR=5mm,paper=a4,
+  fontsize=10.5pt]{scrbook}
+\def\NOPAPERS{1}\def\HDRVOLUME{1}
+\input{classicthesis-config}
+\input{Notations.tex}
+\tikzexternaldisable
+\makeatletter
+
+% ------------------------------------------------------------------ outils
+\newcommand{\ctrulegutter}{\draw[ctgutter,\ctblockline] ($(O|-P)+(-7pt,0)$) -- ($(O)+(-7pt,0)$);}
+\newcommand{\ctsetblock}[4]{% single/first, middle/second, last, skips
+  \mdfdefinestyle{classicthesisplain}{hidealllines=true,backgroundcolor=white,
+    userdefinedwidth=\linewidth,align=left,linewidth=0pt,
+    leftmargin=0pt,rightmargin=0pt,innerleftmargin=0pt,innerrightmargin=0pt,
+    innertopmargin=0pt,innerbottommargin=#4,
+    skipabove=1.2\baselineskip,skipbelow=1.2\baselineskip,nobreak=false,
+    singleextra={#1#3},firstextra={#1},middleextra={#2},secondextra={#2#3}}}
+% tete ordinaire : « Definition 1.2 (titre) » en gras colore
+\newcommand{\cthead@std}[1]{%
+  \gdef\ctblockbg{white}\gdef\ctblockline{ct#1}\gdef\ctblockfam{#1}%
+  \leavevmode
+  \edef\ct@num{\@ifundefined{the#1}{}{\csname the#1\endcsname}}%
+  \xdef\ctblocknum{\ct@num}%
+  {\normalfont\color{ct#1}\bfseries\thmt@thmname\ifx\ct@num\@empty\else~\ct@num\fi}%
+  \ifx\thmt@optarg\@empty\else\hspace{0.4em}{\normalfont\color{black!70}\itshape(\thmt@optarg)}\fi
+  \par\nobreak\vspace{3pt}\noindent\ignorespaces}
+\let\ctlabelnode@goth\ctlabelnode
+
+\usepackage{pifont}
+\makeatletter
+% ------------------------------------------------------------- tetes
+% tete en IM Fell italique (fonte des titres), numero en gras du texte
+\newcommand{\cthead@fell}[1]{%
+  \gdef\ctblockbg{white}\gdef\ctblockline{ct#1}\gdef\ctblockfam{#1}%
+  \leavevmode
+  \edef\ct@num{\@ifundefined{the#1}{}{\csname the#1\endcsname}}%
+  \xdef\ctblocknum{\ct@num}%
+  {\color{ct#1}{\usefont{T1}{IMFELLEnglish-TLF}{regular}{it}\fontsize{11.5}{12}\selectfont\thmt@thmname}%
+   \ifx\ct@num\@empty\else~{\normalfont\bfseries\ct@num}\fi}%
+  \ifx\thmt@optarg\@empty\else\hspace{0.4em}{\normalfont\color{black!70}\itshape(\thmt@optarg)}\fi
+  \par\nobreak\vspace{3pt}\noindent\ignorespaces}
+
+% ------------------------------------------------------------- H. manicule
+% La main qui pointe des imprimeurs (XVIe-XVIIe s.), couleur de la famille.
+\newcommand{\ctmaninode}{%
+  \node[overlay,anchor=east,inner sep=0pt,text=\ctblockline,font=\fontsize{12}{12}\selectfont]
+    at ($(O|-P)+(-3pt,-4.3pt)$) {\ding{43}};}
+\newcommand{\varH}{\let\ctmarginhead\cthead@std
+  \ctsetblock{\ctmaninode}{}{}{0pt}}
+
+% ------------------------------------------------------------- I. rubrique
+% Pied-de-mouche de rubricateur, Fell, suspendu ; tete en Fell italique ;
+% fleuron (hedera) en fin de bloc.
+\newcommand{\ctpilnode}{%
+  \node[overlay,anchor=east,inner sep=0pt,text=\ctblockline,
+    font=\usefont{T1}{IMFELLEnglish-TLF}{regular}{n}\fontsize{17}{17}\selectfont]
+    at ($(O|-P)+(-3pt,-4.6pt)$) {\P};}
+\newcommand{\cthedera}{%
+  \node[overlay,anchor=south east,inner sep=0pt,text=\ctblockline,font=\fontsize{9}{9}\selectfont]
+    at ($(P|-O)+(0,0pt)$) {\ding{167}};}
+\newcommand{\varI}{\let\ctmarginhead\cthead@fell
+  \ctsetblock{\ctpilnode}{}{\cthedera}{9pt}}
+
+% ------------------------------------------------------------- J. emblemes
+% Les attributs de Melencolia I, graves au trait comme les planches :
+% compas (definition), carre magique (proposition), polyedre (theoreme),
+% echelle (lemme), balance (propriete), sablier (remarque), cloche (publications).
+\tikzset{em/.style={draw=plencre,line width=.35pt,line join=round,line cap=round},
+  emc/.style={fill=\ctblockline!35,postaction={pattern={Lines[angle=45,distance=1.1pt,line width=.2pt]},pattern color=\ctblockline}}}
+\newcommand{\ctemb@definition}{% compas
+  \draw[emc,em] (0,1.05) circle (.16);
+  \draw[em,line width=.55pt] (0,.9) -- (-.42,-1.05) (0,.9) -- (.42,-1.05);
+  \draw[em,\ctblockline,line width=.5pt] (-.62,-.55) arc[start angle=205,end angle=335,radius=.68];}
+\newcommand{\ctemb@proposition}{% carre magique 4x4, la diagonale en couleur
+  \foreach \i in {0,...,3}{\fill[\ctblockline!45] (-.9+.45*\i,.9-.45*\i-.45) rectangle ++(.45,.45);}
+  \draw[em] (-.9,-.9) grid[step=.45] (.9,.9);
+  \draw[em,line width=.55pt] (-.9,-.9) rectangle (.9,.9);}
+\newcommand{\ctemb@theorem}{% rhomboedre tronque
+  \path[emc] (-.55,.55) -- (0,.95) -- (.55,.55) -- (0,.2) -- cycle;
+  \draw[em,line width=.5pt] (-.55,.55) -- (0,.95) -- (.55,.55) -- (.75,-.35) -- (0,-1) -- (-.75,-.35) -- cycle;
+  \draw[em] (-.55,.55) -- (0,.2) -- (.55,.55) (0,.2) -- (0,-1) (-.75,-.35) -- (0,.2);}
+\newcommand{\ctemb@lemma}{% echelle
+  \draw[em,line width=.5pt] (-.4,-1.05) -- (-.25,1.05) (.4,-1.05) -- (.55,1.05);
+  \foreach \y in {-.7,-.25,.2,.65}{\draw[em,\ctblockline,line width=.55pt] (-.37+.07*\y,\y) -- (.43+.07*\y,\y);}}
+\newcommand{\ctemb@property}{% balance
+  \draw[em,line width=.5pt] (0,1) -- (0,-1) (-.45,-1) -- (.45,-1) (-.8,.65) -- (.8,.65);
+  \draw[em] (-.8,.65) -- (-1,.05) (-.8,.65) -- (-.6,.05) (.8,.65) -- (1,.05) (.8,.65) -- (.6,.05);
+  \path[emc,em] (-1.02,.05) arc[start angle=180,end angle=360,radius=.22] -- cycle;
+  \draw[em] (.58,.05) arc[start angle=180,end angle=360,radius=.22] -- cycle;}
+\newcommand{\ctemb@remark}{% sablier
+  \draw[em,line width=.6pt] (-.6,1) -- (.6,1) (-.6,-1) -- (.6,-1);
+  \path[emc] (-.18,-.55) -- (.18,-.55) -- (.45,-.9) -- (-.45,-.9) -- cycle;
+  \fill[\ctblockline!60] (-.22,.55) -- (.22,.55) -- (0,.12) -- cycle;
+  \draw[em] (-.5,.9) .. controls (-.5,.3) and (-.08,.2) .. (-.08,0) .. controls (-.08,-.2) and (-.5,-.3) .. (-.5,-.9)
+            (.5,.9) .. controls (.5,.3) and (.08,.2) .. (.08,0) .. controls (.08,-.2) and (.5,-.3) .. (.5,-.9);}
+\newcommand{\ctemb@contributions}{% cloche
+  \path[emc,em] (-.75,-.6) .. controls (-.5,-.5) and (-.55,.9) .. (0,.85) .. controls (.55,.9) and (.5,-.5) .. (.75,-.6) -- cycle;
+  \draw[em] (0,.85) -- (0,1.05); \fill[plencre] (0,-.78) circle (.13);}
+\newcommand{\ctembnode}{%
+  \begin{scope}[shift={($(O|-P)+(-8pt,-5.2pt)$)},x=4.6pt,y=4.6pt,overlay]
+    \csname ctemb@\ctblockfam\endcsname
+  \end{scope}}
+\newcommand{\ctrulegutterJ}{\draw[ctgutter,\ctblockline] ($(O|-P)+(-8pt,-13pt)$) -- ($(O)+(-8pt,0)$);}
+\newcommand{\varJ}{\let\ctmarginhead\cthead@std
+  \ctsetblock{\ctembnode\ctrulegutterJ}{\ctrulegutter}{}{0pt}}
+
+% ------------------------------------------------------------- K. J + I
+% embleme sans filet, tete en Fell italique, fleuron en fin
+\newcommand{\varK}{\let\ctmarginhead\cthead@fell
+  \ctsetblock{\ctembnode}{}{\cthedera}{9pt}}
+
+
+% ------------------------------------------------------------- melanges
+% L. J + tete en Fell italique (filet garde, pas de fleuron)
+\newcommand{\varL}{\let\ctmarginhead\cthead@fell
+  \ctsetblock{\ctembnode\ctrulegutterJ}{\ctrulegutter}{}{0pt}}
+% M. L + filet en equerre : un court retour horizontal ferme le bloc
+\newcommand{\ctfootM}{\draw[ctgutter,\ctblockline] ($(O)+(-8pt,0)$) -- ($(O)+(-2pt,0)$);}
+\newcommand{\varM}{\let\ctmarginhead\cthead@fell
+  \ctsetblock{\ctembnode\ctrulegutterJ}{\ctrulegutter}{\ctfootM}{0pt}}
+% N. L, mais la remarque prend la manicule (le « nota bene » des imprimeurs)
+\newcommand{\ctemb@remarkhand}{\node[text=\ctblockline,inner sep=0pt,font=\fontsize{12}{12}\selectfont] at (0,0) {\ding{43}};}
+\let\ctemb@remarkglass\ctemb@remark
+\newcommand{\varN}{\varL\let\ctemb@remark\ctemb@remarkhand}
+% O. Vignette : embleme grand (deux lignes), sans filet, tete en Fell
+\newcommand{\ctembbig}{%
+  \begin{scope}[shift={($(O|-P)+(-11pt,-8pt)$)},x=7pt,y=7pt,overlay]
+    \csname ctemb@\ctblockfam\endcsname
+  \end{scope}}
+\newcommand{\varO}{\let\ctemb@remark\ctemb@remarkglass\let\ctmarginhead\cthead@fell
+  \ctsetblock{\ctembbig}{}{}{0pt}}
+\makeatother
+% --------------------------------------------------------------- extrait
+\newcommand{\extrait}[2]{%
+\cleardoublepage
+\section*{#1}
+{\small\itshape #2\par}\bigskip
+On a alors recours au modèle de gaussienne composée déterministe, qui laisse la puissance libre d'une observation à l'autre. On le rappelle ici sous la forme employée dans tout le chapitre, celle d'un mélange d'échelles gaussiennes:
+
+\begin{definition}[{Mélange d'échelles gaussiennes}]
+  Un vecteur $\z\in\C^{\vdim}$ suit un mélange d'échelles gaussiennes (\emph{mixture of scaled Gaussian}, msg) lorsqu'il admet la représentation
+  \begin{equation*}
+    \z \overset{d}{=} \sqrt{\texture}\,\speckle,
+    \qquad
+    \speckle\sim\cgaussian\left(\vector{0},\,\powerscale^2\MCov\right),
+  \end{equation*}
+  où le \emph{speckle} $\speckle$ est un vecteur gaussien complexe circulaire de matrice de covariance $\MCov\in\HPD{\vdim}$, et où la \emph{texture} $\texture\in\R_*^+$ est un paramètre déterministe inconnu, propre à chaque observation.
+\end{definition}
+
+L'intérêt de ce modèle est double: au prix de paramètres supplémentaires, il autorise une puissance différente pour chaque observation, tout en conservant une structure de corrélation commune.
+
+\begin{remark}[{Deux écarts, une même indétermination}]
+  Ces deux écarts au modèle gaussien homogène appellent deux réponses distinctes. L'hétérogénéité se traite en amont, dans l'estimation: chaque donnée secondaire est pondérée par l'inverse de sa puissance. L'homogénéité partielle se traite en aval, dans la statistique de test, que l'on normalise par la puissance de l'observation testée.
+\end{remark}
+
+Le modèle des données étant posé, les trois travaux du chapitre se rangent sous deux problèmes de test seulement.
+
+\begin{proposition}[{Équivalence asymptotique}]
+  Soient $\Nobs$ observations i.i.d., et $n_{\mathrm{r}}$ le nombre de paramètres \emph{réels} contenus dans $\paramtest$. Sous des conditions de régularité usuelles, lorsque $\Nobs\to\infty$, sous $\hypothesis_0$, $2\ln\statGLRT$, $\statRao$ et $\statWald$ convergent en loi vers $\chisquared_{n_{\mathrm{r}}}$.
+\end{proposition}
+
+\begin{property}[{Espace tangent et projection}]
+  Le cône étant un ouvert de $\Sym{\Nvar}$, l'espace tangent est $\Tangent{\MCov}{\SPD{\Nvar}}=\Sym{\Nvar}$ en tout point, et la projection orthogonale de $\mat{Z}\in\R^{\Nvar\times\Nvar}$ sur celui-ci est la simple symétrisation
+  $\projman_{\MCov}(\mat{Z})=\symop(\mat{Z})\eqdef\tfrac{1}{2}(\mat{Z}+\mat{Z}^\T)$.
+\end{property}
+
+\begin{lemma}[{Invariance par changement d'échelle}]
+  Pour tout $\alpha>0$, le test $\statGLRT$ calculé sur $\{\alpha\x_\iobs\}$ coïncide avec celui calculé sur $\{\x_\iobs\}$.
+\end{lemma}
+
+\begin{theorem}[{Propriété cfar}]
+  Sous $\hypothesis_0$, la loi de $\statGLRT$ ne dépend ni de $\MCov$ ni des textures $\{\texture_\iobs\}$.
+\end{theorem}
+
+Ces propriétés valent pour les deux archétypes de test.
+}
+
+
+\begin{document}
+\setcounter{chapter}{1}
+\varL\extrait{L. Emblèmes + Fell}{J, avec le nom du bloc en Fell italique (la fonte des titres) ; le filet coloré reste, pas de fleuron.}
+\varM\extrait{M. Emblèmes + Fell + équerre}{L, et le filet se termine par un court retour horizontal qui ferme le bloc.}
+\varN\extrait{N. Emblèmes + manicule pour les remarques}{L, mais la remarque prend la main qui pointe, le « nota bene » des imprimeurs ; les autres familles gardent leur emblème.}
+\varO\extrait{O. Vignette}{Emblème agrandi sur deux lignes, sans filet ; tête en Fell italique.}
+\varJ\extrait{J. Rappel}{Pour comparaison.}
+\end{document}

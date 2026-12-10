@@ -1,0 +1,277 @@
+% Bac a sable : regles de la litterature appliquees, puis pistes plus audacieuses.
+% 1. quatre styles d'axes, 2. quatre palettes, 3. le style candidat sur
+% d'autres types de figures. Etiquetage direct partout (variante B retenue
+% comme viable pour les figures importantes).
+% Donnees : python export_data.py <simulations_hdr>/results/sonar_pd_snr
+%           python extract_tex.py      (reprend les figures deja generees)
+% Compiler : pdflatex maison.tex
+\documentclass[10.5pt]{article}
+\usepackage[a4paper,inner=25mm,textwidth=132mm,top=22mm,textheight=250mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[p,osf,scale=1.05]{Baskervaldx}
+\usepackage[baskervaldx,vvarbb]{newtxmath}
+\usepackage{imfellEnglish}\renewcommand{\familydefault}{\rmdefault}
+\usepackage{microtype,xcolor,caption,pgfplots}
+\usepgfplotslibrary{groupplots,fillbetween}
+\geometry{marginparwidth=40mm,marginparsep=6mm}
+\pgfplotsset{compat=1.18}
+\captionsetup{font=small,labelfont=sc,labelsep=endash}
+\linespread{1.08}
+\definecolor{ctdefinition}{HTML}{B3261E}
+\definecolor{ctproperty}{HTML}{B8620B}
+\definecolor{cttheorem}{HTML}{1D4E9E}
+\definecolor{ctlemma}{HTML}{0B7A75}
+\definecolor{ctremark}{HTML}{5A6470}
+\definecolor{encre}{HTML}{2B2622}
+\newcommand{\cttitlefont}{\usefont{T1}{IMFELLEnglish-TLF}{regular}{n}}
+\newcommand{\pd}{P_{\mathrm{d}}}
+\pgfplotstableread{data/k.dat}\Kdat
+\newcommand{\partie}[1]{\clearpage\noindent{\cttitlefont\LARGE #1}\par\medskip}
+\newcommand{\essai}[2]{\par\bigskip\filbreak\noindent{\cttitlefont\large #1}\hfill{\small\itshape #2}\par\nopagebreak\smallskip}
+
+% ---------------------------------------------------------------- palettes
+% Roles, pas couleurs : cA = notre methode, cB = le concurrent principal,
+% cC / cD = references secondaires, cR = borne ou cas clairvoyant.
+\newcommand{\palette}[1]{\csname palette#1\endcsname}
+\newcommand{\paletteblocs}{% 1. couleurs des blocs du manuscrit
+  \colorlet{cA}{ctdefinition}\colorlet{cB}{cttheorem}\colorlet{cC}{ctproperty}
+  \colorlet{cD}{ctlemma}\colorlet{cR}{encre}}
+\newcommand{\paletteassourdie}{% 2. les memes, cassees a l'encre (lithographie)
+  \colorlet{cA}{ctdefinition!62!encre}\colorlet{cB}{cttheorem!50!encre}
+  \colorlet{cC}{ctproperty!55!encre}\colorlet{cD}{ctlemma!45!encre}\colorlet{cR}{encre!70}}
+\newcommand{\paletteaccent}{% 3. encre en valeurs, un seul accent pour notre methode
+  \colorlet{cA}{ctdefinition}\colorlet{cB}{encre}\colorlet{cC}{encre!55}
+  \colorlet{cD}{encre!35}\colorlet{cR}{encre!80}}
+\newcommand{\palettedeux}{% 4. deux encres : nous en vermillon, les autres en outremer
+  \colorlet{cA}{ctdefinition}\colorlet{cB}{cttheorem}\colorlet{cC}{cttheorem!55}
+  \colorlet{cD}{cttheorem!35}\colorlet{cR}{encre!70}}
+\paletteblocs
+
+% ---------------------------------------------------------------- axes
+\tikzset{
+  known/.style={solid}, tyl/.style={dash pattern=on 3.2pt off 1.6pt},
+  scm/.style={dash pattern=on .9pt off 1.3pt},
+  lab/.style={font=\footnotesize\itshape, inner sep=1.5pt},
+  leader/.style={draw=encre!55, line width=.3pt},
+}
+\pgfplotsset{
+  base/.style={label style={font=\small}, tick label style={font=\footnotesize},
+    every axis plot/.append style={line width=1.1pt}, clip=true, clip mode=individual,
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/use comma},
+    xticklabel style={/pgf/number format/use comma}},
+  % 1. encre : deux axes, graduations sortantes, filets horizontaux pales
+  ax encre/.style={base, axis lines*=left, axis line style={encre, line width=.45pt},
+    tick style={encre, line width=.45pt}, tick align=outside, major tick length=2.5pt,
+    ymajorgrids, grid style={encre!9, line width=.35pt}},
+  % 2. axes decales : detaches des donnees, sans filets
+  ax decale/.style={base, separate axis lines, axis x line*=bottom, axis y line*=left,
+    x axis line style={encre!80, line width=.4pt, yshift=-6pt},
+    y axis line style={encre!80, line width=.4pt, xshift=-6pt},
+    xtick style={encre!80, yshift=-6pt}, ytick style={encre!80, xshift=-6pt},
+    xticklabel style={yshift=-6pt}, yticklabel style={xshift=-6pt},
+    xlabel style={yshift=-6pt}, ylabel style={yshift=6pt},
+    tick align=outside, major tick length=2.2pt},
+  % 3. sans axes : seulement des filets, la ligne de base plus marquee
+  ax nu/.style={base, axis lines*=left, axis line style={draw=none},
+    tick style={draw=none}, ymajorgrids, grid style={encre!16, line width=.35pt},
+    xticklabel style={yshift=-1pt},
+    extra y ticks={0}, extra y tick style={grid style={encre, line width=.55pt}},
+    extra y tick labels={}},
+  % 4. filets pointilles : axe des x seul, repères en pointillés
+  ax filets/.style={base, axis lines*=left, separate axis lines,
+    x axis line style={encre, line width=.45pt}, y axis line style={draw=none},
+    xtick style={encre}, ytick style={draw=none}, tick align=outside,
+    major tick length=2.5pt, ymajorgrids,
+    grid style={encre!35, line width=.35pt, dash pattern=on .6pt off 1.8pt}},
+  pd axis/.style={xlabel={RSB (dB)}, ylabel={$\pd$}, xmin=-25, xmax=5, ymin=0, ymax=1,
+    xtick={-25,-20,...,5}, ytick={0,0.2,...,1}},
+}
+
+% Figure de reference : pdfig.tex, axes choisis par \axstyle
+\newcommand{\pdfigure}[1]{\def\axstyle{#1}\input{pdfig}}
+
+\pgfplotstableread{data/gauss.dat}\Gdat
+\paletteaccent
+\tikzset{
+  ghost/.style={encre!14, line width=4.5pt, line cap=round},
+  nous/.style={cA, line width=1.6pt},
+  rival/.style={encre, line width=1pt, dash pattern=on 3.5pt off 1.8pt},
+  second/.style={encre!45, line width=.8pt, dash pattern=on .9pt off 1.4pt},
+  ecart/.style={encre, line width=.45pt, {Bar[width=4pt]}-{Bar[width=4pt]}},
+  chiffre/.style={font=\footnotesize, inner sep=1.5pt},
+  repere/.style={encre!40, line width=.35pt},
+  pt/.style={circle, inner sep=0pt, minimum size=3.2pt},
+}
+\usetikzlibrary{arrows.meta}
+% Un panneau Pd-RSB a quatre courbes au plus : connue en fantome, Tyler en
+% accent, scm en encre tiretee, antenne 2 en pointille clair.
+% #1 table, #2 RSB connu, #3 RSB Tyler, #4 RSB scm (a Pd = 0,8), #5 titre
+
+\begin{document}
+
+% ======================================================================
+\partie{1. La figure de référence, règles appliquées}
+Quatre courbes au plus par panneau (Kosslyn) ; la comparaison clé codée deux
+fois, couleur et trait (Wilke, Okabe--Ito) ; gris partout, une seule couleur
+pour notre méthode (Schwabish) ; l'écart cité dans le texte porté sur l'axe,
+comme une position (Cleveland--McGill) ; la référence connue en fantôme.
+
+\essai{Deux fouillis côte à côte}{accent, fantôme, écart mesuré à $\pd=0{,}8$}
+\begin{tikzpicture}
+\begin{groupplot}[ax encre, pd axis, ymajorgrids=false, group style={group size=2 by 1,
+    horizontal sep=6mm, y descriptions at=edge left}, width=.56\textwidth, height=6cm,
+    title style={font=\small\itshape, yshift=34pt}, ytick={0,.2,.4,.6,.8,1}]
+    \nextgroupplot[title={fouillis gaussien}]
+  \addplot[repere, forget plot] coordinates {(-25,.8)(5,.8)};
+  \addplot[ghost] table[x=snr,y=MNMFG]{\Gdat};
+  \addplot[second] table[x=snr,y=SA2]{\Gdat};
+  \addplot[rival] table[x=snr,y=MANMFGSCM]{\Gdat};
+  \addplot[nous] table[x=snr,y=MANMFGTYL]{\Gdat};
+  \node[pt, fill=encre!40] at (axis cs:-11.72,.8) {};
+  \node[pt, fill=cA] at (axis cs:-8.66,.8) {};
+  \node[pt, fill=encre] at (axis cs:-8.60,.8) {};
+  \draw[repere, densely dotted] (axis cs:-11.72,.8) -- (axis cs:-11.72,1.1) (axis cs:-8.66,.8) -- (axis cs:-8.66,1.1);
+  \draw[ecart] (axis cs:-11.72,1.08) -- node[chiffre, above]{3,1~dB} (axis cs:-8.66,1.08);
+
+  \node[lab, text=encre!55, anchor=east, align=right] at (axis cs:-14.6,.55) {connue,\\[-1pt]antenne 2};
+  \node[lab, anchor=west, align=left] at (axis cs:-10.4,.4) {\textcolor{cA}{Tyler}\\[-1pt]\textcolor{encre}{${}\approx{}$scm}};
+    \nextgroupplot[title={fouillis K}]
+  \addplot[repere, forget plot] coordinates {(-25,.8)(5,.8)};
+  \addplot[ghost] table[x=snr,y=MNMFG]{\Kdat};
+  \addplot[second] table[x=snr,y=SA2]{\Kdat};
+  \addplot[rival] table[x=snr,y=MANMFGSCM]{\Kdat};
+  \addplot[nous] table[x=snr,y=MANMFGTYL]{\Kdat};
+  \node[pt, fill=encre!40] at (axis cs:-13.72,.8) {};
+  \node[pt, fill=cA] at (axis cs:-11.00,.8) {};
+  \node[pt, fill=encre] at (axis cs:-9.60,.8) {};
+  \draw[repere, densely dotted] (axis cs:-13.72,.8) -- (axis cs:-13.72,1.1) (axis cs:-11.00,.8) -- (axis cs:-11.00,1.1);
+  \draw[ecart] (axis cs:-13.72,1.08) -- node[chiffre, above]{2,7~dB} (axis cs:-11.00,1.08);
+
+  \draw[repere, densely dotted] (axis cs:-9.60,.8) -- (axis cs:-9.60,1.22);
+  \draw[ecart, encre!70] (axis cs:-13.72,1.2) -- node[chiffre, above, text=encre!70]{4,1~dB, scm} (axis cs:-9.60,1.2);
+  \draw[leader] (axis cs:-20,.49) -- (axis cs:-22,.66) node[lab, anchor=south, text=encre!55]{connue};
+  \draw[leader] (axis cs:-16,.53) -- (axis cs:-14,.32) node[lab, anchor=north west, text=cA]{Tyler};
+  \draw[leader] (axis cs:-12,.70) -- (axis cs:-9,.5) node[lab, anchor=north west, text=encre]{scm};
+\end{groupplot}
+\end{tikzpicture}
+
+\essai{Convergence, inclinée à 45\textdegree}{Cleveland : rapport d'aspect choisi pour que la pente vaille un}
+\begin{tikzpicture}
+\begin{groupplot}[ax encre, group style={group size=2 by 1, horizontal sep=9mm},
+    width=6.6cm, height=4.7cm, ymode=log, ymin=1e-14, ymax=10, ytick={1e-12,1e-8,1e-4,1},
+    ymajorgrids]
+  \nextgroupplot[xlabel={itération}, ylabel={$L-L^\star$}, xmin=0, xmax=24, xtick={0,10,20}]
+  \addplot[rival] table[restrict x to domain=0:24]{data/conv_p0_c2.dat};
+  \addplot[encre!55, line width=1pt] table{data/conv_p0_c1.dat};
+  \addplot[nous] table{data/conv_p0_c0.dat};
+  \node[lab, text=cA, anchor=east] at (axis cs:8,1e-9) {point fixe};
+  \node[lab, text=encre!60, anchor=west] at (axis cs:15.5,1e-8) {gradient riemannien};
+  \node[lab, text=encre, anchor=north east, align=right] at (axis cs:24,.03) {gradient euclidien projeté\\[-1pt]($0{,}06$ après 150 itérations)};
+  \nextgroupplot[xlabel={temps (ms)}, xmin=0, xmax=6, xtick={0,2,4,6}, yticklabels={}]
+  \addplot[rival] table[x expr=\thisrow{x}*1000, restrict x to domain=0:6]{data/conv_p1_c2.dat};
+  \addplot[encre!55, line width=1pt] table[x expr=\thisrow{x}*1000]{data/conv_p1_c1.dat};
+  \addplot[nous] table[x expr=\thisrow{x}*1000]{data/conv_p1_c0.dat};
+\end{groupplot}
+\end{tikzpicture}
+
+% ======================================================================
+\partie{2. Plus audacieux}
+Mêmes règles, plus de caractère : aplats, chiffres en grand, bandeau de titre,
+graphique-somme, figure en marge.
+
+\essai{Le gain en aplat}{l'écart Tyler--scm devient une surface, le chiffre est écrit dedans}
+\begin{tikzpicture}
+\begin{axis}[ax encre, pd axis, ymajorgrids=false, width=\textwidth, height=6.2cm,
+    xmin=-25, xmax=0, xtick={-25,-20,...,0}]
+  \addplot[ghost] table[x=snr,y=MNMFG]{\Kdat};
+  \addplot[name path=scm, rival] table[x=snr,y=MANMFGSCM]{\Kdat};
+  \addplot[name path=tyl, nous] table[x=snr,y=MANMFGTYL]{\Kdat};
+  \addplot[cA!16, draw=none] fill between[of=tyl and scm];
+  \draw[leader] (axis cs:-13.5,.62) -- (axis cs:-9.6,.36);
+  \node[font=\cttitlefont\fontsize{34}{34}\selectfont, text=cA, anchor=north west, inner sep=1pt] (g) at (axis cs:-9.6,.42) {1,4};
+  \node[font=\cttitlefont\large, text=cA, anchor=base west] at (g.base east) {dB};
+  \node[lab, text=encre!70, anchor=north west, align=left] at (g.south west) {gagnés par Tyler sur la scm\\[-1pt]à $\pd=0{,}8$, fouillis K};
+  \node[lab, text=cA, anchor=south east] at (axis cs:-18,.47) {Tyler à deux textures};
+  \node[lab, text=encre, anchor=north west] at (axis cs:-16,.27) {scm};
+  \node[lab, text=encre!50, anchor=south east] at (axis cs:-19,.66) {dispersion connue};
+\end{axis}
+\end{tikzpicture}
+
+\essai{Bandeau}{filet vermillon, titre au Fell, sous-titre qui énonce le résultat}
+\noindent\textcolor{cA}{\rule{12mm}{1.1mm}}\par\vspace{3pt}
+\noindent{\cttitlefont\Large Le fouillis K creuse les écarts}\par\vspace{1pt}
+\noindent{\small\itshape\color{encre!75}À $\pd=0{,}8$, Tyler perd 2,7~dB sur la dispersion connue ; la scm en perd 4,1.}\par\vspace{2pt}
+\noindent\begin{tikzpicture}
+\begin{axis}[ax nu, pd axis, width=\textwidth, height=5.2cm, ylabel={},
+    ytick={0,.2,.4,.6,.8,1}, yticklabels={0,,,,0{,}8,1}, xmax=0, xtick={-25,-20,...,0}]
+  \addplot[ghost] table[x=snr,y=MNMFG]{\Kdat};
+  \addplot[second] table[x=snr,y=SA2]{\Kdat};
+  \addplot[rival] table[x=snr,y=MANMFGSCM]{\Kdat};
+  \addplot[nous, line width=2.2pt] table[x=snr,y=MANMFGTYL]{\Kdat};
+  \draw[leader] (axis cs:-16,.53) -- (axis cs:-14,.30) node[font=\small\itshape, text=cA, anchor=north west]{Tyler};
+  \draw[leader] (axis cs:-12,.70) -- (axis cs:-9,.48) node[font=\small\itshape, text=encre, anchor=north west]{scm};
+  \draw[leader] (axis cs:-20,.49) -- (axis cs:-22,.68) node[font=\small\itshape, text=encre!50, anchor=south]{connue};
+\end{axis}
+\end{tikzpicture}\par
+\noindent{\scriptsize\color{encre!55}$\pd$ en ordonnée, RSB en dB en abscisse ; $10^4$ essais sous $H_0$, $2\cdot10^3$ sous $H_1$.}
+
+\essai{Graphique-somme}{RSB nécessaire pour $\pd=0{,}8$, un rang par détecteur (haltères de Cleveland)}
+\begin{tikzpicture}
+\begin{axis}[ax encre, width=\textwidth, height=6.2cm, xmin=-15, xmax=-1, ymin=.4, ymax=6.6,
+    xlabel={RSB nécessaire pour $\pd=0{,}8$ (dB)}, xtick={-14,-12,...,-2}, ytick={1,...,6},
+    yticklabels={antenne 1 seule, MIMO-MF, scm, Tyler, antenne 2 seule, dispersion connue},
+    yticklabel style={font=\small\itshape}, axis y line=none, ymajorgrids=false, xmajorgrids,
+    grid style={encre!9}, y dir=normal, yticklabel style={anchor=east}]
+  \draw[encre!25, line width=2.6pt] (axis cs:-3.0,1) -- (axis cs:-2.92,1);
+  \node[pt, minimum size=6pt, draw=encre, fill=white, line width=.8pt] at (axis cs:-3.0,1) {};
+  \node[pt, minimum size=6pt, fill=cA] at (axis cs:-2.92,1) {};
+  \draw[encre!25, line width=2.6pt] (axis cs:-11.85,2) -- (axis cs:-7.66,2);
+  \node[pt, minimum size=6pt, draw=encre, fill=white, line width=.8pt] at (axis cs:-11.85,2) {};
+  \node[pt, minimum size=6pt, fill=cA] at (axis cs:-7.66,2) {};
+  \draw[encre!25, line width=2.6pt] (axis cs:-8.6,3) -- (axis cs:-9.6,3);
+  \node[pt, minimum size=6pt, draw=encre, fill=white, line width=.8pt] at (axis cs:-8.6,3) {};
+  \node[pt, minimum size=6pt, fill=cA] at (axis cs:-9.6,3) {};
+  \draw[encre!25, line width=2.6pt] (axis cs:-8.66,4) -- (axis cs:-11.0,4);
+  \node[pt, minimum size=6pt, draw=encre, fill=white, line width=.8pt] at (axis cs:-8.66,4) {};
+  \node[pt, minimum size=6pt, fill=cA] at (axis cs:-11.0,4) {};
+  \draw[encre!25, line width=2.6pt] (axis cs:-11.95,5) -- (axis cs:-12.11,5);
+  \node[pt, minimum size=6pt, draw=encre, fill=white, line width=.8pt] at (axis cs:-11.95,5) {};
+  \node[pt, minimum size=6pt, fill=cA] at (axis cs:-12.11,5) {};
+  \draw[encre!25, line width=2.6pt] (axis cs:-11.72,6) -- (axis cs:-13.72,6);
+  \node[pt, minimum size=6pt, draw=encre, fill=white, line width=.8pt] at (axis cs:-11.72,6) {};
+  \node[pt, minimum size=6pt, fill=cA] at (axis cs:-13.72,6) {};
+  \node[anchor=east, font=\small\itshape] at (axis cs:-15.1,1) {antenne 1 seule};
+  \node[anchor=east, font=\small\itshape] at (axis cs:-15.1,2) {MIMO-MF};
+  \node[anchor=east, font=\small\itshape] at (axis cs:-15.1,3) {scm};
+  \node[anchor=east, font=\small\itshape, text=cA] at (axis cs:-15.1,4) {Tyler};
+  \node[anchor=east, font=\small\itshape] at (axis cs:-15.1,5) {antenne 2 seule};
+  \node[anchor=east, font=\small\itshape] at (axis cs:-15.1,6) {dispersion connue};
+  \node[lab, text=encre, anchor=south] at (axis cs:-11.72,6.2) {gaussien};
+  \node[lab, text=cA, anchor=south] at (axis cs:-13.72,6.2) {K};
+\end{axis}
+\end{tikzpicture}
+
+\essai{Figure en marge}{Tufte : le graphique à côté de la phrase qui le cite}
+\marginpar{\vspace*{2pt}%
+\begin{tikzpicture}
+\begin{axis}[ax encre, width=46mm, height=40mm, ymode=log, ymin=1e-14, ymax=10, xmin=0, xmax=24,
+    ytick={1e-12,1e-6,1}, xtick={0,10,20}, tick label style={font=\scriptsize},
+    every axis plot/.append style={line width=.9pt}, ymajorgrids]
+  \addplot[encre, line width=.6pt, dash pattern=on 2pt off 1pt] table[restrict x to domain=0:24]{data/conv_p0_c2.dat};
+  \addplot[encre!45, line width=.7pt] table{data/conv_p0_c1.dat};
+  \addplot[cA] table{data/conv_p0_c0.dat};
+  \node[font=\scriptsize\itshape, text=cA, anchor=east] at (axis cs:9,1e-10) {point fixe};
+\end{axis}
+\end{tikzpicture}\par\vspace{2pt}
+{\scriptsize\itshape\raggedright Écart au minimum en fonction des itérations.\par}}
+Le point fixe de Tyler atteint la précision machine en moins de vingt
+itérations, quand le gradient riemannien en demande une dizaine de plus et que
+le gradient euclidien projeté stagne au voisinage de $10^{-1}$. La figure en
+marge suffit à porter cette phrase : elle n'a besoin ni de légende ni de
+grande surface, et elle reste sous l'\oe il du lecteur au moment où il lit le
+chiffre. Le format convient aux courbes de convergence, aux spectres, aux
+petites cartes de détection ; il ne convient pas aux figures qu'on compare
+point à point.
+
+\end{document}

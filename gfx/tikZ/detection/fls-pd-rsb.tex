@@ -1,0 +1,39 @@
+\figprepare
+% Pd-RSB du sonar frontal multi-pings (m=64, P=5), fouillis K (nu=0,5),
+% Pfa=1e-2, N=128 (gauche) et N=640 (droite). Style « courbes »
+% (design-tikz.tex). Donnees : run sonar_fls_pd_snr run_20261209 (ame),
+% table data.dat exportee du .npz (-1 : estimateur non defini).
+% RSB a Pd=0,8 -- N=128 : connue -22,46 ; KT -22,43 ; 1 ping -12,62.
+% N=640 : connue -22,30 ; KT -22,30 ; Tyler 5 pings -19,23 ; 1 ping -15,06.
+% A Pd=0,7 (N=640) : KT -24,73 ; TYL -21,57 ; 1 ping -17,55.
+\pgfplotstableread{gfx/generated/sonar_fls_pd_snr/fls-pd-rsb/data.dat}\pdF
+\begin{tikzpicture}
+\begin{groupplot}[pd rsb, group style={group size=2 by 1, horizontal sep=6mm,
+    y descriptions at=edge left}, width=.53\textwidth, height=5.6cm,
+    xmin=-40, xmax=0, xtick={-40,-30,...,0}, unbounded coords=discard,
+    restrict y to domain=0:1]
+  \nextgroupplot[title={$\Nobs=128$}]
+  \addplot[c repere, forget plot] coordinates {(-40,.8)(0,.8)};
+  \addplot[c fantome] table[x=snr,y=NMFP5N128]{\pdF};
+  \addplot[c tiers] table[x=snr,y=ANMFP1TYLN128]{\pdF};
+  \addplot[c nous] table[x=snr,y=ANMFP5KTN128]{\pdF};
+  \cecart{-22.43}{-12.62}{.8}{1.08}{9,8~dB}
+  \draw[c rappel] (axis cs:-29,.52) -- (axis cs:-30,.84) node[c etiq, anchor=south, align=center]
+    {\textcolor{ctdefinition}{Kronecker-Toeplitz}\\[-1pt]\textcolor{plencre!55}{${}\approx{}$connue}};
+  \draw[c rappel] (axis cs:-18,.56) -- (axis cs:-13,.36) node[c etiq, anchor=north west, text=plencre!60]{1 ping};
+  \node[c etiq, text=plencre!55, anchor=south east, align=right] at (axis cs:-.5,.03)
+    {Tyler 5 pings\\[-1pt]non défini};
+  \nextgroupplot[title={$\Nobs=640$}]
+  \addplot[c repere, forget plot] coordinates {(-40,.8)(0,.8)};
+  \addplot[c fantome] table[x=snr,y=NMFP5N640]{\pdF};
+  \addplot[c tiers] table[x=snr,y=ANMFP1TYLN640]{\pdF};
+  \addplot[c rival] table[x=snr,y=ANMFP5TYLN640]{\pdF};
+  \addplot[c nous] table[x=snr,y=ANMFP5KTN640]{\pdF};
+  \cecart*{-22.30}{-19.23}{.8}{1.08}{3,1~dB}
+  \cecart{-22.30}{-15.06}{.8}{1.2}{7,2~dB}
+  \draw[c rappel] (axis cs:-29,.51) -- (axis cs:-30,.84) node[c etiq, anchor=south, align=center]
+    {\textcolor{ctdefinition}{Kronecker-Toeplitz}\\[-1pt]\textcolor{plencre!55}{${}\approx{}$connue}};
+  \draw[c rappel] (axis cs:-21,.72) -- (axis cs:-12,.5) node[c etiq, anchor=north west, text=plencre]{Tyler, 5 pings};
+  \draw[c rappel] (axis cs:-18,.68) -- (axis cs:-8,.25) node[c etiq, anchor=north west, text=plencre!60]{1 ping};
+\end{groupplot}
+\end{tikzpicture}
