@@ -1,0 +1,27 @@
+{
+  "git_sha": "ae6f286",
+  "script": "3-learning/hyperspectral-rmt/main.py",
+  "args": {
+    "scene": "whuhi-longkou, whuhi-hanchuan, whuhi-honghu",
+    "n_features": "8, 6, 12",
+    "stride": "3, 4, 5",
+    "window_size": "5, 7, 9",
+    "center_windows": false,
+    "n_init": 5,
+    "seeds": "42,123,456,789,1011,1213,1415,1617,1819,2021",
+    "methods": "SCM, LW, LW-NL, RMT",
+    "table": "collect_grid.py"
+  },
+  "hdr": {
+    "id": "whuhi-grille",
+    "exp": "learning_hyperspectral_rmt",
+    "run_id": "km_grid_lst_20261210",
+    "commit_sha": "ae6f286809566a5d0c6a8ecf04b84c7ad2e23acc",
+    "sha_short": "ae6f286",
+    "run_date": "2026-12-10",
+    "run_month": "2026-12",
+    "seed": "10 graines",
+    "embed_npy": false,
+    "host": "lst-pa55"
+  }
+}
