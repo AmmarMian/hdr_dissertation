@@ -1,0 +1,21 @@
+{
+  "git_sha": "1aa9e62",
+  "script": "4-deeplearning/benchmark_e1/collect_e1.py",
+  "args": {
+    "source": "spdnet-benchmark-demo@1aa9e62, results/E1_batchnorm et diag_hyperleaf_random",
+    "graines": "5 (CI4R : 20 exécutions)",
+    "metrique": "F1 macro de test",
+    "decoupage": "groupé (recommended) ; HyperLeaf aussi aléatoire (fuyant)"
+  },
+  "hdr": {
+    "id": "benchmark-bn",
+    "exp": "spdnet_benchmark",
+    "run_id": "E1_batchnorm_1aa9e62",
+    "commit_sha": "1aa9e62e3eba8083106826ad64aca919d581d587",
+    "sha_short": "1aa9e62",
+    "run_date": "2026-11-25",
+    "run_month": "2026-11",
+    "seed": "5 graines",
+    "embed_npy": false
+  }
+}

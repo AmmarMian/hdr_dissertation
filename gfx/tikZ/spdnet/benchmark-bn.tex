@@ -1,0 +1,40 @@
+\figprepare
+% Banc E1 (spdnet-benchmark-demo@1aa9e62) : F1 macro de test d'un SPDnet a deux BiMap,
+% decoupages groupes. Diagramme en points (Cleveland) : point = moyenne sur les graines,
+% moustaches = +- ecart type, points fins = graines. Bande grise : sans normalisation
+% (moyenne +- ecart type). Vermillon : moyennes de SP27 et EUSIPCO26a ; encre : autres.
+% HyperLeaf : cercles = decoupage aleatoire (fuyant, diag_hyperleaf_random).
+% Donnees : gfx/generated/spdnet_benchmark/benchmark-bn/E_*.tex (collect_e1.py).
+\input{gfx/generated/spdnet_benchmark/benchmark-bn/E_etiquettes.tex}
+% rangee -> ordonnee : un blanc entre les moyennes proposees (0-3) et les autres (4-6)
+% (les commandes dans un axe sont differees : tout est calcule a partir des arguments)
+\def\ebCnous{ctdefinition}\def\ebCautre{plencre}
+\newcommand\ebRef[2]{%
+  \fill[plencre!7] (axis cs:#1-#2,-.75) rectangle (axis cs:#1+#2,7.45);
+  \draw[plencre!35, line width=.4pt] (axis cs:#1,-.75) -- (axis cs:#1,7.45);}
+\newcommand\ebRow[5]{%
+  \draw[plencre!12, line width=.3pt] (axis cs:\pgfkeysvalueof{/pgfplots/xmin},{#1+.7*(#1>3)})
+    -- (axis cs:\pgfkeysvalueof{/pgfplots/xmax},{#1+.7*(#1>3)});
+  \addplot[only marks, mark=*, mark size=.65pt, \csname ebC#4\endcsname!40,
+    y filter/.expression={y+.7*(y>3)}] coordinates {#5};
+  \draw[\csname ebC#4\endcsname, line width=.5pt] (axis cs:#2-#3,{#1+.7*(#1>3)}) -- (axis cs:#2+#3,{#1+.7*(#1>3)});
+  \fill[\csname ebC#4\endcsname] (axis cs:#2,{#1+.7*(#1>3)}) circle[radius=1.9pt];}
+\newcommand\ebFuite[3]{%
+  \draw[plencre!55, line width=.4pt] (axis cs:#2-#3,{#1+.7*(#1>3)-.4}) -- (axis cs:#2+#3,{#1+.7*(#1>3)-.4});
+  \filldraw[draw=plencre, fill=white, line width=.55pt] (axis cs:#2,{#1+.7*(#1>3)-.4}) circle[radius=1.7pt];}
+\newcommand\ebFuiteRef[2]{%
+  \draw[plencre!55, line width=.4pt] (axis cs:#1-#2,-.4) -- (axis cs:#1+#2,-.4);
+  \filldraw[draw=plencre, fill=white, line width=.55pt] (axis cs:#1,-.4) circle[radius=1.7pt];
+  \node[c etiq, anchor=east, text=plencre!80] at (axis cs:#1-2,-.4) {découpage aléatoire};}
+\begin{tikzpicture}
+\begin{groupplot}[courbes, group style={group size=2 by 2, horizontal sep=.5cm, vertical sep=1.25cm,
+      xlabels at=edge bottom},
+    width=6.1cm, y=-.34cm, ymin=-.75, ymax=7.45, clip=false,
+    axis y line*=left, y axis line style={draw=none}, ytick style={draw=none},
+    ytick={0,1,2,3,4.7,5.7,6.7}, yticklabels/.expand once=\ebEtiquettes,
+    yticklabel style={font=\footnotesize\itshape, text=plencre},
+    axis x line*=bottom, xlabel={F1 macro de test (\%)},
+    title style={at={(0,1)}, anchor=south west, font=\small\itshape, xshift=-2pt}]
+  \input{gfx/generated/spdnet_benchmark/benchmark-bn/E_corps.tex}
+\end{groupplot}
+\end{tikzpicture}

@@ -67,9 +67,9 @@ itératif, trop
 coûteux pour être calculé à chaque batch ou à chaque tour de communication.
 Il faut alors choisir une approximation en forme close et en dériver le
 gradient à la main. Sur la normalisation par batch, la différentiation
-automatique consomme jusqu'à deux fois plus de mémoire que les formules
-explicites, et elle échoue sur deux des trois jeux de données réels
-considérés.
+automatique retient de 1,7 à 3,5 fois plus de mémoire que les formules
+explicites, et en simple précision elle produit des gradients non définis sur
+des données réelles où les formules explicites restent utilisables.
 
 La \cref{sec:spdnet-covpool}, consacrée au radar géologique, est la plus
 courte. Elle est placée en premier car elle est la seule à évaluer la
@@ -219,8 +219,9 @@ des moyennes dans un tel réseau.
     d'une tête euclidienne. Les poids $\Wlayer_\ilayer$ des couches \BiMap{}
     appartiennent à des variétés de Stiefel, alors que les paramètres
     $\MSoftmax$ et $\Vsoftmax$ de la tête sont euclidiens. Les poids contraints
-    sont en bleu ; le filet rouge marque les couches dont les représentations
-    restent dans le cône.
+    sont en bleu. Chaque couche est dessinée par son effet sur la matrice, et
+    le bandeau ocre marque les couches dont les représentations restent dans
+    le cône.
   }
   \label{fig:spdnet-architecture}
 \end{figure}
@@ -238,10 +239,14 @@ régularisée}.
   un biais sur les petites valeurs propres pour garantir l'inversibilité et
   borner le nombre de conditionnement. La différence tient à ce que la matrice
   régularisée est ici produite par le réseau lui-même. Les données des
-  expériences de la \cref{sec:spdnet-batchnorm-resultats} sont très mal
-  conditionnées, avec des nombres de conditionnement moyens de
-  $9{,}1\times10^{5}$, $6{,}0\times10^{6}$ et $1{,}2\times10^{7}$ selon le jeu
-  de données \cite{SP27}. Dans ce régime, le seuil $\reeigeps$ fixe aussi
+  expériences de la \cref{sec:spdnet-batchnorm-resultats} sont mal
+  conditionnées. Le nombre de conditionnement moyen des matrices de HyperLeaf
+  vaut $4{,}7\times10^{6}$, du même ordre que les $6{,}0\times10^{6}$ de
+  \cite{SP27}. Celui de la version de HDM05 distribuée avec le code de
+  \SPDnet{} (19\,491 matrices de taille 93) ne vaut que $8{,}2\times10^{2}$,
+  et aucune de ces matrices ne dépasse $10^{3}$. La valeur de
+  $9{,}1\times10^{5}$ que nous donnions dans \cite{SP27} portait sur une
+  autre préparation des mêmes enregistrements. Dans ce régime, le seuil $\reeigeps$ fixe aussi
   l'amplitude des gradients des couches spectrales, qui font intervenir les
   inverses des écarts entre valeurs propres (\cref{prop:spdnet-gradevd}).
 \end{remark}
@@ -670,35 +675,32 @@ figures donnent la moyenne ou la médiane ainsi que les quantiles à 5~\% et
 expériences pour le mémoire: les résultats qui suivent sont ceux de
 \cite{JSTARS25}.
 
-La \cref{fig:spdnet-gpr-donnees} rassemble les deux premières expériences. En
-haut, la précision est tracée en fonction de la fraction de la base utilisée
+La \cref{fig:spdnet-gpr-donnees} rassemble les deux premières expériences. À
+gauche, la précision est tracée en fonction de la fraction de la base utilisée
 pour l'apprentissage. Les deux modèles du second ordre sont au-dessus des
 autres pour toutes les fractions, avec une dispersion plus faible d'un tirage à
 l'autre, et l'écart est le plus net lorsque les données sont rares: avec
 10~\% de la base, \layername{rcnet} atteint environ 66~\% de précision,
 contre 62~\% pour le réseau résiduel et 59~\% pour le réseau peu profond. Les
 courbes se rejoignent autour de 80~\% lorsque l'on dispose de presque toute la
-base. En bas, une fraction croissante des étiquettes d'apprentissage est
+base. À droite, une fraction croissante des étiquettes d'apprentissage est
 volontairement faussée. Avec 20~\% d'étiquettes erronées, \layername{rcnet}
 conserve une précision proche de 80~\%, alors que le réseau résiduel descend
 entre 65 et 70~\% et que le réseau peu profond s'effondre sous 40~\%.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\linewidth]{gfx/chapter-spdnet/jstars25/donnees.png}
+  \input{gfx/tikZ/spdnet/gpr-donnees.tex}
+  \provGprDonneesQR
   \caption[Classification \textsc{gpr}: données rares et étiquettes
     erronées]{Précision de test en fonction de la fraction de la base utilisée
-    pour l'apprentissage (en haut) et du taux d'étiquettes erronées dans
-    l'ensemble d'apprentissage (en bas), sur 100 tirages. Les courbes donnent
-    la moyenne, les zones colorées les quantiles à 5~\% et 95~\%. Figure reprise
-    de \cite{JSTARS25}.}
+    pour l'apprentissage (à gauche) et du taux d'étiquettes erronées dans
+    l'ensemble d'apprentissage (à droite), sur 100 tirages. Les courbes donnent
+    la moyenne, les zones grisées les quantiles à 5~\% et 95~\% (en rouge pour
+    \layername{rcnet}). Valeurs reprises de \cite{JSTARS25}.
+    \provGprDonnees}
   \label{fig:spdnet-gpr-donnees}
 \end{figure}
-\wipfig{Classification \textsc{gpr}: données rares et étiquettes erronées
-(JSTARS25, fig.~9 et 11)}{Capture de l'article, À REFAIRE. Les données ne sont
-pas distribuables: redessiner à partir des valeurs de l'article si les
-résultats bruts sont récupérés auprès de D.~Jafuno, franciser les axes et les
-légendes, et utiliser le même style que les figures qanat.}
 
 La troisième expérience porte sur le changement des conditions d'acquisition
 entre l'apprentissage et le test, selon quatre scénarios: la hauteur du radar
@@ -717,19 +719,17 @@ la représentation suffise.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{gfx/chapter-spdnet/jstars25/decalage.png}
+  \input{gfx/tikZ/spdnet/gpr-decalage.tex}
+  \provGprDecalageQR
   \caption[Classification \textsc{gpr}: changement des conditions
     d'acquisition]{Précision de test lorsque les conditions d'acquisition
     diffèrent entre apprentissage et test, sur 100 tirages: (A) hauteur du
     radar, 75 et 100~cm contre 50~cm; (B) fréquence, 200 contre 350~MHz; (C)
-    gravier sec contre gravier; (D) sable humide contre sable sec. Figure
-    reprise de \cite{JSTARS25}.}
+    gravier sec contre gravier; (D) sable humide contre sable sec. Boîte:
+    quartiles; trait blanc: médiane; trait fin: moustaches; cercles: valeurs
+    atypiques. Valeurs reprises de \cite{JSTARS25}. \provGprDecalage}
   \label{fig:spdnet-gpr-decalage}
 \end{figure}
-\wipfig{Classification \textsc{gpr}: décalage d'acquisition (JSTARS25,
-fig.~12 à 15)}{Capture de l'article, À REFAIRE. Mêmes remarques que pour la
-figure précédente; envisager de ne garder que les scénarios A et B, qui
-montrent respectivement le cas favorable et la limite.}
 
 Dans l'ensemble, l'avantage des modèles du second ordre est faible lorsque
 les données sont abondantes et homogènes, et il apparaît lorsque les données
@@ -865,7 +865,7 @@ conditionnées, pour un gain limité.
 
 \begin{figure}[htbp]
   \begin{center}
-    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/batchnorm.tex}}
+    \input{gfx/tikZ/spdnet/batchnorm.tex}
   \end{center}
   \caption{Normalisation par batch sur le cône. Chaque entrée $\MCov_\iobs$
     agit sur la sortie $\bnout_\iobs$ par deux chemins: directement, par la
@@ -1260,122 +1260,177 @@ l'étape de normalisation, qui demande la racine carrée inverse de $\Fmean$.
 \label{sec:spdnet-batchnorm-resultats}
 
 L'évaluation comporte deux volets: le coût de la rétropropagation, mesuré sur
-des données simulées, puis les performances de classification sur trois jeux
-de données réels. Les jeux de données sont publics, et ces résultats
-pourraient être rejoués, ce qui n'est pas le cas de ceux de la
+des données simulées, puis les performances de classification sur quatre jeux
+de données réels. Les jeux de données sont publics et les deux volets
+peuvent être rejoués, ce qui n'est pas le cas des résultats de la
 \cref{sec:spdnet-covpool-resultats}.
 
 Le premier volet compare, pour la moyenne géométrique et la moyenne
 \textsc{gah}, la rétropropagation explicite des
 \cref{prop:spdnet-grad-geo,prop:spdnet-grad-gah} à la différentiation
-automatique. Les matrices sont tirées avec un nombre de conditionnement
-voisin de $10^5$, et l'on fait varier successivement la taille des matrices,
-celle du batch et le nombre de couches empilées
-(\cref{fig:spdnet-bn-cout}). Le pic de mémoire est plus faible avec les
-formules explicites, en particulier pour la moyenne géométrique, et l'écart
-croît avec chacun des trois paramètres, jusqu'à un facteur 2 pour un batch de
-32 matrices de taille 64. Les temps de calcul sont en revanche comparables: ils
-sont très proches pour la moyenne géométrique, et pour la moyenne \textsc{gah}
-l'une ou l'autre approche est la plus rapide selon les tailles. Le gain
-apporté par les formules explicites porte donc sur la mémoire.
+automatique. Je l'ai refait sur processeur graphique, en double précision,
+avec des matrices tirées avec un nombre de conditionnement voisin de $10^5$.
+Autour d'un réglage de référence (matrices de taille 64, batch de 64, une
+couche, cinq itérations du point fixe pour la moyenne géométrique), on fait
+varier tour à tour la taille des matrices, celle du batch, le nombre de
+couches empilées et le nombre d'itérations, et l'on mesure la mémoire que le
+graphe de calcul retient pour la passe arrière (\cref{fig:spdnet-bn-cout}).
+Les formules explicites en retiennent moins dans toutes les configurations. Le
+long des trois premiers axes, la mémoire croît au même rythme avec les deux
+approches, comme $\Nvar^2$ avec la taille des matrices et linéairement avec le
+batch et la profondeur, si bien que le rapport reste presque constant: de 2,7
+à 3,1 pour la moyenne géométrique, de 1,7 à 2,0 pour la moyenne \textsc{gah}.
+Le long des itérations, la mémoire croît dans les deux cas, mais deux fois plus
+vite avec la différentiation automatique, qui garde les intermédiaires de
+chaque itération, et le rapport passe de 1,7 pour une itération à 3,5 pour
+vingt. Les temps de calcul sont très proches pour la moyenne géométrique. Pour
+la moyenne \textsc{gah}, la différentiation automatique est un peu plus rapide
+jusqu'à la taille 128 et plus lente au-delà. Dans \cite{SP27}, nous mesurions
+le pic de mémoire du processeur graphique, qui comprend aussi les données et
+les poids, et l'écart croissait avec chaque paramètre jusqu'à un facteur 2. La
+mémoire retenue par le graphe isole la part qui dépend de la rétropropagation
+et donne un écart plus grand. Le gain apporté par les formules explicites
+porte donc sur la mémoire.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\linewidth]{gfx/chapter-spdnet/prep26b/cout.png}
-  \caption[Normalisation par batch: coût de la rétropropagation]{Temps de la
-    passe arrière (à gauche) et pic de mémoire \textsc{gpu} (à droite) pour
-    les moyennes géométrique et \textsc{gah}, avec rétropropagation explicite
-    (traits pleins) ou différentiation automatique (tirets), en fonction de la
-    taille des matrices, de la taille du batch et du nombre de couches. Figure
-    reprise de \cite{SP27}.}
+  \input{gfx/tikZ/spdnet/cout-bn.tex}
+  \provCoutBnQR
+  \caption[Normalisation par batch: coût de la rétropropagation]{Mémoire
+    retenue par le graphe de calcul pour la passe arrière d'une couche de
+    normalisation, en échelles logarithmiques, avec les formules explicites
+    (traits pleins) ou la différentiation automatique (tirets), pour les
+    moyennes géométrique et \textsc{gah}. Chaque panneau fait varier un
+    paramètre autour du réglage $\Nvar=64$, $\Nobs=64$, une couche et
+    $\Niterm=5$. Le panneau d ne concerne que la moyenne géométrique, la seule
+    qui soit itérative. Moyenne de cinq répétitions sur processeur graphique,
+    en double précision. \provCoutBn}
   \label{fig:spdnet-bn-cout}
 \end{figure}
-\wipfig{Normalisation par batch: coût de la rétropropagation (SP27,
-fig.~5 à 7)}{Capture de l'article, À REFAIRE. Remplacer par l'expérience
-\texttt{batchnorm\_cost} de \texttt{simulations\_hdr/3-deeplearning}, déjà
-écrite et exécutée, qui mesure la mémoire retenue par le graphe
-(\texttt{saved\_tensors\_hooks}) et ajoute un balayage sur $\Niterm$; la
-passer sous qanat et franciser les axes.}
 
-Le second volet porte sur trois jeux de données dont les matrices sont très
-mal conditionnées. Le jeu HDM05 \sidecite{muller2007mocap}, de reconnaissance
-d'actions à partir de capture de mouvement, comprend 2086 matrices de taille
-$93$ réparties en 117 classes, avec un nombre de conditionnement moyen de
-$9{,}1\times10^{5}$. Le jeu HyperLeaf \sidecite{Laprade_2024_CVPR} comprend
-2410 images hyperspectrales de feuilles de blé de quatre variétés, résumées
-par des covariances spectrales de taille $204$ (conditionnement moyen
-$6{,}0\times10^{6}$). Le jeu Rices90 \sidecite{8970539} contient des images
-hyperspectrales de grains de riz de 90 variétés, dont les dix premières sont
-retenues, résumées par des covariances de taille $256$ (conditionnement moyen
-$1{,}2\times10^{7}$). Le réseau comporte deux blocs \BiRe{} suivis chacun
-d'une couche de normalisation, et les hyperparamètres sont choisis par
-recherche sur grille. Les résultats, moyennés sur cinq initialisations, sont
-rassemblés dans le \cref{tab:spdnet-bn-resultats}.
+Pour le second volet, je ne reprends pas les chiffres de \cite{SP27}. Je
+m'appuie sur un banc d'essai construit depuis avec les bibliothèques
+\texttt{yetanotherspdnet} et \texttt{spdnet-datasets}, qui fixe les graines,
+les versions du code et les découpages des données\footnote{Le code du banc
+  (dépôt \texttt{spdnet-benchmark-demo}, version \texttt{1aa9e62}) peut être
+  transmis sur demande, et il sera bientôt public. Les deux bibliothèques le
+  sont déjà.}. Le réseau comporte deux blocs \BiRe{}, chacun suivi de la
+couche de normalisation, et seule la moyenne change d'un modèle à l'autre. Le
+banc compare les cinq moyennes de la \cref{tab:spdnet-moyennes}, la version
+adaptative de la moyenne \textsc{gah} introduite dans \cite{EUSIPCO26a}, dont
+le paramètre est appris, et la normalisation \textsc{gbwbn}, construite sur la
+géométrie de Bures-Wasserstein, comme référence extérieure. Quatre jeux de
+données sont utilisés. Le jeu HDM05 \sidecite{muller2007mocap}, de
+reconnaissance d'actions à partir de capture de mouvement, fournit ici 1482
+matrices de taille $93$ réparties en 104 classes. Le jeu HyperLeaf
+\sidecite{Laprade_2024_CVPR} fournit 1590 images hyperspectrales de feuilles
+de blé de quatre variétés, résumées par des covariances spectrales de taille
+$204$. % TODO (2026-12-14) : references bibliographiques de GSOFF et de CI4R a ajouter
+% (pas d'entree dans les .bib pour l'instant).
+Le jeu GSOFF est une image hyperspectrale aéroportée d'une forêt
+domaniale chinoise, découpée en 1244 fenêtres de $15\times15$ pixels étiquetées
+parmi 12 essences, avec une bande sur deux ($\Nvar=63$). Le jeu CI4R comprend
+645 spectrogrammes micro-Doppler d'un radar à 77\,GHz pour 11 activités
+humaines, résumés par des covariances de taille $64$. Les découpages sont
+groupés lorsque les données le permettent: toutes les feuilles d'une même
+parcelle d'HyperLeaf sont du même côté, et les fenêtres de GSOFF sont
+réparties par blocs de $96\times96$ pixels. Chaque modèle est appris avec cinq
+graines (vingt exécutions sur quatre découpages pour CI4R), et le score retenu
+est le F1 macro sur l'ensemble de test (\cref{fig:spdnet-bn-banc}).
 
-\begin{table}[htbp]
+\begin{figure}[htbp]
   \centering
-  \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}lcccccc@{}}
-    \toprule
-    & \multicolumn{2}{c}{HDM05} & \multicolumn{2}{c}{HyperLeaf} & \multicolumn{2}{c}{Rices90} \\
-    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
-    Moyenne & F1 (\%) & temps & F1 (\%) & temps & F1 (\%) & temps \\
-    \midrule
-    Géométrique     & $66{,}6\pm1{,}6$ & $326$ & $88{,}4\pm3{,}4$ & $489$ & $82{,}9\pm4{,}3$ & $304$ \\
-    Log-euclidienne & $64{,}4\pm4{,}3$ & $118$ & $89{,}9\pm3{,}2$ & $176$ & $\mathbf{84{,}2}\pm2{,}9$ & $124$ \\
-    Arithmétique    & $58{,}5\pm3{,}4$ & $148$ & $93{,}5\pm2{,}0$ & $93$  & $76{,}8\pm5{,}0$ & $78$ \\
-    Harmonique      & $66{,}3\pm0{,}6$ & $76$  & $\mathbf{93{,}6}\pm3{,}7$ & $93$ & $81{,}7\pm4{,}6$ & $91$ \\
-    \textsc{gah}    & $\mathbf{66{,}9}\pm1{,}7$ & $122$ & $92{,}9\pm1{,}4$ & $145$ & $81{,}1\pm3{,}5$ & $84$ \\
-    Sans normalisation & $61{,}8\pm1{,}1$ & $58$ & $82{,}9\pm2{,}5$ & $134$ & $69{,}2\pm3{,}5$ & $123$ \\
-    \midrule
-    \multicolumn{7}{@{}l}{Pic de mémoire \textsc{gpu} (Mo), formules explicites / différentiation automatique} \\
-    Géométrique     & \multicolumn{2}{c}{} & \multicolumn{2}{c}{$401$ / échec} & \multicolumn{2}{c}{$429$ / échec} \\
-    Log-euclidienne & \multicolumn{2}{c}{} & \multicolumn{2}{c}{$303$ / échec} & \multicolumn{2}{c}{$333$ / échec} \\
-    \textsc{gah}    & \multicolumn{2}{c}{} & \multicolumn{2}{c}{$305$ / $373$} & \multicolumn{2}{c}{$335$ / $401$} \\
-    \bottomrule
-  \end{tabular}
-  \caption[Normalisation par batch: résultats sur données réelles]{Score F1 et
-    temps d'apprentissage jusqu'à convergence (en minutes) selon la moyenne
-    utilisée dans la normalisation, moyennés sur cinq initialisations, et pic
-    de mémoire \textsc{gpu} pour trois des moyennes. Valeurs reprises de
-    \cite{SP27}, tableaux~2 à~4.}
-  \label{tab:spdnet-bn-resultats}
-\end{table}
+  \input{gfx/tikZ/spdnet/benchmark-bn.tex}
+  \provBenchmarkBnQR
+  \caption[Normalisation par batch: banc d'essai sur données réelles]{Score
+    F1 macro de test d'un \SPDnet{} à deux blocs selon la normalisation, sur
+    quatre jeux de données à découpage groupé. \cpointplein{} moyenne sur les graines;
+    trait: $\pm$ un écart type; points fins: une graine. Bande grise: réseau
+    sans normalisation (moyenne $\pm$ écart type). En vermillon, les moyennes
+    proposées dans \cite{SP27,EUSIPCO26a}. Pour HyperLeaf, \cpointcreux{} score avec un
+    découpage aléatoire des feuilles, qui mélange les parcelles entre
+    apprentissage et test. Résultats du banc
+    \texttt{spdnet-benchmark-demo} (version \texttt{1aa9e62}).
+    \provBenchmarkBn}
+  \label{fig:spdnet-bn-banc}
+\end{figure}
 
-La normalisation améliore nettement le score F1 sur les trois jeux de
-données, d'environ 5 points sur HDM05, 10 points sur HyperLeaf et entre 8 et
-15 points sur Rices90. La moyenne géométrique n'obtient le meilleur score sur
-aucun des trois jeux. Sur HDM05 et Rices90, les écarts entre les meilleures
-moyennes restent cependant inférieurs à la dispersion d'une initialisation à
-l'autre, et l'on ne peut pas les départager. Sur HyperLeaf, en revanche, les
-moyennes arithmétique, harmonique et \textsc{gah} dépassent la moyenne
-géométrique d'au moins quatre points. Selon la lecture de la
-\cref{prop:spdnet-moyennes-frechet}, les modèles de Wishart et de Wishart
-inverse décrivent mieux ces représentations que le modèle gaussien associé à
-la géométrie affine invariante. La moyenne \textsc{gah} n'est jamais loin de
-la meilleure sur les trois jeux, ce qui en fait un choix raisonnable lorsque
-l'on ne dispose d'aucune information a priori sur le modèle; la moyenne
-arithmétique, à l'inverse, est la moins bonne sur HDM05 et sur Rices90.
+Sur HDM05, HyperLeaf et GSOFF, la normalisation améliore le score: le
+meilleur modèle à moyenne en forme close gagne 5 points sur HDM05 (de
+$60{,}7\pm0{,}7$ à $66{,}0\pm2{,}2$), 25 points sur HyperLeaf (de
+$34{,}0\pm2{,}3$ à $59{,}3\pm1{,}2$) et 10 points sur GSOFF (de
+$41{,}2\pm2{,}7$ à $51{,}2\pm3{,}8$). Sur CI4R, les scores de toutes les
+normalisations sont compris entre 52 et 57 avec des écarts types de 4 à 15
+points, et aucune ne se distingue. La moyenne arithmétique n'apporte rien sur
+HDM05 ni sur HyperLeaf, où elle reste au niveau du modèle sans normalisation.
+Sur HDM05, les moyennes \textsc{gah}, \textsc{gah} adaptative,
+log-euclidienne et géométrique sont à moins d'un écart type l'une de l'autre,
+entre 65,3 et 66,0. Sur HyperLeaf, les moyennes harmonique, \textsc{gah} et
+géométrique obtiennent entre 53,7 et 54,5, avec des écarts types de 4 à 5
+points, et la moyenne log-euclidienne est la meilleure. Sur GSOFF, le score
+croît de l'arithmétique (44,8) à la log-euclidienne (51,2), et les écarts
+entre moyennes voisines restent inférieurs à la dispersion. La moyenne
+géométrique n'est donc jamais devant la meilleure moyenne en forme close, et
+son coût par époque est 2,5 à 3 fois plus élevé que celui de la moyenne
+\textsc{gah} sur la même machine (9,7 contre 3,8 secondes sur HDM05, 51 contre
+18 sur HyperLeaf). La normalisation \textsc{gbwbn} est la meilleure sur HDM05,
+avec $72{,}4\pm0{,}3$, soit six points de plus que toutes les autres, elle
+égale la moyenne log-euclidienne sur GSOFF, et elle est nettement en dessous
+sur HyperLeaf ($42{,}2\pm2{,}2$).
 
-Les moyennes en forme close réduisent par ailleurs le temps d'apprentissage
-d'un facteur compris entre 2 et 5 par rapport à la moyenne géométrique, au
-prix sur HyperLeaf de 10 à 20 époques supplémentaires avant convergence. Sur
-HyperLeaf et Rices90, le modèle sans normalisation est plus lent que ceux qui
-utilisent une moyenne en forme close, parce que la recherche
-d'hyperparamètres a retenu pour lui des batchs de 8 matrices, plus petits que
-pour les autres modèles. Le dernier
-résultat concerne la mémoire. Sur HyperLeaf et Rices90, la différentiation
-automatique échoue pour les moyennes géométrique et log-euclidienne, alors
-que les formules explicites permettent l'apprentissage; pour les trois autres
-moyennes, elles réduisent le pic de mémoire de 11 à 18~\%. Les deux moyennes
-concernées sont celles qui font intervenir des logarithmes de matrices, dont
-la différentiation automatique passe par celle de la décomposition spectrale.
-La cause exacte de cet échec n'a pas été isolée; elle tient
-vraisemblablement au conditionnement des données: au-delà de $10^6$, de
-nombreuses valeurs propres sont très proches les unes des autres, et les
-termes en $(\eig_\ivar-\eig_\ivarbis)^{-1}$ de la \cref{prop:spdnet-gradevd}
-deviennent très grands.
+Ces résultats ne confirment pas la lecture que nous faisions de HyperLeaf
+dans \cite{SP27}. Nous y trouvions les moyennes arithmétique, harmonique et
+\textsc{gah} devant la moyenne géométrique d'au moins quatre points, et nous
+y voyions le signe que les modèles de Wishart et de Wishart inverse
+décrivent mieux ces représentations que le modèle gaussien de la géométrie
+affine invariante. Avec un découpage groupé, la moyenne arithmétique est la
+moins bonne des normalisations, les moyennes harmonique et \textsc{gah}
+égalent la moyenne géométrique, et la meilleure est la moyenne
+log-euclidienne, qui ne correspond à aucun des deux modèles. Les niveaux
+diffèrent aussi: les scores publiés, de 83 à 94 points, sont ceux que le banc
+obtient lorsqu'il tire les feuilles au hasard, de $86{,}7\pm0{,}7$ sans
+normalisation à $95{,}0\pm0{,}9$ avec la moyenne log-euclidienne (cercles
+vides de la \cref{fig:spdnet-bn-banc}). Avec ce découpage, des feuilles d'une
+même parcelle se retrouvent en apprentissage et en test, et le réseau peut
+reconnaître la parcelle plutôt que la variété. Les scores de \cite{SP27} sur
+HyperLeaf relèvent vraisemblablement de ce cas. Le gain apporté par la
+normalisation subsiste dans les deux découpages, mais le classement des
+moyennes, sur lequel reposait la lecture statistique, change.
+
+Le dernier résultat de \cite{SP27} concerne la stabilité numérique. Nous y
+rapportions que, sur HyperLeaf, la différentiation automatique échouait pour
+les moyennes géométrique et log-euclidienne, alors que les formules
+explicites permettaient l'apprentissage. Pour savoir ce que recouvrait cet
+échec, j'ai repris le premier étage du réseau du banc (\BiMap{},
+normalisation, \ReEig{}, \LogEig{} et une couche linéaire) et calculé une
+passe avant et une passe arrière sur dix batchs de HDM05 et de HyperLeaf, avec
+les deux rétropropagations, en simple et en double précision, la couche
+\BiMap{} conservant la taille des matrices ou la divisant par deux. Aucun
+dépassement de mémoire n'apparaît. En double précision, les deux
+rétropropagations donnent des gradients finis pour toutes les moyennes de
+\cite{SP27}, sur les deux jeux, et les formules explicites réduisent la
+mémoire de pointe de 12 à 45~\%, l'écart le plus grand étant celui de la
+moyenne géométrique. En simple précision, la différentiation automatique
+donne des gradients non définis sur HDM05: pour les moyennes géométrique et
+log-euclidienne lorsque la couche \BiMap{} ramène la taille de 93 à 46, et
+pour toutes les moyennes, arithmétique comprise, lorsqu'elle la conserve. Les
+formules explicites restent utilisables dans tous ces cas. Sur HyperLeaf en
+simple précision et en pleine taille, c'est la décomposition spectrale de la
+passe avant qui ne converge pas, pour quatre batchs sur dix avec les moyennes
+géométrique et log-euclidienne, quelle que soit la rétropropagation. Enfin, la
+différentiation automatique de la normalisation de \textsc{gbwbn} donne des
+gradients non définis dans toutes les configurations, même en double
+précision.
+
+L'échec rapporté dans \cite{SP27} relève donc de la précision du calcul, et
+non de la mémoire. Les moyennes géométrique et log-euclidienne font intervenir
+des logarithmes de matrices, dont la différentiation automatique passe par
+celle de la décomposition spectrale, et les termes en
+$(\eig_\ivar-\eig_\ivarbis)^{-1}$ de la \cref{prop:spdnet-gradevd} y
+deviennent très grands lorsque des valeurs propres sont proches. Le cas de
+HDM05 en pleine taille, où même la moyenne arithmétique échoue, suggère que
+les couches \ReEig{} et \LogEig{}, qui différencient elles aussi une
+décomposition spectrale, suffisent à produire ces termes en simple précision.
 
 
 \FloatBarrier
@@ -1782,18 +1837,20 @@ le calcul du gradient change, puisqu'il passe par la rétropropagation.
 
 Le choix d'une moyenne correspond à celui d'un modèle statistique pour les
 représentations (\cref{prop:spdnet-moyennes-frechet}), et ce choix se mesure:
-sur HyperLeaf, les moyennes associées aux modèles de Wishart et de Wishart
-inverse dépassent la moyenne géométrique de plus de quatre points de F1.
+sur HyperLeaf, le score passe de 36 à 59 points de F1 selon la moyenne. Le
+banc d'essai ne montre pas, en revanche, que les moyennes associées aux
+modèles de Wishart et de Wishart inverse l'emportent sur la moyenne
+géométrique, contrairement à ce que nous avancions dans \cite{SP27}.
 Dans l'article sur la normalisation, ce choix est surtout présenté comme
 un compromis entre coût et performance, et la lecture statistique
 proposée ici le rattache aux chapitres précédents. Le modèle qui fournissait les détecteurs
 au \cref{ch:robust-detection} et la correction au \cref{ch:learning}
 intervient ici à travers la moyenne utilisée dans le réseau.
 
-Le second enseignement est numérique. Sur deux des trois jeux de données
-réels, la différentiation automatique échoue pour les moyennes géométrique
-et log-euclidienne, alors que les formules dérivées à la main permettent
-l'apprentissage. Ces formules reposent sur des équations de Sylvester, dont
+Le second enseignement est numérique. En simple précision, la
+différentiation automatique produit des gradients non définis sur HDM05, alors
+que les formules dérivées à la main restent utilisables, et elle retient
+jusqu'à 3,5 fois plus de mémoire. Ces formules reposent sur des équations de Sylvester, dont
 le dénominateur est une somme de valeurs propres, alors que la
 différentiation d'une décomposition spectrale fait apparaître leurs
 différences (voir la remarque sur les équations de Sylvester de la

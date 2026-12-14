@@ -1,0 +1,20 @@
+{
+  "git_sha": "db8ed85",
+  "script": "4-deeplearning/jstars25_figures/extract.py",
+  "args": {
+    "source": "sources LaTeX de JSTARS25 (exports tikzplotlib, figures/Multi*.tex)",
+    "tirages": "100 partitions apprentissage / test",
+    "note": "valeurs tracées dans l'article ; résultats bruts non conservés, données non distribuables"
+  },
+  "hdr": {
+    "id": "gpr-decalage",
+    "exp": "spdnet_jstars",
+    "run_id": "JSTARS25",
+    "commit_sha": "db8ed85476bf588078f8b57c36355e2ecc1b1cb7",
+    "sha_short": "db8ed85",
+    "run_date": "2025",
+    "run_month": "2025",
+    "seed": "100 tirages",
+    "embed_npy": false
+  }
+}

@@ -1,27 +1,81 @@
 \figprepare
-% De la vignette GPR a la matrice SPD, de haut en bas. La mise en covariance
-% est l'objet de la figure (figA) ; la retropropagation (figB) la traverse
-% jusqu'aux convolutions.
+% De la vignette GPR a la matrice SPD, en style « planche », de gauche a droite.
+% La mise en covariance est l'objet de la figure (vermillon) ; la retropropagation
+% (outremer, tirets) la traverse jusqu'aux convolutions.
 % Utilise dans la \cref{sec:spdnet-covpool-couche}.
 \input{gfx/tikZ/spdnet/style.tex}
-\begin{tikzpicture}[spdnet]
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
 
-  \node[sbox] (img) {vignette \ $\imagegpr\in\R^{h\times w}$};
-  \node[sbox, below=of img] (cnn) {$\ilayer$ premières couches d'un \layername{resnet}};
-  \node[sbox, below=of cnn] (stack) {cartes de filtres \ $\Tstack\in\R^{\Nfilter\times\Npix}$};
-  \node[sboxA, below=of stack] (cov) {mise en covariance \ $\CovPooled=\Tstack\centermat\Tstack^\T$};
-  \node[sbox, below=of cov] (spd) {\SPDnet{} \ \textcolor{figB}{$\Wlayer_1,\dots,\Wlayer_\Nlayer$}};
-  \node[sbox, below=of spd] (out) {\LogEig{} puis $\softmax$};
+  % ------------------------------------------------ vignette : une hyperbole
+  \path[pl spd, fill=plencre!6] (0,-0.7) rectangle (1.4,0.7);
+  \begin{scope}
+    \clip (0,-0.7) rectangle (1.4,0.7);
+    \foreach \o/\c in {0/plencre, 0.12/plencre!55, 0.24/plencre!30}
+      \draw[\c, line width=.55pt] plot[domain=-0.7:0.7, samples=40] (0.7+\x,{0.45-\o-sqrt(0.06+1.6*\x*\x)});
+  \end{scope}
+  \draw[pl spdedge] (0,-0.7) rectangle (1.4,0.7);
+  \node[pl op] at (0.7,0.95) {\textsc{vignette}};
+  \node[pl label, anchor=north] at (0.7,-0.8) {$\imagegpr\in\R^{h\times w}$};
 
-  \foreach \a/\b in {img/cnn, cnn/stack, stack/cov, cov/spd, spd/out}
-    \draw[sarrow] (\a) -- (\b);
+  % ------------------------------------------------ cartes de filtres du ResNet
+  \begin{scope}[shift={(2.2,0)}]
+    \foreach \k in {5,...,0}
+      \draw[pl spdedge, fill=white] (0.11*\k-0.45,0.09*\k-0.62) rectangle ++(0.9,0.9);
+    \begin{scope}
+      \clip (-0.45,-0.62) rectangle ++(0.9,0.9);
+      \foreach \o/\c in {0/plencre!45, 0.1/plencre!25}
+        \draw[\c, line width=.5pt] plot[domain=-0.45:0.45, samples=30] (\x,{0.05-\o-sqrt(0.03+1.4*\x*\x)});
+    \end{scope}
+  \end{scope}
+  \node[pl op] at (2.45,0.95) {\layername{resnet}};
+  \node[pl label, anchor=north, align=center] at (2.45,-0.8) {$\ilayer$ couches,\\$\Nfilter$ cartes};
 
-  \node[snoteA, anchor=west, align=left] at ([xshift=4mm]cov.east)
-    {$\Nfilter$ variables, $\Npix$ échantillons\\$\Npix/\Nfilter$ entre 3 et 7};
+  % ------------------------------------------------ mise a plat : T (d x M)
+  \begin{scope}[shift={(4.0,-0.42)}]
+    \foreach \k in {0,...,5}
+      \draw[pl spdedge, fill=\ifodd\k white\else plencre!7\fi] (0,0.14*\k) rectangle ++(1.9,0.14);
+  \end{scope}
+  \node[pl op] at (4.95,0.95) {\textsc{mise à plat}};
+  \node[pl label, anchor=north] at (4.95,-0.8) {$\Tstack\in\R^{\Nfilter\times\Npix}$};
+  \draw[pl brace] (5.95,0.42) -- node[pl label, right=4pt] {$\Nfilter$} (5.95,-0.42);
 
-  % retropropagation
-  \coordinate (l) at ([xshift=-4mm]cnn.west);
-  \draw[sback] (out.west) -| (l) -- (cnn.west);
-  \node[snoteB, rotate=90, anchor=south] at ([xshift=-2pt]l|-stack.south) {rétropropagation};
+  % ------------------------------------------------ mise en covariance (l'objet)
+  \path[pl spd] (7.0,-0.55) rectangle (8.1,0.55);
+  \draw[draw=ctdefinition, line width=.8pt] (7.0,-0.55) rectangle (8.1,0.55);
+  \draw[pl ellipse] (7.55,0) ellipse[x radius=.44, y radius=.19, rotate=30];
+  \node[pl op, text=ctdefinition] at (7.55,0.95) {\textsc{covpool}};
+  \node[pl label, pl labelA, anchor=north] at (7.55,-0.8) {$\CovPooled=\Tstack\centermat\Tstack^\T$};
+
+  % ------------------------------------------------ SPDnet en miniature, tete
+  \begin{scope}[shift={(8.85,0)}]
+    \path[pl stiefel] (0,0.42) -- (0.55,0.26) -- (0.55,-0.26) -- (0,-0.42) -- cycle;
+    \path[pl spd] (0.6,-0.26) rectangle (1.12,0.26);
+    \draw[pl spdedge] (0.6,-0.26) rectangle (1.12,0.26);
+    \draw[pl ellipse] (0.86,0) ellipse[x radius=.2, y radius=.09, rotate=20];
+    \node[pl label] at (1.4,0) {$\cdots$};
+  \end{scope}
+  \node[pl op] at (9.6,0.95) {\SPDnet};
+  \node[pl label, pl labelB, anchor=north] at (9.6,-0.8) {$\Wlayer_1,\dots,\Wlayer_\Nlayer$};
+
+  \begin{scope}[shift={(11.1,-0.42)}]
+    \foreach \k/\h in {0/0.16,2/0.26,3/0.1}
+      \path[pl bar] (0.24*\k,0) rectangle ++(0.16,\h);
+    \path[pl barA] (0.24,0) rectangle ++(0.16,0.8);
+    \draw[pl axe] (-0.05,0) -- (0.95,0);
+  \end{scope}
+  \node[pl op] at (11.55,0.95) {\LogEig, \textsc{softmax}};
+  \node[pl label, anchor=north] at (11.55,-0.8) {$\hat{\classlabel}$};
+
+  % fleches
+  \foreach \a/\b in {1.5/1.65, 3.05/3.9, 6.35/6.9, 8.2/8.75, 10.45/10.95}
+    \draw[pl arrow, shorten <=0pt, shorten >=0pt] (\a,0) -- (\b,0);
+
+  % ------------------------------------------------ retropropagation
+  \draw[pl back] (11.55,-1.25) -- (11.55,-1.75) -- (2.25,-1.75) -- (2.25,-1.6);
+  \node[pl label, pl labelB, anchor=north] at (6.9,-1.77)
+    {rétropropagation à travers \textsc{covpool} jusqu'aux convolutions};
+
+  % ------------------------------------------------ le regime de l'estimation
+  \plcallout[anchor=south west]{5.75,0.28}{6.35,1.22}{$\Nfilter$ variables, $\Npix$ échantillons :\\$\Npix/\Nfilter$ entre 3 et 7}
 
 \end{tikzpicture}

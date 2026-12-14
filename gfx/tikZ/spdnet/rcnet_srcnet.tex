@@ -1,44 +1,74 @@
 \figprepare
-% Les deux facons de former la matrice a partir d'un ResNet : RCNet ne garde
-% que la derniere couche, SRCNet empile une partie des sorties de chaque
-% couche apres interpolation. Les prises de SRCNet sont l'objet (figA).
+% Les deux facons de former T a partir d'un ResNet, en style « planche » : deux
+% bandes de la largeur du texte. Les couches du ResNet sont des piles de cartes qui
+% retrecissent et s'epaississent avec la profondeur. RCNet ne garde que la derniere ;
+% SRCNet preleve des cartes a chaque couche (vermillon), les interpole a une taille
+% commune et les empile.
 % Utilise dans la \cref{sec:spdnet-covpool-archi}.
 \input{gfx/tikZ/spdnet/style.tex}
-\begin{tikzpicture}[spdnet, node distance=3.5mm]
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
 
-  % ------------------------------ RCNet -------------------------------------
-  \begin{scope}
-    \node[shead] (rh) {\layername{rcnet}};
-    \node[sbox, snarrow, below=3mm of rh] (r1) {couche 1};
-    \node[sbox, snarrow, below=of r1] (r2) {couche 2};
-    \node[below=2mm of r2, text=figline, inner sep=0pt] (rd) {$\vdots$};
-    \node[sbox, snarrow, below=2mm of rd] (rl) {couche $\ilayer$};
-    \node[sbox, snarrow, below=7mm of rl] (rt) {$\Tstack\in\R^{\Nfilter\times h_\ilayer w_\ilayer}$};
-    \node[sbox, snarrow, below=of rt] (rc) {$\CovPooled\in\SPD{\Nfilter}$};
-    \foreach \a/\b in {r1/r2, r2/rd, rd/rl, rt/rc} \draw[sarrow] (\a) -- (\b);
-    \draw[sarrowA] (rl) -- node[snoteA, right=1.5mm] {$\Nfilter=64$ cartes} (rt);
-    \node[snote, below=2.5mm of rc, align=center, text width=34mm]
-      {dernière couche seule};
+  % \couche{x}{cote}{nombre de feuilles}{nom}
+  \newcommand\couche[4]{%
+    \foreach \k in {#3,...,0}
+      \draw[pl spdedge, fill=white] (#1+0.07*\k-#2/2,0.06*\k-#2/2) rectangle ++(#2,#2);
+    \coordinate (#4) at (#1+0.035*#3,0.03*#3);
+    \coordinate (#4s) at (#1+0.035*#3,-#2/2);
+    \coordinate (#4t) at (#1+0.07*#3,0.06*#3+#2/2);}
+  % \spdC{centre}{cote}{angle} : matrice SPD
+  \newcommand\spdC[3]{%
+    \path[pl spd] ($(#1)-(#2/2,#2/2)$) rectangle ($(#1)+(#2/2,#2/2)$);
+    \draw[draw=plencre, line width=.4pt] ($(#1)-(#2/2,#2/2)$) rectangle ($(#1)+(#2/2,#2/2)$);
+    \draw[pl ellipse] (#1) ellipse[x radius=.4*#2, y radius=.17*#2, rotate=#3];}
+
+  % ================================================================ RCNet
+  \begin{scope}[yshift=3.05cm]
+    \pltitle{a}{\layername{rcnet} : la dernière couche seule}{13.1}{1.05}
+    \couche{0.7}{1.2}{1}{r1}
+    \couche{2.3}{0.95}{3}{r2}
+    \node[pl label] at (3.55,0) {$\cdots$};
+    \couche{4.6}{0.62}{7}{rl}
+    \foreach \a/\b in {1.45/1.7, 2.95/3.3, 3.8/4.1} \draw[pl arrow, shorten <=0pt, shorten >=0pt] (\a,0) -- (\b,0);
+    \node[pl label, anchor=north] at (r1s) {couche 1};
+    \node[pl label, anchor=north] at (r2s) {couche 2};
+    \node[pl label, anchor=north] at (rls) {couche $\ilayer$};
+    % T : 64 cartes de la derniere couche
+    \foreach \k in {0,...,7}
+      \draw[pl spdedge, fill=\ifodd\k white\else plencre!7\fi] (6.6,-0.56+0.14*\k) rectangle ++(2.3,0.14);
+    \draw[pl arrow, draw=ctdefinition, shorten <=0pt, shorten >=0pt] (5.5,0) -- (6.5,0);
+    \node[pl label, pl labelA, anchor=south] at (6.0,0.04) {$\Nfilter$ cartes};
+    \node[pl label, anchor=north] at (7.75,-0.62) {$\Tstack\in\R^{\Nfilter\times h_\ilayer w_\ilayer}$, $\Nfilter=64$};
+    \draw[pl arrow, shorten <=0pt, shorten >=0pt] (9.05,0) -- (9.95,0);
+    \spdC{10.65,0}{1.0}{30}
+    \node[pl label, anchor=north] at (10.65,-0.62) {$\CovPooled\in\SPD{64}$};
   \end{scope}
 
-  % ------------------------------ SRCNet ------------------------------------
-  \begin{scope}[xshift=50mm]
-    \node[shead] (sh) {\layername{srcnet}};
-    \node[sbox, snarrow, below=3mm of sh] (s1) {couche 1};
-    \node[sbox, snarrow, below=of s1] (s2) {couche 2};
-    \node[below=2mm of s2, text=figline, inner sep=0pt] (sd) {$\vdots$};
-    \node[sbox, snarrow, below=2mm of sd] (sl) {couche $\ilayer$};
-    \node[sbox, snarrow, below=7mm of sl] (st) {$\Tstack\in\R^{\ilayer\bar{\Nfilter}\times M_hM_w}$};
-    \node[sbox, snarrow, below=of st] (sc) {$\CovPooled\in\SPD{\ilayer\bar{\Nfilter}}$};
-    \foreach \a/\b in {s1/s2, s2/sd, sd/sl, st/sc} \draw[sarrow] (\a) -- (\b);
-    \coordinate (bus) at ([xshift=5mm]s1.east);
-    \foreach \n in {s1,s2,sl}
-      \draw[draw=figA, line width=.8pt] (\n.east) -- (\n.east-|bus);
-    \draw[sarrowA] (s1.east-|bus) |- (st.east);
-    \node[snoteA, anchor=north west, text width=22mm] at ([xshift=1.5mm]s2.east-|bus)
-      {$\bar{\Nfilter}=32$ cartes par couche, interpolées};
-    \node[snote, below=2.5mm of sc, align=center, text width=34mm]
-      {les $\ilayer$ couches empilées};
+  % ================================================================ SRCNet
+  \begin{scope}
+    \pltitle{b}{\layername{srcnet} : des cartes de chaque couche, empilées}{13.1}{1.2}
+    \couche{0.7}{1.2}{1}{s1}
+    \couche{2.3}{0.95}{3}{s2}
+    \node[pl label] at (3.55,0) {$\cdots$};
+    \couche{4.6}{0.62}{7}{sl}
+    \foreach \a/\b in {1.45/1.7, 2.95/3.3, 3.8/4.1} \draw[pl arrow, shorten <=0pt, shorten >=0pt] (\a,0) -- (\b,0);
+    \node[pl label, anchor=north] at (s1s) {couche 1};
+    \node[pl label, anchor=north] at (s2s) {couche 2};
+    \node[pl label, anchor=north] at (sls) {couche $\ilayer$};
+    % T : un bloc de 32 cartes par couche, interpolees
+    \foreach \b/\c in {0/ctdefinition!14, 1/ctdefinition!7, 2/ctdefinition!14}
+      \foreach \k in {0,1}
+        \draw[pl spdedge, fill=\c] (6.6,-0.56+0.28*\b+0.14*\k) rectangle ++(2.3,0.14);
+    \draw[pl brace] (8.95,0.28) -- node[pl label, right=4pt] {$\ilayer\bar{\Nfilter}$} (8.95,-0.56);
+    % prises a chaque couche
+    % coudes emboites : la couche 1 monte le plus haut et rejoint le bloc du haut
+    \foreach \n/\y/\h/\x in {s1/0.14/1.0/6.42, s2/-0.14/0.88/6.3, sl/-0.42/0.76/6.18}
+      \draw[draw=ctdefinition, line width=.55pt, rounded corners=3pt, -{Latex[length=3.5pt,width=2.4pt]}]
+        (\n t) |- (\x,\h) |- (6.56,\y);
+    \node[pl label, anchor=north, align=center] at (7.75,-0.62)
+      {$\Tstack\in\R^{\ilayer\bar{\Nfilter}\times M_hM_w}$\\\textcolor{ctdefinition}{$\bar{\Nfilter}=32$ cartes par couche, interpolées}};
+    \draw[pl arrow, shorten <=0pt, shorten >=0pt] (9.6,0) -- (9.95,0);
+    \spdC{10.65,0}{1.0}{30}
+    \node[pl label, anchor=north] at (10.65,-0.62) {$\CovPooled\in\SPD{\ilayer\bar{\Nfilter}}$};
   \end{scope}
 
 \end{tikzpicture}

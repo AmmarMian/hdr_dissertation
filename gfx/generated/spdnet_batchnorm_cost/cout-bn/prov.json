@@ -1,0 +1,22 @@
+{
+  "git_sha": "959b9b7",
+  "script": "4-deeplearning/batchnorm_cost/main.py ; collect_cost.py",
+  "args": {
+    "runs": "qanat 76 (taille), 77 (batch), 78 (profondeur), 79 (itérations)",
+    "machine": "ame, CUDA, float64",
+    "defauts": "p = 64, batch 64, 1 couche, 5 itérations, conditionnement 1e5",
+    "mesure": "mémoire retenue par le graphe (saved_tensors_hooks), moyenne de 5 répétitions"
+  },
+  "hdr": {
+    "id": "cout-bn",
+    "exp": "spdnet_batchnorm_cost",
+    "run_id": "76-79",
+    "commit_sha": "959b9b75cf90a390503c44680a010b7c25b5ea4f",
+    "sha_short": "959b9b7",
+    "run_date": "2026-12-14",
+    "run_month": "2026-12",
+    "seed": "graine 42, 5 répétitions",
+    "embed_npy": false,
+    "collect_sha": "db8ed85"
+  }
+}

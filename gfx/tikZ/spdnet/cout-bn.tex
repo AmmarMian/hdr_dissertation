@@ -1,0 +1,45 @@
+\figprepare
+% Cout de la passe arriere de la normalisation par batch : memoire retenue par le
+% graphe de calcul (Mio, echelles logarithmiques), formules explicites (vermillon,
+% plein) contre differentiation automatique (gris, tirets), pour les moyennes
+% geometrique (trait fort) et GAH (trait leger). Runs qanat 76 a 79 (ame, CUDA,
+% float64) ; donnees : gfx/generated/spdnet_batchnorm_cost/cout-bn/*.dat
+\tikzset{
+  k ai_man/.style={c nous},
+  k ai_auto/.style={c rival},
+  k gah_man/.style={ctdefinition!55, line width=1pt},
+  k gah_auto/.style={c second},
+}
+\def\kdat#1{gfx/generated/spdnet_batchnorm_cost/cout-bn/#1.dat}
+\begin{tikzpicture}
+\begin{groupplot}[courbes, group style={group size=2 by 2, horizontal sep=1.2cm, vertical sep=2.1cm},
+    width=6.3cm, height=4.4cm, xmode=log, ymode=log, log basis x=2,
+    ymajorgrids, major y grid style={plencre!9, line width=.3pt},
+    log ticks with fixed point, /pgf/number format/use comma,
+    ytick={0.1,1,10,100,1000}, yticklabels={0{,}1,1,10,100,1000}]
+  \nextgroupplot[title={a. taille des matrices}, xlabel={$\Nvar$}, ylabel={mémoire retenue (Mio)},
+    xtick={8,32,128,512}, ymin=.02, ymax=1000]
+  \pgfplotsinvokeforeach{gah_auto,gah_man,ai_auto,ai_man}{
+    \addplot[k #1] table[x=x, y=#1]{\kdat{size}};}
+  \nextgroupplot[title={b. taille du batch}, xlabel={$\Nobs$},
+    xtick={8,32,128,512}, ymin=.2, ymax=100]
+  \pgfplotsinvokeforeach{gah_auto,gah_man,ai_auto,ai_man}{
+    \addplot[k #1] table[x=x, y=#1]{\kdat{batch}};}
+  \nextgroupplot[title={c. nombre de couches}, xlabel={couches empilées}, ylabel={mémoire retenue (Mio)},
+    xtick={1,2,4,8,16,32}, ymin=1, ymax=400]
+  \pgfplotsinvokeforeach{gah_auto,gah_man,ai_auto,ai_man}{
+    \addplot[k #1] table[x=x, y=#1]{\kdat{depth}};}
+  \nextgroupplot[title={d. itérations du point fixe}, xlabel={$\Niterm$},
+    xtick={1,2,5,10,20}, xticklabels={1,2,5,10,20}, ymin=1, ymax=50]
+  \pgfplotsinvokeforeach{ai_auto,ai_man}{
+    \addplot[k #1] table[x=x, y=#1]{\kdat{iterations}};}
+\end{groupplot}
+\end{tikzpicture}
+\par\smallskip
+\begin{tikzpicture}[font=\footnotesize, text=plencre]
+  \foreach \st/\nom/\x/\y in {k ai_man/géométrique{,} formules explicites/0/0,
+      k ai_auto/géométrique{,} différentiation automatique/5.6/0,
+      k gah_man/\textsc{gah}{,} formules explicites/0/-.42,
+      k gah_auto/\textsc{gah}{,} différentiation automatique/5.6/-.42}{
+    \draw[\st] (\x,\y) -- ++(.6,0); \node[anchor=west] at (\x+.65,\y) {\nom};}
+\end{tikzpicture}

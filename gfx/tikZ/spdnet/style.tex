@@ -37,3 +37,24 @@
     |- ([xshift=-#3+1.2mm]#2.south west);
   \node[snote, rotate=90, anchor=south] at
     ($([xshift=-#3]#1.north west)!.5!([xshift=-#3]#2.south west)+(-1pt,0)$) {#4};}
+% Vocabulaire « planche » des reseaux (2026-12-14) : matrices SPD en lavis ocre
+% avec leur ellipse, poids de Stiefel en outremer, seuils et objets du propos en
+% vermillon, noms des couches en petites capitales au-dessus des pictogrammes.
+\tikzset{
+  pl spd/.style={fill=ctproperty!10},
+  pl spdedge/.style={draw=plencre, line width=.4pt},
+  pl ellipse/.style={draw=plencre!80, line width=.45pt},
+  pl stiefel/.style={fill=cttheorem!10, draw=cttheorem!75!plencre, line width=.45pt},
+  pl labelB/.style={text=cttheorem!85!plencre},
+  pl op/.style={font=\footnotesize, text=plencre, inner sep=1pt},
+  pl bar/.style={fill=plencre!55},
+  pl barA/.style={fill=ctdefinition},
+  pl raised/.style={fill=ctdefinition!12, postaction={pattern={Lines[angle=-45,distance=1.4pt,line width=.25pt]}, pattern color=ctdefinition}},
+  pl eps/.style={draw=ctdefinition, line width=.5pt},
+  pl axe/.style={draw=plencre, line width=.4pt},
+  pl cone/.style={fill=ctproperty!10},
+  pl tangent/.style={draw=cttheorem!75!plencre, line width=.7pt},
+  pl tangentband/.style={fill=cttheorem!10},
+  pl back/.style={draw=cttheorem!75!plencre, line width=.6pt, dash pattern=on 3pt off 2pt, -{Latex[length=4pt,width=2.6pt]}},
+}
+

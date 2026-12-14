@@ -1,39 +1,103 @@
 \figprepare
-% Architecture SPDnet, de haut en bas. Les poids contraints a Stiefel sont en
-% figB ; a droite, un filet indique ou vivent les representations.
+% Architecture SPDnet en style « planche » (design-tikz.tex), de gauche a droite,
+% largeur du texte (13,1 cm). Chaque couche est dessinee par ce qu'elle fait a la
+% matrice : BiMap = entonnoir d_{l-1} -> d_l (poids de Stiefel en outremer),
+% ReEig = spectre dont les petites valeurs propres sont relevees a eps (vermillon),
+% LogEig = passage du cone au plan tangent, puis vech et softmax.
+% Matrices SPD : carres au lavis ocre avec l'ellipse de covariance.
 % Utilise dans la \cref{sec:spdnet-couches}.
 \input{gfx/tikZ/spdnet/style.tex}
-\begin{tikzpicture}[spdnet]
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
 
-  \node[sbox] (in) {entrée \ $\MCov_0\in\SPD{\dlayer{0}}$};
-  \node[sbox, below=6mm of in] (bimap1)
-    {\BiMap{} \ \textcolor{figB}{$\Wlayer_1\in\Stiefel{\dlayer{0}}{\dlayer{1}}$}};
-  \node[sbox, below=of bimap1] (reeig1) {\ReEig{} \ seuil $\reeigeps$};
-  \node[sbox, below=of reeig1] (bn1) {normalisation \ $\Covbias_1$};
-  \node[below=3mm of bn1, text=figline, inner sep=0pt] (dots) {$\vdots$};
-  \node[sbox, below=3mm of dots] (bimapL)
-    {\BiMap{} \ \textcolor{figB}{$\Wlayer_\Nlayer\in\Stiefel{\dlayer{\Nlayer-1}}{\dlayer{\Nlayer}}$}};
-  \node[sbox, below=of bimapL] (reeigL) {\ReEig{} \ seuil $\reeigeps$};
-  \node[sbox, below=6mm of reeigL] (logeig) {\LogEig};
-  \node[sbox, below=of logeig] (fc) {$\softmax$ \ $\MSoftmax,\Vsoftmax$};
-  \node[sbox, below=of fc] (out) {sortie \ $\hat{\classlabel}\in\R^{\Nclass}$};
+  % ------------------------------------------------------------ matrices SPD
+  % \spdmat{centre}{cote}{angle de l'ellipse}{nom}
+  \newcommand\spdmat[4]{%
+    \path[pl spd] ($(#1)-(#2/2,#2/2)$) rectangle ($(#1)+(#2/2,#2/2)$);
+    \draw[pl spdedge] ($(#1)-(#2/2,#2/2)$) rectangle ($(#1)+(#2/2,#2/2)$);
+    \draw[pl ellipse] (#1) ellipse[x radius=.4*#2, y radius=.17*#2, rotate=#3];
+    \coordinate (#4) at (#1);}
 
-  \foreach \a/\b in {in/bimap1, bimap1/reeig1, reeig1/bn1, bn1/dots, dots/bimapL,
-                     bimapL/reeigL, reeigL/logeig, logeig/fc, fc/out}
-    \draw[sarrow] (\a) -- (\b);
-  \node[snote, anchor=west] at ([xshift=1.5mm]$(logeig.south)!.5!(fc.north)$) {$\vech$};
+  % entree
+  \spdmat{0.75,0}{1.5}{35}{S0}
+  \node[pl label, anchor=north] at (0.75,-0.95) {$\MCov_0\in\SPD{\dlayer{0}}$};
 
-  % blocs BiRe
-  \sgroupleft{bimap1}{bn1}{2.5mm}{bloc \BiRe{} 1}
-  \sgroupleft{bimapL}{reeigL}{2.5mm}{bloc \BiRe{} $\Nlayer$}
+  % --------------------------------------------------- bloc BiRe (detaille)
+  % BiMap : entonnoir
+  \path[pl stiefel] (1.85,0.75) -- (3.05,0.48) -- (3.05,-0.48) -- (1.85,-0.75) -- cycle;
+  \node[pl op] at (2.45,0.75) {\BiMap};
+  \node[pl label, pl labelB, anchor=north, align=center] at (2.45,-0.95) {$\Wlayer_\ilayer\in{}$\\$\Stiefel{\dlayer{\ilayer-1}}{\dlayer{\ilayer}}$};
 
-  % ou vivent les representations
-  \coordinate (x) at ([xshift=3mm]in.east);
-  \draw[draw=figA, line width=.8pt] (in.north-|x) -- ([yshift=1.5mm]logeig.north-|x);
-  \node[snoteA, anchor=west, text width=27mm] at ($(in.north-|x)!.5!(logeig.north-|x)+(2mm,0)$)
-    {cône $\SPD{\dlayer{\ilayer}}$};
-  \draw[sgroup] ([yshift=-1.5mm]logeig.north-|x) -- (out.south-|x);
-  \node[snote, anchor=west, text width=27mm] at ($(logeig.north-|x)!.5!(out.south-|x)+(2mm,0)$)
-    {espace tangent en $\Id{\dlayer{\Nlayer}}$, puis $\R^{\Nclass}$};
+  \spdmat{3.55,0}{0.96}{20}{Sl}
+  \node[pl label, anchor=south] at (3.55,0.52) {$\MCov_\ilayer$};
+
+  % ReEig : spectre releve a eps
+  \begin{scope}[shift={(4.35,-0.55)}]
+    \foreach \k/\h in {0/1.05,1/0.72,2/0.48,3/0.30,4/0.17,5/0.09,6/0.05}{
+      \path[pl bar] (0.17*\k,0) rectangle ++(0.11,\h);
+      \ifdim\h pt<0.22pt \path[pl raised] (0.17*\k,\h) rectangle ++(0.11,0.22-\h); \fi}
+    \draw[pl eps] (-0.06,0.22) -- (1.18,0.22);
+    \node[pl label, pl labelA, anchor=west, inner sep=1pt] at (1.18,0.22) {$\reeigeps$};
+    \draw[pl axe] (-0.06,0) -- (1.18,0);
+  \end{scope}
+  \node[pl op] at (4.95,0.75) {\ReEig};
+  \node[pl label, anchor=north, align=center] at (4.95,-0.95) {spectre\\relevé à $\reeigeps$};
+
+  % normalisation (section 3.4) : un nuage recentre en l'identite
+  \begin{scope}[shift={(6.85,0)}]
+    % avant : nuage decentre (gris clair) ; apres : meme nuage centre en I
+    \foreach \a/\r in {10/.42,70/.33,130/.45,200/.38,260/.30,320/.44}{
+      \fill[plencre!25] ($(0.22,0.28)+(\a:\r*.5)$) circle (1.2pt);
+      \fill[plencre!75] ($(-0.2,-0.22)+(\a:\r*.5)$) circle (1.2pt);}
+    \draw[plencre!40, line width=.35pt] (0.16,0.22) -- (0.28,0.34) (0.16,0.34) -- (0.28,0.22);
+    \draw[pl track] (0.12,0.18) -- (-0.12,-0.13);
+    \draw[ctdefinition, line width=.5pt] (-0.2,-0.22) circle (2.2pt);
+    \node[pl label, pl labelA, anchor=west, inner sep=1pt] at (-0.1,-0.4) {$\Id{}$};
+  \end{scope}
+  \node[pl op] at (6.85,0.75) {\textsc{normalisation}};
+  \node[pl label, anchor=north, align=center] at (6.85,-0.95) {batch recentré\\en $\Id{}$};
+
+  % accolade du bloc, repete L fois
+  \draw[pl brace] (1.75,1.08) -- node[pl label, above=4pt] {bloc \BiRe{} $\ilayer$, répété pour $\ilayer=1,\dots,\Nlayer$} (7.75,1.08);
+
+  % ---------------------------------------------------------- sortie du cone
+  \spdmat{8.4,0}{0.62}{10}{SL}
+  \node[pl label, anchor=north] at (8.4,-0.95) {$\MCov_\Nlayer$};
+
+  % LogEig : la nappe (cone) et son plan tangent en l'identite
+  \begin{scope}[shift={(9.65,0)}]
+    \path[pl cone] (-0.55,-0.45) .. controls (-0.2,0.35) and (0.2,0.35) .. (0.55,-0.45) -- cycle;
+    \draw[pl spdedge] (-0.55,-0.45) .. controls (-0.2,0.35) and (0.2,0.35) .. (0.55,-0.45);
+    \draw[pl tangent] (-0.62,0.155) -- (0.62,0.155);
+    \fill[plencre] (0,0.155) circle (1.2pt);
+    \fill[ctproperty!80!plencre] (0.36,-0.05) circle (1.2pt);
+    \draw[pl track] (0.36,-0.03) -- (0.36,0.13);
+  \end{scope}
+  \node[pl op] at (9.65,0.75) {\LogEig};
+  \node[pl label, anchor=north, align=center] at (9.65,-0.95) {plan tangent\\en $\Id{}$};
+
+  % vech : colonne
+  \foreach \k in {0,...,7}
+    \draw[pl spdedge, fill=white] (10.85,-0.62+0.155*\k) rectangle ++(0.17,0.155);
+  \node[pl op] at (10.94,0.75) {\textsc{vech}};
+
+  % tete euclidienne : probabilites des classes
+  \begin{scope}[shift={(11.9,-0.62)}]
+    \foreach \k/\h in {0/0.18,2/0.30,3/0.12}
+      \path[pl bar] (0.26*\k,0) rectangle ++(0.18,\h);
+    \path[pl barA] (0.26,0) rectangle ++(0.18,0.95);
+    \draw[pl axe] (-0.05,0) -- (1.05,0);
+  \end{scope}
+  \node[pl op] at (12.4,0.75) {\textsc{softmax}};
+  \node[pl label, anchor=north] at (12.4,-0.95) {$\hat{\classlabel}\in\R^{\Nclass}$};
+
+  % fleches de la chaine
+  \foreach \a/\b in {1.55/1.8, 4.08/4.27, 5.85/6.4, 7.6/8.04, 8.76/9.03, 10.32/10.78, 11.08/11.8}
+    \draw[pl arrow, shorten <=0pt, shorten >=0pt] (\a,0) -- (\b,0);
+
+  % ------------------------------------------------ ou vivent les representations
+  \path[pl spd] (0,-1.92) rectangle (8.75,-1.8);
+  \node[pl label, anchor=north west] at (0,-1.96) {les représentations restent dans le cône $\SPD{\dlayer{\ilayer}}$};
+  \path[pl tangentband] (9.05,-1.92) rectangle (13.0,-1.8);
+  \node[pl label, anchor=north west] at (9.05,-1.96) {espace tangent, puis $\R^{\Nclass}$};
 
 \end{tikzpicture}

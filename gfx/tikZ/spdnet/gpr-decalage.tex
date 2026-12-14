@@ -1,0 +1,18 @@
+\figprepare
+% JSTARS25 (GPR) : precision de test sur 100 tirages quand les conditions d'acquisition
+% changent entre apprentissage et test, scenarios A a D. Boite : quartiles ; trait fin :
+% moustaches ; trait blanc : mediane ; cercles : valeurs atypiques. En couleur : RCNet, SRCNet.
+% Valeurs relues dans les exports tikzplotlib de l'article (extract.py) :
+% gfx/generated/spdnet_jstars/gpr-decalage/decalage_corps.tex
+\begin{tikzpicture}
+\begin{groupplot}[courbes, group style={group size=2 by 2, horizontal sep=.6cm, vertical sep=1.6cm,
+      xlabels at=edge bottom},
+    width=6cm, y=-.42cm, ymin=-.7, ymax=4.7, xmin=35, xmax=90, xtick distance=10,
+    axis y line*=left, y axis line style={draw=none}, ytick style={draw=none},
+    ytick={0,...,4}, yticklabels={\textsc{s-cnn},\textsc{rrt},\textsc{rft},\layername{rcnet},\layername{srcnet}},
+    yticklabel style={font=\footnotesize, text=plencre}, axis x line*=bottom,
+    xmajorgrids, major x grid style={plencre!9, line width=.3pt},
+    xlabel={précision de test (\%)}, clip=false]
+  \input{gfx/generated/spdnet_jstars/gpr-decalage/decalage_corps.tex}
+\end{groupplot}
+\end{tikzpicture}
