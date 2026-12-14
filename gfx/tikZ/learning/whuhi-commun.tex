@@ -1,0 +1,11 @@
+% Definitions communes aux figures WHU-Hi (foret reduite et figure en c).
+% Une couleur par methode (palette validee : daltonisme, contraste, luminance).
+\definecolor{mLW}{HTML}{2F6DB5}\definecolor{mNL}{HTML}{B87F00}\definecolor{mSCM}{HTML}{2E8F6E}\colorlet{mRMT}{ctdefinition}
+\tikzset{bande/.style={anchor=west, font=\small\scshape, text=plencre},
+  bandec/.style={anchor=east, font=\footnotesize, text=plencre!60},
+  rangee/.style={anchor=west, font=\footnotesize, text=plencre!85, xshift=8pt}}
+\providecommand{\whuMethodes}{%
+  \draw[mLW, line width=1.4pt] (0,0) -- +(.45,0); \node[anchor=west] at (.5,0) {LW};
+  \draw[mNL, line width=1.4pt] (2.4,0) -- +(.45,0); \node[anchor=west] at (2.9,0) {LW-NL};
+  \draw[mSCM, line width=1.4pt] (4.8,0) -- +(.45,0); \node[anchor=west] at (5.3,0) {SCM};
+  \draw[mRMT, line width=1.4pt] (7.2,0) -- +(.45,0); \node[anchor=west] at (7.7,0) {RMT};}

@@ -20,8 +20,8 @@
     {\includegraphics[width=.485\textwidth, interpolate=false]{gfx/generated/sar_det_uavsar/cartes-uavsar/gaussian.png}};
   \node[anchor=north west] (r) at ([xshift=.03\textwidth]g.north east)
     {\includegraphics[width=.485\textwidth, interpolate=false]{gfx/generated/sar_det_uavsar/cartes-uavsar/dcg.png}};
-  \node[c etiq, font=\small\itshape, anchor=south west] at ([yshift=3pt]g.north west) {gaussien \eqref{eq:detection-cd-glrt-gaussien}\upshape, \tempsGaussian~s};
-  \node[c etiq, font=\small\itshape, anchor=south west] at ([yshift=3pt]r.north west) {robuste \eqref{eq:detection-cd-glrt-mt}\upshape, \tempsDcg~s};
+  \node[c etiq, font=\small\itshape, anchor=south west] at ([yshift=3pt]g.north west) {gaussien $\DetectorStat_{\gaussian}$ \eqref{eq:detection-cd-glrt-gaussien}\upshape, \tempsGaussian~s};
+  \node[c etiq, font=\small\itshape, anchor=south west] at ([yshift=3pt]r.north west) {robuste $\DetectorStat_{\detname{mt}}$ \eqref{eq:detection-cd-glrt-mt}\upshape, \tempsDcg~s};
   \expandafter\cuechelle\echelleGaussian{([yshift=-4pt]g.south west)}
   \expandafter\cuechelle\echelleDcg{([yshift=-4pt]r.south west)}
 \end{tikzpicture}

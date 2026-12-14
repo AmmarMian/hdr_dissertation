@@ -1,0 +1,25 @@
+\figprepare
+% WHU-Hi en une figure : un groupe par (scene, fenetre), range par c ;
+% couleur = methode, marqueur = reglage de la chaine ; moyenne sur 10 graines et IC de Student a 95 %.
+% Donnees : gfx/generated/learning_hyperspectral_rmt/whuhi-c/ (E3_*, produits par
+% 3-learning/hyperspectral-rmt/collect_whuhi.py ; qanat Mac runs 61, 65 et 69).
+\input{gfx/tikZ/learning/whuhi-commun.tex}
+\input{gfx/generated/learning_hyperspectral_rmt/whuhi-c/E3_ticks.tex}
+\begin{tikzpicture}[font=\footnotesize, text=plencre, x=1cm, y=1cm]
+  \node[anchor=east, font=\footnotesize\itshape, text=plencre!60] at (-.3,0) {méthode};
+  \node[anchor=east, font=\footnotesize\itshape, text=plencre!60] at (-.3,-.45) {réglage};
+  \whuMethodes
+  \fill[plencre] (.22,-.45) circle (.065); \node[anchor=west] at (.5,-.45) {référence};
+  \draw[plencre, fill=white, line width=.6pt] (2.62,-.375) -- (2.685,-.495) -- (2.555,-.495) -- cycle; \node[anchor=west] at (2.9,-.45) {départ sur pixels};
+  \draw[plencre, fill=white, line width=.6pt] (5.66,-.51) rectangle (5.78,-.39); \node[anchor=west] at (5.95,-.45) {fenêtres centrées};
+\end{tikzpicture}\par\medskip
+\begin{tikzpicture}
+\begin{axis}[courbes, width=\linewidth-1.2cm, height=7cm, scale only axis,
+    ymin=0, ymax=1, ytick distance=.1,
+    yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma},
+    ymajorgrids, major y grid style={plencre!9, line width=.3pt},
+    xmin=0, xmax=\Exmax, axis x line=none, ylabel={précision globale}, clip=false]
+  \input{gfx/generated/learning_hyperspectral_rmt/whuhi-c/E3_corps.tex}
+  \node[anchor=north, font=\small, text=plencre] at (axis cs:\Exmax/2,-.17) {scène, fenêtre et $\cratio=\Nvar/n$, rangées par $\cratio$ croissant};
+\end{axis}
+\end{tikzpicture}

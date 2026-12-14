@@ -1,0 +1,44 @@
+\figprepare
+% Cout de la prise en compte d'une nouvelle image, par fenetre, en fonction du
+% nombre de dates deja traitees. Courbes analytiques (ordres de grandeur des
+% complexites du texte), pas de simulation. a=3, b=4, p=12, N=7x7=49, Niter=10.
+%   (a) operations : hors ligne sans structure Niter (p^3 + T N p^2) ;
+%       hors ligne Kronecker Niter (a^3 + b^3 + T N p (a+b)) ;
+%       en ligne Kronecker a^3 + b^3 + N p (a+b) ; gaussien p^3 + N p^2.
+%   (b) memoire, octets en complex64 (8 octets par valeur) : hors ligne,
+%       donnees brutes T N p ; en ligne (implementation du memoire),
+%       statistique suffisante N p^2 + estimee a^2 + b^2 + N ;
+%       gaussien, somme des S_t : p^2.
+\pgfmathsetmacro{\ca}{3}\pgfmathsetmacro{\cb}{4}\pgfmathsetmacro{\cp}{12}
+\pgfmathsetmacro{\cn}{49}\pgfmathsetmacro{\citer}{10}
+\begin{tikzpicture}
+\begin{groupplot}[courbes, group style={group size=2 by 1, horizontal sep=16mm},
+    width=.47\textwidth, height=6cm, xmode=log, ymode=log,
+    xmin=1, xmax=1000, domain=1:1000, samples=40,
+    xlabel={nombre de dates $\Ntime$}]
+  \nextgroupplot[title={(a) opérations par nouvelle image}, ylabel={opérations}, ymin=3e2, ymax=1e9,
+    legend to name=cplxlegende, legend columns=2, legend cell align=left,
+    legend style={font=\footnotesize, /tikz/every even column/.append style={column sep=9pt}}]
+  \addplot[c tiers, forget plot] {\citer*(\cp^3 + x*\cn*\cp^2)};
+  \addplot[c rival, forget plot] {\citer*(\ca^3 + \cb^3 + x*\cn*\cp*(\ca+\cb))};
+  \addplot[c nous, forget plot] {\ca^3 + \cb^3 + \cn*\cp*(\ca+\cb)};
+  \addplot[c second, forget plot] {\cp^3 + \cn*\cp^2};
+  \addlegendimage{c tiers}\addlegendentry{$\DetectorStat_{\detname{mt}}$ \eqref{eq:detection-cd-glrt-mt}, hors ligne}
+  \addlegendimage{c rival}\addlegendentry{$\DetectorStat^{(\Ntime)}$ \eqref{eq:detection-online-glrt}, hors ligne \eqref{eq:detection-online-mle}}
+  \addlegendimage{c second}\addlegendentry{$\DetectorStat_{\gaussian}$ \eqref{eq:detection-cd-glrt-gaussien}, mise à jour}
+  \addlegendimage{c nous}\addlegendentry{$\DetectorStat^{(\Ntime)}$ \eqref{eq:detection-online-glrt}, en ligne \eqref{eq:detection-online-sgd}}
+  \draw[c rappel] (axis cs:40,2.84e6) -- (axis cs:60,3e7) node[c etiq, anchor=south east, text=plencre!60]{$\Niter(\vdim^3+\Ntime\Nobs\vdim^2)$};
+  \draw[c rappel] (axis cs:600,2.47e7) -- (axis cs:600,2e5) node[c etiq, anchor=north east, text=plencre, align=right]{$\Niter(\dimleft^3+\dimright^3$\\$+\Ntime\Nobs\vdim(\dimleft+\dimright))$};
+  \draw[c rappel] (axis cs:2,8784) -- (axis cs:2,2.5e4) node[c etiq, anchor=south west, text=plencre!55]{$\vdim^3+\Nobs\vdim^2$};
+  \draw[c rappel] (axis cs:30,4207) -- (axis cs:30,2.6e3) node[c etiq, anchor=north, text=ctdefinition]{$\dimleft^3+\dimright^3+\Nobs\vdim(\dimleft+\dimright)$};
+  \nextgroupplot[title={(b) mémoire par fenêtre}, ylabel={octets (complex64)}, ymin=3e2, ymax=1e8]
+  \addplot[c tiers] {8*x*\cn*\cp};
+  \addplot[c rival] {8*x*\cn*\cp};
+  \addplot[c nous] {8*(\cn*\cp^2 + \ca^2 + \cb^2 + \cn)};
+  \addplot[c second] {8*\cp^2};
+  \draw[c rappel] (axis cs:100,4.7e5) -- (axis cs:40,5e6) node[c etiq, anchor=south, text=plencre]{$8\,\Ntime\Nobs\vdim$};
+  \draw[c rappel] (axis cs:500,57040) -- (axis cs:500,4e4) node[c etiq, anchor=north east, text=ctdefinition]{$8(\Nobs\vdim^2+\dimleft^2+\dimright^2+\Nobs)$};
+  \draw[c rappel] (axis cs:3,1152) -- (axis cs:3,4.5e3) node[c etiq, anchor=south, text=plencre!55]{$8\,\vdim^2$};
+\end{groupplot}
+\node[anchor=north] at ([xshift=8mm, yshift=-3mm]group c1r1.outer south east) {\pgfplotslegendfromname{cplxlegende}};
+\end{tikzpicture}

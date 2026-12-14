@@ -1,0 +1,42 @@
+\figprepare
+% Protocole ECML23 sur GNSS (valeurs absolues) : log-vraisemblance de test par jour,
+% un petit point par bloc externe, moyenne +- e.-t. sur les 5 blocs ; a droite,
+% stabilite du graphe entre blocs (Jaccard moyen +- e.-t.).
+% Codage : gaussien creux, loi t plein ; SPD rond encre, factoriel carre rouge.
+% Donnees : gfx/generated/learning_graph_factor/protocole-ecml/gnss_folds.dat
+% et gnss_summary.dat (mi = 1 GGM, 2 EGM, 3 GGFM, 4 EGFM). qanat Mac run 73, aggregate.py.
+\def\pedir{gfx/generated/learning_graph_factor/protocole-ecml}
+\pgfplotsset{
+  pe/.style={courbes, y dir=reverse, ytick={1,2,3,4}, ymin=.5, ymax=4.5,
+    yticklabels={\algname{ggm}, \algname{egm}, \algname{ggfm}, \algname{egfm}},
+    y axis line style={draw=none}, ytick style={draw=none},
+    xmajorgrids, major x grid style={plencre!12, line width=.3pt},
+    xticklabel style={/pgf/number format/fixed, /pgf/number format/use comma},
+    yticklabel style={font=\footnotesize}, clip=false, height=3.6cm},
+  pe m/.style={x filter/.code={\edef\pemi{\thisrow{mi}}\ifnum\pemi=#1 \else\def\pgfmathresult{nan}\fi}},
+  pe eb/.style={error bars/.cd, x dir=both, x explicit, error mark=none, error bar style={line width=.6pt}},
+  pe ggm/.style={plencre, mark=*, mark options={fill=white, line width=.7pt}},
+  pe egm/.style={plencre, mark=*},
+  pe ggfm/.style={ctdefinition, mark=square*, mark options={fill=white, line width=.7pt}},
+  pe egfm/.style={ctdefinition, mark=square*},
+}
+% \pemoy{colonne moyenne}{colonne e.-t.} : les quatre methodes depuis gnss_summary.dat
+\newcommand{\pemoy}[2]{%
+  \addplot[only marks, mark size=2.2pt, pe ggm, pe m=1, pe eb] table[x=#1, y=mi, x error=#2]{\pedir/gnss_summary.dat};
+  \addplot[only marks, mark size=2.2pt, pe egm, pe m=2, pe eb] table[x=#1, y=mi, x error=#2]{\pedir/gnss_summary.dat};
+  \addplot[only marks, mark size=2pt, pe ggfm, pe m=3, pe eb] table[x=#1, y=mi, x error=#2]{\pedir/gnss_summary.dat};
+  \addplot[only marks, mark size=2pt, pe egfm, pe m=4, pe eb] table[x=#1, y=mi, x error=#2]{\pedir/gnss_summary.dat};}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1cm, yticklabels at=edge left}, pe]
+  \nextgroupplot[width=.52\textwidth, xmin=-30, xmax=-15, xtick={-30,-25,-20,-15},
+      xlabel={log-vraisemblance de test par jour}]
+    \addplot[only marks, mark=*, mark size=1.1pt, plencre!35, pe m=1] table[x=all, y expr=1]{\pedir/gnss_folds.dat};
+    \addplot[only marks, mark=*, mark size=1.1pt, plencre!35, pe m=2] table[x=all, y expr=2]{\pedir/gnss_folds.dat};
+    \addplot[only marks, mark=*, mark size=1.1pt, ctdefinition!35, pe m=3] table[x=all, y expr=3]{\pedir/gnss_folds.dat};
+    \addplot[only marks, mark=*, mark size=1.1pt, ctdefinition!35, pe m=4] table[x=all, y expr=4]{\pedir/gnss_folds.dat};
+    \pemoy{all_mean}{all_sd}
+  \nextgroupplot[width=.32\textwidth, xmin=.4, xmax=.9, xtick={.4,.6,.8},
+      xlabel={stabilité (Jaccard)}]
+    \pemoy{jaccard_mean}{jaccard_sd}
+\end{groupplot}
+\end{tikzpicture}

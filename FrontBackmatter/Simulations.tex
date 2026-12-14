@@ -1,0 +1,317 @@
+%*******************************************************
+% Experiences numeriques et reproductibilite
+% Chapitre non numerote, place apres « Comment lire ce memoire ».
+% Reprend, en francais et pour le lecteur du memoire, les pages Infrastructure,
+% Backends et Getting started du site des simulations (simulations_hdr/docs).
+%*******************************************************
+\pdfbookmark[1]{Expériences numériques et reproductibilité}{Simulations}
+\addcontentsline{toc}{chapter}{\tocEntry{Expériences numériques et reproductibilité}}
+
+\chapter*{Expériences numériques et reproductibilité}
+\label{ch:simulations}
+\markboth{Expériences numériques et reproductibilité}{Expériences numériques et reproductibilité}
+
+Les chapitres de contribution reposent pour une large part sur des expériences
+numériques: des simulations de Monte Carlo, qui mesurent une probabilité de
+détection ou une erreur d'estimation, et des traitements de données réelles,
+d'images RSO, de signaux SONAR ou d'images hyperspectrales. Pour ce mémoire, j'ai
+choisi de ne reprendre aucune figure des articles et de rejouer l'ensemble de ces
+expériences avec un code écrit à cette occasion.
+
+Ce travail a mis au jour plusieurs erreurs d'implémentation, dans le code
+d'origine comme dans mes premières versions du nouveau code, et toutes
+produisaient des résultats plausibles. La détection de changements en ligne de la
+\cref{sec:detection-online-change-detection} en donne quatre exemples, détaillés
+en \cref{subsec:detection-online-implementation}:
+\begin{itemize}
+  \item le code diffusé avec \cite{SP24} initialisait l'estimée récursive à
+  l'identité. Sur les simulations de l'article, tirées à l'échelle unité, ce choix
+  est sans conséquence; sur les deux scènes UAVSAR munies d'une vérité terrain, il
+  ramène l'AUC du détecteur en ligne à $0{,}62$ et $0{,}63$, contre $0{,}949$ et
+  $0{,}985$ en partant du point fixe de la première date. La lente convergence
+  publiée décrivait donc en partie l'implémentation;
+  \item une première version de mon code omettait de ramener ce point de départ à
+  déterminant unité. L'erreur de l'estimateur récursif valait alors $10{,}2$ fois
+  la borne de Cramér-Rao intrinsèque à $\Ntime=2$, contre $4{,}3$ fois une fois
+  l'oubli corrigé, et ce retard passait pour le prix de la mise en ligne;
+  \item le pas par défaut y était dix fois plus petit que la valeur justifiée par
+  la théorie, ce qui ralentissait la convergence sans rien casser;
+  \item le plafond imposé aux mises à jour des textures était calculé sur tous les
+  pixels traités ensemble, si bien que la carte changeait avec le découpage de
+  l'image en tuiles.
+\end{itemize}
+Aucune de ces erreurs ne rendait les résultats aberrants, et chacune n'est
+apparue qu'avec une référence extérieure au code: la vérité terrain des scènes
+UAVSAR pour le point de départ, la borne de Cramér-Rao intrinsèque pour la
+renormalisation, la version hors ligne du détecteur pour le pas, l'image entière
+calculée d'un seul tenant pour le plafond. J'en retiens qu'une expérience
+numérique ne valide que les configurations qu'on lui soumet, et qu'une figure
+corrigée ne se distingue de celle qu'elle remplace que si l'on peut dire, pour
+chacune, de quel code et de quels paramètres elle provient.
+
+Ce chapitre décrit l'organisation mise en place à cet effet. Elle répond à
+deux exigences. La première est la reproductibilité: un lecteur doit pouvoir
+rejouer une expérience sur sa machine, et retrouver, à partir d'une figure du
+mémoire, le code et les paramètres qui l'ont produite. La seconde est le passage à
+l'échelle: une même expérience doit pouvoir tourner sur un ordinateur portable,
+sur les cœurs d'une station de travail ou sur une carte graphique, sans que
+l'algorithme soit réécrit. Les deux se règlent pour l'essentiel en dehors du
+code numérique, dans la manière dont l'environnement est figé, dont une
+exécution est lancée, et dans ce qui est enregistré pendant qu'elle a lieu.
+
+L'ensemble est regroupé dans un dépôt\footnote{\url{https://github.com/AmmarMian/simulations_hdr}.}
+documenté par un site\footnote{\url{https://ammarmian.fr/simulations_hdr/}.}, tous
+deux rédigés en anglais pour servir au-delà de ce mémoire. Le dépôt contient une
+bibliothèque, \texttt{hdrlib}, consacrée aux matrices de covariance (estimation,
+géométrie riemannienne sur le cône SPD, corrections issues des matrices
+aléatoires, détection), et une quarantaine d'expériences rangées en quatre
+dossiers: illustrations de l'état des lieux (volume~II), détection
+(\cref{ch:robust-detection}), apprentissage (\cref{ch:learning}) et apprentissage
+profond (\cref{ch:spdnet}).
+
+\section*{Un environnement figé}
+\label{sec:simulations-environnement}
+
+Un résultat ne peut être reproduit que si l'on peut reconstruire l'environnement
+qui l'a produit. Cet environnement est décrit par l'outil
+\texttt{uv}\footnote{\url{https://docs.astral.sh/uv/}.}, dont le fichier de
+verrouillage \texttt{uv.lock} enregistre la version exacte de chaque dépendance:
+la commande \texttt{uv sync} reconstruit alors le même interpréteur et les mêmes
+bibliothèques sur n'importe quelle machine. Les dépendances optionnelles sont
+déclarées selon deux axes indépendants, que l'on combine à l'installation. Le
+premier est le chapitre que l'on souhaite rejouer, le second le matériel
+disponible: CuPy et JAX pour les cartes \textsc{nvidia}, JAX-Metal pour les
+puces Apple. Ces dernières bibliothèques sont propres à un matériel et
+s'excluent mutuellement, de sorte qu'elles ne sont installées que là où elles
+peuvent fonctionner. L'installation de base ne contient aucune dépendance à une
+carte graphique, et toutes les expériences y tournent.
+
+Toute opération qui demande plus d'une commande est écrite sous la forme d'une
+recette \texttt{just}\footnote{\url{https://just.systems}.}: enregistrer les
+expériences, transférer les figures vers le mémoire, régénérer le site. Une
+recette est exécutée à chaque usage, et ne peut donc pas s'écarter de ce qui
+fonctionne réellement, comme le ferait une suite d'instructions recopiée dans une
+documentation.
+
+\section*{Exécuter et garder trace}
+\label{sec:simulations-qanat}
+
+Les expériences sont exécutées par \texttt{qanat}\footnote{Un outil de gestion
+d'expériences numériques écrit par votre serviteur:
+\url{https://github.com/ammarmian/qanat}.}, un outil en ligne de commande qui
+lance tout programme prenant ses paramètres en arguments et enregistre tout ce qui
+entoure son exécution. Quatre notions suffisent à en décrire l'usage:
+\begin{itemize}
+  \item une \emph{expérience} est déclarée une fois pour toutes dans un fichier
+  de configuration, qui nomme le programme à exécuter et les actions qui s'y
+  rattachent. Les paramètres n'y figurent pas: ce sont les arguments du programme
+  lui-même, fournis à chaque exécution;
+  \item une \emph{exécution} est le lancement d'une expérience avec un jeu de
+  paramètres. Les exécutions sont numérotées et conservées côte à côte, si bien
+  qu'une exécution remplacée, ou même ratée, reste consignée au lieu d'être
+  écrasée;
+  \item une \emph{action} est un programme rattaché à une expérience, qui opère
+  sur le répertoire de résultats d'une exécution donnée;
+  \item une \emph{exécution groupée} parcourt une grille de paramètres, à raison
+  d'une exécution par point de la grille.
+\end{itemize}
+La déclaration de l'expérience qui produit la \cref{fig:detection-online-puissance}
+donne une idée de la forme de ces fichiers (les actions sont abrégées):
+\begin{lstlisting}[language={}, basicstyle=\footnotesize\ttfamily, frame=l, xleftmargin=1em]
+name: sar_mc_power
+description: Detection power against the number of dates,
+  for the four change detectors, offline and online
+executable: 2-detection/sar_experiments/mc_simulations/mc_power_detectors.py
+executable_command: uv run python
+tags: [detection, kronecker, puissance, H1, monte-carlo]
+actions:
+  - plot:        {executable: 2-detection/sar_experiments/action_plot.py}
+  - register:    {executable: register_latex.py}
+  - add_to_docs: {executable: .../mc_simulations/action_add_to_docs.py}
+\end{lstlisting}
+
+Chaque exécution crée un répertoire \texttt{results/<expérience>/run\_<N>/}, qui
+contient à la fois les sorties et le compte rendu de leur production: les
+paramètres reçus, le commit du dépôt au moment du lancement, la durée, le statut
+de sortie, les sorties standard et d'erreur. Tout ce qui suit ne fait que lire ce
+répertoire. Le choix de l'exécuteur se fait au lancement, et le programme ne sait
+jamais lequel il a reçu: la même déclaration tourne en série sur un ordinateur
+portable, en parallèle sur une station de travail, ou sous forme de tâches
+confiées à un ordonnanceur comme HTCondor sur une grappe de calcul.
+
+\section*{De l'exécution à la figure}
+\label{sec:simulations-figures}
+
+Trois actions reviennent dans toutes les expériences, et la
+\cref{fig:simulations-chaine} les situe dans la chaîne. L'action \texttt{plot}
+retrace la figure d'une exécution sur place. L'action \texttt{register} choisit
+une figure, exportée en PGFPlots\sidecite{feuersanger_pgfplots}, et la dépose avec
+son fichier de provenance dans le répertoire \texttt{hdr\_exports/} du dépôt.
+L'action \texttt{add\_to\_docs} exporte enfin les données tracées vers le site,
+où chaque expérience a sa page, avec ses paramètres, son code et des figures
+interactives.
+
+\begin{figure}[htb]
+  \centering
+  \makebox[\textwidth][c]{\input{gfx/tikZ/lecture/chaine-simulations.tex}}
+  \caption[De la déclaration d'une expérience à la figure]{De la déclaration
+    d'une expérience à la figure du mémoire. Le répertoire d'une exécution
+    contient les sorties et la trace de leur production; les trois actions ne font
+    que le lire.}
+  \label{fig:simulations-chaine}
+\end{figure}
+
+Le répertoire \texttt{hdr\_exports/} est suivi par git à dessein: une expérience
+peut ainsi tourner sur la machine de calcul et la figure être compilée sur une
+autre, le fichier PGFPlots voyageant par le dépôt au lieu d'être régénéré. Côté
+mémoire, la recette \texttt{just sync-figures} recopie les nouvelles figures sans
+jamais écraser une figure retouchée, et la recette \texttt{just figures} traduit
+chaque fichier de provenance en commandes \LaTeX{}, appelées par la légende de la
+figure et par le code QR placé dans sa marge. La ligne grise qui en résulte, décrite
+dans \hyperref[sec:commentlire-conventions]{Comment lire ce mémoire}, ne retient
+que les paramètres qui changent le résultat: la bibliothèque de calcul, le nombre
+de processus ou la taille des tuiles en sont exclus, puisqu'ils ne changent que
+la manière d'obtenir ce résultat. Chaque répertoire d'exécution contient enfin un
+programme \texttt{\_plot.py} autonome, qui retrace la figure sans \texttt{qanat},
+sans le dépôt et sans reconstruire l'environnement qui l'a produite.
+
+La chaîne se parcourt aussi à rebours. Depuis une figure du mémoire, le code QR mène à la page de l'expérience;
+de là, on atteint le fichier de déclaration et le programme, et le commit de la
+ligne de provenance désigne la version exacte du code dont viennent les chiffres.
+
+\section*{Un même code pour toutes les machines}
+\label{sec:simulations-backends}
+
+Un même estimateur de covariance doit pouvoir tourner sur un ordinateur portable
+équipé de la seule bibliothèque NumPy, sur une station de travail munie d'une carte
+\textsc{nvidia} et sur une machine Apple, et il doit s'agir du \emph{même}
+estimateur dans les trois cas, sans quoi les résultats ne sont pas comparables.
+Écrire l'estimateur pour NumPy seul revient à renoncer à la carte graphique, et
+l'écrire une fois par bibliothèque donne quatre implémentations qui divergent
+avec le temps.
+
+\texttt{hdrlib} s'appuie sur le standard \textit{Array API}\footnote{\url{https://data-apis.org/array-api/latest/}.},
+une interface commune que NumPy, PyTorch, CuPy et JAX implémentent, directement ou
+par une couche de compatibilité. Un algorithme de \texttt{hdrlib} n'importe donc aucune bibliothèque de calcul et ne choisit aucun
+périphérique. Il demande à ses données à quelle bibliothèque elles appartiennent
+et calcule avec celle-ci, sur le périphérique où elles se trouvent. L'estimateur
+de Tyler appelé sur un tableau NumPy, puis sur un tenseur placé sur une carte
+graphique, est donc le même objet, et deux données venant de bibliothèques ou de
+périphériques différents provoquent une erreur au lieu d'une conversion
+silencieuse. Seules les bordures du programme choisissent où vont les données:
+le programme d'expérience, qui traduit son argument \texttt{--backend} en
+périphérique, y place les entrées une fois et ramène les résultats vers NumPy pour
+les tracer ou les enregistrer.
+
+Le standard est volontairement restreint. Là où il ne suffit pas, une seule
+implémentation comble le manque, avec un chemin natif pour les bibliothèques qui
+en disposent et un chemin de secours écrit dans le standard. Il en va ainsi de la
+sommation d'Einstein, omniprésente dans l'algèbre des covariances, de la
+décomposition en éléments propres d'un lot de matrices, que l'on découpe sur
+carte \textsc{nvidia} pour rester dans les limites de la bibliothèque cuSOLVER, ou
+de l'inversion de matrices complexes, que PyTorch n'offre pas encore sur les puces
+Apple et que l'on remplace par la résolution d'un système linéaire.
+
+Le matériel reste toutefois visible, en premier lieu dans la précision numérique. Les cartes graphiques Apple n'ont pas de nombres flottants
+sur 64 bits, de sorte que les données RSO y sont traitées en simple précision
+complexe (voir plus loin ce que cela change aux résultats). Les calculs que la simple précision fausse, comme les corrections
+issues des matrices aléatoires du \cref{ch:learning}, refusent de s'exécuter en
+simple précision. JAX, enfin, effectue par défaut les produits
+matriciels des cartes \textsc{nvidia} dans une précision réduite (TF32), que les
+estimateurs de point fixe amplifient: l'erreur de l'estimateur par gradient
+naturel du \cref{ch:robust-detection} atteignait $6\,\%$. Cette précision réduite
+est désactivée une fois pour toutes à la création du périphérique.
+
+La mémoire de la carte graphique demande un dernier mécanisme, que le standard
+ne prévoit pas. Un détecteur à fenêtre glissante manipule, pour une image de
+$H\times W$ pixels et une fenêtre de $k\times k$ pixels, $(H-k+1)(W-k+1)$
+fenêtres par date, soit un ou deux ordres de grandeur de plus que l'image
+elle-même, et une scène RSO ne tient sur aucune carte graphique sous cette forme.
+L'image est donc traitée par tuiles, dimensionnées d'après la mémoire libre du
+périphérique. Les tuiles sont découpées dans la grille des positions de fenêtre,
+de sorte que chaque fenêtre de l'image appartient à exactement une tuile et que
+la carte recollée est identique à celle de l'image entière. Lorsqu'une tuile
+dépasse malgré tout la mémoire disponible, la grille est raffinée et le calcul
+reprend; les tuiles étant déterministes, le résultat est le même que si la bonne
+grille avait été choisie d'emblée. Les détecteurs en ligne de la
+\cref{sec:detection-online-change-detection}, qui conservent un état par pixel d'une date à
+l'autre, sont traités de la même manière, tuile par tuile, chaque tuile étant mise
+à jour date par date sur le périphérique avant de passer à la suivante.
+
+Les simulations de Monte Carlo profitent du même arrangement. Tous les
+programmes partagent les mêmes arguments (bibliothèque, nombre de tirages,
+graine, répertoire d'export), et la parallélisation se choisit par l'argument
+\texttt{--backend}: avec NumPy, les tirages sont répartis entre les cœurs du
+processeur, un tirage par processus; avec les autres bibliothèques, ils sont
+empilés dans une dimension de lot et traités ensemble sur la carte graphique. Lorsque le
+mémoire compare deux temps de calcul, il s'agit donc du même code exécuté sur deux
+matériels.
+
+\section*{Ce que rejouer veut dire}
+\label{sec:simulations-rejouer}
+
+Rejouer une expérience ne garantit pas d'obtenir les mêmes chiffres au dernier
+bit, et il faut dire précisément ce qui est garanti. Avec la même bibliothèque, la
+même graine et les mêmes paramètres, les tirages aléatoires sont identiques, et les
+résultats ne diffèrent qu'à l'arrondi près, l'ordre des sommations pouvant varier
+d'une exécution à l'autre sur carte graphique. D'une bibliothèque à l'autre, en
+revanche, les tirages diffèrent: NumPy, PyTorch, CuPy et JAX ont chacun leur
+générateur pseudo-aléatoire, et une même graine n'y produit pas la même suite de
+nombres. Une simulation de Monte Carlo rejouée sur une carte graphique reproduit donc la loi des tirages d'une exécution sur processeur, sans en reproduire les valeurs. Toutes les courbes de Monte Carlo du mémoire portent un intervalle,
+moyenne plus ou moins un écart type, ou médiane et quantiles à $95\,\%$: une
+exécution rejouée ailleurs doit retomber dans ces intervalles.
+
+Sur données réelles, rien n'est tiré au hasard, et seules l'arithmétique et la
+précision séparent deux exécutions. En simple précision, imposée sur les cartes graphiques Apple, les cartes de détection coïncident avec celles
+d'une carte \textsc{nvidia} à $10^{-6}$ près en valeur relative. Ce qui doit se
+reproduire, en définitive, est la figure et les conclusions que le texte en tire,
+avec la tolérance que fixent ces intervalles et cette précision.
+
+\section*{Les tests}
+\label{sec:simulations-tests}
+
+Le code est accompagné de 162 fonctions de test, chacune déclinée sur toutes les
+bibliothèques présentes sur la machine, ainsi que sur
+\texttt{array-api-strict}, une implémentation minimale du standard qui refuse
+toute opération qui n'en fait pas partie. Un appel propre à NumPy glissé dans un
+estimateur fonctionnerait avec NumPy et échouerait partout ailleurs, et
+l'implémentation stricte le fait échouer dès les tests, sur toute machine. Une partie des tests compare les
+résultats d'une même fonction d'une bibliothèque à l'autre, si bien qu'une erreur
+propre à une bibliothèque se manifeste par un désaccord. Ces comparaisons ont permis
+de porter le code de NumPy vers PyTorch sans changer un résultat.
+
+Les autres vérifient des propriétés qui doivent tenir quelles que soient les
+données: le résultat d'un pixel ne doit pas dépendre des autres pixels du lot, et
+une carte calculée par tuiles doit être identique à la carte calculée d'un seul
+tenant, pour toute grille et tout pas de fenêtre. Ces derniers
+auraient signalé d'emblée l'erreur du plafond des textures décrite en
+\cref{subsec:detection-online-implementation}, où le pas d'un pixel dépendait de
+ses voisins dans le lot.
+
+\section*{Mesure des temps de calcul}
+\label{sec:simulations-temps}
+
+Sauf mention contraire, les temps de calcul rapportés dans ce mémoire ont été
+mesurés sur ma machine de calcul: un processeur Intel Core i7-14700K (20 cœurs,
+28 fils d'exécution), 128~Go de mémoire vive et une carte graphique NVIDIA RTX
+4000 Ada (20~Go), sous Ubuntu 24.04, avec PyTorch 2.15 (CUDA 13.2) et NumPy 2.3.
+Une mesure porte sur l'exécution complète du programme, lancement et chargement
+des données compris, et suit toujours le même protocole: l'outil
+\texttt{hyperfine}\footnote{\url{https://github.com/sharkdp/hyperfine}.}
+enchaîne 5 exécutions de chauffe, non comptées, qui amènent les caches disque, la
+compilation à la volée et les pilotes dans leur régime stationnaire, puis 10
+exécutions mesurées, dont on rapporte la moyenne et l'écart type. Les scripts de
+mesure sont dans le dépôt de
+simulations\footnote{\url{https://github.com/AmmarMian/simulations_hdr/tree/main/2-detection/sar_experiments/benchmarks}.}.
+
+\section*{Ce qui n'est pas rejouable}
+\label{sec:simulations-limites}
+
+Les données SONAR réelles et les données de radar à
+pénétration de sol n'ont pas pu être rendues publiques: les expériences
+correspondantes sont documentées sur le site, mais ne peuvent pas être rejouées à
+partir du dépôt. Les autres données réelles sont publiques et téléchargées par le dépôt lui-même: les images hyperspectrales, d'une trentaine de mégaoctets, à la première utilisation, et les cinq scènes UAVSAR\footnote{Avec l'aimable
+autorisation de la NASA/JPL-Caltech.}, déposées sur Zenodo, par un script qui les met ensuite au format attendu.
+
+Le code \LaTeX{} de ce mémoire est lui aussi versionné et disponible à l'adresse
+\url{https://github.com/AmmarMian/hdr_dissertation}.

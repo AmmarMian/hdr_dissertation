@@ -1,0 +1,21 @@
+{
+  "git_sha": "e14b429",
+  "script": "3-learning/hyperspectral-rmt/collect_whuhi.py",
+  "args": {
+    "sources": "runs qanat 61, 65, 69",
+    "graines": "10",
+    "fenetres": "5x5, 7x7, 9x9",
+    "reglages": "reference, depart sur pixels, fenetres centrees"
+  },
+  "hdr": {
+    "id": "whuhi-c",
+    "exp": "learning_hyperspectral_rmt",
+    "run_id": "whuhi_figure_20261214",
+    "commit_sha": "e14b429dd7f80091b567a0ac3c2b6b3ef4438adf",
+    "sha_short": "e14b429",
+    "run_date": "2026-12-14",
+    "run_month": "2026-12",
+    "seed": "10 graines",
+    "embed_npy": false
+  }
+}

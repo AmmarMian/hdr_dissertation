@@ -106,6 +106,20 @@ run_date  = "2026-08-27"
 seed      = "42"
 embed_npy = false
 
+[figures.convergence-ecml]
+exp       = "learning_graph_convergence"
+sha       = "9587274"
+run_date  = "2026-12-14"
+seed      = "deterministic"
+embed_npy = false
+
+[figures.protocole-ecml]
+exp       = "learning_graph_factor"
+sha       = "55da3c8"
+run_date  = "2026-12-11"
+seed      = "2023"
+embed_npy = false
+
 [figures.ablation-salinas]
 exp       = "learning_hyperspectral_rmt"
 sha       = "8acfc2a"
@@ -120,10 +134,24 @@ run_date  = "2026-12-10"
 seed      = "10 graines"
 embed_npy = false
 
+[figures.whuhi-c]
+exp       = "learning_hyperspectral_rmt"
+sha       = "e14b429"
+run_date  = "2026-12-14"
+seed      = "10 graines"
+embed_npy = false
+
 [figures.whuhi-grille]
 exp       = "learning_hyperspectral_rmt"
 sha       = "ae6f286"
 run_date  = "2026-12-10"
+seed      = "10 graines"
+embed_npy = false
+
+[figures.whuhi-meilleur]
+exp       = "learning_hyperspectral_rmt"
+sha       = "e14b429"
+run_date  = "2026-12-14"
 seed      = "10 graines"
 embed_npy = false
 
@@ -244,5 +272,33 @@ exp       = "sonar_tyler_conv"
 sha       = "9512517"
 run_date  = "2026-08-25"
 seed      = "42"
+embed_npy = false
+
+[figures.cout-bn]
+exp       = "spdnet_batchnorm_cost"
+sha       = "959b9b7"
+run_date  = "2026-12-14"
+seed      = "graine 42, 5 répétitions"
+embed_npy = false
+
+[figures.benchmark-bn]
+exp       = "spdnet_benchmark"
+sha       = "1aa9e62"
+run_date  = "2026-11-25"
+seed      = "5 graines"
+embed_npy = false
+
+[figures.gpr-decalage]
+exp       = "spdnet_jstars"
+sha       = "db8ed85"
+run_date  = "2025"
+seed      = "100 tirages"
+embed_npy = false
+
+[figures.gpr-donnees]
+exp       = "spdnet_jstars"
+sha       = "db8ed85"
+run_date  = "2025"
+seed      = "100 tirages"
 embed_npy = false
 

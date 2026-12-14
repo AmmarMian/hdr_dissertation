@@ -9,7 +9,7 @@
 % SCM -9,60.
 \pgfplotstableread{gfx/generated/sonar_pd_snr/pd-rsb/data.dat}\pdG
 \pgfplotstableread{gfx/generated/sonar_pd_snr/pd-rsb-k/data.dat}\pdK
-\begin{tikzpicture}
+\begin{tikzpicture}[c rao/.style={ctdefinition!55, line width=.9pt, dash pattern=on 2pt off 1.6pt}]
 \begin{groupplot}[pd rsb, group style={group size=2 by 2, horizontal sep=6mm,
     vertical sep=15mm, y descriptions at=edge left, x descriptions at=edge bottom},
     width=.53\textwidth, height=4.9cm, xmin=-25, xmax=5, xtick={-25,-20,...,5}]
@@ -20,41 +20,53 @@
   \addplot[c second] table[x=snr,y=SA2]{\pdG};
   \addplot[c rival] table[x=snr,y=MIMOMF]{\pdG};
   \addplot[c nous] table[x=snr,y=MNMFG]{\pdG};
+  \addplot[c rao] table[x=snr,y=MNMFR]{\pdG};
   \draw[c rappel] (axis cs:-14,.47) -- (axis cs:-16.5,.56)
-    node[c etiq, anchor=south east, align=right]{\textcolor{ctdefinition}{trvg},\\[-1pt]
-    \textcolor{plencre}{MIMO-MF},\\[-1pt]\textcolor{plencre!55}{antenne 2}};
-  \node[c etiq, text=plencre!60, anchor=north west] at (axis cs:-3,.6) {antenne 1};
+    node[c etiq, anchor=south east, align=right]{\textcolor{ctdefinition}{M-NMF-G/R},\\[-1pt]
+    \textcolor{plencre}{MIMO-MF},\\[-1pt]\textcolor{plencre!55}{SA-2}};
+  \node[c etiq, text=plencre!60, anchor=north west] at (axis cs:-3,.6) {SA-1};
   \nextgroupplot[title={fouillis K}]
   \addplot[c repere, forget plot] coordinates {(-25,.8)(5,.8)};
   \addplot[c tiers] table[x=snr,y=SA1]{\pdK};
   \addplot[c second] table[x=snr,y=SA2]{\pdK};
   \addplot[c rival] table[x=snr,y=MIMOMF]{\pdK};
   \addplot[c nous] table[x=snr,y=MNMFG]{\pdK};
+  \addplot[c rao] table[x=snr,y=MNMFR]{\pdK};
   \cecart*{-13.72}{-12.11}{.8}{1.08}{1,6~dB}
   \cecart{-13.72}{-7.66}{.8}{1.2}{6,1~dB}
-  \draw[c rappel] (axis cs:-20,.49) -- (axis cs:-22,.68) node[c etiq, anchor=south, text=ctdefinition]{trvg};
-  \draw[c rappel] (axis cs:-16,.61) -- (axis cs:-17,.46) node[c etiq, anchor=north, text=plencre!55]{antenne 2};
-  \node[c etiq, text=plencre!60, anchor=north west] at (axis cs:-3,.6) {antenne 1};
+  \draw[c rappel] (axis cs:-20,.49) -- (axis cs:-22,.68) node[c etiq, anchor=south, text=ctdefinition]{M-NMF-G/R};
+  \draw[c rappel] (axis cs:-16,.61) -- (axis cs:-17,.46) node[c etiq, anchor=north, text=plencre!55]{SA-2};
+  \node[c etiq, text=plencre!60, anchor=north west] at (axis cs:-3,.6) {SA-1};
   \node[c etiq, text=plencre, anchor=south] at (axis cs:-17,.04) {MIMO-MF};
-  \nextgroupplot
+  \nextgroupplot[legend to name=pdrsblegende, legend columns=2, legend cell align=left,
+    legend style={font=\footnotesize\sffamily, /tikz/every even column/.append style={column sep=9pt}}]
   \node[c etiq, font=\small\itshape, rotate=90, anchor=south] at (rel axis cs:-.25,.5) {dispersion estimée};
   \addplot[c repere, forget plot] coordinates {(-25,.8)(5,.8)};
-  \addplot[c fantome] table[x=snr,y=MNMFG]{\pdG};
-  \addplot[c rival] table[x=snr,y=MANMFGSCM]{\pdG};
-  \addplot[c nous] table[x=snr,y=MANMFGTYL]{\pdG};
+  \addplot[c fantome, forget plot] table[x=snr,y=MNMFG]{\pdG};
+  \addplot[c rival, forget plot] table[x=snr,y=MANMFGSCM]{\pdG};
+  \addplot[c nous, forget plot] table[x=snr,y=MANMFGTYL]{\pdG};
+  \addplot[c rao, forget plot] table[x=snr,y=MANMFRTYL]{\pdG};
+  \addlegendimage{c tiers}\addlegendentry{SA-1}
+  \addlegendimage{c second}\addlegendentry{SA-2}
+  \addlegendimage{c rival}\addlegendentry{MIMO-MF, M-NMF-G-SCM}
+  \addlegendimage{c fantome}\addlegendentry{M-NMF-G (dispersion connue)}
+  \addlegendimage{c nous}\addlegendentry{M-NMF-G, M-NMF-G-TYL}
+  \addlegendimage{c rao}\addlegendentry{M-NMF-R, M-NMF-R-TYL}
   \cecart{-11.72}{-8.66}{.8}{1.08}{3,1~dB}
-  \node[c etiq, text=plencre!55, anchor=east] at (axis cs:-14.6,.55) {connue};
+  \node[c etiq, text=plencre!55, anchor=east] at (axis cs:-14.6,.55) {M-NMF-G};
   \node[c etiq, anchor=west, align=left] at (axis cs:-10.4,.4)
-    {\textcolor{ctdefinition}{deux textures}\\[-1pt]\textcolor{plencre}{${}\approx{}$scm}};
+    {\textcolor{ctdefinition}{M-NMF-G-TYL}\\[-1pt]\textcolor{plencre}{${}\approx{}$M-NMF-G-SCM}};
   \nextgroupplot
   \addplot[c repere, forget plot] coordinates {(-25,.8)(5,.8)};
   \addplot[c fantome] table[x=snr,y=MNMFG]{\pdK};
   \addplot[c rival] table[x=snr,y=MANMFGSCM]{\pdK};
   \addplot[c nous] table[x=snr,y=MANMFGTYL]{\pdK};
+  \addplot[c rao] table[x=snr,y=MANMFRTYL]{\pdK};
   \cecart*{-13.72}{-11.00}{.8}{1.08}{2,7~dB}
   \cecart{-13.72}{-9.60}{.8}{1.2}{4,1~dB}
-  \draw[c rappel] (axis cs:-20,.49) -- (axis cs:-22,.68) node[c etiq, anchor=south, text=plencre!55]{connue};
-  \draw[c rappel] (axis cs:-16,.53) -- (axis cs:-14,.32) node[c etiq, anchor=north west, text=ctdefinition]{deux textures};
-  \draw[c rappel] (axis cs:-12,.70) -- (axis cs:-9,.5) node[c etiq, anchor=north west, text=plencre]{scm};
+  \draw[c rappel] (axis cs:-20,.49) -- (axis cs:-22,.68) node[c etiq, anchor=south, text=plencre!55]{M-NMF-G};
+  \draw[c rappel] (axis cs:-16,.53) -- (axis cs:-14,.32) node[c etiq, anchor=north west, text=ctdefinition]{M-NMF-G-TYL};
+  \draw[c rappel] (axis cs:-12,.70) -- (axis cs:-9,.5) node[c etiq, anchor=north west, text=plencre]{M-NMF-G-SCM};
 \end{groupplot}
+\node[anchor=north] at ([xshift=3mm, yshift=-3mm]group c1r2.outer south east) {\pgfplotslegendfromname{pdrsblegende}};
 \end{tikzpicture}

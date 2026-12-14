@@ -7,6 +7,10 @@
 \pgfplotstableread{gfx/generated/sar_mc_power/puissance-k/data.dat}\pk
 \pgfplotstableread{gfx/generated/sar_mc_power/puissance-gaussien/data.dat}\pg
 \tikzset{c pfa/.style={plencre!55, line width=.4pt, densely dotted}}
+% Convention : couleur = structure (vermillon Kronecker, gris sans structure),
+% trait plein = hors ligne, tirets = en ligne.
+\tikzset{p kron off/.style={ctdefinition, line width=1.4pt}, p kron on/.style={ctdefinition, line width=1.1pt, dash pattern=on 4pt off 2pt},
+  p full off/.style={plencre!55, line width=1.1pt}, p full on/.style={plencre!55, line width=1.1pt, dash pattern=on 4pt off 2pt}}
 % Bande : P_D +- un ecart type, estime sur le Monte Carlo par bootstrap
 % (2000 tirages avec remise des essais H0 et H1, seuil re-estime a chaque
 % fois) ; colonnes <detecteur>_std de data.dat, ecrit par
@@ -23,8 +27,8 @@
   \addplot[draw=none, forget plot, name path=bas] table[x=T, y expr={%
     \thisrow{#2}-\thisrow{#2_std}}]{#1};
   \addplot[fill=#3, fill opacity=.18, draw=none, forget plot] fill between[of=haut and bas];}
-\def\bandesIC#1{\bandeIC{#1}{full_off}{plencre!35}\bandeIC{#1}{full_on}{plencre!50}%
-  \bandeIC{#1}{kron_off}{plencre}\bandeIC{#1}{kron_on}{ctdefinition}}
+\def\bandesIC#1{\bandeIC{#1}{full_off}{plencre!40}\bandeIC{#1}{full_on}{plencre!40}%
+  \bandeIC{#1}{kron_off}{ctdefinition}\bandeIC{#1}{kron_on}{ctdefinition}}
 \begin{tikzpicture}
 \begin{groupplot}[courbes, group style={group size=2 by 1, horizontal sep=5mm,
     y descriptions at=edge left, group name=pd}, scale only axis,
@@ -37,10 +41,10 @@
       fill opacity=.85, text opacity=1, font=\scriptsize, inner sep=1pt, row sep=-1pt},
     legend cell align=left]
   \bandesIC{\pk}
-  \addplot[c rival] table[x=T, y=kron_off]{\pk};
-  \addplot[c nous] table[x=T, y=kron_on]{\pk};
-  \addplot[c tiers] table[x=T, y=full_off]{\pk};
-  \addplot[c second] table[x=T, y=full_on]{\pk};
+  \addplot[p kron off] table[x=T, y=kron_off]{\pk};
+  \addplot[p kron on] table[x=T, y=kron_on]{\pk};
+  \addplot[p full off] table[x=T, y=full_off]{\pk};
+  \addplot[p full on] table[x=T, y=full_on]{\pk};
   \addplot[c pfa, domain=1.7:600, samples=2, forget plot] {.01};
   \legend{$\HPDdet{\dimleft}\times\HPDdet{\dimright}$ hors ligne \eqref{eq:detection-online-mle},
     $\HPDdet{\dimleft}\times\HPDdet{\dimright}$ en ligne \eqref{eq:detection-online-sgd},
@@ -48,10 +52,10 @@
     $\HPDdet{\vdim}$ en ligne}
   \nextgroupplot[title={\textbf{b.}~fouillis gaussien}]
   \bandesIC{\pg}
-  \addplot[c rival] table[x=T, y=kron_off]{\pg};
-  \addplot[c nous] table[x=T, y=kron_on]{\pg};
-  \addplot[c tiers] table[x=T, y=full_off]{\pg};
-  \addplot[c second] table[x=T, y=full_on]{\pg};
+  \addplot[p kron off] table[x=T, y=kron_off]{\pg};
+  \addplot[p kron on] table[x=T, y=kron_on]{\pg};
+  \addplot[p full off] table[x=T, y=full_off]{\pg};
+  \addplot[p full on] table[x=T, y=full_on]{\pg};
   \addplot[c pfa, domain=1.7:600, samples=2] {.01};
   \node[c etiq, anchor=south east, font=\scriptsize\itshape] at (axis cs:550,.01) {$\pfa$};
 \end{groupplot}

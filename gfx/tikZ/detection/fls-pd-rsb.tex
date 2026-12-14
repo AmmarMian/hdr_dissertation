@@ -12,17 +12,23 @@
     y descriptions at=edge left}, width=.53\textwidth, height=5.6cm,
     xmin=-40, xmax=0, xtick={-40,-30,...,0}, unbounded coords=discard,
     restrict y to domain=0:1]
-  \nextgroupplot[title={$\Nobs=128$}]
+  \nextgroupplot[title={$\Nobs=128$}, legend to name=flslegende, legend columns=2,
+    legend cell align=left, legend style={font=\footnotesize,
+      /tikz/every even column/.append style={column sep=9pt}}]
   \addplot[c repere, forget plot] coordinates {(-40,.8)(0,.8)};
-  \addplot[c fantome] table[x=snr,y=NMFP5N128]{\pdF};
-  \addplot[c tiers] table[x=snr,y=ANMFP1TYLN128]{\pdF};
-  \addplot[c nous] table[x=snr,y=ANMFP5KTN128]{\pdF};
+  \addplot[c fantome, forget plot] table[x=snr,y=NMFP5N128]{\pdF};
+  \addplot[c tiers, forget plot] table[x=snr,y=ANMFP1TYLN128]{\pdF};
+  \addplot[c nous, forget plot] table[x=snr,y=ANMFP5KTN128]{\pdF};
+  \addlegendimage{c fantome}\addlegendentry{\detname{nmf} \eqref{eq:detection-nmf}, $\MScatter$ connue, $\Nping=5$}
+  \addlegendimage{c nous}\addlegendentry{\detname{anmf}, $\widehat{\Kronleft}\otimes\widehat{\Kronright}$ (alg.~\ref{alg:detection-fls-bcd}), $\Nping=5$}
+  \addlegendimage{c rival}\addlegendentry{\detname{anmf} \eqref{eq:detection-anmf-tyler}, $\Tyler$, $\Nping=5$}
+  \addlegendimage{c tiers}\addlegendentry{\detname{anmf} \eqref{eq:detection-anmf-tyler}, $\Tyler$, $\Nping=1$}
   \cecart{-22.43}{-12.62}{.8}{1.08}{9,8~dB}
-  \draw[c rappel] (axis cs:-29,.52) -- (axis cs:-30,.84) node[c etiq, anchor=south, align=center]
-    {\textcolor{ctdefinition}{Kronecker-Toeplitz}\\[-1pt]\textcolor{plencre!55}{${}\approx{}$connue}};
-  \draw[c rappel] (axis cs:-18,.56) -- (axis cs:-13,.36) node[c etiq, anchor=north west, text=plencre!60]{1 ping};
+  \draw[c rappel] (axis cs:-29,.52) -- (axis cs:-30,.84) node[c etiq, anchor=south, text=ctdefinition]
+    {$\widehat{\Kronleft}\otimes\widehat{\Kronright}\approx\MScatter$};
+  \draw[c rappel] (axis cs:-18,.56) -- (axis cs:-13,.36) node[c etiq, anchor=north west, text=plencre!60]{$\Tyler$, $\Nping=1$};
   \node[c etiq, text=plencre!55, anchor=south east, align=right] at (axis cs:-.5,.03)
-    {Tyler 5 pings\\[-1pt]non défini};
+    {$\Tyler$, $\Nping=5$: non défini\\[-1pt]($\Nobs<\Nsensor\Nping$)};
   \nextgroupplot[title={$\Nobs=640$}]
   \addplot[c repere, forget plot] coordinates {(-40,.8)(0,.8)};
   \addplot[c fantome] table[x=snr,y=NMFP5N640]{\pdF};
@@ -31,9 +37,10 @@
   \addplot[c nous] table[x=snr,y=ANMFP5KTN640]{\pdF};
   \cecart*{-22.30}{-19.23}{.8}{1.08}{3,1~dB}
   \cecart{-22.30}{-15.06}{.8}{1.2}{7,2~dB}
-  \draw[c rappel] (axis cs:-29,.51) -- (axis cs:-30,.84) node[c etiq, anchor=south, align=center]
-    {\textcolor{ctdefinition}{Kronecker-Toeplitz}\\[-1pt]\textcolor{plencre!55}{${}\approx{}$connue}};
-  \draw[c rappel] (axis cs:-21,.72) -- (axis cs:-12,.5) node[c etiq, anchor=north west, text=plencre]{Tyler, 5 pings};
-  \draw[c rappel] (axis cs:-18,.68) -- (axis cs:-8,.25) node[c etiq, anchor=north west, text=plencre!60]{1 ping};
+  \draw[c rappel] (axis cs:-29,.51) -- (axis cs:-30,.84) node[c etiq, anchor=south, text=ctdefinition]
+    {$\widehat{\Kronleft}\otimes\widehat{\Kronright}\approx\MScatter$};
+  \draw[c rappel] (axis cs:-21,.72) -- (axis cs:-12,.5) node[c etiq, anchor=north west, text=plencre]{$\Tyler$, $\Nping=5$};
+  \draw[c rappel] (axis cs:-18,.68) -- (axis cs:-8,.25) node[c etiq, anchor=north west, text=plencre!60]{$\Tyler$, $\Nping=1$};
 \end{groupplot}
+\node[anchor=north] at ([xshift=3mm, yshift=-3mm]group c1r1.outer south east) {\pgfplotslegendfromname{flslegende}};
 \end{tikzpicture}

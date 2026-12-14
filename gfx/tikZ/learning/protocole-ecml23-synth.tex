@@ -1,0 +1,40 @@
+\figprepare
+% Protocole ECML23 sur donnees synthetiques (p = 50), valeurs absolues : F1 des |E|
+% plus fortes correlations partielles au lambda choisi par validation croisee,
+% moyenne +- e.-t. sur 10 tirages, une rangee par condition, les 4 methodes decalees.
+% Codage : gaussien creux, loi t plein ; SPD rond encre, factoriel carre rouge.
+% Donnees : gfx/generated/learning_graph_factor/protocole-ecml/synth_f1.dat
+% (ci = 1..16 dans l'ordre graphe, loi, n ; mi = 1 GGM, 2 EGM, 3 GGFM, 4 EGFM).
+% qanat Mac run 73, aggregate.py.
+\def\pedir{gfx/generated/learning_graph_factor/protocole-ecml}
+\pgfplotsset{
+  ps/.style={courbes, y dir=reverse, ymin=.4, ymax=16.6, ytick={1,...,16},
+    y axis line style={draw=none}, ytick style={draw=none},
+    xmajorgrids, major x grid style={plencre!12, line width=.3pt},
+    xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill,
+      /pgf/number format/precision=1, /pgf/number format/use comma},
+    yticklabel style={font=\scriptsize}, clip=false},
+  ps m/.style={x filter/.code={\edef\psmi{\thisrow{mi}}\ifnum\psmi=#1 \else\def\pgfmathresult{nan}\fi}},
+  ps eb/.style={error bars/.cd, x dir=both, x explicit, error mark=none, error bar style={line width=.5pt}},
+}
+\begin{tikzpicture}
+\begin{axis}[ps, width=.62\textwidth, height=8.5cm, xmin=.2, xmax=1, xtick={.2,.4,.6,.8,1},
+    xlabel={F1 des $\abs{\edgeset}$ plus fortes corrélations partielles},
+    yticklabels={{\textsc{ba}, gauss., 105}, {\textsc{ba}, gauss., 500}, {\textsc{ba}, $t_3$, 105}, {\textsc{ba}, $t_3$, 500},
+      {\textsc{er}, gauss., 105}, {\textsc{er}, gauss., 500}, {\textsc{er}, $t_3$, 105}, {\textsc{er}, $t_3$, 500},
+      {\textsc{rg}, gauss., 105}, {\textsc{rg}, gauss., 500}, {\textsc{rg}, $t_3$, 105}, {\textsc{rg}, $t_3$, 500},
+      {\textsc{ws}, gauss., 105}, {\textsc{ws}, gauss., 500}, {\textsc{ws}, $t_3$, 105}, {\textsc{ws}, $t_3$, 500}},
+    legend columns=4, legend style={draw=none, font=\footnotesize, at={(.5,1.02)}, anchor=south,
+      /tikz/every even column/.append style={column sep=8pt}}]
+  \draw[plencre!25, line width=.3pt] (axis cs:.2,4.5) -- (axis cs:1,4.5) (axis cs:.2,8.5) -- (axis cs:1,8.5) (axis cs:.2,12.5) -- (axis cs:1,12.5);
+  \addplot[only marks, plencre, mark=*, mark size=1.9pt, mark options={fill=white, line width=.6pt}, ps m=1, ps eb]
+    table[x=f1_mean, y expr=\thisrow{ci}-.3, x error=f1_sd]{\pedir/synth_f1.dat};
+  \addplot[only marks, plencre, mark=*, mark size=1.9pt, ps m=2, ps eb]
+    table[x=f1_mean, y expr=\thisrow{ci}-.1, x error=f1_sd]{\pedir/synth_f1.dat};
+  \addplot[only marks, ctdefinition, mark=square*, mark size=1.7pt, mark options={fill=white, line width=.6pt}, ps m=3, ps eb]
+    table[x=f1_mean, y expr=\thisrow{ci}+.1, x error=f1_sd]{\pedir/synth_f1.dat};
+  \addplot[only marks, ctdefinition, mark=square*, mark size=1.7pt, ps m=4, ps eb]
+    table[x=f1_mean, y expr=\thisrow{ci}+.3, x error=f1_sd]{\pedir/synth_f1.dat};
+  \legend{\algname{ggm}, \algname{egm}, \algname{ggfm}, \algname{egfm}}
+\end{axis}
+\end{tikzpicture}

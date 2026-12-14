@@ -271,9 +271,10 @@ précision:
 La fonction $\penaltyelem$ est une approximation lisse de la valeur absolue,
 qui la retrouve lorsque $\varepsilon\to0$. La lissité est requise par le cadre
 d'optimisation retenu, et les résultats sont peu sensibles au choix de
-$\varepsilon$ pourvu qu'il soit petit\footnote{Les expériences utilisent
-$\varepsilon=10^{-12}$, et des valeurs allant jusqu'à $10^{-6}$ donnent des
-résultats semblables.}. Selon que l'on retient ou non la contrainte de rang
+$\varepsilon$ pourvu qu'il soit petit\footnote{Les expériences de
+l'article utilisent $\varepsilon=10^{-12}$. Comme on le verra en
+\cref{subsec:learning-graphe-rejeu}, cette valeur rend en pratique le coût
+non lisse, et l'optimiseur s'arrête alors avant le minimum.}. Selon que l'on retient ou non la contrainte de rang
 et que l'on prend un générateur gaussien ou elliptique, on obtient quatre
 variantes, notées \algname{ggm}, \algname{ggfm}, \algname{egm} et
 \algname{egfm}, le \algname{f} désignant la présence du modèle factoriel.
@@ -482,10 +483,390 @@ composantes y sont difficiles à employer, car ce nombre est inconnu.
 REFAIRE ou à supprimer: la figure est peu lisible à cette taille. Si elle est
 conservée, ne garder que les étiquettes de quelques nœuds par groupe.}
 
+Les modularités et les graphes de cette section sont ceux de l'article. La
+\cref{subsec:learning-graphe-rejeu} les reprend avec le code publié, et
+montre qu'ils correspondent à des points où l'optimisation s'est arrêtée
+avant d'atteindre le minimum de \cref{eq:learning-probleme-gfm}.
+
 La modularité mesure la séparabilité d'un graphe, sans indiquer si les
 groupes obtenus ont un sens. Sur les données \textsc{gnss}, la pertinence de
 la séparation ouest-est s'apprécie par la connaissance des éruptions de 2015,
 extérieure au modèle, comme annoncé en introduction.
+
+\subsection{Rejouer l'article}
+\label{subsec:learning-graphe-rejeu}
+
+Pour refaire les figures de cette section, j'ai relancé le code publié, à la
+version qui a produit l'article\footnote{Dépôt
+\texttt{ahippert/graphfactormodel}, commit \texttt{c9489d3}, avec la version
+de \texttt{pymanopt} qu'il embarque, sous Python~3.10.}, sur les jeux
+\texttt{animals} et \textsc{gnss}, avec les réglages des scripts de
+l'article. Deux faits en ressortent. Dans les huit configurations,
+l'optimiseur s'arrête loin du minimum, et aux valeurs de $\regparam$
+retenues, ce minimum est presque toujours le graphe vide. On
+détaille ici les deux constats, puis le protocole qui les corrige et ce
+qu'il en reste.
+
+\subsubsection{Le coût minimisé et l'arrêt de l'optimiseur}
+
+Le code publié minimise, sur $\SPD{\Nvar}$ ou sur $\Factorman{\Nvar}{\Nrank}$,
+le coût
+\begin{equation}
+  f_{\regparam,\varepsilon}(\MCov)
+  =\frac{1}{2}\log\Det(\MCov)
+  +\frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}\rho\!\left(\x_\iobs^\T\inv{\MCov}\x_\iobs\right)
+  +\regparam\sum_{\ivar\neq\ivarbis}\penaltyelem_\varepsilon\!\left([\inv{\MCov}]_{\ivar\ivarbis}\right),
+  \label{eq:learning-cout-publie}
+\end{equation}
+avec $\rho(t)=t/2$ dans le cas gaussien et
+$\rho(t)=\frac{\dof+\Nvar}{2}\log(\dof+t)$ pour la loi $t$, c'est-à-dire
+\cref{eq:learning-probleme-gfm} à une constante près, la somme sur
+$\ivar\neq\ivarbis$ comptant chaque arête deux fois. Le paramètre
+$\varepsilon$ ne déplace le coût que d'une quantité bornée. En effet,
+$\abs{t}-\varepsilon\log2\leq\varepsilon\log\cosh(t/\varepsilon)\leq\abs{t}$
+pour tout $t$, d'où
+\begin{equation}
+  0\;\leq\;f_{\regparam,0}(\MCov)-f_{\regparam,\varepsilon}(\MCov)
+  \;\leq\;\regparam\,\Nvar(\Nvar-1)\,\varepsilon\log2,
+  \label{eq:learning-ecart-lissage}
+\end{equation}
+où $f_{\regparam,0}$ désigne le coût avec la valeur absolue. Le lissage
+change donc peu la valeur du coût, mais il change beaucoup sa courbure.
+La dérivée de $\penaltyelem_\varepsilon$ vaut $\tanh(t/\varepsilon)$ et passe
+de $-1$ à $1$ sur un intervalle de largeur de l'ordre de $\varepsilon$. Avec
+$\varepsilon=10^{-12}$, le gradient de \cref{eq:learning-cout-publie} est
+donc discontinu à la précision machine près dès qu'un coefficient de
+$\inv{\MCov}$ approche de zéro, ce qui est précisément ce que la pénalité
+cherche à obtenir. Le gradient conjugué riemannien de \texttt{pymanopt}
+s'arrête alors sur l'un de ses autres critères, parmi
+\begin{equation}
+  \norm{\operatorname{grad}f(\MCov_t)}<10^{-6},
+  \quad
+  \text{pas}<10^{-10},
+  \quad
+  t=1000,
+  \label{eq:learning-arret-pymanopt}
+\end{equation}
+où le pas est celui de la recherche linéaire. Seul le premier critère garantit un point stationnaire, et il n'est atteint
+dans aucune des huit configurations. Cinq d'entre elles s'arrêtent à
+$1000$ itérations et trois sur un pas trop petit, \algname{egm} sur
+\texttt{animals} dès la deuxième itération, avec une norme du gradient
+comprise entre $3{,}5$ et $80$.
+
+Pour savoir où se trouve le minimum, il faut donc un autre moyen que la
+norme du gradient, qui reste grande au voisinage du minimum de
+$f_{\regparam,10^{-12}}$ lui-même. On part du point d'arrêt publié, puis on
+minimise successivement $f_{\regparam,\varepsilon}$ pour
+$\varepsilon=10^{-3},10^{-5},10^{-7},10^{-9}$ et $10^{-12}$, chaque étape
+démarrant du point où la précédente s'est arrêtée, et l'on évalue le coût
+exact $f_{\regparam,10^{-12}}$ à la fin de chaque étape. La première étape
+converge au sens de \cref{eq:learning-arret-pymanopt}, avec un gradient de
+l'ordre de $10^{-5}$, et \cref{eq:learning-ecart-lissage} garantit que les
+suivantes ne peuvent pas s'éloigner beaucoup de son coût. On note
+$f_{\regparam}^\star$ le plus petit coût exact rencontré, toutes
+trajectoires confondues. Le code de cette reprise a été vérifié contre le
+code publié: au point d'arrêt publié, les deux coûts coïncident à
+$10^{-10}$ près en valeur relative.
+
+\begin{figure}[t]
+  \centering
+  \input{gfx/tikZ/learning/convergence-ecml23.tex}
+  \provConvergenceEcmlQR
+  \caption[Convergence du code publié de \cite{ECML23}]{Écart
+    $f_{\regparam}(\MCov_t)-f_{\regparam}^\star$ au plus petit coût connu,
+    en fonction de l'itération, pour les huit configurations de l'article
+    ($\regparam$, $\dof$ et $\Nrank$ des scripts publiés). Trait noir:
+    gradient conjugué du code publié, $\varepsilon=10^{-12}$; carré: son
+    point d'arrêt. Points rouges: fin de chaque étape de la continuation en
+    $\varepsilon$, coût exact. En bas à gauche: nombre d'arêtes
+    $\abs{\rho_{\ivar\ivarbis}}>10^{-2}$ au point d'arrêt et au minimum.
+    \provConvergenceEcml}
+  \label{fig:learning-convergence-ecml23}
+\end{figure}
+
+La \cref{fig:learning-convergence-ecml23} montre le résultat. Dans les huit
+configurations, le coût publié reste au-dessus du minimum, de $1{,}7$
+(\algname{ggm}, \texttt{animals}) à $65$ (\algname{egfm}, \texttt{animals}).
+Le graphe change complètement entre les deux points. En comptant comme arêtes les corrélations partielles
+\begin{equation}
+  \rho_{\ivar\ivarbis}
+  =\frac{-\Precision_{\ivar\ivarbis}}{\sqrt{\Precision_{\ivar\ivar}\Precision_{\ivarbis\ivarbis}}}
+  \label{eq:learning-rho-partiel}
+\end{equation}
+supérieures à $10^{-2}$ en valeur absolue, les points d'arrêt en ont de $45$
+à $140$, et les minima aucune, à l'exception de \algname{ggm} sur
+\texttt{animals}, qui en garde $22$. Pour les modèles factoriels, on peut
+aussi poursuivre le gradient conjugué publié sur le coût exact. Il fait alors
+$164$ à $203$ itérations de plus avant de s'arrêter sur un pas trop petit,
+et le nombre d'arêtes tombe déjà à $0$, $2$, $6$ ou $33$. Pour les modèles
+sans contrainte de rang, il ne peut faire aucun pas.
+
+\subsubsection{Le minimum est le graphe vide}
+
+Le minimum vide découle de la valeur de $\regparam$, et l'on peut le
+prévoir directement sur les données. Notons
+\begin{equation}
+  \SCM_\weight(\MCov)
+  =\frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}
+  \weight\!\left(\x_\iobs^\T\inv{\MCov}\x_\iobs\right)\x_\iobs\x_\iobs^\T,
+  \qquad
+  \weight(t)=2\rho'(t),
+  \label{eq:learning-scm-ponderee}
+\end{equation}
+la covariance pondérée du point fixe elliptique, avec $\weight=1$ dans le
+cas gaussien, où $\SCM_\weight=\SCM$.
+
+\begin{proposition}[{Seuil du graphe vide}]
+\label{prop:learning-graphe-vide}
+  Soit $\varepsilon\to0$ et $\MCov$ parcourant $\SPD{\Nvar}$. Une matrice
+  diagonale $\Diagpart$ telle que $\Diagpart=\operatorname{diag}(\SCM_\weight(\Diagpart))$
+  est un point stationnaire de $f_{\regparam,0}$ si et seulement si
+  \begin{equation}
+    2\regparam\;\geq\;\max_{\ivar\neq\ivarbis}\abs{[\SCM_\weight(\Diagpart)]_{\ivar\ivarbis}}.
+    \label{eq:learning-seuil-vide}
+  \end{equation}
+  Dans le cas gaussien, le coût est convexe en $\Precision=\inv{\MCov}$, et
+  ce point stationnaire est le minimum global: le graphe appris est vide si
+  et seulement si $2\regparam\geq\max_{\ivar\neq\ivarbis}\abs{\SCM_{\ivar\ivarbis}}$.
+\end{proposition}
+
+\begin{proof}
+  Exprimé en $\Precision$, le terme d'attache aux données a pour gradient
+  $\frac{1}{2}(\SCM_\weight(\MCov)-\MCov)$. La condition d'optimalité
+  s'écrit donc
+  $\frac{1}{2}(\SCM_\weight(\MCov)-\MCov)+\regparam\,\mat{Z}=\mat{0}$, où
+  $\mat{Z}$ est nulle sur la diagonale et vérifie
+  $\mat{Z}_{\ivar\ivarbis}\in\partial\abs{\cdot}(\Precision_{\ivar\ivarbis})$
+  hors de la diagonale, chaque coefficient étant pénalisé une fois en
+  $(\ivar,\ivarbis)$ et une fois en $(\ivarbis,\ivar)$. En $\MCov=\Diagpart$,
+  la partie diagonale est satisfaite par définition de $\Diagpart$, et les
+  coefficients hors diagonale demandent
+  $\frac{1}{2}[\SCM_\weight(\Diagpart)]_{\ivar\ivarbis}+\regparam\mat{Z}_{\ivar\ivarbis}=0$
+  avec $\abs{\mat{Z}_{\ivar\ivarbis}}\leq1$, soit
+  \cref{eq:learning-seuil-vide}. Dans le cas gaussien,
+  $-\frac{1}{2}\log\Det(\Precision)+\frac{1}{2}\trace{\SCM\Precision}$ est
+  convexe en $\Precision$, comme la pénalité, et la condition est suffisante.
+\end{proof}
+
+Le seuil \cref{eq:learning-seuil-vide} est celui, classique, du lasso
+graphique \sidecite{friedman2008sparse}, à un facteur $2$ près qui vient de
+la normalisation de \cref{eq:learning-cout-publie}. Le
+\cref{tab:learning-rejeu-ecml23} le compare aux valeurs de $\regparam$ des
+scripts publiés. Sur \textsc{gnss}, dont les séries sont réduites, les
+coefficients de $\SCM$ sont des corrélations, inférieures à $1$ en valeur
+absolue, et toutes les valeurs publiées sont au-dessus du seuil. Sur
+\texttt{animals}, dont les réponses binaires sont seulement centrées, les
+coefficients de $\SCM$ ne dépassent pas $0{,}22$, et seule la valeur
+$\regparam=0{,}075$ de \algname{ggm} est en dessous, ce qui est exactement la
+configuration dont le minimum garde des arêtes. La proposition ne s'applique
+pas telle quelle aux modèles factoriels, dont la variété ne contient pas les
+matrices diagonales, mais leurs valeurs de $\regparam$ dépassent le seuil
+d'un facteur $1$ à $95$, et la continuation y trouve des corrélations
+partielles toutes inférieures à $10^{-2}$.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}llccccccc@{}}
+    \toprule
+    & & & & \multicolumn{2}{c}{arrêt publié} & & \multicolumn{2}{c}{modularité $\modularity$} \\
+    \cmidrule(lr){5-6}\cmidrule(l){8-9}
+    & & $2\regparam$ & $\max\abs{[\SCM_\weight]_{\ivar\ivarbis}}$ & $t$ & $\norm{\operatorname{grad}f}$ & $f-f^\star$ & rejeu & article \\
+    \midrule
+    \texttt{animals} & \algname{ggm}  & $0{,}15$ & $0{,}22$ & $999$ & $6{,}6$ & $1{,}7$  & $0{,}51$ & $0{,}54$ \\
+                     & \algname{egm}  & $0{,}40$ & $0{,}21$ & $1$   & $17$    & $17$     & $0{,}53$ & $0{,}44$ \\
+                     & \algname{ggfm} & $7$      & $0{,}22$ & $999$ & $25$    & $37$     & $0{,}80$ & $0{,}79$ \\
+                     & \algname{egfm} & $20$     & $0{,}21$ & $999$ & $80$    & $65$     & $0{,}79$ & $0{,}80$ \\
+    \addlinespace
+    \textsc{gnss}    & \algname{ggm}  & $2$      & $0{,}98$ & $947$ & $15$    & $5{,}6$  & $0{,}39$ & $0{,}51$ \\
+                     & \algname{egm}  & $1{,}12$ & $0{,}79$ & $984$ & $8{,}7$ & $3{,}9$  & $0{,}37$ & $0{,}59$ \\
+                     & \algname{ggfm} & $1$      & $0{,}98$ & $370$ & $3{,}5$ & $2{,}0$  & $0{,}59$ & $0{,}61$ \\
+                     & \algname{egfm} & $3$      & $0{,}79$ & $999$ & $11$    & $6{,}4$  & $0{,}59$ & $0{,}60$ \\
+    \bottomrule
+  \end{tabular}
+  \caption[Rejeu du code publié de \cite{ECML23}]{Rejeu du code publié sur
+    les huit configurations de l'article. $2\regparam$ et le plus grand
+    coefficient hors diagonale de $\SCM_\weight$ au point fixe diagonal
+    \cref{eq:learning-seuil-vide}; nombre d'itérations $t$, norme du
+    gradient et écart au plus petit coût connu au point d'arrêt publié;
+    modularité du graphe extrait du point d'arrêt comme dans le code de
+    l'article (seuil $10^{-1}$ sur $\abs{\Precision_{\ivar\ivarbis}}$ pour
+    \algname{ggm} et \algname{egm}, $10^{-2}$ pour les modèles factoriels),
+    et valeur publiée. \provConvergenceEcml}
+  \label{tab:learning-rejeu-ecml23}
+\end{table}
+
+Les graphes de l'article sont donc des points d'arrêt. Pour les modèles factoriels, le rejeu retrouve la modularité publiée à
+$0{,}02$ près, et sur \textsc{gnss} le graphe d'\algname{egfm} se
+partage bien en trois groupes, à l'ouest, à l'est et aux basses altitudes. Pour \algname{ggm} et \algname{egm}, en revanche, la modularité
+du rejeu s'écarte de la valeur publiée, jusqu'à $0{,}22$ sur \textsc{gnss},
+et je n'en connais pas la raison. Les listes d'arêtes de l'article n'ont pas
+été conservées, et il se peut que ces graphes aient été obtenus avec
+d'autres valeurs de $\regparam$ que celles des scripts. Dans tous les cas,
+la structure lue sur ces graphes dépend du nombre d'itérations faites et du
+point de départ, et non seulement du modèle, ce qui interdit de comparer
+les modèles par ce moyen.
+
+\subsubsection{Choisir \texorpdfstring{$\regparam$}{gamma} par validation croisée}
+
+Garder le minimum impose de choisir $\regparam$ en dessous du seuil
+\cref{eq:learning-seuil-vide}, et de le choisir sans regarder le graphe
+obtenu. J'ai fixé, avant de lancer les calculs, un protocole qui choisit
+tous les hyperparamètres par la vraisemblance de données non vues, et qui
+pose deux questions: la loi $t$ décrit-elle mieux les données que la
+gaussienne, et la contrainte factorielle apporte-t-elle quelque chose une
+fois $\regparam$ bien choisi? Les quatre méthodes partagent la même grille,
+\begin{equation}
+  \regparam\in\{0\}\cup\{10^{-3},\dots,0{,}3\},
+  \quad
+  \dof\in\{\infty,30,10,5,3\},
+  \quad
+  \Nrank\in\{1,2,3,4,6,8,12,16\},
+  \label{eq:learning-grille}
+\end{equation}
+avec sept valeurs de $\regparam$ en progression géométrique, $\dof=\infty$
+pour les méthodes gaussiennes et $\Nrank$ pour les seuls modèles
+factoriels. Les minimiseurs sont calculés avec $\varepsilon=10^{-3}$, pour
+lequel \cref{eq:learning-ecart-lissage} borne l'erreur sur le coût à
+$0{,}08$ au plus, jusqu'à une norme du gradient de $10^{-6}$ ou $20\,000$
+itérations, le chemin en $\regparam$ étant parcouru par valeurs croissantes
+et démarré à chaud\footnote{Pour les modèles factoriels, on écrit
+$\MCov=\mat{L}\mat{L}^\T+\operatorname{diag}(e^{\vector{s}})$, de même coût, et
+l'on minimise par \textsc{l-bfgs}, plus rapide que le gradient conjugué sur
+la variété quotient. À partir de $\Nrank=10$, le coût a plusieurs minima
+locaux, et le chemin part de cinq points, dont on garde, pour chaque
+$\regparam$, celui de plus faible coût d'apprentissage.}.
+
+Le critère est la log-densité normalisée des observations de test, avec ses
+constantes, faute de quoi les deux familles ne sont pas comparables. Pour un
+jour $\iobs$ dont seules les stations $\mathcal{O}_\iobs$ sont observées,
+avec $q=\abs{\mathcal{O}_\iobs}$ et
+$a=\x_{\iobs,\mathcal{O}}^\T\inv{\MCov_{\mathcal{O}\mathcal{O}}}\x_{\iobs,\mathcal{O}}$,
+\begin{equation}
+  \ell_\iobs(\MCov,\dof)=
+  \begin{cases}
+    -\frac{1}{2}\left(q\log2\pi+\log\Det\MCov_{\mathcal{O}\mathcal{O}}+a\right),
+      & \dof=\infty,\\[4pt]
+    \log\frac{\Gamma(\frac{\dof+q}{2})}{\Gamma(\frac{\dof}{2})(\dof\pi)^{q/2}}
+      -\frac{1}{2}\log\Det\MCov_{\mathcal{O}\mathcal{O}}
+      -\frac{\dof+q}{2}\log\!\left(1+\frac{a}{\dof}\right),
+      & \dof<\infty,
+  \end{cases}
+  \label{eq:learning-score-test}
+\end{equation}
+qui est la densité marginale exacte sur les coordonnées observées dans les
+deux familles. Sur \textsc{gnss}, la validation croisée est imbriquée et
+découpée dans le temps: cinq blocs externes contigus, dont chacun sert de
+test une fois, et dans l'apprentissage restant, quatre blocs internes qui
+servent au choix de $(\regparam,\dof,\Nrank)$ par
+\begin{equation}
+  (\hat\regparam,\hat\dof,\hat\Nrank)
+  =\argmax_{(\regparam,\dof,\Nrank)}\;
+  \frac{1}{4}\sum_{b=1}^{4}\frac{1}{\abs{\mathcal{V}_b}}
+  \sum_{\iobs\in\mathcal{V}_b}\ell_\iobs\!\left(\widehat{\MCov}_{-b}(\regparam,\dof,\Nrank),\dof\right),
+  \label{eq:learning-selection}
+\end{equation}
+où $\mathcal{V}_b$ est le bloc interne $b$ et $\widehat{\MCov}_{-b}$ le
+minimiseur appris sans lui. Le modèle est ensuite réappris sur tout
+l'apprentissage externe et évalué sur le bloc de test, qui ne sert jamais
+au choix. Dix jours sont retirés de l'apprentissage de part et d'autre de
+chaque bloc de validation ou de test.
+
+Ce protocole demande deux changements de données. D'abord, la variable est
+l'incrément journalier d'altitude $x_\iobs-x_{\iobs-1}$, et non la position,
+dont l'autocorrélation à un jour vaut $0{,}997$ et dont les jours ne peuvent
+pas être traités comme des tirages. L'incrément garde une autocorrélation de
+$-0{,}29$ à un jour, d'où la marge de dix jours. Ensuite, les stations à plus
+de $20\,\%$ d'incréments manquants sont retirées, ce qui laisse $\Nvar=20$
+stations et $1056$ jours. Enfin, la stabilité du graphe est mesurée par
+l'indice de Jaccard
+$J(\edgeset_a,\edgeset_b)=\abs{\edgeset_a\cap\edgeset_b}/\abs{\edgeset_a\cup\edgeset_b}$
+entre les ensembles des $2\Nvar$ plus fortes corrélations partielles
+\cref{eq:learning-rho-partiel} appris sur deux blocs externes, moyenné sur
+les paires de blocs. Les données \texttt{animals}, binaires et dont les
+observations ne sont pas des tirages, n'admettent aucun critère de
+vraisemblance, et le protocole les laisse de côté.
+
+\subsubsection{Ce qu'il reste de la loi \texorpdfstring{$t$}{t} et du modèle factoriel}
+
+\begin{figure}[p]
+  \centering
+  {\small\itshape a)~données \textsc{gnss}}\par\smallskip
+  \input{gfx/tikZ/learning/protocole-ecml23-gnss.tex}\par\bigskip
+  {\small\itshape b)~données simulées}\par\smallskip
+  \input{gfx/tikZ/learning/protocole-ecml23-synth.tex}
+  \provProtocoleEcmlQR
+  \caption[Protocole de sélection: \textsc{gnss} et données simulées]{Les
+    quatre méthodes aux hyperparamètres choisis par
+    \cref{eq:learning-selection}. $\circ$, $\square$: modèles gaussiens;
+    $\bullet$, $\blacksquare$: loi $t$; ronds noirs: sans contrainte de
+    rang; carrés rouges: modèles factoriels. a)~Incréments journaliers
+    \textsc{gnss}, $\Nvar=20$. À gauche, log-vraisemblance de test
+    \cref{eq:learning-score-test} par jour, un petit point par bloc externe,
+    marqueur et trait pour la moyenne et l'écart type sur les cinq blocs. À
+    droite, indice de Jaccard entre les $2\Nvar$ plus fortes corrélations
+    partielles de deux blocs externes, moyenne et écart type sur les paires.
+    b)~Données simulées, $\Nvar=50$: F1 des $\abs{\edgeset}$ plus fortes
+    corrélations partielles, moyenne et écart type sur dix tirages. Graphes
+    de Barabási-Albert (\textsc{ba}), Erd\H{o}s-Rényi (\textsc{er}),
+    géométriques aléatoires (\textsc{rg}) et de Watts-Strogatz
+    (\textsc{ws}); données gaussiennes ou $t_3$; $\Nobs=105$ ou $500$.
+    \provProtocoleEcml}
+  \label{fig:learning-protocole-gnss}
+\end{figure}
+
+Sur \textsc{gnss}, la loi $t$ est choisie avec $\hat\dof=5$ dans les cinq
+blocs externes, et elle porte la log-vraisemblance de test de $-25{,}0\pm1{,}8$ à
+$-18{,}2\pm1{,}5$ par jour (\cref{fig:learning-protocole-gnss}a). Les blocs
+diffèrent beaucoup entre eux, mais l'écart apparié, de $6{,}8\pm2{,}9$, est
+positif dans les cinq. Ce gain vient surtout des quelques
+jours de déplacement brusque, où la gaussienne perd en moyenne $328$ par
+jour contre $62$ pour la loi $t$, mais il subsiste sur les jours calmes,
+de $2{,}7$ à $4{,}9$ selon le bloc. La contrainte factorielle, en revanche,
+ne change pas la vraisemblance, avec $-0{,}03$ pour \algname{ggfm} face à
+\algname{ggm} et $-0{,}00$ pour \algname{egfm} face à \algname{egm}. Cela
+s'explique par les valeurs choisies: le rang retenu va de $3$ à $16$ pour
+\algname{ggfm} et vaut $8$ ou $12$ pour \algname{egfm}, sur $20$ stations,
+si bien que la contrainte reste peu active. Le choix de $\regparam$ est
+d'ailleurs petit pour la loi $t$, de l'ordre de $10^{-3}$, et de l'ordre de
+$0{,}1$ pour la gaussienne. Enfin, le graphe d'\algname{egfm} est le plus
+stable d'un bloc à l'autre, avec un indice de Jaccard de $0{,}81\pm0{,}08$,
+contre $0{,}76\pm0{,}07$ pour \algname{egm} et $0{,}54\pm0{,}10$ pour
+\algname{ggfm}. L'écart entre \algname{egfm} et \algname{egm} reste
+toutefois dans la dispersion entre blocs.
+
+Sur données simulées, où le graphe est connu, on reprend le cadre du
+matériel supplémentaire de l'article: une matrice de précision
+$\Precision=\mat{L}+0{,}1\,\mat{I}$, avec $\mat{L}$ le laplacien pondéré
+(poids uniformes sur $[2,5]$) d'un graphe aléatoire à $\Nvar=50$ sommets,
+des données gaussiennes ou $t_3$ d'échelle $\inv{\Precision}$, et dix
+tirages par condition. Le choix se fait par validation croisée à quatre
+blocs aléatoires, et l'on mesure le F1 des $\abs{\edgeset}$ plus fortes
+corrélations partielles, qui vaut ici la proportion d'arêtes retrouvées. La
+\cref{fig:learning-protocole-gnss}b donne ce F1 pour les quatre méthodes, et
+l'on compare les méthodes tirage par tirage. La
+loi $t$ gagne de $0{,}04$ à $0{,}20$ sur les données $t_3$, dans tous les
+tirages sauf sur \textsc{rg} à $\Nobs=105$, et coûte de $0$ à $0{,}05$ sur
+les données gaussiennes, ce qui était attendu, puisque la loi $t$ y
+repondère sans raison des observations qui n'ont pas de queue lourde. Le modèle factoriel n'aide que sur les
+graphes de Barabási-Albert, d'au plus $0{,}05$, et dégrade les graphes
+d'Erd\H{o}s-Rényi, jusqu'à $0{,}25$, et de Watts-Strogatz. Ces graphes
+n'induisent pas une covariance de rang faible, comme l'article le notait
+déjà. Ce constat reste fragile: aux hyperparamètres
+choisis, $135$ des $160$ ajustements de \algname{ggfm} et $63$ de ceux
+d'\algname{egfm} s'arrêtent avec un gradient supérieur à $10^{-3}$, alors
+que tous ceux des modèles sans contrainte de rang convergent, de sorte que
+les écarts entre modèles factoriels et non factoriels mêlent l'effet du
+modèle et celui de l'optimisation.
+
+Une fois $\regparam$ choisi par les données et le minimum atteint, la
+vraisemblance elliptique garde donc son intérêt, sur données réelles comme
+simulées. La contrainte factorielle, elle, n'apporte rien à la
+vraisemblance sur \textsc{gnss}, et sur données simulées son effet ne peut
+pas être séparé de la difficulté à l'optimiser.
+Les graphes très lisibles de l'article, groupés par le rang, tenaient pour
+une bonne part à un arrêt précoce de l'optimisation, qui agit comme une
+régularisation non écrite dans le modèle.
 
 \section{Corriger la moyenne: matrices aléatoires et moyenne de Fréchet}
 \label{sec:learning-frechet}
@@ -1167,62 +1548,37 @@ Pour établir ce résultat, j'ai fixé avant de lancer les calculs un protocole 
 \end{itemize}
 Les « chaînes publiées » sont ici des reproductions dans mon code: les méthodes de référence y sont calculées sur des fenêtres centrées, avec l'initialisation et l'arrêt des $\Nclass$-moyennes de \texttt{pyriemann}, et la moyenne corrigée sur des fenêtres non centrées, avec l'arrêt du code publié. Pour \texttt{Indian Pines}, on prend toutes les fenêtres et dix initialisations par graine, pour \texttt{Salinas} une fenêtre sur trois dans chaque direction et cinq initialisations.
 
-Le \cref{tab:learning-protocole} donne la précision moyenne et l'écart type sur les dix graines, pour chaque méthode et chaque condition. Les deux chaînes publiées reproduisent l'écart de \texttt{Salinas}: la moyenne corrigée y dépasse la covariance empirique de $0{,}24\pm0{,}03$, sur les dix graines ($p=0{,}001$), pour $0{,}235$ dans \cite{ICML24}. Sur \texttt{Indian Pines}, l'écart n'est que de $0{,}03\pm0{,}05$, avec sept graines sur dix en faveur de la correction ($p=0{,}05$), pour $0{,}07$ publié. Le centrage dégrade toutes les méthodes sur les deux scènes, de $0{,}22$ à $0{,}25$ sur \texttt{Salinas} et de $0{,}05$ à $0{,}08$ sur \texttt{Indian Pines}, avec la plus petite $p$-valeur possible pour dix graines ($p=0{,}001$, et $0{,}002$ pour la covariance empirique sur \texttt{Indian Pines}). À fenêtres identiques et non centrées, la moyenne corrigée ne fait pas significativement mieux que la meilleure des autres méthodes, ici la covariance empirique: l'écart vaut $+0{,}003\pm0{,}022$ sur \texttt{Indian Pines} et $+0{,}004\pm0{,}020$ sur \texttt{Salinas} ($p=0{,}28$ dans les deux cas). Avec des fenêtres centrées, elle gagne un à deux points, $+0{,}012\pm0{,}025$ sur \texttt{Indian Pines} face au rétrécissement non linéaire ($p=0{,}08$) et $+0{,}017\pm0{,}013$ sur \texttt{Salinas} face à la covariance empirique ($p=0{,}007$). Enfin, le protocole des $\Nclass$-moyennes publié ne change pas la précision de la moyenne corrigée ($-0{,}004$, $p=0{,}82$, et $+0{,}003$, $p=0{,}63$).
+La \cref{fig:learning-protocole} donne la précision moyenne et l'écart type sur les dix graines, pour chaque méthode et chaque condition. Les deux chaînes publiées reproduisent l'écart de \texttt{Salinas}: la moyenne corrigée y dépasse la covariance empirique de $0{,}24\pm0{,}03$, sur les dix graines ($p=0{,}001$), pour $0{,}235$ dans \cite{ICML24}. Sur \texttt{Indian Pines}, l'écart n'est que de $0{,}03\pm0{,}05$, avec sept graines sur dix en faveur de la correction ($p=0{,}05$), pour $0{,}07$ publié. Le centrage dégrade toutes les méthodes sur les deux scènes, de $0{,}22$ à $0{,}25$ sur \texttt{Salinas} et de $0{,}05$ à $0{,}08$ sur \texttt{Indian Pines}, avec la plus petite $p$-valeur possible pour dix graines ($p=0{,}001$, et $0{,}002$ pour la covariance empirique sur \texttt{Indian Pines}). À fenêtres identiques et non centrées, la moyenne corrigée ne fait pas significativement mieux que la meilleure des autres méthodes, ici la covariance empirique: l'écart vaut $+0{,}003\pm0{,}022$ sur \texttt{Indian Pines} et $+0{,}004\pm0{,}020$ sur \texttt{Salinas} ($p=0{,}28$ dans les deux cas). Avec des fenêtres centrées, elle gagne un à deux points, $+0{,}012\pm0{,}025$ sur \texttt{Indian Pines} face au rétrécissement non linéaire ($p=0{,}08$) et $+0{,}017\pm0{,}013$ sur \texttt{Salinas} face à la covariance empirique ($p=0{,}007$). Enfin, le protocole des $\Nclass$-moyennes publié ne change pas la précision de la moyenne corrigée ($-0{,}004$, $p=0{,}82$, et $+0{,}003$, $p=0{,}63$).
 
 L'écart publié sur \texttt{Salinas} tient donc entièrement au centrage, qui ne touchait que les méthodes de référence, ce qui confirme sur dix graines ce que l'ablation montrait sur une seule. Sur \texttt{Indian Pines}, où le centrage coûte moins, l'écart reproduit est plus faible que l'écart publié, et je n'en ai pas cherché la raison. Seize tests ont été menés: avec une correction de Bonferroni, au seuil $0{,}05/16\simeq0{,}003$, seuls l'écart des chaînes publiées sur \texttt{Salinas} et l'effet du centrage restent significatifs.
 
-\begin{table}[htb]
+\begin{figure}[t]
   \centering
-  \small
-  \begin{tabular}{@{}lcccc@{}}
-    \toprule
-    chaîne, fenêtres & covariance empirique & Ledoit-Wolf & non linéaire & corrigée \\
-    \midrule
-    \multicolumn{5}{@{}l}{\texttt{Indian Pines}} \\
-    appariée, non centrées & $0{,}434\pm0{,}021$ & $0{,}389\pm0{,}018$ & $0{,}429\pm0{,}020$ & $0{,}437\pm0{,}024$ \\
-    appariée, centrées & $0{,}372\pm0{,}014$ & $0{,}305\pm0{,}010$ & $0{,}376\pm0{,}019$ & $0{,}388\pm0{,}021$ \\
-    publiée, références & $0{,}405\pm0{,}023$ & $0{,}308\pm0{,}004$ & -- & -- \\
-    publiée, corrigée & -- & -- & -- & $0{,}433\pm0{,}027$ \\
-    \multicolumn{5}{@{}l}{\texttt{Salinas}} \\
-    appariée, non centrées & $0{,}731\pm0{,}020$ & $0{,}646\pm0{,}023$ & $0{,}715\pm0{,}031$ & $0{,}735\pm0{,}025$ \\
-    appariée, centrées & $0{,}495\pm0{,}014$ & $0{,}401\pm0{,}016$ & $0{,}485\pm0{,}017$ & $0{,}511\pm0{,}015$ \\
-    publiée, références & $0{,}498\pm0{,}020$ & $0{,}402\pm0{,}014$ & -- & -- \\
-    publiée, corrigée & -- & -- & -- & $0{,}737\pm0{,}024$ \\
-    \bottomrule
-  \end{tabular}
+  \input{gfx/tikZ/learning/protocole-rmt.tex}
   \provProtocoleQR
-  \caption[Protocole de validation sur \texttt{Indian Pines} et \texttt{Salinas}]{Précision globale des $\Nclass$-moyennes riemanniennes selon la chaîne de traitement et le centrage des fenêtres, moyenne et écart type sur dix graines. $\Nvar=5$, fenêtre $5\times5$; toutes les fenêtres et dix initialisations pour \texttt{Indian Pines}, une fenêtre sur trois et cinq initialisations pour \texttt{Salinas}. Les chaînes publiées sont reproduites dans le même code. \provProtocole}
-  \label{tab:learning-protocole}
-\end{table}
+  \caption[Protocole de validation sur \texttt{Indian Pines} et \texttt{Salinas}]{Précision globale selon la chaîne de traitement et le centrage des fenêtres, moyenne et écart type sur dix graines. Tirets: valeurs publiées dans \cite{ICML24} (noir: covariance empirique, rouge: moyenne corrigée). Réglages dans le texte. \provProtocole}
+  \label{fig:learning-protocole}
+\end{figure}
 
-J'ai enfin repris la chaîne appariée, à fenêtres non centrées, sur trois scènes récentes acquises par drone, \texttt{LongKou}, \texttt{HanChuan} et \texttt{HongHu} \sidecite{zhong2020whu}, à une résolution de $4$ à $46$~cm, avec $9$, $16$ et $22$ classes. En faisant varier la fenêtre de $5\times5$ à $9\times9$ pixels, le rapport $\cratio$ va de $0{,}07$ à $0{,}48$. On prend une fenêtre sur trois à cinq dans chaque direction selon la taille de la scène, cinq initialisations et dix graines. Le \cref{tab:learning-whuhi} montre que la moyenne corrigée ne fait mieux que la covariance empirique dans aucune configuration: l'écart moyen apparié va de $-0{,}062$ à $+0{,}005$, et la correction est derrière sur \texttt{HongHu} pour les trois fenêtres, y compris à $\cratio=0{,}48$. Elle a en revanche la plus faible dispersion entre graines dans la plupart des configurations. Ce résultat ne va pas dans le sens de la \cref{fig:learning-mse}, où l'avantage de la correction croît avec $\cratio$, et je n'en ai pas d'explication.
+J'ai enfin repris la chaîne appariée sur trois scènes récentes acquises par drone, \texttt{LongKou}, \texttt{HanChuan} et \texttt{HongHu} \sidecite{zhong2020whu}, à une résolution de $4$ à $46$~cm, avec $9$, $16$ et $22$ classes. En faisant varier la fenêtre de $5\times5$ à $9\times9$ pixels, le rapport $\cratio$ va de $0{,}07$ à $0{,}48$. Chaque fenêtre est traitée dans les trois réglages de la chaîne vus plus haut: la référence (départ sur une partition tirée au hasard, fenêtres non centrées), le départ sur des pixels tirés au hasard, comme dans \texttt{pyriemann}, et les fenêtres centrées. On prend une fenêtre sur trois à cinq dans chaque direction selon la taille de la scène, cinq initialisations et dix graines, soit $27$ configurations par méthode.
 
-\begin{table}[htb]
+La \cref{fig:learning-whuhi} résume ces résultats en donnant à chaque méthode son meilleur réglage, pour chaque scène et chaque fenêtre. Même ainsi avantagée, la moyenne corrigée ne se détache dans aucune configuration. Sur \texttt{LongKou}, les méthodes sont à leur meilleur avec des fenêtres centrées, à l'exception de Ledoit-Wolf en $5\times5$, et la moyenne corrigée s'y trouve entre $0{,}70$ et $0{,}72$, au niveau de la covariance empirique et du rétrécissement non linéaire. Sur \texttt{HanChuan}, toutes les méthodes sauf Ledoit-Wolf sont comprises entre $0{,}48$ et $0{,}54$. Sur \texttt{HongHu}, enfin, la moyenne corrigée reste derrière la covariance empirique pour les trois fenêtres, y compris à $\cratio=0{,}48$, où elle obtient $0{,}42$ contre $0{,}45$. La \cref{fig:learning-whuhi-c} donne le détail des $27$ configurations. La moyenne corrigée n'y est la meilleure méthode que dans quatre d'entre elles, toutes à fenêtres centrées, et d'au plus un point, alors que la covariance empirique l'est dans quatorze. Le départ sur pixels la pénalise particulièrement: elle y perd de $3$ à $7$ points face à la covariance empirique dans les neuf configurations. Le centrage, qui faisait perdre plus de vingt points sur \texttt{Salinas}, améliore ici \texttt{LongKou} de $7$ à $13$ points et dégrade \texttt{HongHu} de $4$ à $11$ points, pour toutes les méthodes à une exception près, ce qui confirme que son effet dépend de la scène plus que de l'estimateur. Ce résultat ne va pas dans le sens de la \cref{fig:learning-mse}, où l'avantage de la correction croît avec $\cratio$, et je n'en ai pas d'explication.
+
+\begin{figure}[t]
   \centering
-  \footnotesize
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{@{}ccccccc@{}}
-    \toprule
-    fenêtre & $\cratio$ & scm & Ledoit-Wolf & non linéaire & corrigée & écart (graines) \\
-    \midrule
-    \multicolumn{7}{@{}l}{\texttt{LongKou}, $\Nvar=8$} \\
-    $5\times5$ & $0{,}32$ & $0{,}607\pm0{,}017$ & $0{,}574\pm0{,}034$ & $0{,}602\pm0{,}031$ & $0{,}577\pm0{,}045$ & $-0{,}030$ (3) \\
-    $7\times7$ & $0{,}16$ & $0{,}597\pm0{,}027$ & $0{,}543\pm0{,}028$ & $0{,}603\pm0{,}029$ & $0{,}589\pm0{,}035$ & $-0{,}008$ (6) \\
-    $9\times9$ & $0{,}10$ & $0{,}612\pm0{,}019$ & $0{,}539\pm0{,}026$ & $0{,}672\pm0{,}054$ & $0{,}616\pm0{,}011$ & $+0{,}005$ (5) \\
-    \multicolumn{7}{@{}l}{\texttt{HanChuan}, $\Nvar=6$} \\
-    $5\times5$ & $0{,}24$ & $0{,}484\pm0{,}052$ & $0{,}415\pm0{,}031$ & $0{,}505\pm0{,}033$ & $0{,}488\pm0{,}020$ & $+0{,}004$ (6) \\
-    $7\times7$ & $0{,}12$ & $0{,}503\pm0{,}034$ & $0{,}422\pm0{,}030$ & $0{,}504\pm0{,}033$ & $0{,}491\pm0{,}008$ & $-0{,}013$ (5) \\
-    $9\times9$ & $0{,}07$ & $0{,}537\pm0{,}028$ & $0{,}456\pm0{,}027$ & $0{,}530\pm0{,}030$ & $0{,}488\pm0{,}030$ & $-0{,}049$ (1) \\
-    \multicolumn{7}{@{}l}{\texttt{HongHu}, $\Nvar=12$} \\
-    $5\times5$ & $0{,}48$ & $0{,}447\pm0{,}032$ & $0{,}359\pm0{,}015$ & $0{,}407\pm0{,}017$ & $0{,}420\pm0{,}013$ & $-0{,}028$ (3) \\
-    $7\times7$ & $0{,}24$ & $0{,}464\pm0{,}029$ & $0{,}386\pm0{,}014$ & $0{,}455\pm0{,}042$ & $0{,}432\pm0{,}015$ & $-0{,}032$ (2) \\
-    $9\times9$ & $0{,}15$ & $0{,}497\pm0{,}029$ & $0{,}411\pm0{,}020$ & $0{,}457\pm0{,}022$ & $0{,}436\pm0{,}012$ & $-0{,}061$ (0) \\
-    \bottomrule
-  \end{tabular}
-  \provWhuhiGrilleQR
-  \caption[Partitionnement des scènes WHU-Hi]{Précision globale de la chaîne appariée, fenêtres non centrées, sur les scènes WHU-Hi, moyenne et écart type sur dix graines, cinq initialisations; une fenêtre sur trois (\texttt{LongKou}), quatre (\texttt{HanChuan}) ou cinq (\texttt{HongHu}) dans chaque direction. Dernière colonne: écart moyen apparié entre moyenne corrigée et covariance empirique, et nombre de graines sur dix où il est positif. \provWhuhiGrille}
-  \label{tab:learning-whuhi}
-\end{table}
+  \input{gfx/tikZ/learning/whuhi-meilleur.tex}
+  \provWhuhiMeilleurQR
+  \caption[Partitionnement des scènes WHU-Hi, meilleur réglage par méthode]{Précision globale des quatre méthodes sur les scènes WHU-Hi, par scène et par fenêtre, chaque méthode étant prise dans le réglage de la chaîne qui lui donne la meilleure précision moyenne. La forme du marqueur indique ce réglage. Chaîne appariée: les quatre méthodes partagent fenêtres, départ et arrêt des $\Nclass$-moyennes et graines. Petits points: une graine; marqueur et trait: moyenne et écart type sur dix graines. \provWhuhiMeilleur}
+  \label{fig:learning-whuhi}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \input{gfx/tikZ/learning/whuhi-c.tex}
+  \provWhuhiCQR
+  \caption[Partitionnement des scènes WHU-Hi, toutes configurations]{Précision globale des quatre méthodes dans les $27$ configurations: un groupe par scène (\textsc{lk} \texttt{LongKou}, $\Nvar=8$; \textsc{hc} \texttt{HanChuan}, $\Nvar=6$; \textsc{hh} \texttt{HongHu}, $\Nvar=12$) et par fenêtre, rangés par $\cratio$ croissant. Couleur: la méthode; marqueur: le réglage de la chaîne. Moyenne sur dix graines et intervalle de confiance de Student à $95\,\%$. \provWhuhiC}
+  \label{fig:learning-whuhi-c}
+\end{figure}
 
 Ce constat ne touche pas les résultats sur données simulées de la \cref{fig:learning-mse}, où toutes les méthodes reçoivent les mêmes covariances et où la vérité est connue. Il ne devrait pas non plus toucher la classification \textsc{eeg}: la même asymétrie existait dans le code, mais les signaux y sont filtrés en bande avant le calcul des covariances, si bien que la moyenne de chaque essai est presque nulle et que $\SCM_{\mathrm{c}}\simeq\SCM$. Il change en revanche la lecture du \cref{tab:learning-hyperspectral}: à $\cratio=0{,}2$ et à chaîne égale, la correction n'apporte pas de gain significatif sur une partition réelle.
 

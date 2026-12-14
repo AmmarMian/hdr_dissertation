@@ -1,0 +1,30 @@
+\figprepare
+% Chaine qui mene d'une declaration d'experience a une figure du memoire, en
+% regard de FrontBackmatter/Simulations.tex. Reprend le schema de la page
+% Infrastructure du site des simulations, en style planche (pl box, pl arrow).
+\begin{tikzpicture}[x=1cm, y=1cm,
+    nom/.style={font=\footnotesize\ttfamily, text=plencre},
+    note/.style={font=\scriptsize\itshape, text=plencre!75, align=center},
+    trace/.style={pl box, fill=cttheorem!8, draw=cttheorem!70!plencre}]
+  % declaration, enregistrement, execution
+  \node[pl box] (yaml) at (0.2,0) {\texttt{experiments/*.yaml}\\[1pt]{\scriptsize une déclaration par expérience}};
+  \node[pl box] (bdd) at (6.0,0) {\texttt{.qanat/}\\[1pt]{\scriptsize registre et base des exécutions}};
+  \node[trace] (run) at (5.6,-1.9) {\texttt{results/<exp>/run\_<N>/}\\[1pt]{\scriptsize paramètres, commit, durée, statut,}\\{\scriptsize sorties, \texttt{\_plot.py} autonome}};
+  \draw[pl arrow] (yaml) -- node[above, note, yshift=1pt]{enregistrement} (bdd);
+  \draw[pl arrow] (bdd.south -| run.north) -- node[right, note, xshift=2pt]{exécution: locale,\\parallèle, HTCondor} (run);
+  % les trois actions
+  \node[pl box] (plot) at (1.4,-4.0) {action \texttt{plot}\\[1pt]{\scriptsize retrace la figure}};
+  \node[pl box] (reg) at (5.6,-4.0) {action \texttt{register}\\[1pt]{\scriptsize PGFPlots et provenance}};
+  \node[pl box] (docs) at (9.6,-4.0) {action \texttt{add\_to\_docs}\\[1pt]{\scriptsize données en JSON}};
+  \draw[pl arrow] (run.south) -- (reg.north);
+  \draw[pl arrow] (run.south) ++(0,-.3) -| (plot.north);
+  \draw[pl arrow] (run.south) ++(0,-.3) -| (docs.north);
+  % destinations
+  \node[pl box] (exp) at (5.6,-5.8) {\texttt{hdr\_exports/}\\[1pt]{\scriptsize suivi par git}};
+  \node[pl box] (site) at (9.6,-5.8) {site des simulations\\[1pt]{\scriptsize figures interactives}};
+  \node[pl box] (pdf) at (5.6,-7.6) {le mémoire\\[1pt]{\scriptsize figure, ligne de provenance et code QR}};
+  \draw[pl arrow] (reg) -- (exp);
+  \draw[pl arrow] (docs) -- (site);
+  \draw[pl arrow] (exp) -- node[left, note, xshift=-2pt]{\texttt{just sync-figures}\\\texttt{just figures}} (pdf);
+  \draw[pl arrow, dash pattern=on 2pt off 1.5pt] (pdf.east) -| node[pos=.25, below, note]{code QR} (site.south);
+\end{tikzpicture}
