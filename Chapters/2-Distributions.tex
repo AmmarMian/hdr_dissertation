@@ -21,12 +21,11 @@ où $\param = (\Vmoy_\Variable, \MCov_\Variable)$ sont les paramètres de la dis
   On dit qu'une variable aléatoire $\Variable\in\R^\Nvar$ suit une distribution gaussienne multivariée de moyenne $\Vmoy_\Variable$ et de matrice de covariance $\MCov_\Variable$, et on note $\Variable\sim\gaussian(\Vmoy_\Variable, \MCov_\Variable)$ si sa d.d.p est donnée par \cref{eq:context-definition-gaussian}.
 \end{definition}
 
-\begin{figure}[h]
-  \begin{center}
-    \input{gfx/generated/context_gaussian_isocontours/gaussisocontours/plot.tex}
-  \end{center}
+\begin{figure}[htbp]
+  \centering
+  \input{gfx/tikZ/contexte/isodensites.tex}
   \provGaussisocontoursQR[.5cm]
-  \caption{Isodensités de la d.d.p gaussienne définie en \cref{eq:context-definition-gaussian} pour $\Nvar=2$ et différentes matrices de covariance. À gauche: $\MCov_\Variable=\Id{2}$, les isodensités sont des cercles. Au milieu: une covariance corrélée, les isodensités deviennent des ellipses dont les axes sont donnés par les vecteurs propres de $\MCov_\Variable$ et les longueurs par les racines de ses valeurs propres. À droite: une matrice mal conditionnée au sens de l'\cref{eq:context-estimation-conditionspd}. \provGaussisocontours}
+  \caption[Isodensités gaussiennes]{Isodensités de la d.d.p gaussienne \cref{eq:context-definition-gaussian} contenant $50$, $90$ et $99\,\%$ de la masse, pour $\Nvar=2$. À gauche, $\MCov_\Variable=\Id{2}$ et les isodensités sont des cercles. Au milieu, les variables sont corrélées et les isodensités sont des ellipses, d'axes donnés par les vecteurs propres de $\MCov_\Variable$ et de longueurs proportionnelles aux racines de ses valeurs propres. À droite, une matrice mal conditionnée au sens de l'\cref{eq:context-estimation-conditionspd}. \provGaussisocontours}
   \label{fig:context-distributions-gaussisocontours}
 \end{figure}
 
@@ -363,12 +362,13 @@ Donnons à présent quelques exemples, qui seront ceux que j'utiliserai dans la 
   qui redonne la gaussienne pour $s=1,\,b=1$ et la distribution de Laplace pour $s=1/2$. Le paramètre $s$ contrôle directement l'épaisseur des queues: $s<1$ donne des queues plus lourdes que la gaussienne, $s>1$ des queues plus légères\footnote{On peut montrer qu'elle admet une représentation gaussienne-composée précisément lorsque $s\leq 1$, i.e, dans le régime à queues lourdes.}.
 \end{itemize}
 
-\begin{figure}[h]
-  \begin{center}
-    \input{gfx/generated/context_elliptical_examples/ellipticaltails/plot.tex}
-  \end{center}
+La \cref{fig:context-distributions-ellipticaltails} compare quatre de ces lois pour une même matrice de dispersion.
+
+\begin{figure}[htbp]
+  \centering
+  \input{gfx/tikZ/contexte/queues-elliptiques.tex}
   \provEllipticaltailsQR[.5cm]
-  \caption{Nuages de points et isodensités pour $\Nvar=2$ et une même matrice de dispersion $\MScatter$, pour les quatre générateurs de densité considérés: gaussienne, $t$ de Student ($\dof=3$), K ($\dof=2$) et gaussienne généralisée ($s=0.5$). La symétrie elliptique est commune aux quatre modèles: seule la loi de l'amplitude, portée par la variable modulaire \cref{eq:context-distributions-modularpdf}, les distingue. \provEllipticaltails}
+  \caption[Isodensités de quatre lois elliptiques]{Nuages de points et isodensités contenant $50$, $90$ et $99\,\%$ de la masse, pour $\Nvar=2$ et une même matrice de dispersion $\MScatter$. La symétrie elliptique est commune aux quatre modèles, que seule distingue la loi de l'amplitude, portée par la variable modulaire \cref{eq:context-distributions-modularpdf}. \provEllipticaltails}
   \label{fig:context-distributions-ellipticaltails}
 \end{figure}
 
@@ -527,12 +527,11 @@ Un cas particulier mérite une attention spécifique, à la fois parce qu'il éc
 
 Plutôt que de raisonner sur des courbes d'erreur, il est éclairant de regarder une \emph{unique} estimation dans le plan. On simule pour cela $\Nobs=50$ observations centrées de matrice de forme $\MShape$ connue, pour $\Nvar=2$ et selon les quatre modèles introduits en \cref{subsec:context-distributions-elliptical}, et on représente en \cref{fig:context-robust-scmvstyler} les ellipses de concentration des trois estimateurs: la scm, le M-estimateur du maximum de vraisemblance du modèle considéré, et l'estimateur de Tyler.
 
-\begin{figure}[h]
-  \begin{center}
-    \input{gfx/generated/context_robust_mestimation/scmvstyler/plot.tex}
-  \end{center}
+\begin{figure}[htbp]
+  \centering
+  \input{gfx/tikZ/contexte/scm-tyler.tex}
   \provScmvstylerQR[.5cm]
-  \caption{Ellipses de concentration estimées à partir d'une unique réalisation de $\Nobs=50$ observations, pour $\Nvar=2$ et une même matrice de forme $\MShape$, sous les quatre modèles de la \cref{subsec:context-distributions-elliptical}. En pointillés: la vraie forme. En traits pleins: la scm, le mle du modèle considéré et l'estimateur de Tyler \cref{eq:context-robust-tyler}. Toutes les matrices sont normalisées par la trace, seule la forme étant comparable. Dans le panneau gaussien, le mle est exactement la scm et les deux courbes se confondent. \provScmvstyler}
+  \caption[SCM, MLE et Tyler sur une réalisation]{Ellipses de concentration estimées à partir d'une unique réalisation de $\Nobs=50$ observations, pour $\Nvar=2$ et une même matrice de forme $\MShape$, sous les quatre modèles de la \cref{subsec:context-distributions-elliptical}. Les matrices sont normalisées par la trace, seule la forme étant comparable. Dans le panneau gaussien, le \textsc{mle} est exactement la \textsc{scm}. \provScmvstyler}
   \label{fig:context-robust-scmvstyler}
 \end{figure}
 

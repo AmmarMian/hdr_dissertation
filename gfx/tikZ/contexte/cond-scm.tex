@@ -1,0 +1,10 @@
+\input{gfx/tikZ/contexte/style.tex}
+\input{gfx/tikZ/contexte/cond-commun.tex}
+% Donnees : gfx/generated/context_scm_underregime/scmcond/data.dat (run 2, 10^4 tirages).
+\begin{tikzpicture}
+\begin{axis}[xmode=log, ymode=log, cx cond]
+  \cxsing
+  \addplot[plencre, line width=1pt, mark=*, mark size=1.4pt, restrict x to domain=0:3.4] table[x=d, y=cond]
+    {gfx/generated/context_scm_underregime/scmcond/data.dat};
+\end{axis}
+\end{tikzpicture}

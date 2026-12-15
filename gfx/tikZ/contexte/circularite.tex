@@ -1,0 +1,29 @@
+\input{gfx/tikZ/contexte/style.tex}
+% Quatre variables complexes de meme covariance ; courbes de concentration a 90 %.
+% Donnees : gfx/generated/context_complex_circularity/circularity/ (run 18).
+\def\cxdir{gfx/generated/context_complex_circularity/circularity}
+\begin{tikzpicture}
+\begin{groupplot}[cx plan, group style={group size=4 by 1, horizontal sep=3.5mm, y descriptions at=edge left},
+    width=2.85cm, xmin=-2.9, xmax=2.9, ymin=-2.9, ymax=2.9, xtick={-2,0,2}, ytick={-2,0,2},
+    xlabel={$\operatorname{Re} z$}, ylabel={$\operatorname{Im} z$}, title style={font=\footnotesize},
+    cx legende, legend columns=2]
+  \nextgroupplot[title={$\MPCov=0$}, legend to name=cxcirc]
+  \addplot[cx point, mark size=.45pt, forget plot] table[x=p1x, y=p1y]{\cxdir/points.dat};
+  \addplot[cx rouge] table[x=e1x, y=e1y]{\cxdir/courbes.dat};
+  \addplot[cx ref] table[x=refx, y=refy]{\cxdir/courbes.dat};
+  \legend{concentration effective, prédite par $\MCov$ seule}
+  \nextgroupplot[title={$\MPCov=0{,}5$}]
+  \addplot[cx point, mark size=.45pt] table[x=p2x, y=p2y]{\cxdir/points.dat};
+  \addplot[cx rouge] table[x=e2x, y=e2y]{\cxdir/courbes.dat};
+  \addplot[cx ref] table[x=refx, y=refy]{\cxdir/courbes.dat};
+  \nextgroupplot[title={$\MPCov=0{,}5\,e^{i\pi/3}$}]
+  \addplot[cx point, mark size=.45pt] table[x=p3x, y=p3y]{\cxdir/points.dat};
+  \addplot[cx rouge] table[x=e3x, y=e3y]{\cxdir/courbes.dat};
+  \addplot[cx ref] table[x=refx, y=refy]{\cxdir/courbes.dat};
+  \nextgroupplot[title={$\MPCov=0{,}9\,e^{i\pi/3}$}]
+  \addplot[cx point, mark size=.45pt] table[x=p4x, y=p4y]{\cxdir/points.dat};
+  \addplot[cx rouge] table[x=e4x, y=e4y]{\cxdir/courbes.dat};
+  \addplot[cx ref] table[x=refx, y=refy]{\cxdir/courbes.dat};
+\end{groupplot}
+\node[anchor=north] at ($(group c2r1.south)!.5!(group c3r1.south)+(0,-9mm)$) {\pgfplotslegendfromname{cxcirc}};
+\end{tikzpicture}

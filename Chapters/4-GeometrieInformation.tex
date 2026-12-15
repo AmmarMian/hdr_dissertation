@@ -327,16 +327,11 @@ Trois remarques suffisent à en donner la portée.
   Les termes de courbure de \cref{eq:context-geometry-icrb} sont en général négligeables et je ne les développe pas; ils s'annulent d'ailleurs dans le cas euclidien, où l'on retrouve l'inégalité de Cramér-Rao usuelle. Mais leur simple présence signale un phénomène qui mérite d'être noté, car il conclut le fil de la \cref{sec:context-covariance-estimation} de la manière la plus nette qui soit. La borne intrinsèque complète fait intervenir un \emph{biais riemannien}, défini comme l'espérance du logarithme riemannien de l'erreur. Or il se trouve que l'estimateur du maximum de vraisemblance de la covariance gaussienne, établi non biaisé au sens euclidien en \cref{prop:context-distributions-mlegaussian}, est en réalité \textbf{biaisé} au sens de la métrique de Fisher \sidecite[-2.4cm]{smith2005covariance}. Autrement dit, ce que l'on appelait absence de biais était une propriété de la norme choisie, et non de l'estimateur.
 \end{remark}
 
-\begin{figure}[h]
-  \begin{center}
-    \input{gfx/generated/context_riemann_frobenius_rao/erreurrao/plot.tex}
-  \end{center}
+\begin{figure}[htbp]
+  \centering
+  \input{gfx/tikZ/contexte/erreur-rao.tex}
   \provErreurraoQR[.5cm]
-  \caption{Erreur d'estimation de la \textsc{scm} et de l'estimateur de Tyler
-    en fonction du nombre d'observations $\Nobs$, pour des données de Student
-    en dimension $\Nvar=7$, mesurée en norme de Frobenius (à gauche) et en
-    distance de Rao (à droite). Les deux estimateurs et la vraie matrice sont
-    normalisés à déterminant unité, Tyler ne fixant qu'une forme. \provErreurrao}
+  \caption[Deux mesures de l'erreur d'estimation]{Erreur d'estimation de la \textsc{scm} et de l'estimateur de Tyler en fonction de $\Nobs$, pour des données de Student ($\dof=3$) en dimension $\Nvar=7$, mesurée en norme de Frobenius et en distance de Rao. Les estimations et la vraie matrice sont normalisées à déterminant unité. Courbe et bande: moyenne et quantiles à $2{,}5$ et $97{,}5\,\%$ sur 500 tirages. \provErreurrao}
   \label{fig:context-geometry-erreurrao}
 \end{figure}
 

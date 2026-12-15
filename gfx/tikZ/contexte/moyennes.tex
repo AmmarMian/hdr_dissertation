@@ -1,0 +1,33 @@
+\input{gfx/tikZ/contexte/style.tex}
+% Cinq moyennes d'une collection de 15 matrices 2x2 et determinants tries.
+% Donnees : gfx/generated/context_riemann_moyennes/moyennes/ (run 39).
+\def\cxdir{gfx/generated/context_riemann_moyennes/moyennes}
+\begin{tikzpicture}
+\begin{axis}[cx plan, name=ell, width=5.2cm, xmin=-2.2, xmax=2.2, ymin=-1.7, ymax=1.7, xtick={-2,-1,0,1,2}, ytick={-1,0,1},
+    cx legende, legend columns=3, legend to name=cxmoy]
+  \addlegendimage{cx gris}
+  \addlegendimage{plencre, line width=1.1pt, dash pattern=on 3.2pt off 1.7pt}
+  \addlegendimage{ctproperty, line width=1.1pt, dash pattern=on 1.1pt off 1.3pt}
+  \addlegendimage{ctdefinition, line width=1.4pt}
+  \addlegendimage{cttheorem, line width=1.1pt, dash pattern=on 4pt off 4pt}
+  \addlegendimage{ctcontributions, line width=1.1pt, dash pattern=on 5pt off 1.5pt on 1pt off 1.5pt}
+  \pgfplotsinvokeforeach{1,...,15}{\addplot[cx gris, forget plot] table[x=m#1x, y=m#1y]{\cxdir/courbes.dat};}
+  \addplot[cx ref, line width=1.1pt, forget plot] table[x=arix, y=ariy]{\cxdir/courbes.dat};
+  \addplot[cx ocre, forget plot] table[x=harx, y=hary]{\cxdir/courbes.dat};
+  \addplot[ctcontributions, line width=1.1pt, dash pattern=on 5pt off 1.5pt on 1pt off 1.5pt, forget plot] table[x=gahx, y=gahy]{\cxdir/courbes.dat};
+  \addplot[cx rouge, line width=1.4pt, forget plot] table[x=frex, y=frey]{\cxdir/courbes.dat};
+  \addplot[cttheorem, line width=1.1pt, dash pattern=on 4pt off 4pt, forget plot] table[x=lex, y=ley]{\cxdir/courbes.dat};
+  \legend{échantillon, arithmétique, harmonique, Fréchet, log-euclidienne, \textsc{gah}}
+\end{axis}
+\begin{axis}[cx, at={(ell.right of south east)}, anchor=left of south west, xshift=6mm, name=det, width=4.4cm, height=4.018cm,
+    ymode=log, xmin=.3, xmax=15.7, ymin=.35, ymax=8, xtick={1,5,10,15}, xlabel={rang de la matrice}, ylabel={$\Det$},
+    ytick={.5,1,2,5}, yticklabels={0{,}5,1,2,5}, clip=false]
+  \draw[cx ref, line width=1pt] (axis cs:.3,1.323) -- (axis cs:15.7,1.323);
+  \draw[cx ocre] (axis cs:.3,.8626) -- (axis cs:15.7,.8626);
+  \draw[cx rouge] (axis cs:.3,1.0311) -- (axis cs:15.7,1.0311);
+  \draw[cttheorem, line width=1.1pt, dash pattern=on 4pt off 4pt] (axis cs:.3,1.0311) -- (axis cs:15.7,1.0311);
+  \draw[ctcontributions, line width=1pt, dash pattern=on 5pt off 1.5pt on 1pt off 1.5pt] (axis cs:.3,1.0683) -- (axis cs:15.7,1.0683);
+  \addplot[only marks, mark=*, mark size=1.5pt, plencre!65] table[x=rang, y=det]{\cxdir/det.dat};
+\end{axis}
+\node[anchor=north] at ($(ell.south)!.5!(det.south)+(0,-9mm)$) {\pgfplotslegendfromname{cxmoy}};
+\end{tikzpicture}

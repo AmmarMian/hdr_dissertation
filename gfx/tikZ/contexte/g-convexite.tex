@@ -1,0 +1,14 @@
+\input{gfx/tikZ/contexte/style.tex}
+% Critere de Tyler le long du segment et de la geodesique, memes extremites.
+% Donnees : gfx/generated/context_riemann_gconvexite/gconvexite/data.dat (run 31).
+\pgfplotstableread{gfx/generated/context_riemann_gconvexite/gconvexite/data.dat}\cxg
+\begin{tikzpicture}
+\begin{axis}[cx, width=7.6cm, height=4.3cm, xmin=0, xmax=1, xlabel={$t$}, ylabel={$L$}, xtick={0,.5,1}, xticklabels={0,0{,}5,1}, clip=false]
+  \addplot[cx ref, line width=1pt] table[x=t, y=eucl]{\cxg};
+  \addplot[cx rouge] table[x=t, y=geo]{\cxg};
+  \node[c etiq, text=plencre, anchor=north] at (axis cs:.47,4.4) {segment $(1-t)\MCov_0+t\MCov_1$};
+  \node[c etiq, text=ctdefinition, anchor=west] at (axis cs:.585,1.5) {géodésique $\MCov_0\geodmean_t\MCov_1$};
+  \addplot[only marks, mark=*, mark size=1.6pt, plencre] coordinates {(.015,3.5006) (.955,4.472)};
+  \addplot[only marks, mark=*, mark size=1.6pt, ctdefinition] coordinates {(.45,.8122)};
+\end{axis}
+\end{tikzpicture}

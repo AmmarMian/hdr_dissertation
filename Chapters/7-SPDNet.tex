@@ -210,6 +210,8 @@ des moyennes dans un tel réseau.
   et l'application qu'il réalise est notée $\netfun_{\netparam}$.
 \end{definition}
 
+La \cref{fig:spdnet-architecture} représente cet enchaînement de couches.
+
 \begin{figure}[htbp]
   \begin{center}
     \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/architecture.tex}}
@@ -459,8 +461,8 @@ de ce chapitre.
   \label{fig:spdnet-feuille-route}
 \end{figure}
 
-Les trois sections qui suivent traitent trois problèmes qui semblent d'abord
-indépendants: former la matrice d'entrée du réseau à partir d'une image,
+Les trois sections qui suivent (\cref{fig:spdnet-feuille-route}) traitent trois
+problèmes qui semblent d'abord indépendants: former la matrice d'entrée du réseau à partir d'une image,
 normaliser les représentations d'un batch, et agréger des poids appris par
 plusieurs clients. Dans le cas euclidien, chacune de ces opérations fait
 intervenir une moyenne. La covariance d'entrée est la moyenne empirique des
@@ -555,6 +557,8 @@ réseau, et les deux sections suivantes se placent dans ce cadre.
   c'est-à-dire la matrice de covariance empirique des $\Nfilter$ canaux, estimée
   sur les $\Npix$ positions spatiales.
 \end{definition}
+
+La \cref{fig:spdnet-covpool} situe cette couche entre les convolutions et le réseau \SPDnet{}.
 
 \begin{figure}[htbp]
   \begin{center}
@@ -1599,6 +1603,8 @@ une.
     \label{eq:spdnet-rlavg}
   \end{equation}
 \end{definition}
+
+Les \cref{fig:spdnet-projavg,fig:spdnet-rlavg} illustrent les deux agrégations.
 
 \begin{figure}[htbp]
   \begin{center}

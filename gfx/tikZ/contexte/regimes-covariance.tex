@@ -1,0 +1,24 @@
+\input{gfx/tikZ/contexte/style.tex}
+% Trois matrices 7x7 : identite, Toeplitz (rho = 0,8), correlation d'un tirage de Wishart.
+% Donnees : gfx/generated/context_example_covariances/covmatexamples/data.dat (run 89).
+\pgfplotsset{colormap={covdiv}{color(0cm)=(cttheorem); color(1cm)=(cttheorem!45); color(2cm)=(white);
+  color(3cm)=(ctdefinition!45); color(4cm)=(ctdefinition)}}
+\begin{tikzpicture}
+\begin{groupplot}[cx, group style={group size=3 by 1, horizontal sep=6mm, y descriptions at=edge left, group name=reg},
+    width=3.25cm, height=3.25cm, enlargelimits=false, axis lines*=box, axis line style={plencre, line width=.35pt},
+    xmin=.5, xmax=7.5, ymin=.5, ymax=7.5, y dir=reverse, xtick={1,4,7}, ytick={1,4,7},
+    major tick length=1.5pt, xlabel={$\ivar$}, ylabel={$\ivarbis$},
+    colormap name=covdiv, point meta min=-1, point meta max=1]
+  \nextgroupplot[title={$\Id{7}$}]
+  \addplot[matrix plot*, mesh/cols=7, point meta=explicit] table[x=j, y=i, meta=identite]
+    {gfx/generated/context_example_covariances/covmatexamples/data.dat};
+  \nextgroupplot[title={$\MCov_{\ivar\ivarbis}=0{,}8^{\abs{\ivar-\ivarbis}}$}]
+  \addplot[matrix plot*, mesh/cols=7, point meta=explicit] table[x=j, y=i, meta=toeplitz]
+    {gfx/generated/context_example_covariances/covmatexamples/data.dat};
+  \nextgroupplot[title={sans motif}, colorbar,
+    colorbar style={width=2mm, y dir=normal, ytick={-1,0,1}, at={(1.06,1)}, axis lines*=box, tick align=inside, major tick length=0pt,
+      axis line style={plencre, line width=.35pt}, ylabel={}}]
+  \addplot[matrix plot*, mesh/cols=7, point meta=explicit] table[x=j, y=i, meta=quelconque]
+    {gfx/generated/context_example_covariances/covmatexamples/data.dat};
+\end{groupplot}
+\end{tikzpicture}

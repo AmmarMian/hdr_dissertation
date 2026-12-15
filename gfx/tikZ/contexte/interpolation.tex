@@ -1,0 +1,30 @@
+\input{gfx/tikZ/contexte/style.tex}
+% Trois chemins entre les deux memes matrices ; ellipses a sept instants, puis determinant.
+% Donnees : gfx/generated/context_riemann_interpolation/interpolation/ (run 29).
+\def\cxdir{gfx/generated/context_riemann_interpolation/interpolation}
+\newcommand\cxpath[2]{%
+  \addplot[#2, solid, line width=.6pt] table[x=#12x, y=#12y]{\cxdir/courbes.dat};
+  \addplot[#2, solid, line width=.6pt] table[x=#13x, y=#13y]{\cxdir/courbes.dat};
+  \addplot[#2, solid, line width=1.1pt] table[x=#14x, y=#14y]{\cxdir/courbes.dat};
+  \addplot[#2, solid, line width=.6pt] table[x=#15x, y=#15y]{\cxdir/courbes.dat};
+  \addplot[#2, solid, line width=.6pt] table[x=#16x, y=#16y]{\cxdir/courbes.dat};
+  \addplot[cx ref] table[x=#11x, y=#11y]{\cxdir/courbes.dat};
+  \addplot[cx ref] table[x=#17x, y=#17y]{\cxdir/courbes.dat};}
+\begin{tikzpicture}
+\begin{groupplot}[cx plan, group style={group size=3 by 1, horizontal sep=7mm, y descriptions at=edge left, group name=itp},
+    width=3.7cm, xmin=-2.25, xmax=2.25, ymin=-2.25, ymax=2.25, xtick={-2,0,2}, ytick={-2,0,2}]
+  \nextgroupplot[title={euclidien}]\cxpath{eu}{plencre}
+  \nextgroupplot[title={affine invariante \eqref{eq:context-riemann-geodspd}}]\cxpath{ai}{ctdefinition}
+  \nextgroupplot[title={log-euclidienne \eqref{eq:context-riemann-geodLE}}]\cxpath{le}{cttheorem}
+\end{groupplot}
+\begin{axis}[cx, at={(itp c1r1.south west)}, yshift=-13mm, anchor=north west, width=7.5cm, height=2.6cm,
+    xmin=0, xmax=1, ymin=0, ymax=4.8, xlabel={$t$}, ylabel={$\Det$}, xtick={0,.5,1}, xticklabels={0,0{,}5,1}, ytick={0,1,2,3,4}]
+  \addplot[plencre, line width=1.1pt] table[x=t, y=eu]{\cxdir/det.dat};
+  \addplot[cx rouge] table[x=t, y=ai]{\cxdir/det.dat};
+  \addplot[cttheorem, line width=1.2pt, dash pattern=on 4pt off 4pt] table[x=t, y=le]{\cxdir/det.dat};
+  \coordinate (cxe) at (axis cs:1,2.6);
+  \coordinate (cxa) at (axis cs:1,1);
+\end{axis}
+\node[c etiq, anchor=west, text=plencre, xshift=3mm] at (cxe) {segment $(1-t)\MCov_0+t\MCov_1$};
+\node[c etiq, anchor=west, text=ctdefinition, xshift=3mm, align=left] at (cxa) {affine invariante et\\ \textcolor{cttheorem}{log-euclidienne}, confondues};
+\end{tikzpicture}

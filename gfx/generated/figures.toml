@@ -17,8 +17,8 @@ embed_npy = false
 
 [figures.covmatexamples]
 exp       = "context_example_covariances"
-sha       = "9bcab17"
-run_date  = "2026-07-02"
+sha       = "1b917b0"
+run_date  = "2026-12-15"
 seed      = "42"
 embed_npy = false
 
@@ -75,13 +75,6 @@ embed_npy = false
 exp       = "context_robust_mestimation"
 sha       = "f81a05e"
 run_date  = "2026-08-17"
-seed      = "42"
-embed_npy = false
-
-[figures.scmcov]
-exp       = "context_scm_grandnombres"
-sha       = "7e9acc6"
-run_date  = "2026-07-02"
 seed      = "42"
 embed_npy = false
 

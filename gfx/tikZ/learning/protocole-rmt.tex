@@ -1,53 +1,43 @@
 \figprepare
 % Protocole pre-enregistre de validation de la moyenne corrigee : precision
-% globale, moyenne +- ecart type sur 10 graines, par condition et par methode.
-% Donnees : gfx/generated/learning_hyperspectral_rmt/protocole/plot.dat
+% globale, moyenne +- ecart type sur 10 graines, une ligne par condition et par methode.
+% Donnees : gfx/generated/learning_hyperspectral_rmt/protocole/lignes.dat
 % (qanat Mac run 63, collect_protocol.py ; scene 1 = Indian Pines, 2 = Salinas ;
-% rangee 1..4 = P-raw, P-centred, R-base, R-rmt, decalee par methode ;
-% methode 1..4 = SCM, LW, LW-NL, RMT).
-\pgfplotstableread{gfx/generated/learning_hyperspectral_rmt/protocole/plot.dat}\protoplot
-\pgfplotsset{
-  proto/.style={courbes, height=5.4cm, ymin=.45, ymax=4.55, y dir=reverse,
-    ytick={1,2,3,4}, y axis line style={draw=none}, ytick style={draw=none},
-    xmajorgrids, major x grid style={plencre!12, line width=.3pt},
-    xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill,
-      /pgf/number format/precision=2, /pgf/number format/use comma},
-    xlabel={précision globale}, clip=false},
-  proto pt/.style n args={3}{only marks, #2,
-    x filter/.expression={ifthenelse(and(\thisrow{scene}==#1, \thisrow{method}==#3), x, nan)},
-    error bars/.cd, x dir=both, x explicit,
-    error bar style={line width=.35pt}, error mark options={rotate=90, mark size=1.2pt}},
-  m scm/.style={color=plencre, mark=o, mark size=2.2pt, mark options={fill=white, line width=.7pt}},
-  m lw/.style={color=plencre!40, mark=diamond*, mark size=2.3pt},
-  m lwnl/.style={color=plencre!75, mark=square, mark size=1.8pt, mark options={line width=.6pt}},
-  m rmt/.style={color=ctdefinition, mark=*, mark size=2.3pt},
-}
-\newcommand{\protopanel}[1]{%
-  \addplot[proto pt={#1}{m scm}{1}]
-    table[x=acc_mean, y=row, x error=acc_std]{\protoplot};
-  \addplot[proto pt={#1}{m lw}{2}]
-    table[x=acc_mean, y=row, x error=acc_std]{\protoplot};
-  \addplot[proto pt={#1}{m lwnl}{3}]
-    table[x=acc_mean, y=row, x error=acc_std]{\protoplot};
-  \addplot[proto pt={#1}{m rmt}{4}]
-    table[x=acc_mean, y=row, x error=acc_std]{\protoplot};}
+% lignes.dat : 3-learning/forest_tables.py).
+\input{gfx/tikZ/learning/foret.tex}
+\pgfplotstableread{gfx/generated/learning_hyperspectral_rmt/protocole/lignes.dat}\protoplot
+\newcommand\protom[2]{% colonne (scene_methode), couleur
+  \addplot[only marks, mark=*, mark size=2.3pt, #2, unbounded coords=discard,
+    error bars/.cd, x dir=both, x explicit, error mark=none, error bar style={line width=1.2pt}]
+    table[x=#1, y=y, x error=#1_sd]{\protoplot};}
+\newcommand\protopan[3]{%
+  \draw[foret f] (axis cs:\pgfkeysvalueof{/pgfplots/xmin},.38) -- (axis cs:\pgfkeysvalueof{/pgfplots/xmax},.38)
+    (axis cs:\pgfkeysvalueof{/pgfplots/xmin},5.88) -- (axis cs:\pgfkeysvalueof{/pgfplots/xmax},5.88)
+    (axis cs:\pgfkeysvalueof{/pgfplots/xmin},11.38) -- (axis cs:\pgfkeysvalueof{/pgfplots/xmax},11.38);
+  \draw[mSCM, line width=.7pt, dash pattern=on 2.5pt off 1.6pt] (axis cs:#2,.38) -- (axis cs:#2,14.8);
+  \draw[mRMT, line width=.7pt, dash pattern=on 2.5pt off 1.6pt] (axis cs:#3,.38) -- (axis cs:#3,14.8);
+  \protom{#1_lw}{mLW}\protom{#1_lwnl}{mNL}\protom{#1_scm}{mSCM}\protom{#1_rmt}{mRMT}}
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 1, horizontal sep=.5cm, yticklabels at=edge left},
-    proto, width=.47\textwidth,
-    yticklabels={{appariée, non centrées}, {appariée, centrées}, {publiée, références}, {publiée, corrigée}},
-    yticklabel style={font=\footnotesize\itshape},
-    legend columns=2,
-    legend style={draw=none, font=\footnotesize, at={(1.03,-.27)}, anchor=north, /tikz/every even column/.append style={column sep=8pt}}]
-  \nextgroupplot[title={\texttt{Indian Pines}}, xmin=.28, xmax=.48, xtick={.3,.35,.4,.45}]
-    \draw[plencre!30, line width=.3pt] (axis cs:.28,2.5) -- (axis cs:.48,2.5);
-    \draw[c rival, line width=.6pt] (axis cs:.385,.45) -- (axis cs:.385,4.55);
-    \draw[c rival, draw=ctdefinition, line width=.6pt] (axis cs:.454,.45) -- (axis cs:.454,4.55);
-    \protopanel{1}
-    \legend{covariance empirique, Ledoit-Wolf, rétrécissement non linéaire, moyenne corrigée}
+\begin{groupplot}[foret, group style={group size=2 by 1, horizontal sep=6mm, group name=pro},
+    width=5.2cm, height=5.6cm, ymin=-.5, ymax=14.8, xlabel={précision globale}]
+  \nextgroupplot[title={\texttt{Indian Pines}}, xmin=.28, xmax=.48, xtick={.3,.35,.4,.45},
+    xticklabel style={/pgf/number format/precision=2}]
+    \node[foret g] at (axis cs:.28,0.15) {fenêtres non centrées};
+    \node[foret g] at (axis cs:.28,5.65) {fenêtres centrées};
+    \node[foret g] at (axis cs:.28,11.15) {chaînes publiées};
+    \node[foret m, text=mLW] at ([xshift=-4pt]axis cs:.28,1) {\textsc{lw}};
+    \node[foret m, text=mNL] at ([xshift=-4pt]axis cs:.28,2) {\textsc{lw-nl}};
+    \node[foret m, text=mSCM] at ([xshift=-4pt]axis cs:.28,3) {\textsc{scm}};
+    \node[foret m, text=mRMT] at ([xshift=-4pt]axis cs:.28,4) {\textsc{rmt}};
+    \node[foret m, text=mLW] at ([xshift=-4pt]axis cs:.28,6.5) {\textsc{lw}};
+    \node[foret m, text=mNL] at ([xshift=-4pt]axis cs:.28,7.5) {\textsc{lw-nl}};
+    \node[foret m, text=mSCM] at ([xshift=-4pt]axis cs:.28,8.5) {\textsc{scm}};
+    \node[foret m, text=mRMT] at ([xshift=-4pt]axis cs:.28,9.5) {\textsc{rmt}};
+    \node[foret m, text=mLW] at ([xshift=-4pt]axis cs:.28,12) {\textsc{lw}};
+    \node[foret m, text=mSCM] at ([xshift=-4pt]axis cs:.28,13) {\textsc{scm}};
+    \node[foret m, text=mRMT] at ([xshift=-4pt]axis cs:.28,14) {\textsc{rmt}};
+    \protopan{ip}{.385}{.454}
   \nextgroupplot[title={\texttt{Salinas}}, xmin=.38, xmax=.8, xtick={.4,.5,.6,.7,.8}]
-    \draw[plencre!30, line width=.3pt] (axis cs:.38,2.5) -- (axis cs:.8,2.5);
-    \draw[c rival, line width=.6pt] (axis cs:.542,.45) -- (axis cs:.542,4.55);
-    \draw[c rival, draw=ctdefinition, line width=.6pt] (axis cs:.777,.45) -- (axis cs:.777,4.55);
-    \protopanel{2}
+    \protopan{sa}{.542}{.777}
 \end{groupplot}
 \end{tikzpicture}

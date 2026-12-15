@@ -3,25 +3,33 @@
 % methode a son meilleur reglage de la chaine (moyenne la plus haute sur 10 graines).
 % Petits points : une graine ; trait : moyenne +- ecart type ; forme du marqueur :
 % reglage retenu (rond plein = reference, triangle = depart sur pixels, carre = centrees).
+% Meme echelle (longueur par point de precision) dans les trois panneaux.
 % Donnees : gfx/generated/learning_hyperspectral_rmt/whuhi-meilleur/F_*.tex
 % (collect_whuhi.py sur les runs qanat Mac 61, 65, 69).
-\input{gfx/tikZ/learning/whuhi-commun.tex}
-\input{gfx/generated/learning_hyperspectral_rmt/whuhi-meilleur/F_ymax.tex}
-\begin{tikzpicture}[font=\footnotesize, text=plencre, x=1cm, y=1cm]
-  \node[anchor=east, font=\footnotesize\itshape, text=plencre!60] at (-.3,0) {méthode};
-  \node[anchor=east, font=\footnotesize\itshape, text=plencre!60] at (-.3,-.45) {meilleur réglage};
-  \whuMethodes
-  \fill[plencre] (.22,-.45) circle (.065); \node[anchor=west] at (.5,-.45) {référence};
-  \draw[plencre, fill=white, line width=.6pt] (2.62,-.375) -- (2.685,-.495) -- (2.555,-.495) -- cycle; \node[anchor=west] at (2.9,-.45) {départ sur pixels};
-  \draw[plencre, fill=white, line width=.6pt] (5.66,-.51) rectangle (5.78,-.39); \node[anchor=west] at (5.95,-.45) {fenêtres centrées};
-\end{tikzpicture}\par\medskip
+\input{gfx/tikZ/learning/foret.tex}
+\newcommand\whuGroupe[3]{%
+  \node[foret g] at (axis cs:\pgfkeysvalueof{/pgfplots/xmin},{#1+.15}) {$#2\times#2$, $\cratio=#3$};
+  \draw[foret f] (axis cs:\pgfkeysvalueof{/pgfplots/xmin},{#1+.38}) -- (axis cs:\pgfkeysvalueof{/pgfplots/xmax},{#1+.38});}
+\newcommand\whuNoms[1]{%
+  \node[foret m, text=mLW] at ([xshift=-4pt]axis cs:\pgfkeysvalueof{/pgfplots/xmin},{#1+1}) {\textsc{lw}};
+  \node[foret m, text=mNL] at ([xshift=-4pt]axis cs:\pgfkeysvalueof{/pgfplots/xmin},{#1+2}) {\textsc{lw-nl}};
+  \node[foret m, text=mSCM] at ([xshift=-4pt]axis cs:\pgfkeysvalueof{/pgfplots/xmin},{#1+3}) {\textsc{scm}};
+  \node[foret m, text=mRMT] at ([xshift=-4pt]axis cs:\pgfkeysvalueof{/pgfplots/xmin},{#1+4}) {\textsc{rmt}};}
 \begin{tikzpicture}
-\pgfmathsetmacro\xg{.3-.36*.5}\pgfmathsetmacro\xgi{.3-.33*.5}
-\begin{axis}[courbes, x=16cm, y=-.48cm, xmin=.3, xmax=.8, ymin=0, ymax=\Fymax,
-    axis y line=none, axis x line*=bottom, xtick distance=.1, minor x tick num=1,
-    xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma},
-    xmajorgrids, major x grid style={plencre!9, line width=.3pt},
-    minor tick length=1.5pt, xlabel={précision globale}, clip=false,]
-  \input{gfx/generated/learning_hyperspectral_rmt/whuhi-meilleur/F_corps.tex}
-\end{axis}
+\begin{groupplot}[foret, group style={group size=3 by 1, horizontal sep=5mm, group name=whu},
+    width=3.65cm, height=6cm, ymin=-.5, ymax=15.7, xtick distance=.1]
+  \nextgroupplot[title={\texttt{LongKou}, $\Nvar=8$}, xmin=.52, xmax=.8]
+    \whuNoms{0}\whuNoms{5.5}\whuNoms{11}
+    \input{gfx/generated/learning_hyperspectral_rmt/whuhi-meilleur/F_longkou.tex}
+  \nextgroupplot[title={\texttt{HanChuan}, $\Nvar=6$}, xmin=.36, xmax=.64, xlabel={précision globale}]
+    \input{gfx/generated/learning_hyperspectral_rmt/whuhi-meilleur/F_hanchuan.tex}
+  \nextgroupplot[title={\texttt{HongHu}, $\Nvar=12$}, xmin=.3, xmax=.58]
+    \input{gfx/generated/learning_hyperspectral_rmt/whuhi-meilleur/F_honghu.tex}
+\end{groupplot}
+\begin{scope}[shift={($(whu c1r1.south west)+(0,-1.45)$)}, font=\footnotesize, text=plencre, x=1cm, y=1cm]
+  \node[anchor=west, inner sep=0pt, font=\footnotesize\itshape] at (0,0) {réglage retenu};
+  \fill[plencre] (2.75,0) circle (2.2pt); \node[anchor=west] at (2.85,0) {référence};
+  \draw[plencre, fill=white, line width=.7pt] (5,.085) -- (5.085,-.065) -- (4.915,-.065) -- cycle; \node[anchor=west] at (5.1,0) {départ sur pixels};
+  \draw[plencre, fill=white, line width=.7pt] (8.43,-.07) rectangle (8.57,.07); \node[anchor=west] at (8.6,0) {fenêtres centrées};
+\end{scope}
 \end{tikzpicture}

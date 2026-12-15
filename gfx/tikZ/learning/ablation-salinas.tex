@@ -26,7 +26,7 @@
   \node[anchor=south, text=plencre, font=\scriptsize\itshape] at (0.542-\xo,0.45) {covariance empirique, publié};
   \node[anchor=south, text=ctdefinition, font=\scriptsize\itshape] at (0.777-\xo,0.45) {corrigée, publié};
   % bandes
-  \node[anchor=west, font=\footnotesize\scshape, text=plencre] at (-0.30,1.0) {fenêtres non centrées};
+  \node[anchor=west, font=\footnotesize\scshape, text=plencre] at (-0.30,0.85) {fenêtres non centrées};
   \node[anchor=west, font=\footnotesize\scshape, text=plencre] at (-0.30,6.6) {fenêtres centrées};
   % rangees : y, libelle, ligne de data.dat pour la scm, pour la moyenne corrigee (-1 : non mesuree)
   \foreach \y/\lab/\rs/\rr in {
@@ -48,6 +48,6 @@
     \ifnum\rr>-1 \node[rmt] at (\valR-\xo,\y) {}; \fi
   }
   % rappel de lecture
-  \node[scm, label={[text=plencre]right:moyenne des covariances empiriques}] at (-0.28,10.3) {};
-  \node[rmt, label={[text=ctdefinition]right:moyenne corrigée \eqref{eq:learning-frechet-rmt}}] at (0.08,10.3) {};
+  \node[scm, label={[text=plencre]right:moyenne des covariances empiriques}] at (-0.28,10.7) {};
+  \node[rmt, label={[text=ctdefinition]right:moyenne corrigée \eqref{eq:learning-frechet-rmt}}] at (0.08,10.7) {};
 \end{tikzpicture}

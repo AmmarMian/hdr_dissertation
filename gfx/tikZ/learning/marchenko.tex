@@ -1,0 +1,24 @@
+\figprepare
+% Spectre de la SCM pour trois rapports de concentration : histogramme de 400 tirages
+% (d = 200), densite de Marcenko-Pastur en rouge, spectre vrai en tirets.
+% Donnees : gfx/generated/learning_marchenko_pastur/marchenko/{histo,densite}<i>.dat
+% (run 41 ; tables : 3-learning/export_tables.py).
+\def\mpdir{gfx/generated/learning_marchenko_pastur/marchenko}
+\newcommand\mppan[1]{%
+  \addplot[ybar interval, fill=plencre!16, draw=plencre!38, line width=.25pt] table[x=x, y=h]{\mpdir/histo#1.dat};
+  \draw[plencre, line width=.8pt, dash pattern=on 3.2pt off 1.7pt] (axis cs:1,0) -- (axis cs:1,\pgfkeysvalueof{/pgfplots/ymax});
+  \addplot[ctdefinition, line width=1.2pt] table[x=x, y=f]{\mpdir/densite#1.dat};}
+\begin{tikzpicture}
+\begin{groupplot}[courbes, scale only axis, group style={group size=3 by 1, horizontal sep=8mm, group name=mpg},
+    width=3.6cm, height=3.4cm, ymin=0, xlabel={$\lambda$}, enlarge x limits=false, xtick distance=1,
+    yticklabel style={/pgf/number format/.cd, fixed, use comma}]
+  \nextgroupplot[title={$\cratio=0{,}1$}, ylabel={densité}, xmin=0, xmax=2.2, ymax=1.15, ytick={0,.5,1}]\mppan{1}
+  \nextgroupplot[title={$\cratio=0{,}5$}, xmin=0, xmax=3.2, ymax=1.15, ytick={0,.5,1}]\mppan{2}
+  \nextgroupplot[title={$\cratio=1$}, xmin=0, xmax=4.3, ymax=2.3, ytick={0,1,2}]\mppan{3}
+\end{groupplot}
+\begin{scope}[shift={($(mpg c1r1.south west)+(.2,-1.35)$)}, font=\footnotesize, text=plencre, x=1cm, y=1cm]
+  \draw[fill=plencre!16, draw=plencre!38, line width=.25pt] (0,-.09) rectangle (.42,.09); \node[anchor=west] at (.47,0) {valeurs propres de $\SCM$};
+  \draw[ctdefinition, line width=1.2pt] (4.6,0) -- +(.45,0); \node[anchor=west] at (5.1,0) {densité \eqref{eq:learning-marchenko-pastur}};
+  \draw[plencre, line width=.8pt, dash pattern=on 3.2pt off 1.7pt] (8.4,0) -- +(.45,0); \node[anchor=west] at (8.9,0) {spectre de $\MCov$};
+\end{scope}
+\end{tikzpicture}

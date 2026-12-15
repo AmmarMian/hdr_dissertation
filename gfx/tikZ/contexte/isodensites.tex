@@ -1,0 +1,17 @@
+\input{gfx/tikZ/contexte/style.tex}
+% Isodensites gaussiennes a 50, 90 et 99 %, 50 tirages.
+% Donnees : gfx/generated/context_gaussian_isocontours/gaussisocontours/ (run 12).
+\def\cxdir{gfx/generated/context_gaussian_isocontours/gaussisocontours}
+\newcommand\cxiso[1]{%
+  \addplot[cx point] table[x=p#1x, y=p#1y]{\cxdir/points.dat};
+  \addplot[cx rouge] table[x=a#1x, y=a#1y]{\cxdir/courbes.dat};
+  \addplot[cx rouge, ctdefinition!70, line width=.9pt] table[x=b#1x, y=b#1y]{\cxdir/courbes.dat};
+  \addplot[cx rouge, ctdefinition!45, line width=.7pt] table[x=c#1x, y=c#1y]{\cxdir/courbes.dat};}
+\begin{tikzpicture}
+\begin{groupplot}[cx plan, group style={group size=3 by 1, horizontal sep=7mm, y descriptions at=edge left},
+    width=3.7cm, xmin=-3.4, xmax=3.4, ymin=-3.4, ymax=3.4, xtick={-2,0,2}, ytick={-2,0,2}]
+  \nextgroupplot[title={$\MCov_\Variable=\Id{2}$}]\cxiso{1}
+  \nextgroupplot[title={$\rho=0{,}8$}]\cxiso{2}
+  \nextgroupplot[title={$\Cond(\MCov_\Variable)=50$}]\cxiso{3}
+\end{groupplot}
+\end{tikzpicture}

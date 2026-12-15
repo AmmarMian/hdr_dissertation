@@ -1,0 +1,22 @@
+\input{gfx/tikZ/contexte/style.tex}
+% Schema (aucune donnee) : variance decroissante, biais croissant, somme exacte des deux.
+% EQM = 1,5(1-x)^2 + 2 x^2, minimum en x = 3/7.
+\begin{tikzpicture}
+\begin{axis}[cx, width=7.6cm, height=3.9cm, xmin=0, xmax=1, ymin=0, ymax=2.15, ytick=\empty,
+    xtick={0,.4286,1}, xticklabels={0,$\coefledoitwolf^*$,1}, xlabel={$\coefledoitwolf$}, ylabel={$\risk(\coefledoitwolf)$}, clip=false]
+  \addplot[cx ref, domain=0:1, samples=60] {1.5*(1-x)^2};
+  \addplot[cx bleu, domain=0:1, samples=60] {2*x^2};
+  \addplot[cx rouge, line width=1.5pt, domain=0:1, samples=80] {1.5*(1-x)^2+2*x^2};
+  \draw[c chute] (axis cs:.4286,0) -- (axis cs:.4286,.857);
+  \fill[ctdefinition] (axis cs:.4286,.857) circle (1.8pt);
+  \fill[plencre] (axis cs:0,1.5) circle (1.6pt);
+  \fill[plencre] (axis cs:1,2) circle (1.6pt);
+  \node[c chiffre, anchor=south west] at (axis cs:.01,1.52) {$\hat{\MCov}_\Variable$};
+  \node[c chiffre, anchor=west] at (axis cs:1.015,2) {$\targetledoitwolf$};
+  \node[c chiffre, text=ctdefinition, anchor=south] at (axis cs:.4286,.92) {$\hat{\MCov}_\Variable^{\mathrm{LW}}(\coefledoitwolf^*)$};
+  \node[c etiq, text=plencre, anchor=west] at (axis cs:.2,.78) {};
+  \node[c etiq, text=plencre, anchor=south west] at (axis cs:.79,.07) {variance};
+  \node[c etiq, text=cttheorem, anchor=south east] at (axis cs:.215,.1) {biais$^2$};
+  \node[c etiq, text=ctdefinition, anchor=south east] at (axis cs:.82,1.4) {erreur quadratique moyenne};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+\input{gfx/tikZ/contexte/style.tex}
+% Erreurs de la moyenne et de la scm en fonction de N, d = 7, 10^4 tirages : moyenne +- ecart type.
+% Donnees : gfx/generated/context_scm_grandnombres/scmmean/data.dat (run 7).
+\pgfplotstableread{gfx/generated/context_scm_grandnombres/scmmean/data.dat}\cxerr
+\begin{tikzpicture}
+\begin{groupplot}[cx, group style={group size=2 by 1, horizontal sep=16mm}, width=4.9cm, height=3.7cm,
+    xmode=log, ymode=log, xlabel={$\Nobs$}, xmin=5, xmax=25000]
+  \nextgroupplot[ylabel={$\norm{\hat{\Vmoy}_\Variable-\Vmoy_\Variable}_2$}, ymin=.01, ymax=2]
+  \addplot[name path=h, draw=none, forget plot] table[x=N, y expr=\thisrow{mean}+\thisrow{mean_sd}]{\cxerr};
+  \addplot[name path=b, draw=none, forget plot] table[x=N, y expr=\thisrow{mean}-\thisrow{mean_sd}]{\cxerr};
+  \addplot[ctdefinition!15, forget plot] fill between[of=h and b];
+  \addplot[cx rouge, mark=*, mark size=1.2pt] table[x=N, y=mean]{\cxerr};
+  \addplot[cx ref, domain=40:8000, samples=2] {1.35*2.55/sqrt(x)};
+  \node[c etiq, text=plencre, anchor=south west] at (axis cs:500,.16) {$\propto\Nobs^{-1/2}$};
+  \nextgroupplot[ylabel={$\norm{\hat{\MCov}_\Variable-\MCov_\Variable}_{\mathbb{F}}$}, ymin=.03, ymax=6]
+  \addplot[name path=h, draw=none, forget plot] table[x=N, y expr=\thisrow{cov}+\thisrow{cov_sd}]{\cxerr};
+  \addplot[name path=b, draw=none, forget plot] table[x=N, y expr=\thisrow{cov}-\thisrow{cov_sd}]{\cxerr};
+  \addplot[ctdefinition!15, forget plot] fill between[of=h and b];
+  \addplot[cx rouge, mark=*, mark size=1.2pt] table[x=N, y=cov]{\cxerr};
+  \addplot[cx ref, domain=40:8000, samples=2] {1.35*7.45/sqrt(x)};
+  \node[c etiq, text=plencre, anchor=south west] at (axis cs:500,.47) {$\propto\Nobs^{-1/2}$};
+\end{groupplot}
+\end{tikzpicture}

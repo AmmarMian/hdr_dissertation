@@ -1,25 +1,34 @@
 \figprepare
-% WHU-Hi en une figure : un groupe par (scene, fenetre), range par c ;
-% couleur = methode, marqueur = reglage de la chaine ; moyenne sur 10 graines et IC de Student a 95 %.
-% Donnees : gfx/generated/learning_hyperspectral_rmt/whuhi-c/ (E3_*, produits par
-% 3-learning/hyperspectral-rmt/collect_whuhi.py ; qanat Mac runs 61, 65 et 69).
-\input{gfx/tikZ/learning/whuhi-commun.tex}
-\input{gfx/generated/learning_hyperspectral_rmt/whuhi-c/E3_ticks.tex}
-\begin{tikzpicture}[font=\footnotesize, text=plencre, x=1cm, y=1cm]
-  \node[anchor=east, font=\footnotesize\itshape, text=plencre!60] at (-.3,0) {méthode};
-  \node[anchor=east, font=\footnotesize\itshape, text=plencre!60] at (-.3,-.45) {réglage};
-  \whuMethodes
-  \fill[plencre] (.22,-.45) circle (.065); \node[anchor=west] at (.5,-.45) {référence};
-  \draw[plencre, fill=white, line width=.6pt] (2.62,-.375) -- (2.685,-.495) -- (2.555,-.495) -- cycle; \node[anchor=west] at (2.9,-.45) {départ sur pixels};
-  \draw[plencre, fill=white, line width=.6pt] (5.66,-.51) rectangle (5.78,-.39); \node[anchor=west] at (5.95,-.45) {fenêtres centrées};
-\end{tikzpicture}\par\medskip
+% WHU-Hi, toutes les configurations : une colonne par scene, une rangee par reglage de la
+% chaine, precision selon c (fenetres 9x9, 7x7, 5x5) ; moyenne sur 10 graines et IC de
+% Student a 95 %. Couleur = methode.
+% Donnees : gfx/generated/learning_hyperspectral_rmt/whuhi-c/<scene>-<reglage>.dat
+% (3-learning/hyperspectral-rmt/collect_whuhi.py ; qanat Mac runs 61, 65 et 69).
+\input{gfx/tikZ/learning/foret.tex}
+\newcommand\whuTrace[4]{% table, colonne, couleur, decalage
+  \addplot[#3, line width=1pt, mark=*, mark size=1.5pt, mark options={solid},
+    error bars/.cd, y dir=both, y explicit, error mark=none, error bar style={line width=.6pt}]
+    table[x expr=\thisrow{k}+#4, y=#2, y error=#2_ic]{gfx/generated/learning_hyperspectral_rmt/whuhi-c/#1.dat};}
+\newcommand\whuCourbes[1]{\whuTrace{#1}{lw}{mLW}{-.09}\whuTrace{#1}{lwnl}{mNL}{-.03}%
+  \whuTrace{#1}{scm}{mSCM}{.03}\whuTrace{#1}{rmt}{mRMT}{.09}}
 \begin{tikzpicture}
-\begin{axis}[courbes, width=\linewidth-1.2cm, height=7cm, scale only axis,
-    ymin=0, ymax=1, ytick distance=.1,
+\begin{groupplot}[courbes, scale only axis, group style={group size=3 by 3, horizontal sep=4mm, vertical sep=4mm,
+      x descriptions at=edge bottom, y descriptions at=edge left, group name=whc},
+    width=3.6cm, height=2.5cm, xmin=.7, xmax=3.3, ymin=.24, ymax=.8, ytick={.3,.4,.5,.6,.7},
     yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma},
-    ymajorgrids, major y grid style={plencre!9, line width=.3pt},
-    xmin=0, xmax=\Exmax, axis x line=none, ylabel={précision globale}, clip=false]
-  \input{gfx/generated/learning_hyperspectral_rmt/whuhi-c/E3_corps.tex}
-  \node[anchor=north, font=\small, text=plencre] at (axis cs:\Exmax/2,-.17) {scène, fenêtre et $\cratio=\Nvar/n$, rangées par $\cratio$ croissant};
-\end{axis}
+    ymajorgrids, major y grid style={plencre!10, line width=.3pt},
+    xtick={1,2,3}, xticklabel style={align=center}]
+  \nextgroupplot[title={\texttt{LongKou}, $\Nvar=8$}, ylabel={référence}]\whuCourbes{longkou-brute}
+  \nextgroupplot[title={\texttt{HanChuan}, $\Nvar=6$}]\whuCourbes{hanchuan-brute}
+  \nextgroupplot[title={\texttt{HongHu}, $\Nvar=12$}]\whuCourbes{honghu-brute}
+  \nextgroupplot[ylabel={départ sur pixels}]\whuCourbes{longkou-pixels}
+  \nextgroupplot\whuCourbes{hanchuan-pixels}
+  \nextgroupplot\whuCourbes{honghu-pixels}
+  \nextgroupplot[ylabel={fenêtres centrées}, xticklabels={$9\times9$\\0{,}10,$7\times7$\\0{,}16,$5\times5$\\0{,}32}]\whuCourbes{longkou-centree}
+  \nextgroupplot[xlabel={fenêtre et $\cratio=\Nvar/n$}, xlabel style={yshift=-3.5mm}, xticklabels={$9\times9$\\0{,}07,$7\times7$\\0{,}12,$5\times5$\\0{,}24}]\whuCourbes{hanchuan-centree}
+  \nextgroupplot[xticklabels={$9\times9$\\0{,}15,$7\times7$\\0{,}24,$5\times5$\\0{,}48}]\whuCourbes{honghu-centree}
+\end{groupplot}
+\begin{scope}[shift={($(whc c1r3.south west)+(1.2,-2.05)$)}, font=\footnotesize, text=plencre, x=1cm, y=1cm]
+  \whuMethodes
+\end{scope}
 \end{tikzpicture}

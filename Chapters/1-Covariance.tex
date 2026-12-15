@@ -143,12 +143,12 @@ $\variable_{\ivar}$ et $\variable_{\ivarbis}$ :
 
 
 
-\begin{figure*}[h]
+\begin{figure}[htbp]
   \centering
-  \input{./gfx/chapter-context/example-covariance.tex}
-  \caption{Illustration des différents types de covariance par des nuages de points correspondant à des tirage sur les deux variables.}
+  \input{gfx/tikZ/contexte/types-covariance.tex}
+  \caption[Covariance positive, négative et nulle]{Nuages de points de deux variables de covariance positive, négative et nulle. Trait rouge: droite d'ajustement.}
   \label{fig:covariance-types}
-\end{figure*}
+\end{figure}
 
 
 
@@ -342,13 +342,13 @@ possibles, permettant ainsi d'avoir une vision globale de la présence de relati
 
 \`A titre d'exemple, différents régimes de matrices sont illustrés à la \cref{fig:context-covariance-regimes}.
 
-\begin{figure*}[h]
+\begin{figure}[htbp]
   \centering
-  \input{gfx/generated/context_example_covariances/covmatexamples/plot.tex}
-  \provCovmatexamplesQR[1cm]
-  \caption{Illustration de matrices pour des variables avec des relations différentes pour $\Nvar=7$: À gauche : une matrice identité indique que les variables ont une absence de relation linéaire. Au milieu, une structure de corrélation indique que les variables proches en terme d'indices sont plus corrélées. Il s'agit d'une structure toeplitz qui peut apparaître dans des problèmes liés à des réseaux d'antennes \sidecite[-7cm]{Pesavento2023}. À droite, on ne peut cibler un régime de corrélation précis mais on peut voir que certaines variables sont statistiquement liées. \provCovmatexamples}
+  \input{gfx/tikZ/contexte/regimes-covariance.tex}
+  \provCovmatexamplesQR[.5cm]
+  \caption[Trois matrices de covariance]{Trois matrices de covariance de taille $\Nvar=7$. À gauche, l'identité: les variables n'ont aucune relation linéaire. Au milieu, une structure de Toeplitz: les variables d'indices proches sont les plus corrélées, comme dans les réseaux d'antennes \sidecite{Pesavento2023}. À droite, une matrice de corrélation sans motif particulier, où certaines variables sont statistiquement liées. \provCovmatexamples}
   \label{fig:context-covariance-regimes}
-\end{figure*}
+\end{figure}
 
 
 Caractérisons alors les propriétés de cette matrice, ce qui sera utile plus tard dans la dissertation:
@@ -373,12 +373,12 @@ En utilisant la deuxième propriété, on en déduit alors que $\Det(\MCov_\Vari
 
 \end{remark}
 
-\begin{figure}[h]
-    \begin{center}
-    \input{gfx/chapter-context/spdcone.tex}
-  \end{center}
-  \caption{Illustration du cône SPD pour une matrice $2\times 2$. L'ensemble des matrices de covariance vis à l'intérieur ou sur le bord du cône représenté. On peut effectuer une visualisation similaire en utilisant le code à l'adresse: \url{https://github.com/AmmarMian/simulations_hdr/blob/main/1-context/cone_spd/main.py}.}\label{fig:context-figure-spdcone}
-  \end{figure}
+\begin{figure}[htbp]
+  \centering
+  \input{gfx/tikZ/contexte/cone-spd.tex}
+  \caption[Le cône des matrices SPD de taille 2]{Cône des matrices de covariance de taille $2\times2$, coupé par le plan $\alpha+\beta=2$. Les matrices définies positives sont à l'intérieur, celles de rang un sur le bord $\alpha\beta=\gamma^2$. Version interactive: \url{https://github.com/AmmarMian/simulations_hdr/blob/main/1-context/cone_spd/main.py}.}
+  \label{fig:context-figure-spdcone}
+\end{figure}
 
 Une caractérisation géométrique de cet espace sera développé dans la \cref{ch:context-riemann} d'où l'on tirera des outils prenant en compte la structure intrinsèque de cet espace. \\
 
@@ -542,15 +542,13 @@ Une fois que l'on connait $E_\Variable\left\{\left(\x_\iobs-\hat{\Vmoy}_\Variabl
 Il est intéressant de regarder à travers une simulation numérique, la convergence des deux estimateurs dans le régime $\Nobs\to\infty$. Pour ce faire, on simule des données de moyenne $\Vmoy_\Variable = [1,\dots,1]^\T$ et de matrice de covariance $\MCov_\Variable=\Id{\Nvar}$ en générant des données gaussiennes de moyenne $1$ et variance $1$ pour chaque observation $x_{\ivar\iobs}$. On représente alors en \cref{fig:context-estimation-errorscm}, l'erreur d'estimation\footnote{On utilise pour cela la norme euclidienne d'ordre 2 mais on verra dans la \cref{ch:context-riemann} que ce choix peut être discuté.} en fonction du nombre d'observations $\Nobs$. Même si ces simulations ne suffisent pas à elles seules à montrer la consistance et la convergence des estimateurs aux vrais paramètres des variables aléatoires, on peut observer à la fois une baisse de l'erreur en moyenne mais également que la variance de l'erreur diminue. On caractérisera ces deux comportements en \cref{ch:context-distributions} dans un cadre où l'on ajoute un à priori sur la distribution sous-jacente des données.
 % TODO: ne pas oublier de faire consistance avec à-priori gaussien et elliptique si possible.
 
-\begin{figure*}[h]
-    \begin{center}
-    \input{gfx/generated/context_scm_grandnombres/scmmean/plot.tex}
-    \input{gfx/generated/context_scm_grandnombres/scmcov/plot.tex}
-  \end{center}
+\begin{figure}[htbp]
+  \centering
+  \input{gfx/tikZ/contexte/erreur-scm.tex}
   \provScmmeanQR[.5cm]
-    \caption{\'Evolution de l'erreur d'estimation de la moyenne et de la matrice de covariance en fonction de $\Nobs$ pour $\Nvar=7$. Les marqueurs correspondent à la moyenne de l'erreur d'estimation et les barres correspondent à la déviation standard de cette même erreur. Le nombre de tirages de monte-carlo est de $ 10^4$. \provScmcov}
+  \caption[Erreur d'estimation de la moyenne et de la covariance]{Erreur d'estimation de la moyenne et de la matrice de covariance en fonction de $\Nobs$, pour $\Nvar=7$. Courbe et bande: moyenne et écart type sur $10^4$ tirages. Tirets: pente $\Nobs^{-1/2}$. \provScmmean}
   \label{fig:context-estimation-errorscm}
-\end{figure*}
+\end{figure}
 
 
 
@@ -564,17 +562,11 @@ L'estimateur classique de la matrice de covariance donné par \cref{eq:context-d
 
 Le premier problème concerne le rang de la matrice estimée. Dans le cas extrême où $\Nvar > \Nobs$, la matrice $\hat{\MCov}_\Variable$ est nécessairement singulière, car elle est construite comme une somme de $\Nobs$ matrices de rang 1. Plus précisément, son rang est au plus $\min(\Nvar, \Nobs-1)$\footnote{Le facteur $N-1$ plutôt que $N$ est dû au fait que l'on additionne des matrices construites à partir d'observations dont on a soustrait la moyenne et donc introduit une relation linéaire d'ordre 1.}, ce qui la rend non-inversible lorsque $\Nvar \geq \Nobs$. Cette singularité pose des difficultés majeures pour de nombreuses applications statistiques nécessitant l'inversion de la matrice de covariance, comme l'analyse discriminante ou certaines méthodes de classification. Au-delà de ce problème de rang, même dans le régime sous-déterminé où $\Nvar < \Nobs$ mais où le rapport $\Nvar/\Nobs$ n'est pas négligeable\footnote{Ce qui sera le cas dans de nombreuses approches basé sur une estimation de la covariance en apprentissage profond. Voir pour cela le \cref{ch:spdnet}.}, l'estimateur empirique souffre d'une grande variabilité. Cette variabilité se manifeste notamment par une dispersion importante des valeurs propres de $\hat{\MCov}_\Variable$ autour de celles de la vraie matrice $\MCov_\Variable$. Cela peut être analysé au travers de la notion de conditionnement:
 
-\begin{figure}
-  \begin{center}
-      \begin{minipage}{0.45\textwidth}
-        \input{gfx/chapter-context/condition_number/poor_conditionned}
-      \end{minipage}
-      \begin{minipage}{0.45\textwidth}
-        \input{gfx/chapter-context/condition_number/well_conditionned}
-      \end{minipage}
-      \vspace{-2em}
-      \end{center}
-  \caption{Illustration visuelle du conditionnement d'un système linéaire dans le cas où $\mat{A}\in\R^{2\times 2}$. La solution correspond à l'intersection des droites continues (-) et en pointillés (- -). Une perturbation sur $\vector{b}$ déplace la droite (- -) en (..). À gauche: le cas d'une matrice mal conditionnée car la solution bouge beaucoup à cause de la perturbation. À droite: la perturbation a moins d'effet sur la solution.}\label{fig:context-estimation-condition}
+\begin{figure}[htbp]
+  \centering
+  \input{gfx/tikZ/contexte/conditionnement.tex}
+  \caption[Conditionnement d'un système linéaire]{Conditionnement d'un système linéaire $\mat{A}\x=\vector{b}$ pour $\mat{A}\in\R^{2\times2}$. La solution est l'intersection des deux droites continues. Une perturbation de $\vector{b}$ déplace la droite bleue (tirets) et la solution passe du point noir au point rouge. La perturbation est du même ordre dans les deux panneaux.}
+  \label{fig:context-estimation-condition}
 \end{figure}
 
   \begin{definition}[{Conditionnement d'une matrice à l'inversion}]
@@ -621,12 +613,11 @@ Notamment dans le cas de matrices carrée symétriques, on a le résultat suivan
 
 Si l'on revient à l'estimation de la matrice de covariance, on peut quantifier la dispersion en pratique : en simulant des données aléatoires de la même façon que précédemment en \cref{sec:context-covariance-estimation} avec une moyenne et matrice covariance connues. Plutôt que de regarder l'erreur d'estimation, on s'intéresse au conditionnement de la matrice estimée en \cref{fig:context-estimation-cond}. On s'aperçoit alors que dés que la taille de la matrice approche ou dépasse le nombre d'observations, le conditionnement de la matrice explose, i.e, les valeurs propres ont une très grande dispersion, ce qui est problématique pour un certain nombre d'applications dépendant d'une SVD de cette matrice, tel que l'analyse en composantes principales par exemple. \\
 
-\begin{figure}[h]
-  \begin{center}
-        \input{gfx/generated/context_scm_underregime/scmcond/plot.tex}
-      \end{center}
+\begin{figure}[htbp]
+  \centering
+  \input{gfx/tikZ/contexte/cond-scm.tex}
   \provScmcondQR[.5cm]
-  \caption{\'Evolution du conditionnement de la matrice estimée  par SCM pour une taille croissante de variables $\Nvar$ avec $\Nobs=30$. Les marqueurs indique la moyenne du conditionnement sur 50 tirages de monte-carlo. \provScmcond}
+  \caption[Conditionnement de la SCM en fonction de la dimension]{Conditionnement de la \textsc{scm} en fonction de $\Nvar$, pour $\Nobs=30$: moyenne sur $10^4$ tirages. \provScmcond}
   \label{fig:context-estimation-cond}
 \end{figure}
 
@@ -684,11 +675,11 @@ et l'on veut résoudre:
 
 
 
-\begin{figure}
-  \input{gfx/chapter-context/lwf_bias_var}
-  \caption{biais-variance pour la régularisation de Ledoit-Wolf. La régularisation optimale balance la variance décroissante avec l'augmentation du biais introduit qui argument. Inspiré de (\cite{LedoitWolf2004}).}
+\begin{figure}[htbp]
+  \centering
+  \input{gfx/tikZ/contexte/biais-variance.tex}
+  \caption[Compromis biais-variance de Ledoit-Wolf]{Compromis biais-variance de l'estimateur de Ledoit-Wolf (schéma). $\coefledoitwolf^*$ minimise l'erreur quadratique moyenne, somme de la variance et du biais au carré. D'après \cite{LedoitWolf2004}.}
   \label{fig:context-estimation-lwfbiasvar}
-
 \end{figure}
 
 
@@ -710,12 +701,11 @@ L'estimateur de Ledoit-Wolf présente l'avantage théorique fondamental d'être 
 Regardons enfin, le même problème d'estimation qu'en \cref{fig:context-estimation-errorscm} en ajoutant l'estimateur régularisé avec un coefficient $\coefledoitwolf=0.1$. Les résultats présentés en \cref{fig:context-estimation-condlwf} montrent comment la matrice obtenue a un bien meilleur conditionnement\footnote{\'Evidemment, cela se fait au prix d'un biais de l'estimateur en pratique sauf dans le cas d'une covariance théorique égale à la matrice $\targetledoitwolf$.}.
 
 
-\begin{figure}[h]
-  \begin{center}
-        \input{gfx/generated/context_lwf_underregime/lwfcond/plot.tex}
-      \end{center}
+\begin{figure}[htbp]
+  \centering
+  \input{gfx/tikZ/contexte/cond-lwf.tex}
   \provLwfcondQR[.5cm]
-  \caption{\'Evolution du conditionnement de la matrice estimée par SCM et Ledoit-Wolf pour une taille croissante de variables $\Nvar$ avec $\Nobs=30$, $\coefledoitwolf=0.1$ et $\targetledoitwolf=\Id{\Nvar}$. Les marqueurs indique la moyenne du conditionnement sur 50 tirages de monte-carlo. \provLwfcond}
+  \caption[Conditionnement de l'estimateur de Ledoit-Wolf]{Conditionnement de la \textsc{scm} et de l'estimateur de Ledoit-Wolf en fonction de $\Nvar$, pour $\Nobs=30$, $\coefledoitwolf=0{,}1$ et $\targetledoitwolf=\Id{\Nvar}$: moyenne sur $10^4$ tirages. \provLwfcond}
   \label{fig:context-estimation-condlwf}
 \end{figure}
 
@@ -841,15 +831,14 @@ Le cas où cette pseudo-covariance s'annule est celui que je retiendrai, et il m
   L'équivalence des trois conditions se lit directement sur \cref{eq:context-complex-blocs}. La circularité stricte entraîne la circularité au second ordre dès lors que les moments existent, puisque $\E\{e^{j\alpha}\Variable(e^{j\alpha}\Variable)^\T\} = e^{2j\alpha}\MPCov_\Variable$ doit être indépendant de $\alpha$; la réciproque est fausse en général.
 \end{remark}
 
-  Sur le plan de la modélisation, la circularité traduit l'absence de référence de phase privilégiée. Elle est physiquement légitime pour un signal à bande étroite après démodulation, la phase absolue de l'écho résultant d'un trajet de propagation dont la longueur est très grande devant la longueur d'onde et pouvant être tenue pour uniforme: c'est le cas du fouillis radar, de l'écho RSO d'une cellule de résolution comportant de nombreux diffuseurs~\sidecite[-1cm]{GoodmanSpeckle1975}, et du bruit ambiant SONAR~\sidecite[-1cm]{AbrahamLyons2004}. La \cref{fig:context-complex-circularity} montre ce que l'hypothèse recouvre exactement: à covariance fixée, la pseudo-covariance déforme librement le nuage, et c'est bien elle, et non la covariance, qui porte l'information de forme dans le plan complexe. La circularité cesse en revanche d'être légitime en présence d'un déséquilibre entre les voies $I$ et $Q$, d'un signal réel modulé, ou de certaines modulations numériques. Je supposerai la circularité acquise dans toute la suite de cette dissertation, mais il s'agit bien d'une hypothèse de modélisation et non d'une commodité d'écriture; le lecteur intéressé par le cas général se reportera à \sidecite[-1cm]{Picinbono1994,SchreierScharf2010}.
+  Sur le plan de la modélisation, la circularité traduit l'absence de référence de phase privilégiée. Elle est physiquement légitime pour un signal à bande étroite après démodulation, la phase absolue de l'écho résultant d'un trajet de propagation dont la longueur est très grande devant la longueur d'onde et pouvant être tenue pour uniforme: c'est le cas du fouillis radar, de l'écho RSO d'une cellule de résolution comportant de nombreux diffuseurs~\sidecite[-2.6cm]{GoodmanSpeckle1975}, et du bruit ambiant SONAR~\sidecite[-1cm]{AbrahamLyons2004}. La \cref{fig:context-complex-circularity} montre ce que l'hypothèse recouvre exactement: à covariance fixée, la pseudo-covariance déforme librement le nuage, et c'est bien elle, et non la covariance, qui porte l'information de forme dans le plan complexe. Son module contrôle l'excentricité de la courbe de concentration, et son argument l'orientation, qui vaut $\arg(\MPCov)/2$. Les courbes effective et prédite coïncident uniquement sous circularité. La circularité cesse en revanche d'être légitime en présence d'un déséquilibre entre les voies $I$ et $Q$, d'un signal réel modulé, ou de certaines modulations numériques. Je supposerai la circularité acquise dans toute la suite de cette dissertation, mais il s'agit bien d'une hypothèse de modélisation et non d'une commodité d'écriture; le lecteur intéressé par le cas général se reportera à \sidecite[-2.4cm]{Picinbono1994,SchreierScharf2010}.
 
 
-\begin{figure}[h]
-  \begin{center}
-    \input{gfx/generated/context_complex_circularity/circularity/plot.tex}
-  \end{center}
+\begin{figure}[!t]
+  \centering
+  \input{gfx/tikZ/contexte/circularite.tex}
   \provCircularityQR[.5cm]
-  \caption{Nuages de points d'une variable aléatoire complexe scalaire partageant tous la \emph{même} covariance $\MCov=[1]$ et ne différant que par leur pseudo-covariance $\MPCov$, dont le module parcourt le segment d'admissibilité $\abs{\MPCov}\leq\MCov$ de la \cref{prop:context-complex-picinbono}. En pointillés: la courbe de concentration à $90\%$ que prédirait la covariance seule, identique dans les quatre panneaux. En trait plein: la courbe de concentration effective. Les deux coïncident uniquement dans le premier panneau, i.e, sous circularité. Le module de $\MPCov$ contrôle l'excentricité et son argument l'orientation, cette dernière valant $\arg(\MPCov)/2$. \provCircularity}
+  \caption[Même covariance, quatre pseudo-covariances]{Nuages de points d'une variable aléatoire complexe scalaire de covariance $\MCov=1$, pour quatre pseudo-covariances $\MPCov$ vérifiant $\abs{\MPCov}\leq\MCov$ (\cref{prop:context-complex-picinbono}). Tirets: courbe de concentration à $90\,\%$ prédite par la covariance seule, identique dans les quatre panneaux. Trait rouge: courbe effective. \provCircularity}
   \label{fig:context-complex-circularity}
 \end{figure}
 

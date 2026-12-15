@@ -1,0 +1,9 @@
+% Forets du chapitre : une ligne par methode, etiquetee a gauche, groupes separes
+% par un titre. Couleur = methode, la meme dans toutes les figures hyperspectrales.
+\input{gfx/tikZ/learning/whuhi-commun.tex}
+\pgfplotsset{foret/.style={courbes, scale only axis, y dir=reverse, axis y line=none, axis x line*=bottom,
+    xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma},
+    xmajorgrids, major x grid style={plencre!10, line width=.3pt}, clip=false}}
+\tikzset{foret m/.style={anchor=east, font=\scriptsize, inner sep=0pt},
+  foret g/.style={anchor=base west, font=\footnotesize, text=plencre, inner sep=0pt},
+  foret f/.style={plencre!35, line width=.35pt}}

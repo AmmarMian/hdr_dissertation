@@ -1,0 +1,24 @@
+\input{gfx/tikZ/contexte/style.tex}
+% Memes estimations, deux mesures d'erreur : moyenne et quantiles a 95 % sur 500 tirages.
+% Donnees : gfx/generated/context_riemann_frobenius_rao/erreurrao/data.dat (run 33).
+\pgfplotstableread{gfx/generated/context_riemann_frobenius_rao/erreurrao/data.dat}\cxr
+\newcommand\cxbande[3]{%
+  \addplot[name path=h#1, draw=none, forget plot] table[x=N, y=#1_#2_hi]{\cxr};
+  \addplot[name path=b#1, draw=none, forget plot] table[x=N, y=#1_#2_lo]{\cxr};
+  \addplot[#3, forget plot] fill between[of=h#1 and b#1];}
+\begin{tikzpicture}
+\begin{groupplot}[cx, group style={group size=2 by 1, horizontal sep=14mm, group name=rao}, width=5.2cm, height=3.9cm,
+    xmode=log, ymode=log, xlabel={$\Nobs$}, xmin=8.5, xmax=215, xtick={10,20,50,100,200}, xticklabels={10,20,50,100,200},
+    cx legende, legend columns=2]
+  \nextgroupplot[title={$\norm{\hat{\MShape}-\MShape}_{\mathbb{F}}$}, ymin=.7, ymax=130, ytick={1,10,100}, legend to name=cxrao]
+  \cxbande{scm}{frobenius}{plencre!12}\cxbande{tyler}{frobenius}{ctdefinition!14}
+  \addplot[cx ref, line width=1pt] table[x=N, y=scm_frobenius]{\cxr};
+  \addplot[cx rouge] table[x=N, y=tyler_frobenius]{\cxr};
+  \legend{\textsc{scm}, Tyler \eqref{eq:context-robust-tyler}}
+  \nextgroupplot[title={distance de Rao}, ymin=.4, ymax=8, ytick={.5,1,2,5}, yticklabels={0{,}5,1,2,5}]
+  \cxbande{scm}{rao}{plencre!12}\cxbande{tyler}{rao}{ctdefinition!14}
+  \addplot[cx ref, line width=1pt] table[x=N, y=scm_rao]{\cxr};
+  \addplot[cx rouge] table[x=N, y=tyler_rao]{\cxr};
+\end{groupplot}
+\node[anchor=north] at ($(rao c1r1.south)!.5!(rao c2r1.south)+(0,-9mm)$) {\pgfplotslegendfromname{cxrao}};
+\end{tikzpicture}

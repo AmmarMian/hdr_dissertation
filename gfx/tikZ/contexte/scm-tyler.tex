@@ -1,0 +1,22 @@
+\input{gfx/tikZ/contexte/style.tex}
+% Ellipses {x : x^T M^-1 x = 4} des formes estimees, N = 50, trace normalisee.
+% Donnees : gfx/generated/context_robust_mestimation/scmvstyler/ (run 15).
+\def\cxdir{gfx/generated/context_robust_mestimation/scmvstyler}
+\newcommand\cxest[1]{%
+  \addplot[cx point, forget plot] table[x=p#1x, y=p#1y]{\cxdir/points.dat};
+  \addplot[plencre!25, line width=3pt] table[x=refx, y=refy]{\cxdir/courbes.dat};
+  \addplot[cx ref] table[x=scm#1x, y=scm#1y]{\cxdir/courbes.dat};
+  \addplot[cx bleu] table[x=mle#1x, y=mle#1y]{\cxdir/courbes.dat};
+  \addplot[cx rouge, line width=1pt] table[x=tyler#1x, y=tyler#1y]{\cxdir/courbes.dat};}
+\begin{tikzpicture}
+\begin{groupplot}[cx plan, group style={group size=4 by 1, horizontal sep=3.5mm, y descriptions at=edge left},
+    width=2.85cm, xmin=-3.2, xmax=3.2, ymin=-3.2, ymax=3.2, xtick={-2,0,2}, ytick={-2,0,2},
+    title style={font=\footnotesize}, cx legende, legend columns=4]
+  \nextgroupplot[title={gaussienne}, legend to name=cxtyl]\cxest{1}
+  \legend{forme vraie $\MShape$, \textsc{scm}, \textsc{mle} du modèle, Tyler \eqref{eq:context-robust-tyler}}
+  \nextgroupplot[title={$t$, $\dof=2{,}1$}]\cxest{2}
+  \nextgroupplot[title={K, $\dof=0{,}1$}]\cxest{3}
+  \nextgroupplot[title={gauss. gén., $s=0{,}15$}]\cxest{4}
+\end{groupplot}
+\node[anchor=north] at ($(group c2r1.south)!.5!(group c3r1.south)+(0,-9mm)$) {\pgfplotslegendfromname{cxtyl}};
+\end{tikzpicture}

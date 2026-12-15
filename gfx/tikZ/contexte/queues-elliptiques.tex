@@ -1,0 +1,18 @@
+\input{gfx/tikZ/contexte/style.tex}
+% Quatre generateurs de densite, meme matrice de dispersion ; isodensites contenant 50, 90 et 99 %.
+% Donnees : gfx/generated/context_elliptical_examples/ellipticaltails/ (run 13).
+\def\cxdir{gfx/generated/context_elliptical_examples/ellipticaltails}
+\newcommand\cxiso[1]{%
+  \addplot[cx point] table[x=p#1x, y=p#1y]{\cxdir/points.dat};
+  \addplot[cx rouge] table[x=a#1x, y=a#1y]{\cxdir/courbes.dat};
+  \addplot[cx rouge, ctdefinition!70, line width=.9pt] table[x=b#1x, y=b#1y]{\cxdir/courbes.dat};
+  \addplot[cx rouge, ctdefinition!45, line width=.7pt] table[x=c#1x, y=c#1y]{\cxdir/courbes.dat};}
+\begin{tikzpicture}
+\begin{groupplot}[cx plan, group style={group size=4 by 1, horizontal sep=3.5mm, y descriptions at=edge left},
+    width=2.85cm, xmin=-5.6, xmax=5.6, ymin=-5.6, ymax=5.6, xtick={-4,0,4}, ytick={-4,0,4}, title style={font=\footnotesize}]
+  \nextgroupplot[title={gaussienne}]\cxiso{1}
+  \nextgroupplot[title={$t$, $\dof=3$}]\cxiso{2}
+  \nextgroupplot[title={K, $\dof=2$}]\cxiso{3}
+  \nextgroupplot[title={gauss. gén., $s=0{,}5$}]\cxiso{4}
+\end{groupplot}
+\end{tikzpicture}

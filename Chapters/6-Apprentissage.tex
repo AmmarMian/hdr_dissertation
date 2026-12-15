@@ -978,35 +978,26 @@ vraisemblance, et le protocole les laisse de côté.
 
 \subsubsection{Ce qu'il reste de la loi \texorpdfstring{$t$}{t} et du modèle factoriel}
 
-\begin{figure}[p]
+\begin{figure}[t]
   \centering
-  {\small\itshape a)~données \textsc{gnss}}\par\smallskip
-  \input{gfx/tikZ/learning/protocole-ecml23-gnss.tex}\par\bigskip
-  {\small\itshape b)~données simulées}\par\smallskip
-  \input{gfx/tikZ/learning/protocole-ecml23-synth.tex}
+  \input{gfx/tikZ/learning/protocole-ecml23-gnss.tex}
   \provProtocoleEcmlQR
-  \caption[Protocole de sélection: \textsc{gnss} et données simulées]{Les
-    quatre méthodes aux hyperparamètres choisis par
-    \cref{eq:learning-selection}. $\circ$, $\square$: modèles gaussiens;
-    $\bullet$, $\blacksquare$: loi $t$; ronds noirs: sans contrainte de
-    rang; carrés rouges: modèles factoriels. a)~Incréments journaliers
-    \textsc{gnss}, $\Nvar=20$. À gauche, log-vraisemblance de test
-    \cref{eq:learning-score-test} par jour, un petit point par bloc externe,
-    marqueur et trait pour la moyenne et l'écart type sur les cinq blocs. À
-    droite, indice de Jaccard entre les $2\Nvar$ plus fortes corrélations
-    partielles de deux blocs externes, moyenne et écart type sur les paires.
-    b)~Données simulées, $\Nvar=50$: F1 des $\abs{\edgeset}$ plus fortes
-    corrélations partielles, moyenne et écart type sur dix tirages. Graphes
-    de Barabási-Albert (\textsc{ba}), Erd\H{o}s-Rényi (\textsc{er}),
-    géométriques aléatoires (\textsc{rg}) et de Watts-Strogatz
-    (\textsc{ws}); données gaussiennes ou $t_3$; $\Nobs=105$ ou $500$.
-    \provProtocoleEcml}
+  \caption[Protocole de sélection: données \textsc{gnss}]{Les quatre méthodes
+    sur les incréments journaliers \textsc{gnss} ($\Nvar=20$), aux
+    hyperparamètres choisis par \cref{eq:learning-selection}. $\circ$,
+    $\square$: modèles gaussiens; $\bullet$, $\blacksquare$: loi $t$; ronds
+    noirs: sans contrainte de rang; carrés rouges: modèles factoriels. À
+    gauche, log-vraisemblance de test \cref{eq:learning-score-test} par jour,
+    un petit point par bloc externe, marqueur et trait pour la moyenne et
+    l'écart type sur les cinq blocs. À droite, indice de Jaccard entre les
+    $2\Nvar$ plus fortes corrélations partielles de deux blocs externes,
+    moyenne et écart type sur les paires. \provProtocoleEcml}
   \label{fig:learning-protocole-gnss}
 \end{figure}
 
 Sur \textsc{gnss}, la loi $t$ est choisie avec $\hat\dof=5$ dans les cinq
 blocs externes, et elle porte la log-vraisemblance de test de $-25{,}0\pm1{,}8$ à
-$-18{,}2\pm1{,}5$ par jour (\cref{fig:learning-protocole-gnss}a). Les blocs
+$-18{,}2\pm1{,}5$ par jour (\cref{fig:learning-protocole-gnss}). Les blocs
 diffèrent beaucoup entre eux, mais l'écart apparié, de $6{,}8\pm2{,}9$, est
 positif dans les cinq. Ce gain vient surtout des quelques
 jours de déplacement brusque, où la gaussienne perd en moyenne $328$ par
@@ -1040,7 +1031,7 @@ $\regparam$ choisi sans regarder le graphe et un minimum effectivement
 atteint. Elle apparaît cependant avec les quatre modèles, et n'est donc pas
 propre à la contrainte factorielle.
 
-\begin{figure}[!tp]
+\begin{figure}[!t]
   \centering
   \makebox[\textwidth][c]{\input{gfx/tikZ/learning/graphes-valides.tex}}
   \provGraphesValidesQR
@@ -1078,7 +1069,7 @@ sans contrainte de rang séparent en deux paires. La modularité va de $0{,}61$
 étaient plus épurés, avec des modularités de $0{,}79$ et $0{,}80$ pour les
 modèles factoriels, mais ils venaient de l'arrêt précoce.
 
-\begin{figure}[!tp]
+\begin{figure}[!t]
   \centering
   \makebox[\textwidth][c]{\input{gfx/tikZ/learning/graphes-animals-converges.tex}}
   \provGraphesAnimalsConvergesQR
@@ -1103,7 +1094,7 @@ des données gaussiennes ou $t_3$ d'échelle $\inv{\Precision}$, et dix
 tirages par condition. Le choix se fait par validation croisée à quatre
 blocs aléatoires, et l'on mesure le F1 des $\abs{\edgeset}$ plus fortes
 corrélations partielles, qui vaut ici la proportion d'arêtes retrouvées. La
-\cref{fig:learning-protocole-gnss}b donne ce F1 pour les quatre méthodes, et
+\cref{fig:learning-protocole-synth} donne ce F1 pour les quatre méthodes, et
 l'on compare les méthodes tirage par tirage. La
 loi $t$ gagne de $0{,}04$ à $0{,}20$ sur les données $t_3$, dans tous les
 tirages sauf sur \textsc{rg} à $\Nobs=105$, et coûte de $0$ à $0{,}05$ sur
@@ -1118,6 +1109,20 @@ d'\algname{egfm} s'arrêtent avec un gradient supérieur à $10^{-3}$, alors
 que tous ceux des modèles sans contrainte de rang convergent, de sorte que
 les écarts entre modèles factoriels et non factoriels mêlent l'effet du
 modèle et celui de l'optimisation.
+
+\begin{figure}[t]
+  \centering
+  \input{gfx/tikZ/learning/protocole-ecml23-synth.tex}
+  \provProtocoleEcmlQR
+  \caption[Protocole de sélection: données simulées]{F1 des $\abs{\edgeset}$
+    plus fortes corrélations partielles sur données simulées ($\Nvar=50$),
+    moyenne et écart type sur dix tirages. Graphes de Barabási-Albert
+    (\textsc{ba}), Erd\H{o}s-Rényi (\textsc{er}), géométriques aléatoires
+    (\textsc{rg}) et de Watts-Strogatz (\textsc{ws}); données gaussiennes ou
+    $t_3$. Mêmes marqueurs et même sélection qu'à la
+    \cref{fig:learning-protocole-gnss}. \provProtocoleEcml}
+  \label{fig:learning-protocole-synth}
+\end{figure}
 
 Une fois $\regparam$ choisi par les données et le minimum atteint, la
 vraisemblance elliptique garde donc son intérêt, sur données réelles comme
@@ -1327,16 +1332,16 @@ biais est un phénomène déterministe, décrit par
 régularisation par rétrécissement contracte quant à elle le spectre vers un
 multiple de l'identité, sans tenir compte de l'ampleur de l'étalement.
 
-\begin{figure}[htb]
+\begin{figure}[!t]
   \centering
-  \input{gfx/generated/learning_marchenko_pastur/marchenko/plot.tex}
+  \input{gfx/tikZ/learning/marchenko.tex}
   \provMarchenkoQR[1cm]
   \caption[Loi de Mar\v{c}enko-Pastur]{Effet du régime dimensionnel sur un
     spectre. Pour chacun des trois rapports de concentration, l'histogramme
     rassemble les valeurs propres des matrices de covariance empiriques de
     $400$ tirages en dimension $\Nvar=200$, et la courbe est la densité
     \cref{eq:learning-marchenko-pastur}. La vraie covariance est l'identité
-    dans les trois cas, et son spectre est le trait vertical. Seul le nombre
+    dans les trois cas, et son spectre est le trait vertical en tirets. Seul le nombre
     d'observations change d'un panneau à l'autre, $\Nobs$ valant $2000$, $400$
     puis $200$, ce qui modifie l'étalement.
     \provMarchenko}
@@ -1661,8 +1666,10 @@ est la plus favorable.
 
 Le premier critère est interne: il s'agit de mesurer à quelle distance de la
 vraie moyenne se trouve la moyenne estimée. On utilise pour cela
-l'erreur quadratique moyenne sur données simulées, pour lesquelles la vérité
-est connue. Ce critère mesure directement le mécanisme décrit en
+la distance $\geodist^2(\widehat{\Fmean},\Fmean)$ de
+\cref{eq:learning-distance-normalisee} entre la moyenne estimée
+$\widehat{\Fmean}$ et la vraie moyenne $\Fmean$, sur données simulées, pour
+lesquelles la vérité est connue. Ce critère mesure directement le mécanisme décrit en
 \cref{subsec:learning-rmt}. Le protocole est le suivant. Une moyenne vraie
 $\Fmean$ de conditionnement $100$ est tirée aléatoirement, puis $\Nmat$
 covariances $\MCov_\imat$ dont elle est la moyenne de Fréchet sont obtenues
@@ -1678,18 +1685,18 @@ rétrécissements linéaires de Ledoit-Wolf \cite{LedoitWolf2004} et
 \algname{oas}, et le rétrécissement non linéaire de
 \cite{ledoit2020analytical}.
 
-\begin{figure}[htb]
+\begin{figure}[!t]
   \centering
-  \input{gfx/generated/learning_frechet_mse/mse/plot.tex}
+  \input{gfx/tikZ/learning/frechet-mse.tex}
   \provMseQR[1cm]
-  \caption[Erreur d'estimation de la moyenne de Fréchet]{Erreur quadratique
-    moyenne de l'estimation de la moyenne de Fréchet, en dimension
-    $\Nvar=64$, sur $100$ tirages, la moyenne vraie ayant un conditionnement
-    de $100$. Les moyennes de Fréchet des covariances empiriques, des
-    covariances rétrécies linéairement (Ledoit-Wolf, \algname{oas}) et des
-    covariances rétrécies non linéairement sont comparées à la moyenne
-    corrigée \cref{eq:learning-frechet-rmt}. Les bandes sont les
-    interpercentiles $5/95$. À gauche, l'erreur en fonction du nombre
+  \caption[Erreur d'estimation de la moyenne de Fréchet]{Distance
+    \cref{eq:learning-distance-normalisee} entre la moyenne de Fréchet
+    estimée et la vraie, en dimension $\Nvar=64$, moyenne sur $100$ tirages,
+    la vraie moyenne ayant un conditionnement de $100$. Moyennes de Fréchet des covariances empiriques (\textsc{scm}),
+    rétrécies linéairement (\textsc{lw}, \textsc{oas}) et rétrécies non
+    linéairement (\textsc{lw-nl}), et moyenne corrigée
+    \cref{eq:learning-frechet-rmt} (\textsc{rmt}). Bandes: quantiles à
+    $2{,}5$ et $97{,}5\,\%$. À gauche, l'erreur en fonction du nombre
     d'échantillons $\Nobs$ par covariance, à $\Nmat=10$ matrices; à droite,
     en fonction du nombre de matrices $\Nmat$, à $\Nobs=128$ échantillons.
     \provMse}
@@ -1897,11 +1904,11 @@ L'écart publié sur \texttt{Salinas} tient donc entièrement au centrage, qui n
   \centering
   \input{gfx/tikZ/learning/protocole-rmt.tex}
   \provProtocoleQR
-  \caption[Protocole de validation sur \texttt{Indian Pines} et \texttt{Salinas}]{Précision globale selon la chaîne de traitement et le centrage des fenêtres, moyenne et écart type sur dix graines. Tirets: valeurs publiées dans \cite{ICML24} (noir: covariance empirique, rouge: moyenne corrigée). Réglages dans le texte. \provProtocole}
+  \caption[Protocole de validation sur \texttt{Indian Pines} et \texttt{Salinas}]{Précision globale selon la chaîne de traitement et le centrage des fenêtres, moyenne et écart type sur dix graines. \textsc{lw}: Ledoit-Wolf; \textsc{lw-nl}: rétrécissement non linéaire; \textsc{scm}: covariance empirique; \textsc{rmt}: moyenne corrigée. Dans les chaînes publiées, \textsc{lw} et \textsc{scm} utilisent des fenêtres centrées et \textsc{rmt} des fenêtres non centrées. Tirets: valeurs de \cite{ICML24} pour \textsc{scm} (vert) et \textsc{rmt} (rouge). \provProtocole}
   \label{fig:learning-protocole}
 \end{figure}
 
-J'ai enfin repris la chaîne appariée sur trois scènes récentes acquises par drone, \texttt{LongKou}, \texttt{HanChuan} et \texttt{HongHu} \sidecite{zhong2020whu}, à une résolution de $4$ à $46$~cm, avec $9$, $16$ et $22$ classes. En faisant varier la fenêtre de $5\times5$ à $9\times9$ pixels, le rapport $\cratio$ va de $0{,}07$ à $0{,}48$. Chaque fenêtre est traitée dans les trois réglages de la chaîne vus plus haut: la référence (départ sur une partition tirée au hasard, fenêtres non centrées), le départ sur des pixels tirés au hasard, comme dans \texttt{pyriemann}, et les fenêtres centrées. On prend une fenêtre sur trois à cinq dans chaque direction selon la taille de la scène, cinq initialisations et dix graines, soit $27$ configurations par méthode.
+J'ai enfin repris la chaîne appariée sur trois scènes récentes acquises par drone, \texttt{LongKou}, \texttt{HanChuan} et \texttt{HongHu} \sidecite[2.2cm]{zhong2020whu}, à une résolution de $4$ à $46$~cm, avec $9$, $16$ et $22$ classes. En faisant varier la fenêtre de $5\times5$ à $9\times9$ pixels, le rapport $\cratio$ va de $0{,}07$ à $0{,}48$. Chaque fenêtre est traitée dans les trois réglages de la chaîne vus plus haut: la référence (départ sur une partition tirée au hasard, fenêtres non centrées), le départ sur des pixels tirés au hasard, comme dans \texttt{pyriemann}, et les fenêtres centrées. On prend une fenêtre sur trois à cinq dans chaque direction selon la taille de la scène, cinq initialisations et dix graines, soit $27$ configurations par méthode.
 
 La \cref{fig:learning-whuhi} résume ces résultats en donnant à chaque méthode son meilleur réglage, pour chaque scène et chaque fenêtre. Même ainsi avantagée, la moyenne corrigée ne se détache dans aucune configuration. Sur \texttt{LongKou}, les méthodes sont à leur meilleur avec des fenêtres centrées, à l'exception de Ledoit-Wolf en $5\times5$, et la moyenne corrigée s'y trouve entre $0{,}70$ et $0{,}72$, au niveau de la covariance empirique et du rétrécissement non linéaire. Sur \texttt{HanChuan}, toutes les méthodes sauf Ledoit-Wolf sont comprises entre $0{,}48$ et $0{,}54$. Sur \texttt{HongHu}, enfin, la moyenne corrigée reste derrière la covariance empirique pour les trois fenêtres, y compris à $\cratio=0{,}48$, où elle obtient $0{,}42$ contre $0{,}45$. La \cref{fig:learning-whuhi-c} donne le détail des $27$ configurations. La moyenne corrigée n'y est la meilleure méthode que dans quatre d'entre elles, toutes à fenêtres centrées, et d'au plus un point, alors que la covariance empirique l'est dans quatorze. Le départ sur pixels la pénalise particulièrement: elle y perd de $3$ à $7$ points face à la covariance empirique dans les neuf configurations. Le centrage, qui faisait perdre plus de vingt points sur \texttt{Salinas}, améliore ici \texttt{LongKou} de $7$ à $13$ points et dégrade \texttt{HongHu} de $4$ à $11$ points, pour toutes les méthodes à une exception près, ce qui confirme que son effet dépend de la scène plus que de l'estimateur. Ce résultat ne va pas dans le sens de la \cref{fig:learning-mse}, où l'avantage de la correction croît avec $\cratio$, et je n'en ai pas d'explication.
 
@@ -1909,7 +1916,7 @@ La \cref{fig:learning-whuhi} résume ces résultats en donnant à chaque méthod
   \centering
   \input{gfx/tikZ/learning/whuhi-meilleur.tex}
   \provWhuhiMeilleurQR
-  \caption[Partitionnement des scènes WHU-Hi, meilleur réglage par méthode]{Précision globale des quatre méthodes sur les scènes WHU-Hi, par scène et par fenêtre, chaque méthode étant prise dans le réglage de la chaîne qui lui donne la meilleure précision moyenne. La forme du marqueur indique ce réglage. Chaîne appariée: les quatre méthodes partagent fenêtres, départ et arrêt des $K$-moyennes et graines. Petits points: une graine; marqueur et trait: moyenne et écart type sur dix graines. \provWhuhiMeilleur}
+  \caption[Partitionnement des scènes WHU-Hi, meilleur réglage par méthode]{Précision globale des quatre méthodes sur les scènes WHU-Hi, par scène et par fenêtre, chaque méthode étant prise dans le réglage de la chaîne qui lui donne la meilleure précision moyenne. La forme du marqueur indique ce réglage. Les trois panneaux ont la même échelle. Chaîne appariée: les quatre méthodes partagent fenêtres, départ et arrêt des $K$-moyennes et graines. Petits points: une graine; marqueur et trait: moyenne et écart type sur dix graines. \provWhuhiMeilleur}
   \label{fig:learning-whuhi}
 \end{figure}
 
@@ -1917,7 +1924,7 @@ La \cref{fig:learning-whuhi} résume ces résultats en donnant à chaque méthod
   \centering
   \input{gfx/tikZ/learning/whuhi-c.tex}
   \provWhuhiCQR
-  \caption[Partitionnement des scènes WHU-Hi, toutes configurations]{Précision globale des quatre méthodes dans les $27$ configurations: un groupe par scène (\textsc{lk} \texttt{LongKou}, $\Nvar=8$; \textsc{hc} \texttt{HanChuan}, $\Nvar=6$; \textsc{hh} \texttt{HongHu}, $\Nvar=12$) et par fenêtre, rangés par $\cratio$ croissant. Couleur: la méthode; marqueur: le réglage de la chaîne. Moyenne sur dix graines et intervalle de confiance de Student à $95\,\%$. \provWhuhiC}
+  \caption[Partitionnement des scènes WHU-Hi, toutes configurations]{Précision globale des quatre méthodes dans les $27$ configurations, selon la fenêtre et le rapport $\cratio$ correspondant. Une colonne par scène, une rangée par réglage de la chaîne. Moyenne sur dix graines et intervalle de confiance de Student à $95\,\%$. \provWhuhiC}
   \label{fig:learning-whuhi-c}
 \end{figure}
 

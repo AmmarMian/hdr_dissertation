@@ -1,0 +1,33 @@
+\figprepare
+% Distance au carre entre moyenne de Frechet estimee et vraie, en dB (somme des log^2, soit 2 d delta^2) : moyenne sur 100 tirages et
+% quantiles a 2,5 et 97,5 %. Couleur = estimateur, comme dans les figures hyperspectrales.
+% Donnees : gfx/generated/learning_frechet_mse/mse/{samples,matrices}.dat
+% (run 43 ; tables : 3-learning/export_tables.py).
+\input{gfx/tikZ/learning/whuhi-commun.tex}
+\def\fmdir{gfx/generated/learning_frechet_mse/mse}
+\newcommand\fmc[5]{% table, abscisse, colonne, couleur, options
+  \addplot[name path=h#3, draw=none, forget plot] table[x=#2, y=#3_hi]{\fmdir/#1.dat};
+  \addplot[name path=b#3, draw=none, forget plot] table[x=#2, y=#3_lo]{\fmdir/#1.dat};
+  \addplot[#4, fill opacity=.14, forget plot] fill between[of=h#3 and b#3];
+  \addplot[draw=#4, line width=1.1pt, mark=*, mark size=1.3pt, mark options={solid, fill=#4, draw=#4}, #5] table[x=#2, y=#3]{\fmdir/#1.dat};}
+\newcommand\fmpan[2]{%
+  \fmc{#1}{#2}{lw}{mLW}{}
+  \fmc{#1}{#2}{oas}{plencre}{only marks, mark=o, mark size=2.4pt, mark options={fill=none, draw=plencre, line width=.6pt}}
+  \fmc{#1}{#2}{lwnl}{mNL}{}\fmc{#1}{#2}{scm}{mSCM}{}\fmc{#1}{#2}{rmt}{mRMT}{line width=1.4pt}}
+\begin{tikzpicture}
+\begin{groupplot}[courbes, scale only axis, group style={group size=2 by 1, horizontal sep=7mm, y descriptions at=edge left, group name=fmg},
+    width=5.4cm, height=4.6cm, xmode=log, ymin=-6, ymax=20.5, ytick={-5,0,5,10,15,20},
+    ymajorgrids, major y grid style={plencre!10, line width=.3pt}, minor tick num=0, xminorticks=false, log ticks with fixed point]
+  \nextgroupplot[title={$\Nmat=10$}, xlabel={$\Nobs$}, ylabel={$2\Nvar\,\geodist^2(\widehat{\Fmean},\Fmean)$ (dB)}, xmin=60, xmax=325, xtick={65,100,150,200,300}]
+    \fmpan{samples}{N}
+  \nextgroupplot[title={$\Nobs=128$}, xlabel={$\Nmat$}, xmin=2.7, xmax=112, xtick={3,5,10,20,40,100}]
+    \fmpan{matrices}{K}
+\end{groupplot}
+\begin{scope}[shift={($(fmg c1r1.south west)+(0,-1.4)$)}, font=\footnotesize, text=plencre, x=1cm, y=1cm]
+  \foreach \x/\c in {0/mLW,3.9/mNL,6.4/mSCM,8.7/mRMT} {\draw[\c, line width=1.3pt] (\x,0) -- +(.45,0);}
+  \draw[plencre, line width=.6pt] (2.1,0) circle (2.4pt);
+  \node[anchor=west] at (.5,0) {\textsc{lw}}; \node[anchor=west] at (2.25,0) {\textsc{oas}};
+  \node[anchor=west] at (4.4,0) {\textsc{lw-nl}}; \node[anchor=west] at (6.9,0) {\textsc{scm}};
+  \node[anchor=west] at (9.2,0) {\textsc{rmt} \eqref{eq:learning-frechet-rmt}};
+\end{scope}
+\end{tikzpicture}

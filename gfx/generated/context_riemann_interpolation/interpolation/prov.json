@@ -1,12 +1,10 @@
 {
-  "git_sha": "590ac0f",
-  "script": "/Users/ammarmian/Research/HDR/simulations_hdr/1-context/riemann_interpolation/main.py",
   "args": {
     "condition": 16.0,
     "angle": 0.35,
     "n_steps": 7,
     "radius": 1.0,
-    "storage_path": "/Users/ammarmian/Research/HDR/simulations_hdr/results/context_riemann_interpolation/run_29",
+    "storage_path": "results/context_riemann_interpolation/run_29",
     "show_interactive": false,
     "export": true,
     "axis_width": "0.45\\textwidth",
@@ -14,6 +12,12 @@
     "backend": "numpy",
     "seed": 42
   },
+  "commands": [
+    {
+      "cmd": "uv run python 1-context/riemann_interpolation/main.py",
+      "commit": "590ac0f2063fb92771665a750e28d04d5ec45226"
+    }
+  ],
   "hdr": {
     "id": "interpolation",
     "exp": "context_riemann_interpolation",
@@ -22,8 +26,8 @@
     "sha_short": "590ac0f",
     "run_date": "2026-08-19",
     "run_month": "2026-08",
+    "registered_at": "2026-12-15T22:13:41Z",
     "seed": "42",
-    "embed_npy": false,
-    "registered_at": "2026-08-19T08:54:06Z"
+    "embed_npy": false
   }
 }

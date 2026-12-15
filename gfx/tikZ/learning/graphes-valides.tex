@@ -62,17 +62,17 @@
   \draw[plencre, line width=.4pt] (-2.64,-.4) rectangle (-.68,1.64);}
 \begin{tikzpicture}
   \relax% a retirer ou doubler pour forcer la regeneration (etiquettes definies plus haut)
-  \setlength\gglen{.775cm}
+  \setlength\gglen{.74cm}
   \begin{scope}[x=\gglen, y=\gglen]
-    \foreach \m/\t/\x/\y in {GGM/ggm/0/0, GGFM/ggfm/6.65/0, EGM/egm/0/-5.9, EGFM/egfm/6.65/-5.9}{%
+    \foreach \m/\t/\x/\y in {GGM/ggm/0/0, GGFM/ggfm/6.35/0, EGM/egm/0/-5.63, EGFM/egfm/6.35/-5.63}{%
       \begin{scope}[shift={(\x cm,\y cm)}]
         \node[gg titre] at (0,4.6) {\algname{\t}}; \ggcarte{\m}
       \end{scope}}
   \end{scope}
-  \setlength\gglen{1.625cm}
+  \setlength\gglen{1.55cm}
   \begin{scope}[x=\gglen, y=\gglen]
     \foreach \m/\t/\k in {GGM/ggm/0, GGFM/ggfm/1, EGM/egm/2, EGFM/egfm/3}{%
-      \begin{scope}[shift={(1.035cm+\k*3.3272cm,-11.06cm)}]
+      \begin{scope}[shift={(.984cm+\k*3.174cm,-10.586cm)}]
         \node[gg titre] at (-1.66,1.64) {sommet, \algname{\t}}; \ggsommet{\m}
       \end{scope}}
   \end{scope}

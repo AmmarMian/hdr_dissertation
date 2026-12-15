@@ -1,0 +1,14 @@
+\input{gfx/tikZ/contexte/style.tex}
+\input{gfx/tikZ/contexte/cond-commun.tex}
+% Donnees : gfx/generated/context_lwf_underregime/lwfcond/data.dat (run 3, 10^4 tirages, alpha = 0,1).
+\begin{tikzpicture}
+\begin{axis}[xmode=log, ymode=log, cx cond, ylabel={conditionnement}]
+  \cxsing
+  \addplot[plencre, line width=1pt, mark=*, mark size=1.4pt, restrict x to domain=0:3.4] table[x=d, y=scm]
+    {gfx/generated/context_lwf_underregime/lwfcond/data.dat};
+  \addplot[cx rouge, mark=*, mark size=1.4pt] table[x=d, y=lwf]
+    {gfx/generated/context_lwf_underregime/lwfcond/data.dat};
+  \node[c etiq, text=plencre, anchor=south east] at (axis cs:17,60) {$\hat{\MCov}_\Variable$};
+  \node[c etiq, text=ctdefinition, anchor=north west] at (axis cs:160,75) {$\hat{\MCov}^{\mathrm{LW}}_\Variable(\coefledoitwolf)$};
+\end{axis}
+\end{tikzpicture}

@@ -1,40 +1,47 @@
 \figprepare
 % Protocole ECML23 sur donnees synthetiques (p = 50), valeurs absolues : F1 des |E|
 % plus fortes correlations partielles au lambda choisi par validation croisee,
-% moyenne +- e.-t. sur 10 tirages, une rangee par condition, les 4 methodes decalees.
+% moyenne +- e.-t. sur 10 tirages ; un panneau par n, une ligne par methode.
 % Codage : gaussien creux, loi t plein ; SPD rond encre, factoriel carre rouge.
-% Donnees : gfx/generated/learning_graph_factor/protocole-ecml/synth_f1.dat
-% (ci = 1..16 dans l'ordre graphe, loi, n ; mi = 1 GGM, 2 EGM, 3 GGFM, 4 EGFM).
+% Donnees : gfx/generated/learning_graph_factor/protocole-ecml/synth_lignes.dat
+% (3-learning/forest_tables.py, depuis synth_f1.dat).
 % qanat Mac run 73, aggregate.py.
-\def\pedir{gfx/generated/learning_graph_factor/protocole-ecml}
-\pgfplotsset{
-  ps/.style={courbes, y dir=reverse, ymin=.4, ymax=16.6, ytick={1,...,16},
-    y axis line style={draw=none}, ytick style={draw=none},
-    xmajorgrids, major x grid style={plencre!12, line width=.3pt},
-    xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill,
-      /pgf/number format/precision=1, /pgf/number format/use comma},
-    yticklabel style={font=\scriptsize}, clip=false},
-  ps m/.style={x filter/.code={\edef\psmi{\thisrow{mi}}\ifnum\psmi=#1 \else\def\pgfmathresult{nan}\fi}},
-  ps eb/.style={error bars/.cd, x dir=both, x explicit, error mark=none, error bar style={line width=.5pt}},
-}
+\pgfplotstableread{gfx/generated/learning_graph_factor/protocole-ecml/synth_lignes.dat}\pstable
+\pgfplotsset{ps/.style={courbes, scale only axis, width=5cm, height=8.6cm, y dir=reverse, ymin=.2, ymax=41.6,
+    axis y line=none, axis x line*=bottom, xmin=.2, xmax=1, xtick={.2,.4,.6,.8,1},
+    xmajorgrids, major x grid style={plencre!10, line width=.3pt}, clip=false,
+    xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma}}}
+\newcommand\psm[2]{% colonne (n_methode), options
+  \addplot[only marks, #2, unbounded coords=discard,
+    error bars/.cd, x dir=both, x explicit, error mark=none, error bar style={line width=.9pt}]
+    table[x=#1, y=y, x error=#1_sd]{\pstable};}
+\newcommand\pspan[1]{%
+  \psm{#1_ggm}{plencre, mark=*, mark size=2pt, mark options={fill=white, line width=.7pt}}
+  \psm{#1_egm}{plencre, mark=*, mark size=2pt}
+  \psm{#1_ggfm}{ctdefinition, mark=square*, mark size=1.8pt, mark options={fill=white, line width=.7pt}}
+  \psm{#1_egfm}{ctdefinition, mark=square*, mark size=1.8pt}}
+\newcommand\psfilets{%
+  \foreach \y in {10.6,21.3,32} {\edef\psf{\noexpand\draw[plencre!35, line width=.35pt] (axis cs:.2,\y) -- (axis cs:1,\y)}\psf;}
+  \foreach \y in {4.95,15.65,26.35,37.05} {\edef\psf{\noexpand\draw[plencre!15, line width=.3pt] (axis cs:.2,\y) -- (axis cs:1,\y)}\psf;}}
 \begin{tikzpicture}
-\begin{axis}[ps, width=.62\textwidth, height=8.5cm, xmin=.2, xmax=1, xtick={.2,.4,.6,.8,1},
-    xlabel={F1 des $\abs{\edgeset}$ plus fortes corrélations partielles},
-    yticklabels={{\textsc{ba}, gauss., 105}, {\textsc{ba}, gauss., 500}, {\textsc{ba}, $t_3$, 105}, {\textsc{ba}, $t_3$, 500},
-      {\textsc{er}, gauss., 105}, {\textsc{er}, gauss., 500}, {\textsc{er}, $t_3$, 105}, {\textsc{er}, $t_3$, 500},
-      {\textsc{rg}, gauss., 105}, {\textsc{rg}, gauss., 500}, {\textsc{rg}, $t_3$, 105}, {\textsc{rg}, $t_3$, 500},
-      {\textsc{ws}, gauss., 105}, {\textsc{ws}, gauss., 500}, {\textsc{ws}, $t_3$, 105}, {\textsc{ws}, $t_3$, 500}},
-    legend columns=4, legend style={draw=none, font=\footnotesize, at={(.5,1.02)}, anchor=south,
-      /tikz/every even column/.append style={column sep=8pt}}]
-  \draw[plencre!25, line width=.3pt] (axis cs:.2,4.5) -- (axis cs:1,4.5) (axis cs:.2,8.5) -- (axis cs:1,8.5) (axis cs:.2,12.5) -- (axis cs:1,12.5);
-  \addplot[only marks, plencre, mark=*, mark size=1.9pt, mark options={fill=white, line width=.6pt}, ps m=1, ps eb]
-    table[x=f1_mean, y expr=\thisrow{ci}-.3, x error=f1_sd]{\pedir/synth_f1.dat};
-  \addplot[only marks, plencre, mark=*, mark size=1.9pt, ps m=2, ps eb]
-    table[x=f1_mean, y expr=\thisrow{ci}-.1, x error=f1_sd]{\pedir/synth_f1.dat};
-  \addplot[only marks, ctdefinition, mark=square*, mark size=1.7pt, mark options={fill=white, line width=.6pt}, ps m=3, ps eb]
-    table[x=f1_mean, y expr=\thisrow{ci}+.1, x error=f1_sd]{\pedir/synth_f1.dat};
-  \addplot[only marks, ctdefinition, mark=square*, mark size=1.7pt, ps m=4, ps eb]
-    table[x=f1_mean, y expr=\thisrow{ci}+.3, x error=f1_sd]{\pedir/synth_f1.dat};
-  \legend{\algname{ggm}, \algname{egm}, \algname{ggfm}, \algname{egfm}}
-\end{axis}
+\begin{groupplot}[ps, group style={group size=2 by 1, horizontal sep=5mm, group name=psg},
+    xlabel={F1 des $\abs{\edgeset}$ plus fortes corrélations}, legend columns=4,
+    legend style={draw=none, font=\footnotesize, /tikz/every even column/.append style={column sep=9pt}}]
+  \nextgroupplot[title={$\Nobs=105$}, legend to name=pslegende]
+    \psfilets
+    \node[anchor=east, font=\footnotesize, text=plencre, inner sep=0pt] at ([xshift=-5pt]axis cs:.2,2.5) {\textsc{ba}, gaussienne};
+    \node[anchor=east, font=\footnotesize, text=plencre, inner sep=0pt] at ([xshift=-5pt]axis cs:.2,7.4) {\textsc{ba}, $t_3$};
+    \node[anchor=east, font=\footnotesize, text=plencre, inner sep=0pt] at ([xshift=-5pt]axis cs:.2,13.2) {\textsc{er}, gaussienne};
+    \node[anchor=east, font=\footnotesize, text=plencre, inner sep=0pt] at ([xshift=-5pt]axis cs:.2,18.1) {\textsc{er}, $t_3$};
+    \node[anchor=east, font=\footnotesize, text=plencre, inner sep=0pt] at ([xshift=-5pt]axis cs:.2,23.9) {\textsc{rg}, gaussienne};
+    \node[anchor=east, font=\footnotesize, text=plencre, inner sep=0pt] at ([xshift=-5pt]axis cs:.2,28.8) {\textsc{rg}, $t_3$};
+    \node[anchor=east, font=\footnotesize, text=plencre, inner sep=0pt] at ([xshift=-5pt]axis cs:.2,34.6) {\textsc{ws}, gaussienne};
+    \node[anchor=east, font=\footnotesize, text=plencre, inner sep=0pt] at ([xshift=-5pt]axis cs:.2,39.5) {\textsc{ws}, $t_3$};
+    \pspan{n105}
+    \legend{\algname{ggm}, \algname{egm}, \algname{ggfm}, \algname{egfm}}
+  \nextgroupplot[title={$\Nobs=500$}]
+    \psfilets
+    \pspan{n500}
+\end{groupplot}
+\node[anchor=north] at ($(psg c1r1.south)!.5!(psg c2r1.south)+(0,-9.5mm)$) {\pgfplotslegendfromname{pslegende}};
 \end{tikzpicture}

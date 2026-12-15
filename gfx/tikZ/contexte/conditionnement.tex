@@ -1,0 +1,22 @@
+\input{gfx/tikZ/contexte/style.tex}
+% Systeme 2x2 : la solution est l'intersection des deux droites ; perturber b
+% translate la seconde. Memes droites dans les deux panneaux, seule leur inclinaison change.
+\begin{tikzpicture}
+\begin{groupplot}[cx, group style={group size=2 by 1, horizontal sep=12mm, y descriptions at=edge left},
+    width=5.2cm, height=2.9cm, xtick=\empty, ytick=\empty, xlabel={$x_1$}, ylabel={$x_2$},
+    xmin=-1, xmax=2.2, ymin=-.9, ymax=2.9]
+  \nextgroupplot[title={$\mat{A}$ mal conditionnée}]
+  \addplot[plencre, line width=.9pt, domain=-1:2.2, samples=2] {.4+1.2*x};
+  \addplot[cttheorem, line width=.9pt, domain=-1:2.2, samples=2] {.625+.875*x};
+  \addplot[cttheorem, line width=.9pt, dash pattern=on 2.5pt off 1.6pt, domain=-1:2.2, samples=2] {.994+.844*x};
+  \draw[ctdefinition, line width=.8pt, -{Latex[length=4pt]}] (axis cs:.86,.72) -- (axis cs:1.74,1.79);
+  \fill[plencre] (axis cs:.692,1.231) circle (1.5pt);
+  \fill[ctdefinition] (axis cs:1.669,2.402) circle (1.5pt);
+  \nextgroupplot[title={$\mat{A}$ bien conditionnée}]
+  \addplot[plencre, line width=.9pt, domain=-1:2.2, samples=2] {.4+1.2*x};
+  \addplot[cttheorem, line width=.9pt, domain=-1:2.2, samples=2] {1.667-1.333*x};
+  \addplot[cttheorem, line width=.9pt, dash pattern=on 2.5pt off 1.6pt, domain=-1:2.2, samples=2] {1.967-1.333*x};
+  \fill[plencre] (axis cs:.5,1.0) circle (1.5pt);
+  \fill[ctdefinition] (axis cs:.6186,1.1423) circle (1.5pt);
+\end{groupplot}
+\end{tikzpicture}

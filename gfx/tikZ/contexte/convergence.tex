@@ -1,0 +1,20 @@
+\input{gfx/tikZ/contexte/style.tex}
+% Ecart au minimum du critere de Tyler, d = 10, N = 100.
+% Donnees : gfx/generated/context_riemann_convergence/convergence/data.dat (run 32).
+\pgfplotstableread{gfx/generated/context_riemann_convergence/convergence/data.dat}\cxc
+\begin{tikzpicture}
+\begin{groupplot}[cx, group style={group size=2 by 1, horizontal sep=6mm, y descriptions at=edge left, group name=cvg},
+    width=5.3cm, height=3.9cm, ymode=log, ymin=1e-13, ymax=30, ytick={1e-12,1e-8,1e-4,1}, ylabel={$L-L^{\star}$},
+    cx legende, legend columns=3]
+  \nextgroupplot[xlabel={itération}, xmin=0, xmax=40, legend to name=cxcvg]
+  \addplot[cx ref, line width=1pt] table[x=iter, y=pf_ecart]{\cxc};
+  \addplot[cx rouge] table[x=iter, y=gr_ecart]{\cxc};
+  \addplot[cx bleu] table[x=iter, y=ge_ecart]{\cxc};
+  \legend{point fixe, gradient riemannien, gradient euclidien projeté}
+  \nextgroupplot[xlabel={temps (ms)}, xmin=0, xmax=20]
+  \addplot[cx ref, line width=1pt] table[x=pf_temps, y=pf_ecart]{\cxc};
+  \addplot[cx rouge] table[x=gr_temps, y=gr_ecart]{\cxc};
+  \addplot[cx bleu] table[x=ge_temps, y=ge_ecart]{\cxc};
+\end{groupplot}
+\node[anchor=north] at ($(cvg c1r1.south)!.5!(cvg c2r1.south)+(0,-9mm)$) {\pgfplotslegendfromname{cxcvg}};
+\end{tikzpicture}
