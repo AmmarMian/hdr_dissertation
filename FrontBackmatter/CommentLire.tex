@@ -179,18 +179,22 @@ de ce qui est tracé. Ainsi, la \cref{fig:context-riemann-moyennes} affiche:
   \provMoyennes
 \end{center}
 soit, dans l'ordre: le \texttt{sha} du commit du dépôt de simulations qui a
-produit la figure, la date d'exécution, la graine du générateur aléatoire, puis
-la valeur de \emph{tous} les paramètres de l'expérience --- ici quinze matrices
-tirées avec une dispersion de $0{,}9$ et un conditionnement de $4$, une moyenne
-calculée à $10^{-10}$ près en au plus cent itérations. Ces lignes sont
-volontairement exhaustives: elles suffisent, à elles seules, à rejouer la
-figure.
+produit la figure, la date et le numéro de l'exécution, la graine du générateur
+aléatoire, puis les paramètres de l'expérience --- ici quinze matrices tirées avec une dispersion de $0{,}9$ et un conditionnement de $4$, une moyenne
+calculée à $10^{-10}$ près en au plus cent itérations. Lorsqu'une figure
+rassemble plusieurs calculs, la ligne donne pour chaque paramètre toutes les
+valeurs utilisées, sans dire comment elles se combinent. La mention
+\emph{(modifié)} à la suite d'un \texttt{sha} signale que le code comportait, au
+moment du calcul, des modifications qui n'étaient pas encore enregistrées dans le
+dépôt: le commit cité est alors le plus proche du code utilisé, sans lui être
+forcément identique.
 
 Le code QR placé en marge de la même figure pointe vers la page de l'expérience
-correspondante, où l'on trouve le code source, les paramètres et les données
-produites\footnote{À l'adresse
-\url{https://ammarmian.fr/simulations_hdr/}.}. La ligne grise n'est pas recopiée à la main: elle est engendrée en
-même temps que la figure, et ne peut pas se désynchroniser d'elle. La chaîne qui la produit, l'organisation du code et le protocole de mesure des temps de calcul sont décrits au chapitre \hyperref[ch:simulations]{Expériences numériques et reproductibilité}, en fin de volume.
+correspondante, où l'on trouve le code source, les paramètres ou les commandes
+exactes qui ont été lancées, et le plus souvent une version interactive de la
+figure\footnote{À l'adresse
+\url{https://ammarmian.fr/simulations_hdr/}.}. La ligne grise n'est pas recopiée à la main:
+elle est engendrée à partir du fichier de provenance qui accompagne la figure. La chaîne qui la produit, l'organisation du code et le protocole de mesure des temps de calcul sont décrits au chapitre \hyperref[ch:simulations]{Expériences numériques et reproductibilité}, en fin de volume.
 
 Les figures explicatives, elles --- schémas de géométrie, illustrations de
 définitions --- sont dessinées directement en Ti\emph{k}Z et ne portent pas de

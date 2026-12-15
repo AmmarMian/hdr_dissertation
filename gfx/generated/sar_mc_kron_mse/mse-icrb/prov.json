@@ -35,6 +35,12 @@
   "T_min": 2,
   "T_max": 1000,
   "n_T": 12,
+  "commands": [
+    {
+      "cmd": "uv run python 2-detection/sar_experiments/mc_simulations/mc_kron_mse_icrb.py --n-trials 1000 --seed 42 --T-min 2 --T-max 1000 --n-T 12 --offline mm --step-rule fixed --init-mode mm --n-workers 10",
+      "commit": "313dbaf8464eaada3b2e6aa3391f5f927e299169"
+    }
+  ],
   "hdr": {
     "id": "mse-icrb",
     "exp": "sar_mc_kron_mse",
@@ -45,6 +51,6 @@
     "run_month": "2026-12",
     "seed": "42",
     "embed_npy": false,
-    "registered_at": "2026-12-10T11:32:22Z"
+    "registered_at": "2026-12-15T11:54:22Z"
   }
 }

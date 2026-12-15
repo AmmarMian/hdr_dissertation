@@ -164,21 +164,21 @@ embed_npy = false
 
 [figures.benchmark-sar]
 exp       = "sar_bench_time"
-sha       = "8727b4a"
+sha       = "8727b4a*"
 run_date  = "2026-12-09"
 seed      = "deterministic"
 embed_npy = false
 
 [figures.cartes-uavsar]
 exp       = "sar_det_uavsar"
-sha       = "8727b4a"
+sha       = "8727b4a*"
 run_date  = "2026-12-09"
 seed      = "deterministic"
 embed_npy = false
 
 [figures.depart-enligne]
 exp       = "sar_det_uavsar"
-sha       = "680b015"
+sha       = "ea057bd*"
 run_date  = "2026-12-10"
 seed      = "deterministic"
 embed_npy = false
@@ -199,7 +199,7 @@ embed_npy = false
 
 [figures.serie-uavsar]
 exp       = "sar_det_uavsar"
-sha       = "8727b4a"
+sha       = "d57bf6c"
 run_date  = "2026-12-09"
 seed      = "deterministic"
 embed_npy = false
@@ -283,7 +283,7 @@ embed_npy = false
 
 [figures.benchmark-bn]
 exp       = "spdnet_benchmark"
-sha       = "1aa9e62"
+sha       = "26672d7"
 run_date  = "2026-11-25"
 seed      = "5 graines"
 embed_npy = false
@@ -291,14 +291,14 @@ embed_npy = false
 [figures.gpr-decalage]
 exp       = "spdnet_jstars"
 sha       = "db8ed85"
-run_date  = "2025"
+run_date  = "2026-12-14"
 seed      = "100 tirages"
 embed_npy = false
 
 [figures.gpr-donnees]
 exp       = "spdnet_jstars"
 sha       = "db8ed85"
-run_date  = "2025"
+run_date  = "2026-12-14"
 seed      = "100 tirages"
 embed_npy = false
 
