@@ -1,0 +1,79 @@
+\figprepare
+% Graphes GNSS aux hyperparametres choisis par validation croisee imbriquee.
+% Donnees : gfx/generated/learning_graph_factor/graphes-valides/ (gnss_graphs.py sur
+% protocol_20261211). Fond gnss_map.png : relief de la carte de l'article
+% (WebObs/IPGP, MNT SRTM/NASA), sans ses etiquettes. Positions des stations : celles de la figure de l'article
+% (tex/gnss_results.tex du depot publie). Aretes : 40 plus fortes correlations
+% partielles de chaque bloc ; blocks = nombre de blocs externes ou l'arete est retenue.
+\def\ggdir{gfx/generated/learning_graph_factor/graphes-valides}
+\tikzset{
+  gg st/.style={circle, inner sep=0pt, minimum size=3.6pt, line width=.4pt, draw=plencre, fill=white},
+  gg c0/.style={fill=white},
+  gg c1/.style={fill=cttheorem},
+  gg c2/.style={fill=ctproperty!75},
+  gg c3/.style={fill=ctdefinition},
+  gg c4/.style={fill=ctlemma},
+  gg c5/.style={fill=plencre!45},
+  gg b5/.style={draw=plencre!85, line width=.9pt},
+  gg b4/.style={draw=plencre!60, line width=.45pt},
+  gg b3/.style={draw=plencre!60, line width=.45pt},
+  gg nom/.style={font=\fontsize{5.4}{6}\selectfont, text=plencre, inner sep=1pt},
+  gg vide/.style={circle, inner sep=0pt, minimum size=4pt},
+  gg titre/.style={font=\footnotesize, text=plencre, anchor=south},
+}
+\def\ggwest{-4.2}\def\ggsouth{-2.35}
+% \gggraphe{methode}{etiquettes} : fond, aretes, cratere, stations ; a appeler dans un cadre
+\newcommand{\gggraphe}[2]{%
+  \pgfplotstableread[col sep=tab]{\ggdir/gnss_graph_nodes.dat}\ggnodes
+  \pgfplotstableread[col sep=tab]{\ggdir/gnss_graph_#1_edges.dat}\ggedges
+  \node[inner sep=0pt, anchor=south west] at (\ggwest,\ggsouth) {\includegraphics[width=8.4\gglen, height=6.95\gglen]{\ggdir/gnss_map.png}};
+  \foreach \k in {0,...,19}{%
+    \pgfplotstablegetelem{\k}{station}\of\ggnodes \let\ggn\pgfplotsretval
+    \pgfplotstablegetelem{\k}{x}\of\ggnodes \let\ggx\pgfplotsretval
+    \pgfplotstablegetelem{\k}{y}\of\ggnodes \let\ggy\pgfplotsretval
+    \coordinate (gg\ggn) at (\ggx,\ggy);}
+  \pgfplotstablegetrowsof{\ggedges}\pgfmathtruncatemacro\gglast{\pgfplotsretval-1}%
+  \foreach \k in {0,...,\gglast}{%
+    \pgfplotstablegetelem{\k}{blocks}\of\ggedges \let\ggb\pgfplotsretval
+    \ifnum\ggb>2
+      \pgfplotstablegetelem{\k}{a}\of\ggedges \let\gga\pgfplotsretval
+      \pgfplotstablegetelem{\k}{b}\of\ggedges \let\ggz\pgfplotsretval
+      \draw[gg b\ggb] (gg\gga) -- (gg\ggz);
+    \fi}
+  \begin{scope}[shift={(-2.06,.75)}]\fill[ctdefinition, draw=white, line width=.3pt]
+    (90:.95mm) -- (126:.4mm) -- (162:.95mm) -- (198:.4mm) -- (234:.95mm) -- (270:.4mm) -- (306:.95mm) -- (342:.4mm) -- (378:.95mm) -- (414:.4mm) -- cycle;\end{scope}
+  \foreach \k in {0,...,19}{%
+    \pgfplotstablegetelem{\k}{station}\of\ggnodes \let\ggn\pgfplotsretval
+    \pgfplotstablegetelem{\k}{#1}\of\ggnodes \let\ggc\pgfplotsretval
+    \node[gg st, gg c\ggc] at (gg\ggn) {};}
+  \foreach \n/\a in {#2}{%
+    \node[gg vide, label={[gg nom, label distance=-.6pt]\a:\n}] at (gg\n) {};}}
+\newlength\gglen
+% carte entiere, puis agrandissement du sommet
+\newcommand{\ggcarte}[1]{%
+  \gggraphe{#1}{FREG/90,GITG/180,ENOG/180,ENCG/270,PRAG/270,GPNG/65,CRAG/40,HDLG/180,GPSG/270,TRCG/270,CASG/270}
+  \draw[plencre!45, line width=.35pt] (-4.2,-2.35) rectangle (4.2,4.6);
+  \draw[plencre, line width=.4pt] (-2.64,-.4) rectangle (-.68,1.64);}
+\newcommand{\ggsommet}[1]{%
+  \begin{scope}
+    \clip (-2.64,-.4) rectangle (-.68,1.64);
+    \gggraphe{#1}{RVLG/345,BORG/190,BOMG/135,SNEG/75,FJAG/180,DERG/350,FERG/270,DSRG/330,FOAG/200}
+  \end{scope}
+  \draw[plencre, line width=.4pt] (-2.64,-.4) rectangle (-.68,1.64);}
+\begin{tikzpicture}
+  \relax% a retirer ou doubler pour forcer la regeneration (etiquettes definies plus haut)
+  \setlength\gglen{.775cm}
+  \begin{scope}[x=\gglen, y=\gglen]
+    \foreach \m/\t/\x/\y in {GGM/ggm/0/0, GGFM/ggfm/6.65/0, EGM/egm/0/-5.9, EGFM/egfm/6.65/-5.9}{%
+      \begin{scope}[shift={(\x cm,\y cm)}]
+        \node[gg titre] at (0,4.6) {\algname{\t}}; \ggcarte{\m}
+      \end{scope}}
+  \end{scope}
+  \setlength\gglen{1.625cm}
+  \begin{scope}[x=\gglen, y=\gglen]
+    \foreach \m/\t/\k in {GGM/ggm/0, GGFM/ggfm/1, EGM/egm/2, EGFM/egfm/3}{%
+      \begin{scope}[shift={(1.035cm+\k*3.3272cm,-11.06cm)}]
+        \node[gg titre] at (-1.66,1.64) {sommet, \algname{\t}}; \ggsommet{\m}
+      \end{scope}}
+  \end{scope}
+\end{tikzpicture}

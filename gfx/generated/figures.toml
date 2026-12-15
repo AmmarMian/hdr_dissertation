@@ -113,6 +113,27 @@ run_date  = "2026-12-14"
 seed      = "deterministic"
 embed_npy = false
 
+[figures.graphes-animals]
+exp       = "learning_graph_convergence"
+sha       = "a58f97a"
+run_date  = "2026-12-15"
+seed      = "deterministic"
+embed_npy = false
+
+[figures.graphes-animals-converges]
+exp       = "learning_graph_convergence"
+sha       = "a58f97a"
+run_date  = "2026-12-15"
+seed      = "deterministic"
+embed_npy = false
+
+[figures.graphes-valides]
+exp       = "learning_graph_factor"
+sha       = "55da3c8"
+run_date  = "2026-12-11"
+seed      = "deterministic"
+embed_npy = false
+
 [figures.protocole-ecml]
 exp       = "learning_graph_factor"
 sha       = "55da3c8"
@@ -123,6 +144,20 @@ embed_npy = false
 [figures.ablation-salinas]
 exp       = "learning_hyperspectral_rmt"
 sha       = "8acfc2a"
+run_date  = "2026-12-10"
+seed      = "42"
+embed_npy = false
+
+[figures.cartes-salinas]
+exp       = "learning_hyperspectral_rmt"
+sha       = "8acfc2a"
+run_date  = "2026-12-10"
+seed      = "42"
+embed_npy = false
+
+[figures.cartes-whuhi]
+exp       = "learning_hyperspectral_rmt"
+sha       = "ae6f286"
 run_date  = "2026-12-10"
 seed      = "42"
 embed_npy = false

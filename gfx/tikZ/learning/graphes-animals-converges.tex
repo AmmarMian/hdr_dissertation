@@ -1,0 +1,49 @@
+\figprepare
+% Graphes animals au minimum converge, quatre methodes (eps = 1e-3, gamma : la plus
+% grande valeur du chemin sans animal isole). Aretes : |rho| > 1e-2.
+% Donnees : gfx/generated/learning_graph_convergence/graphes-animals-converges/
+% (3-learning/graph_factor/convergence/converged_graphs.py). converged_nodes.dat :
+% position en cm, commune aux quatre graphes, et communaute par methode.
+\def\gcdir{gfx/generated/learning_graph_convergence/graphes-animals-converges}
+\tikzset{
+  gc nom/.style={font=\fontsize{6.2}{6.6}\selectfont, text height=1.25ex, text depth=.35ex, inner xsep=1.6pt, inner ysep=1.3pt, rounded corners=1.2pt, line width=.4pt},
+  gc g0/.style={text=plencre!55, fill=white},
+  gc g1/.style={draw=ctdefinition, fill=ctdefinition!9},
+  gc g2/.style={draw=cttheorem, fill=cttheorem!9},
+  gc g3/.style={draw=ctproperty, fill=ctproperty!12},
+  gc g4/.style={draw=ctcontributions, fill=ctcontributions!9},
+  gc g5/.style={draw=ctlemma!70!cttheorem, fill=ctlemma!22},
+  gc g6/.style={draw=plencre!75, fill=plencre!13},
+  gc g7/.style={draw=ctdefinition!60!cttheorem, fill=ctdefinition!30!cttheorem!20},
+  gc g8/.style={draw=ctcontributions!60!cttheorem, fill=ctcontributions!22!cttheorem!12},
+  gc g9/.style={draw=ctproperty!70!plencre, fill=ctproperty!28},
+  gc g10/.style={draw=ctdefinition!55, fill=ctdefinition!22},
+  gc cadre/.style={draw=plencre!25, line width=.35pt},
+  gc titre/.style={font=\footnotesize, text=plencre, anchor=south},
+}
+% \gcpanel{methode}
+\newcommand{\gcpanel}[1]{%
+  \pgfplotstableread[col sep=tab]{\gcdir/converged_nodes.dat}\gcnodes
+  \pgfplotstableread[col sep=tab]{\gcdir/converged_#1_edges.dat}\gcedges
+  \draw[gc cadre] (-.1,-.1) rectangle (6.1,5.3);
+  \foreach \k in {0,...,32}{%
+    \pgfplotstablegetelem{\k}{x}\of\gcnodes \let\gcx\pgfplotsretval
+    \pgfplotstablegetelem{\k}{y}\of\gcnodes \let\gcy\pgfplotsretval
+    \coordinate (gc\k) at (\gcx,\gcy);}
+  \pgfplotstablegetrowsof{\gcedges}\pgfmathtruncatemacro\gclast{\pgfplotsretval-1}%
+  \foreach \k in {0,...,\gclast}{%
+    \pgfplotstablegetelem{\k}{i}\of\gcedges \let\gci\pgfplotsretval
+    \pgfplotstablegetelem{\k}{j}\of\gcedges \let\gcj\pgfplotsretval
+    \pgfplotstablegetelem{\k}{weight}\of\gcedges
+    \pgfmathsetmacro\gcw{.2+1.6*\pgfplotsretval}\pgfmathsetmacro\gco{min(70,22+70*\pgfplotsretval)}%
+    \draw[draw=plencre!\gco, line width=\gcw pt] (gc\gci) -- (gc\gcj);}
+  \foreach \k in {0,...,32}{%
+    \pgfplotstablegetelem{\k}{nom}\of\gcnodes \let\gcname\pgfplotsretval
+    \pgfplotstablegetelem{\k}{#1}\of\gcnodes \let\gcg\pgfplotsretval
+    \node[text=plencre, gc nom, gc g\gcg/.try] at (gc\k) {\gcname};}}
+\begin{tikzpicture}
+  \begin{scope} \node[gc titre] at (3,5.3) {\algname{ggm}, $93$ arêtes}; \gcpanel{GGM} \end{scope}
+  \begin{scope}[xshift=6.6cm] \node[gc titre] at (3,5.3) {\algname{ggfm}, $112$ arêtes}; \gcpanel{GGFM} \end{scope}
+  \begin{scope}[yshift=-6.1cm] \node[gc titre] at (3,5.3) {\algname{egm}, $105$ arêtes}; \gcpanel{EGM} \end{scope}
+  \begin{scope}[xshift=6.6cm, yshift=-6.1cm] \node[gc titre] at (3,5.3) {\algname{egfm}, $118$ arêtes}; \gcpanel{EGFM} \end{scope}
+\end{tikzpicture}

@@ -148,7 +148,8 @@
 \newcommand{\initgoth}{\usefont{LYG}{ygoth}{m}{n}}
 \renewcommand{\LettrineFontHook}{\initgoth\color{ctaccent}}
 \renewcommand{\LettrineTextFont}{\scshape}
-\newcommand{\ctinitial}[2]{\lettrine[lines=3,loversize=0.06,lraise=0,findent=2pt,nindent=0.2em]{#1}{#2}}
+% argument optionnel: reglages propres a une lettre (le J descend sous la ligne)
+\newcommand{\ctinitial}[3][]{\lettrine[lines=3,loversize=0.06,lraise=0,findent=2pt,nindent=0.2em,#1]{#2}{#3}}
 
 % ---------------------------------------------------------------------
 % 7. Blocs sans boite: tete « Definition 1.2 (titre) » coloree, filet dans

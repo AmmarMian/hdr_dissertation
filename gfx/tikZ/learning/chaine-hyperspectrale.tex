@@ -1,0 +1,43 @@
+\figprepare
+% Chaines de traitement hyperspectrales : tronc commun, puis les deux chaines
+% du code publie (ICML24) et la reprise. Faits releves dans
+%   icml-rmt-2024 : code/experiments/hyperspectral/{main,pipelines_utils}.py,
+%                   code/src/classification.py (KMeans_RMT) ;
+%   simulations_hdr : 3-learning/hyperspectral-rmt/main.py et
+%                   hdrlib/learning/hyperspectral.py.
+% Precisions : tableau publie (Salinas, d=5, 5x5) et run 58 (graine 42).
+% Utilise dans la \cref{subsec:learning-reprise}.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \tikzset{
+    etape/.style={pl box, minimum height=1.0cm, inner xsep=3pt, inner ysep=2pt, font=\scriptsize},
+    ecart/.style={etape, draw=ctdefinition, line width=.8pt, fill=ctdefinition!7},
+    tete/.style={font=\scriptsize\itshape, text=plencre!75, inner sep=1pt},
+    score/.style={font=\footnotesize, text=plencre, inner sep=1pt, align=center},
+    chemin/.style={anchor=west, inner sep=0pt, font=\scriptsize, text=plencre},
+  }
+  % ---------------------------------------------------------- tronc commun
+  \node[chemin] at (0,4.85) {\textsc{étapes communes}};
+  \node[etape, text width=1.75cm] (im) at (1.0,3.95) {image hyper-\\spectrale};
+  \node[etape, text width=2.7cm] (ce) at (4.2,3.95) {centrage par la moyenne de l'image};
+  \node[etape, text width=2.3cm] (pc) at (7.9,3.95) {\textsc{acp}\\$\Nvar$ canaux};
+  \node[etape, text width=2.7cm] (fe) at (11.5,3.95) {fenêtre glissante\\$\x_1,\dots,\x_\Nobs$};
+  \draw[pl arrow] (im)--(ce); \draw[pl arrow] (ce)--(pc); \draw[pl arrow] (pc)--(fe);
+  % --------------------------------------------------- titres des colonnes
+  \draw[pl arrow, shorten >=0pt] (fe.south) -- ++(0,-0.35) -| (1.6,2.86);
+  \node[tete] at (1.6,2.64) {centrage de la fenêtre};
+  \node[tete] at (5.3,2.64) {covariance};
+  \node[tete] at (9.1,2.64) {$K$-moyennes};
+  \node[tete] at (12.45,2.64) {précision};
+  % ---------------------------------------------------------- trois chaines
+  \foreach \y/\titre/\stA/\A/\B/\C/\S in {
+    1.35/{\textsc{article, méthodes de référence} (\texttt{pyriemann})}/ecart/{oui: $\x_\iobs-\bar{\x}$}/{$\SCM_{\mathrm{c}}$, ou Ledoit-Wolf}/{départ: $\Nclass$ pixels au hasard\\arrêt: $10^{-6}$}/{$0{,}542$},
+    -0.6/{\textsc{article, moyenne corrigée} (\texttt{KMeans\_RMT})}/ecart/{non: $\x_\iobs$}/{$\SCM$}/{départ: étiquettes au hasard\\arrêt: $10^{-3}$}/{$0{,}777$},
+    -2.55/{\textsc{reprise, toutes les méthodes} (\texttt{simulations\_hdr})}/etape/{le même choix\\pour toutes}/{$\SCM$ ou $\SCM_{\mathrm{c}}$,\\ou Ledoit-Wolf}/{même départ et même arrêt\\pour toutes}/{$0{,}720$\\$\to 0{,}728$}} {
+    \node[chemin] at (0,\y+0.8) {\titre};
+    \node[\stA, text width=2.9cm] (a) at (1.6,\y) {\A};
+    \node[etape, text width=2.5cm] (b) at (5.3,\y) {\B};
+    \node[etape, text width=3.5cm] (c) at (9.1,\y) {\C};
+    \node[score] (d) at (12.45,\y) {\S};
+    \draw[pl arrow] (a)--(b); \draw[pl arrow] (b)--(c); \draw[pl arrow] (c)--(d);
+  }
+\end{tikzpicture}

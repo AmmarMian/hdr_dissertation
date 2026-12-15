@@ -1,0 +1,37 @@
+\figprepare
+% Independance conditionnelle sur la chaine x1 - x2 - x3 : x2 ~ N(0,1),
+% x1 = 0,8 x2 + 0,6 e1, x3 = 0,8 x2 + 0,6 e3. Loi marginale de (x1,x3) :
+% correlation 0,64, ellipse a un ecart type de demi-axes sqrt(1,64) et
+% sqrt(0,36) ; loi sachant x2 = a : cercle de rayon 0,6 centre en 0,8a(1,1).
+% Utilise dans la \cref{subsec:learning-graphe-precision}.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \tikzset{
+    sommet/.style={circle, draw=plencre, fill=white, line width=.5pt, inner sep=0pt, minimum size=15pt, font=\footnotesize},
+  }
+  \newcommand{\reperecond}{%
+    \draw[draw=plencre, line width=.4pt, -{Latex[length=4pt,width=2.6pt]}] (-1.7,0) -- (1.8,0) node[pl label, anchor=north, yshift=-2pt] {$x_1$};
+    \draw[draw=plencre, line width=.4pt, -{Latex[length=4pt,width=2.6pt]}] (0,-1.6) -- (0,1.7) node[pl label, anchor=east] {$x_3$};}
+  % ---------------------------------------------------------------- chaine
+  \node[sommet] (a) at (0,0) {$x_1$};
+  \node[sommet, draw=cttheorem, fill=cttheorem!10] (b) at (1.3,0) {$x_2$};
+  \node[sommet] (c) at (2.6,0) {$x_3$};
+  \draw[draw=plencre, line width=.8pt] (a)--(b)--(c);
+  \node[pl label, anchor=north, align=center] at (1.3,-1.95) {pas d'arête entre\\$x_1$ et $x_3$};
+  % -------------------------------------------------------------- marginale
+  \begin{scope}[shift={(6.0,0)}]
+    \path[fill=ctdefinition!12, draw=ctdefinition, line width=.7pt, rotate=45] (0,0) ellipse[x radius=1.2806, y radius=0.6];
+    \reperecond
+    \node[pl label, anchor=north, align=center] at (0,-1.95) {$x_2$ inconnu:\\$\mathrm{corr}(x_1,x_3)=0{,}64$};
+  \end{scope}
+  % --------------------------------------------------------- conditionnelle
+  \begin{scope}[shift={(11.0,0)}]
+    \draw[draw=ctdefinition!55, line width=.5pt, dash pattern=on 2.5pt off 1.8pt, rotate=45] (0,0) ellipse[x radius=1.2806, y radius=0.6];
+    \foreach \a/\p in {-1/8,0/18,1/30}
+      \path[fill=cttheorem!\p, fill opacity=.75, draw=cttheorem, line width=.6pt] (0.8*\a,0.8*\a) circle[radius=0.6];
+    \reperecond
+    \node[pl label, text=cttheorem!85!plencre, anchor=west] at (1.4,1.05) {$x_2=1$};
+    \node[pl label, text=cttheorem!85!plencre, anchor=west] at (0.62,-0.35) {$x_2=0$};
+    \node[pl label, text=cttheorem!85!plencre, anchor=east] at (-1.35,-1.1) {$x_2=-1$};
+    \node[pl label, anchor=north, align=center] at (0,-1.95) {$x_2$ connu:\\$\mathrm{corr}(x_1,x_3\mid x_2)=0$};
+  \end{scope}
+\end{tikzpicture}

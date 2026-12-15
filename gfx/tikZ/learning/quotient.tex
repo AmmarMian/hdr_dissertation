@@ -1,0 +1,80 @@
+\figprepare
+% Variete quotient, dessin classique : en haut l'espace total (volume en cone
+% arrondi) traverse par les fibres (V O, O^T Lambda O), en bas la nappe
+% quotient. Le vecteur horizontal se projette sur un vecteur de la nappe.
+% Utilise dans la \cref{subsec:learning-resolution-graphe}.
+\begin{tikzpicture}[x=1cm, y=.92cm, planche,
+  fibre/.style={draw=plencre!55, line width=.45pt},
+  fibre objet/.style={draw=ctdefinition, line width=1pt},
+  vecteur/.style={line width=1pt, -{Latex[length=4.8pt,width=3.2pt]}}]
+  % abscisse d'une fibre de pied #1 a la hauteur #2, bord avant du volume,
+  % et nappe. Macros: « ; » est actif (babel), declare function echoue.
+  \def\fib#1#2{((#1)+0.07*(3.55-(#1))*((#2)-2.4)+0.16*sin(deg(1.15*((#2)-4.5))))}
+  \def\rim#1{(2.9-0.6*sqrt(1-(((#1)-3.55)/3.15)^2))}
+  \def\nx#1#2{(0.1+5.9*(#1)+1.2*(#2))}
+  \def\ny#1#2{(-1.15+1.6*(#2)+0.24*sin(300*(#1)+60*(#2)))}
+  % --------------------------------------------------------- nappe quotient
+  \draw[fill=cttheorem!7, draw=plencre, line width=.55pt]
+    plot[variable=\u, domain=0:1, samples=40] ({\nx{\u}{0}},{\ny{\u}{0}})
+    -- plot[variable=\v, domain=0:1, samples=12] ({\nx{1}{\v}},{\ny{1}{\v}})
+    -- plot[variable=\u, domain=1:0, samples=40] ({\nx{\u}{1}},{\ny{\u}{1}})
+    -- plot[variable=\v, domain=1:0, samples=12] ({\nx{0}{\v}},{\ny{0}{\v}}) -- cycle;
+  \foreach \v in {.2,.4,.6,.8}
+    \draw[draw=plencre!25, line width=.25pt] plot[variable=\u, domain=0:1, samples=40] ({\nx{\u}{\v}},{\ny{\u}{\v}});
+  \foreach \u in {.1,.2,.3,.4,.5,.6,.7,.8,.9}
+    \draw[draw=plencre!25, line width=.25pt] plot[variable=\v, domain=0:1, samples=12] ({\nx{\u}{\v}},{\ny{\u}{\v}});
+  % ---------------------------------------------------------- espace total
+  \def\corps{(0.4,2.9) .. controls (1.35,4.3) and (1.9,7.0) .. (3.55,7.0)
+    .. controls (5.2,7.0) and (5.75,4.3) .. (6.7,2.9)
+    arc[start angle=0, end angle=-180, x radius=3.15, y radius=.6] -- cycle}
+  \shade[left color=ctproperty!5, right color=ctproperty!24, middle color=ctproperty!9] \corps;
+  \draw[pl guide] (6.7,2.9) arc[start angle=0, end angle=180, x radius=3.15, y radius=.6];
+  \begin{scope}
+    \clip \corps;
+    \foreach \a in {1.25,2.05,4.0,4.85,5.75}
+      \draw[fibre] plot[variable=\t, domain=2.2:7, samples=50] ({\fib{\a}{\t}},\t);
+    \draw[fibre objet] plot[variable=\t, domain=2.2:7, samples=50] ({\fib{2.95}{\t}},\t);
+  \end{scope}
+  \draw[draw=plencre, line width=.6pt] \corps;
+  % ------------------------------------------- plan tangent et directions
+  % en t = 4,5 : pente dx/dt = 0,042 + 0,184 = 0,226
+  \coordinate (P) at ({\fib{2.95}{4.5}},4.5);
+  \coordinate (v) at (0.22,0.97);
+  \coordinate (h) at (0.97,-0.26);
+  \draw[draw=cttheorem!60, line width=.4pt, fill=white, fill opacity=.72]
+    ($(P)-1.0*(v)-1.1*(h)$) -- ($(P)-1.0*(v)+1.35*(h)$)
+    -- ($(P)+1.15*(v)+1.35*(h)$) -- ($(P)+1.15*(v)-1.1*(h)$) -- cycle;
+  \draw[vecteur, draw=ctdefinition] (P) -- ($(P)+.9*(v)$) coordinate (Ve);
+  \draw[vecteur, draw=cttheorem] (P) -- ($(P)+1.1*(h)$) coordinate (Ho);
+  \draw[draw=plencre!70, line width=.3pt] ($(P)+.15*(v)$) -- ($(P)+.15*(v)+.15*(h)$) -- ($(P)+.15*(h)$);
+  \fill[plencre] (P) circle (1.6pt);
+  \coordinate (Pb) at ({\fib{2.95}{6.2}},6.2);
+  \fill[plencre] (Pb) circle (1.6pt);
+  % ------------------------------------------------------------ projection
+  \foreach \a/\c in {1.25/plencre!60,2.05/plencre!60,4.0/plencre!60,4.85/plencre!60,5.75/plencre!60,2.95/ctdefinition} {
+    \pgfmathsetmacro\xb{\fib{\a}{\rim{\a}}}
+    \pgfmathsetmacro\yb{\rim{\xb}}
+    \pgfmathsetmacro\ub{(\xb-0.7)/5.9}
+    \pgfmathsetmacro\ys{\ny{\ub}{.5}}
+    \draw[pl guide] (\xb,\yb-.05) -- (\xb,\ys+.08);
+    \fill[\c] (\xb,\ys) circle (1.7pt);}
+  \pgfmathsetmacro\xq{\fib{2.95}{\rim{2.95}}}
+  \pgfmathsetmacro\uq{(\xq-0.7)/5.9}
+  \coordinate (Q) at (\xq,{\ny{\uq}{.5}});
+  \draw[vecteur, draw=cttheorem] (Q) -- ++(0.75,-0.17) coordinate (Qh);
+  \draw[pl arrow, line width=.7pt] (6.95,2.35) -- node[pl label, right=2pt] {$\pi$: une fibre devient un point} (6.95,0.95);
+  % --------------------------------------------------------------- rappels
+  \node[pl label, anchor=west] at (7.35,6.75) {espace total: triplets $(\mat{V},\mat{\Lambda},\Diagpart)$};
+  \draw[pl leader] (5.0,6.3) -- (7.3,6.75);
+  \draw[pl leader] (Pb) -- (7.3,5.75);
+  \node[pl label, anchor=west] at (7.35,5.75) {$(\mat{V}\Orth,\,\Orth^\T\mat{\Lambda}\Orth,\,\Diagpart)$: même $\MCov$};
+  \draw[pl leader] ($(P)!.8!(Ve)$) -- (7.3,4.85);
+  \node[pl label, pl labelA, anchor=west] at (7.35,4.85) {vertical: $\MCov$ ne change pas};
+  \draw[pl leader] ($(P)!.85!(Ho)$) -- (7.3,3.95);
+  \node[pl label, text=cttheorem!85!plencre, anchor=west] at (7.35,3.95) {horizontal: $\MCov$ change};
+  \draw[pl leader] (P) -- (0.75,5.3);
+  \node[pl label, anchor=south] at (0.5,5.3) {$(\mat{V},\mat{\Lambda},\Diagpart)$};
+  \draw[pl leader] (Q) -- (2.2,-1.5);
+  \node[pl label, anchor=north] at (2.2,-1.5) {$\MCov=\mat{V}\mat{\Lambda}\mat{V}^\T+\Diagpart$};
+  \node[pl label, anchor=west] at (7.35,-0.1) {quotient: un point par matrice $\MCov$};
+\end{tikzpicture}

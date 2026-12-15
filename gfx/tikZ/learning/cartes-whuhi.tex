@@ -1,0 +1,31 @@
+\figprepare
+% Partitions des scenes WHU-Hi, fenetre 5x5, graine 42 : verite terrain, puis
+% moyenne empirique et moyenne corrigee, fenetres non centrees et centrees.
+% Donnees : gfx/generated/learning_hyperspectral_rmt/cartes-whuhi/
+% (collect_whuhi_maps.py). Scenes tournees d'un quart de tour.
+\def\cwdir{gfx/generated/learning_hyperspectral_rmt/cartes-whuhi}
+\tikzset{
+  cw titre/.style={font=\footnotesize, text=plencre, anchor=south, inner sep=2pt, text height=1.6ex, text depth=.5ex},
+  cw lab/.style={font=\footnotesize, text=plencre, anchor=east, inner sep=0pt},
+  cw val/.style={font=\scriptsize, text=plencre, anchor=north east, inner sep=1.2pt, fill=white, fill opacity=.85, text opacity=1},
+}
+% \cwligne{y}{suffixe}{val LongKou}{val HanChuan}{val HongHu}
+\newcommand{\cwligne}[5]{%
+  \foreach \s/\x/\v in {longkou/0/#3,honghu/2.22/#5,hanchuan/5.38/#4}{%
+    \node[anchor=north west, inner sep=0pt] (cw) at (\x,#1) {\includegraphics[height=1.5cm]{\cwdir/\s-#2.png}};
+    \if\relax\detokenize\expandafter{\v}\relax\else \node[cw val] at (cw.north east) {$\v$}; \fi}}
+\begin{tikzpicture}
+  \cwligne{0}{truth}{}{}{}
+  \cwligne{-1.95}{SCM-raw}{0{,}602}{0{,}501}{0{,}425}
+  \cwligne{-3.6}{RMT-raw}{0{,}505}{0{,}537}{0{,}435}
+  \cwligne{-5.55}{SCM-centred}{0{,}712}{0{,}487}{0{,}331}
+  \cwligne{-7.2}{RMT-centred}{0{,}724}{0{,}486}{0{,}345}
+  \node[cw titre] at (1.03,0) {\texttt{LongKou}};
+  \node[cw titre] at (3.7,0) {\texttt{HongHu}};
+  \node[cw titre] at (8.4,0) {\texttt{HanChuan}};
+  \node[cw lab] at (-.15,-.75) {vérité terrain};
+  \foreach \y/\l in {-2.7/empirique,-4.35/corrigée,-6.3/empirique,-7.95/corrigée} \node[cw lab] at (-.15,\y) {\l};
+  \draw[plencre, line width=.35pt] (-1.75,-1.95) -- (-1.75,-5.1) (-1.75,-5.55) -- (-1.75,-8.7);
+  \node[rotate=90, font=\footnotesize, text=plencre, anchor=south] at (-1.8,-3.52) {non centrées};
+  \node[rotate=90, font=\footnotesize, text=plencre, anchor=south] at (-1.8,-7.12) {centrées};
+\end{tikzpicture}

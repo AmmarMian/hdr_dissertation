@@ -1,0 +1,25 @@
+\figprepare
+% Partitions de Salinas, fenetres non centrees et centrees, meme graine (42).
+% Donnees : gfx/generated/learning_hyperspectral_rmt/cartes-salinas/ (collect_maps.py
+% sur les quatre runs apparies A, G, I de ablation.sh). Un pixel par fenetre.
+\def\csdir{gfx/generated/learning_hyperspectral_rmt/cartes-salinas}
+\tikzset{
+  cs carte/.style={anchor=north west, inner sep=0pt},
+  cs titre/.style={font=\footnotesize, text=plencre, anchor=south, inner sep=2pt, text height=1.6ex, text depth=.5ex},
+  cs groupe/.style={font=\footnotesize, text=plencre, anchor=south, inner sep=2pt},
+  cs val/.style={font=\footnotesize, text=plencre, anchor=north, inner sep=3pt},
+}
+\newcommand{\cscarte}[4]{%
+  \node[cs carte] (c) at (#1,0) {\includegraphics[width=2.4cm]{\csdir/#2.png}};
+  \node[cs titre] at (c.north) {#3};
+  \node[cs val] at (c.south) {#4};}
+\begin{tikzpicture}
+  \cscarte{0}{truth}{vérité terrain}{}
+  \cscarte{2.8}{SCM-A-ours}{empirique}{$0{,}720$}
+  \cscarte{5.3}{RMT-A-ours}{corrigée}{$0{,}728$}
+  \cscarte{8.1}{SCM-G-centred}{empirique}{$0{,}514$}
+  \cscarte{10.6}{RMT-I-centred}{corrigée}{$0{,}492$}
+  \draw[plencre, line width=.35pt] (2.8,.5) -- (7.7,.5) (8.1,.5) -- (13,.5);
+  \node[cs groupe] at (5.25,.5) {fenêtres non centrées};
+  \node[cs groupe] at (10.55,.5) {fenêtres centrées};
+\end{tikzpicture}

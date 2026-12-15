@@ -1,0 +1,42 @@
+\figprepare
+% Une iteration du gradient conjugue riemannien : la direction precedente est
+% transportee au point courant puis combinee a l'oppose du gradient.
+% Utilise dans la \cref{subsec:context-riemann-gradientconjugue}.
+\begin{tikzpicture}[x=1.15cm, y=1.15cm, planche,
+  vecteur/.style={line width=1pt, -{Latex[length=4.8pt,width=3.2pt]}},
+  plan/.style={draw=cttheorem!60, line width=.4pt, fill=white, fill opacity=.8}]
+  % variete
+  \draw[fill=ctproperty!9, draw=plencre, line width=.6pt]
+    (-4.7,-.2) .. controls (-3.9,2.1) and (-1.6,2.9) .. (0,2.9)
+    .. controls (1.9,2.9) and (4.1,2.1) .. (4.7,-.2)
+    .. controls (2.8,-1.2) and (-2.8,-1.2) .. cycle;
+  \node[pl label] at (4.15,2.1) {$\Manifold$};
+  \coordinate (A) at (-2.75,.75);
+  \coordinate (B) at (1.05,1.05);
+  % chemin de la retraction
+  \draw[draw=plencre!70, line width=.5pt] (A) .. controls (-1.7,1.45) and (-.3,1.55) .. (B);
+  % plans tangents
+  \draw[plan] ($(A)+(-.95,-.75)$) -- ($(A)+(1.2,-.35)$) -- ($(A)+(1.45,.95)$) -- ($(A)+(-.7,.55)$) -- cycle;
+  \draw[plan] ($(B)+(-.95,-1.15)$) -- ($(B)+(2.1,-1.5)$) -- ($(B)+(2.35,.55)$) -- ($(B)+(-.7,.9)$) -- cycle;
+  % direction precedente
+  \draw[vecteur, draw=cttheorem] (A) -- ++(1.05,.55) coordinate (Da);
+  \node[pl label, text=cttheorem!85!plencre, anchor=south] at ($(A)+(.5,1.0)$) {$\tvec_{(\iiter-1)}$};
+  % au point courant
+  \coordinate (Tb) at ($(B)+(1.15,.18)$);
+  \coordinate (Gb) at ($(B)+(.45,-1.0)$);
+  \coordinate (Db) at ($(B)+(1.6,-.82)$);
+  \draw[pl guide] (Tb) -- (Db) -- (Gb);
+  \draw[vecteur, draw=cttheorem, dash pattern=on 2.4pt off 1.6pt] (B) -- (Tb);
+  \draw[vecteur, draw=plencre!75] (B) -- (Gb);
+  \draw[vecteur, draw=ctdefinition] (B) -- (Db);
+  \fill[plencre] (A) circle (1.6pt) (B) circle (1.6pt);
+  \node[pl label, anchor=north] at ($(A)+(0,-.08)$) {$\param_{(\iiter-1)}$};
+  \node[pl label, anchor=south east] at ($(B)+(-.02,.06)$) {$\param_{(\iiter)}$};
+  % rappels
+  \draw[pl leader] ($(B)!.8!(Tb)$) -- (4.75,1.35);
+  \node[pl label, text=cttheorem!85!plencre, anchor=west] at (4.8,1.35) {$\beta_\iiter\transport_\iiter(\tvec_{(\iiter-1)})$};
+  \draw[pl leader] ($(B)!.85!(Db)$) -- (4.75,.55);
+  \node[pl label, pl labelA, anchor=west] at (4.8,.55) {$\tvec_{(\iiter)}$};
+  \draw[pl leader] ($(B)!.85!(Gb)$) -- (1.0,-1.35);
+  \node[pl label, anchor=north] at (1.0,-1.35) {$-\vector{g}_{(\iiter)}=-\Rgrad f(\param_{(\iiter)})$};
+\end{tikzpicture}

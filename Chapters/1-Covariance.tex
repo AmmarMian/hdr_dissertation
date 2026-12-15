@@ -1,7 +1,7 @@
 \chapter{Définition et caractérisation statistique de l'objet covariance}
 \label{ch:context-definition}
 
-\ctinitial{I}{ntéressons nous} à développer la notion de covariance entre des variables aléatoires, à partir de la quelle nous définirons la matrice de covariance comme une extension naturelle au cas d'une représentation de variable aléatoire multivariée. Il s'agit un survol de ces notions mais pour plus de détails et définitions plus rigoureuses, le lecteur peut se reporter par exemple aux excellentes ressources \sidecite[-2cm]{anderson1958introduction,wasserman2004all}. L'exposé est mené dans le cas réel jusqu'à sa dernière section, qui reprend les statistiques d'ordre deux dans le cas complexe: la covariance n'y suffit plus à caractériser un vecteur aléatoire, et il faut lui adjoindre une matrice de pseudo-covariance dont l'annulation --- la circularité --- est l'hypothèse sous laquelle nous nous placerons ensuite.
+\ctinitial[loversize=-0.12,lraise=0.2]{J}{e m'intéresse ici} à la notion de covariance entre des variables aléatoires, à partir de laquelle je définirai la matrice de covariance comme une extension naturelle au cas d'une représentation de variable aléatoire multivariée. Il s'agit d'un survol de ces notions mais pour plus de détails et définitions plus rigoureuses, le lecteur peut se reporter par exemple aux excellentes ressources \sidecite[-2cm]{anderson1958introduction,wasserman2004all}. L'exposé est mené dans le cas réel jusqu'à sa dernière section, qui reprend les statistiques d'ordre deux dans le cas complexe: la covariance n'y suffit plus à caractériser un vecteur aléatoire, et il faut lui adjoindre une matrice de pseudo-covariance dont l'annulation --- la circularité --- est l'hypothèse sous laquelle je me placerai ensuite.
 
 
 \section{Contexte}
@@ -12,7 +12,7 @@
 Considérons un ensemble de variables aléatoires continues
 $\{ \variable_1, \dots, \variable_\vdim \}$ à valeurs réelles
 \footnote{
-  À ce stade, nous considérons que toute observation $x_\ivar$ de
+  À ce stade, on considère que toute observation $x_\ivar$ de
   $\variable_\ivar$ est réelle :
   $\forall \ivar\in\{1, \dots, \vdim\},\, x_\ivar \in \R$,
   l'extension aux données complexes fait l'objet de la \cref{sec:context-definition-complex},
@@ -248,7 +248,7 @@ comme suit :
 \end{remark}
 
 
-Nous pouvons enfin, à partir de ces développements, définir notre sujet
+On peut enfin, à partir de ces développements, définir le sujet
 principal d'étude :
 
 \begin{definition}[{Matrice de covariance}]
@@ -346,12 +346,12 @@ possibles, permettant ainsi d'avoir une vision globale de la présence de relati
   \centering
   \input{gfx/generated/context_example_covariances/covmatexamples/plot.tex}
   \provCovmatexamplesQR[1cm]
-  \caption{Illustration de matrices pour des variables avec des relations différentes pour $\Nvar=7$: À gauche : une matrice identité indique que les variables ont une absence de relation linéaire. Au milieu, nous avons une structure de corrélation qui nous indique que les variables proches en terme d'indices sont plus corrélées. Il s'agit d'une structure toeplitz qui peut apparaître dans des problèmes liés à des réseaux d'antennes \sidecite[-7cm]{Pesavento2023}. À droite, on ne peut cibler un régime de corrélation précis mais on peut voir que certaines variables sont statistiquement liées. \provCovmatexamples}
+  \caption{Illustration de matrices pour des variables avec des relations différentes pour $\Nvar=7$: À gauche : une matrice identité indique que les variables ont une absence de relation linéaire. Au milieu, une structure de corrélation indique que les variables proches en terme d'indices sont plus corrélées. Il s'agit d'une structure toeplitz qui peut apparaître dans des problèmes liés à des réseaux d'antennes \sidecite[-7cm]{Pesavento2023}. À droite, on ne peut cibler un régime de corrélation précis mais on peut voir que certaines variables sont statistiquement liées. \provCovmatexamples}
   \label{fig:context-covariance-regimes}
 \end{figure*}
 
 
-Caractérisons alors les propriétés de cette matrice, ce qui nous sera utile plus tard dans la dissertation:
+Caractérisons alors les propriétés de cette matrice, ce qui sera utile plus tard dans la dissertation:
 
 \begin{property}[{SPD}]
 \label{prop:context-prop-covariance}
@@ -380,7 +380,7 @@ En utilisant la deuxième propriété, on en déduit alors que $\Det(\MCov_\Vari
   \caption{Illustration du cône SPD pour une matrice $2\times 2$. L'ensemble des matrices de covariance vis à l'intérieur ou sur le bord du cône représenté. On peut effectuer une visualisation similaire en utilisant le code à l'adresse: \url{https://github.com/AmmarMian/simulations_hdr/blob/main/1-context/cone_spd/main.py}.}\label{fig:context-figure-spdcone}
   \end{figure}
 
-Une caractérisation géométrique de cet espace sera développé dans la \cref{ch:context-riemann} d'où nous tirerons des outils prenant en compte la structure intrinsèque de cet espace. \\
+Une caractérisation géométrique de cet espace sera développé dans la \cref{ch:context-riemann} d'où l'on tirera des outils prenant en compte la structure intrinsèque de cet espace. \\
 
 % TODO: Regarder si d'autres propriétés sont intéressantes à ce stade
 
@@ -424,7 +424,7 @@ Cette dernière propriété est notamment utile quand il s'agit de montrer, comm
 
 Une fois le cadre posé, un problème naturel qui émerge est l'estimation de la matrice de covariance étant donné un ensemble de données observées. Il s'agit alors à partir de mesures/observations d'estimer les tendances des variables présentes en termes de corrélations\footnote{On s'intéresse dans ce paragraphe à l'estimation sans à priori sur la loi de probabilités sous-jacente. Si l'on connait la loi à priori des données, on peut proposer le cadre de l'estimation au sens du maximum de vraisemblance comme ce sera fait en \cref{ch:context-distributions}.}.
 
-Supposons une variable aléatoire multivariée $\Variable=[\variable_1,\dots,\variable_\Nvar]^\T$. Il est usuel d'observer ces variables sur un ensemble d'individus, ce qui nous amène à traiter un ensemble de données que l'on dénote $\Xset = \{\x_\iobs:1\leq\iobs\leq\Nobs\}$ ou bien sous forme de matrice :
+Supposons une variable aléatoire multivariée $\Variable=[\variable_1,\dots,\variable_\Nvar]^\T$. Il est usuel d'observer ces variables sur un ensemble d'individus, ce qui amène à traiter un ensemble de données que l'on dénote $\Xset = \{\x_\iobs:1\leq\iobs\leq\Nobs\}$ ou bien sous forme de matrice :
 \begin{equation}
   \X = \left[\x_1,\, \dots,\, \x_\Nobs \right]^\T = \left[ \begin{array}{ccc} x_{11} & \dots & x_{1\Nvar} \\ \vdots & \ddots & \vdots \\ x_{\Nvar 1} & \dots & x_{\Nvar \Nobs}   \end{array}  \right]\in\R^{\Nvar\Nobs}.
   \label{eq:context-definition-observed_data}
@@ -467,7 +467,7 @@ Afin d'estimer la matrice de covariance, on peut en partant de cette première e
 
 
 \begin{remark}[{Caractère non-biaisé}]
-  On remarque que le coefficient $(N-1)$ et non $N$ dans la fraction. Cela permet à notre estimateur d'être non biaisé. en effet, on peut montrer que:
+  On remarque que le coefficient $(N-1)$ et non $N$ dans la fraction. Cela permet à l'estimateur d'être non biaisé. en effet, on peut montrer que:
 $$
   E_\Variable\left\{\left(\x_\iobs-\hat{\Vmoy}_\Variable\right)\left(\x_\iobs-\hat{\Vmoy}_\Variable\right)^\T\right\} = \frac{N-1}{N}\MCov_\Variable.
 $$
@@ -539,7 +539,7 @@ Une fois que l'on connait $E_\Variable\left\{\left(\x_\iobs-\hat{\Vmoy}_\Variabl
 \end{remark}
 
 
-Il est intéressant de regarder à travers une simulation numérique, la convergence de nos deux estimateurs dans le régime $\Nobs\to\infty$. Pour ce faire, nous simulons des données de moyenne $\Vmoy_\Variable = [1,\dots,1]^\T$ et de matrice de covariance $\MCov_\Variable=\Id{\Nvar}$ en générant des données gaussiennes de moyenne $1$ et variance $1$ pour chaque observation $x_{\ivar\iobs}$. On représente alors en \cref{fig:context-estimation-errorscm}, l'erreur d'estimation\footnote{On utilise pour cela la norme euclidienne d'ordre 2 mais nous verrons dans la \cref{ch:context-riemann} que ce choix peut être discuté.} en fonction du nombre d'observations $\Nobs$. Même si ces simulations ne suffisent pas à elles seules à montrer la consistance et la convergence de nos estimateurs aux vraies paramètres de nos variables aléatoires, on peut observer à la fois une baisse de l'erreur en moyenne mais également que la variance de l'erreur diminue. On caractérisera ces deux comportements en \cref{ch:context-distributions} dans un cadre où l'on ajoute un à priori sur la distribution sous-jacente des données.
+Il est intéressant de regarder à travers une simulation numérique, la convergence des deux estimateurs dans le régime $\Nobs\to\infty$. Pour ce faire, on simule des données de moyenne $\Vmoy_\Variable = [1,\dots,1]^\T$ et de matrice de covariance $\MCov_\Variable=\Id{\Nvar}$ en générant des données gaussiennes de moyenne $1$ et variance $1$ pour chaque observation $x_{\ivar\iobs}$. On représente alors en \cref{fig:context-estimation-errorscm}, l'erreur d'estimation\footnote{On utilise pour cela la norme euclidienne d'ordre 2 mais on verra dans la \cref{ch:context-riemann} que ce choix peut être discuté.} en fonction du nombre d'observations $\Nobs$. Même si ces simulations ne suffisent pas à elles seules à montrer la consistance et la convergence des estimateurs aux vrais paramètres des variables aléatoires, on peut observer à la fois une baisse de l'erreur en moyenne mais également que la variance de l'erreur diminue. On caractérisera ces deux comportements en \cref{ch:context-distributions} dans un cadre où l'on ajoute un à priori sur la distribution sous-jacente des données.
 % TODO: ne pas oublier de faire consistance avec à-priori gaussien et elliptique si possible.
 
 \begin{figure*}[h]
@@ -602,7 +602,7 @@ $$
 
     on a pour $\vector{e}\neq \vector{0}$ et $\vector{b}\neq\vector{0}$, $\max_{\vector{e}}\epsilon(\vector{e})=\Cond(\mat{A})$.
 
-    Ainsi, ce nombre nous donne une information sur la praticabilité d'une matrice obtenue par estimation vis à vis de problèmes nécessitant son inversion. Ce principe est illustré en \cref{fig:context-estimation-condition}.
+    Ainsi, ce nombre donne une information sur la praticabilité d'une matrice obtenue par estimation vis à vis de problèmes nécessitant son inversion. Ce principe est illustré en \cref{fig:context-estimation-condition}.
   \end{remark}
 
 Notamment dans le cas de matrices carrée symétriques, on a le résultat suivant :
@@ -619,7 +619,7 @@ Notamment dans le cas de matrices carrée symétriques, on a le résultat suivan
 
 
 
-Si l'on revient à l'estimation de notre matrice de covariance, on peut quantifier la dispersion en pratique : en simulant des données aléatoires de la même façon que précédemment en \cref{sec:context-covariance-estimation} avec une moyenne et matrice covariance connues. Plutôt que de regarder l'erreur d'estimation, on s'intéresse au conditionnement de la matrice estimée en \cref{fig:context-estimation-cond}. On s'aperçoit alors que dés que la taille de la matrice approche ou dépasse le nombre d'observations, le conditionnement de la matrice explose, i.e, les valeurs propres ont une très grande dispersion, ce qui est problématique pour un certain nombre d'applications dépendant d'une SVD de cette matrice, tel que l'analyse en composantes principales par exemple. \\
+Si l'on revient à l'estimation de la matrice de covariance, on peut quantifier la dispersion en pratique : en simulant des données aléatoires de la même façon que précédemment en \cref{sec:context-covariance-estimation} avec une moyenne et matrice covariance connues. Plutôt que de regarder l'erreur d'estimation, on s'intéresse au conditionnement de la matrice estimée en \cref{fig:context-estimation-cond}. On s'aperçoit alors que dés que la taille de la matrice approche ou dépasse le nombre d'observations, le conditionnement de la matrice explose, i.e, les valeurs propres ont une très grande dispersion, ce qui est problématique pour un certain nombre d'applications dépendant d'une SVD de cette matrice, tel que l'analyse en composantes principales par exemple. \\
 
 \begin{figure}[h]
   \begin{center}
@@ -652,7 +652,7 @@ Le choix du coefficient $\coefledoitwolf$ est fait à priori mais si l'on défin
 sous le modèle donné en \cref{eq:context-ledoit-wolf}, on peut alors vouloir trouver l'optimal au sens statistique.
 %TODO: Verify this loss, notably squared
 
-Pour ce faire, nous nous intéressons à l'espérance du critère défini en \cref{eq:context-estimation-losslwf}:
+Pour ce faire, on s'intéresse à l'espérance du critère défini en \cref{eq:context-estimation-losslwf}:
 $$
   \risk(\coefledoitwolf) = \E_\Variable\left\{\loss(\hat{\MCov}_\Variable(\coefledoitwolf), \MCov_\Variable)\right\},
 $$
@@ -694,7 +694,7 @@ et l'on veut résoudre:
 
 L'estimation pratique de $\coefledoitwolf^*$ nécessite une connaissance de la d.d.p des variables aléatoires dû à l'opérateur espérance dans le critère à minimiser. Sous l'hypothèse de normalité multivariée des données, ces variances peuvent être exprimées analytiquement en fonction des moments empiriques d'ordre supérieur comme on le verra par la suite. Pour le moment, on considère la valeur $\coefledoitwolf$ comme un choix de l'utilisateur.
 
-En introduisant cet estimateur, nous avons nécessairement biaisé notre estimation en vertu de la contraction vers une matrice cible $\targetledoitwolf$ fixée\footnote{Sauf si on a par chance pris la vraie matrice mais l'on conviendra que ce scénario est très rare en pratique.}. Mais en permettant ce conditionnement de baisser, nous avons réduit la variance de notre estimateur. Ainsi on peut interpréter $\coefledoitwolf$ comme une valeur qui contrebalance le biais et la variance de l'estimateur, ce qui est détaillé dans le travail initial (\cite{LedoitWolf2004}). Une Illustration de ce principe est donné en \cref{fig:context-estimation-lwfbiasvar}.
+En introduisant cet estimateur, on a nécessairement biaisé l'estimation en vertu de la contraction vers une matrice cible $\targetledoitwolf$ fixée\footnote{Sauf si on a par chance pris la vraie matrice mais l'on conviendra que ce scénario est très rare en pratique.}. Mais en permettant ce conditionnement de baisser, on a réduit la variance de l'estimateur. Ainsi on peut interpréter $\coefledoitwolf$ comme une valeur qui contrebalance le biais et la variance de l'estimateur, ce qui est détaillé dans le travail initial (\cite{LedoitWolf2004}). Une Illustration de ce principe est donné en \cref{fig:context-estimation-lwfbiasvar}.
 
 
 
@@ -721,19 +721,19 @@ Regardons enfin, le même problème d'estimation qu'en \cref{fig:context-estimat
 
 
 
-Nous nous sommes intéressés ici uniquement à la régularisation de Ledoit-Wolf car elle nous sera utile par la suite mais plusieurs approches alternatives existent. Pour un état de l'art sur le sujet, on peut se référer par exemple à \sidecite{Mohsen_Pourahmadi_2013}.
+Je me suis intéressé ici uniquement à la régularisation de Ledoit-Wolf car elle sera utile par la suite mais plusieurs approches alternatives existent. Pour un état de l'art sur le sujet, on peut se référer par exemple à \sidecite{Mohsen_Pourahmadi_2013}.
 
 
 \section{Le cas complexe}
 \label{sec:context-definition-complex}
 
-Nous avons jusqu'ici supposé des observations réelles. Or dans beaucoup de cas, les données que l'on manipule sont complexes : c'est par exemple le cas dans le traitement de données issus d'une démodulation d'un signal en bande étroite comme cela peut être le cas dans le cadre de l'imagerie RSO\footnote{Radar à Synthèse d'ouverture} ou SONAR\footnote{Sound Navigation and Ranging} où le signal observé a une représentation complexe naturelle
+On a jusqu'ici supposé des observations réelles. Or dans beaucoup de cas, les données que l'on manipule sont complexes : c'est par exemple le cas dans le traitement de données issus d'une démodulation d'un signal en bande étroite comme cela peut être le cas dans le cadre de l'imagerie RSO\footnote{Radar à Synthèse d'ouverture} ou SONAR\footnote{Sound Navigation and Ranging} où le signal observé a une représentation complexe naturelle
 
-Il serait tentant de considérer que tout ce qui précède se transpose mécaniquement en remplaçant les transpositions par des transpositions conjuguées. Mais c'est insuffisant: un vecteur aléatoire complexe n'est pas caractérisé au second ordre par sa seule matrice de covariance, il en faut une seconde, et l'usage universel de la première seule repose sur une hypothèse --- la circularité --- qu'il convient d'expliciter. Cette section met donc en place les objets d'ordre deux du cas complexe: la forme réelle, qui sera notre outil de démonstration systématique, puis le couple covariance--pseudo-covariance et la circularité. Le versant probabiliste --- constantes de normalisation, lois des formes quadratiques et jusqu'à la définition des fonctions de poids --- est traité en \cref{sec:context-distributions-complex}.
+Il serait tentant de considérer que tout ce qui précède se transpose mécaniquement en remplaçant les transpositions par des transpositions conjuguées. Mais c'est insuffisant: un vecteur aléatoire complexe n'est pas caractérisé au second ordre par sa seule matrice de covariance, il en faut une seconde, et l'usage universel de la première seule repose sur une hypothèse --- la circularité --- qu'il convient d'expliciter. Cette section met donc en place les objets d'ordre deux du cas complexe: la forme réelle, qui sera l'outil de démonstration systématique, puis le couple covariance--pseudo-covariance et la circularité. Le versant probabiliste --- constantes de normalisation, lois des formes quadratiques et jusqu'à la définition des fonctions de poids --- est traité en \cref{sec:context-distributions-complex}.
 
 \subsection{Vecteurs aléatoires complexes et forme réelle}
 
-Un vecteur aléatoire complexe $\Variable\in\C^\Nvar$ est un couple de vecteurs aléatoires réels, $\Variable = \Variable_x + j\Variable_y$ avec $\Variable_x,\Variable_y\in\R^\Nvar$. Sa loi \emph{est}, par définition, la loi conjointe du vecteur réel $2\Nvar$-dimensionnel obtenu par empilement, et il en va de même pour sa d.d.p. Tout ce que nous écrirons dans $\C^\Nvar$ peut donc être ramené à $\R^{2\Nvar}$, ce qui sera notre outil de démonstration systématique. Encore faut-il préciser ce que devient une matrice complexe dans cette correspondance :
+Un vecteur aléatoire complexe $\Variable\in\C^\Nvar$ est un couple de vecteurs aléatoires réels, $\Variable = \Variable_x + j\Variable_y$ avec $\Variable_x,\Variable_y\in\R^\Nvar$. Sa loi \emph{est}, par définition, la loi conjointe du vecteur réel $2\Nvar$-dimensionnel obtenu par empilement, et il en va de même pour sa d.d.p. Tout ce que l'on écrira dans $\C^\Nvar$ peut donc être ramené à $\R^{2\Nvar}$, ce qui sera l'outil de démonstration systématique. Encore faut-il préciser ce que devient une matrice complexe dans cette correspondance :
 
 \begin{definition}[{Forme réelle d'une matrice complexe}]
 \label{def:context-complex-form}
@@ -763,10 +763,10 @@ De cette transformation complexe-réelle, on a naturellement les équivalences s
   \end{itemize}
 \end{property}
 
-  Cette correspondance est classique en analyse matricielle \sidecite[1.6cm]{hornjohnson2013matrix}, et son emploi en statistique complexe remonte au moins à \sidecite[-3cm]{Goodman1963}, qui dérive la d.d.p gaussienne complexe en passant par le vecteur réel de dimension $2\Nvar$. C'est en revanche sous la forme retenue ici, orientée estimation robuste, que la reprennent \cite{6263313}. Cet énoncé est l'outil central de toute la suite: chaque fois qu'un résultat du cas réel repose sur la seule structure du cône $\SPD{\cdot}$ — ce sera le cas des théorèmes d'existence et d'unicité que nous établirons en \cref{subsec:context-robust-m-estimation} — il se transporte au cas complexe sans nouvelle démonstration, en observant qu'une équation dans $\HPD{\Nvar}$ équivaut à la même équation dans $\SPD{2\Nvar}$ restreinte aux matrices de forme complexe.
+  Cette correspondance est classique en analyse matricielle \sidecite[1.6cm]{hornjohnson2013matrix}, et son emploi en statistique complexe remonte au moins à \sidecite[-3cm]{Goodman1963}, qui dérive la d.d.p gaussienne complexe en passant par le vecteur réel de dimension $2\Nvar$. C'est en revanche sous la forme retenue ici, orientée estimation robuste, que la reprennent \cite{6263313}. Cet énoncé est l'outil central de toute la suite: chaque fois qu'un résultat du cas réel repose sur la seule structure du cône $\SPD{\cdot}$ — ce sera le cas des théorèmes d'existence et d'unicité établis en \cref{subsec:context-robust-m-estimation} — il se transporte au cas complexe sans nouvelle démonstration, en observant qu'une équation dans $\HPD{\Nvar}$ équivaut à la même équation dans $\SPD{2\Nvar}$ restreinte aux matrices de forme complexe.
 
   \begin{remark}
-  Il donne aussi immédiatement le décompte des degrés de liberté, qui nous servira de fil conducteur. Une matrice de $\HPD{\Nvar}$ possède $\Nvar$ coefficients diagonaux réels et $\Nvar(\Nvar-1)/2$ coefficients extra-diagonaux complexes, soit $\Nvar^2$ paramètres réels libres, contre $\Nvar(\Nvar+1)/2$ dans le cas réel: il y a environ deux fois plus à estimer. Mais chaque observation apporte elle aussi deux fois plus de nombres réels, et nous verrons que ces deux facteurs se compensent exactement.
+  Il donne aussi immédiatement le décompte des degrés de liberté, qui servira de fil conducteur. Une matrice de $\HPD{\Nvar}$ possède $\Nvar$ coefficients diagonaux réels et $\Nvar(\Nvar-1)/2$ coefficients extra-diagonaux complexes, soit $\Nvar^2$ paramètres réels libres, contre $\Nvar(\Nvar+1)/2$ dans le cas réel: il y a environ deux fois plus à estimer. Mais chaque observation apporte elle aussi deux fois plus de nombres réels, et l'on verra que ces deux facteurs se compensent exactement.
 \end{remark}
 
 \subsection{Statistiques d'ordre deux: covariance et pseudo-covariance}
@@ -824,7 +824,7 @@ Une question se pose alors naturellement: le couple $(\MCov_\Variable,\MPCov_\Va
   % La quantité $\MErr$ a de surcroît un sens statistique direct. La meilleure prédiction linéaire de $\conj{\Variable}$ à partir de $\Variable$ au sens des moindres carrés est $\MWl\Variable$ avec $\MWl = \MPCov^\herm\inv{\MCov}$, et $\MErr$ est précisément la matrice de covariance de l'erreur de prédiction associée. La contrainte $\MErr\succeq 0$ n'est donc rien d'autre que la positivité d'une covariance d'erreur, et le cas $\MPCov\neq\mat{0}$ signifie qu'une partie de $\conj{\Variable}$ est linéairement prédictible depuis $\Variable$: c'est ce qui fonde la notion d'estimation \emph{linéaire élargie}\footnote{\emph{Widely linear} en anglais, cf. \cite{PicinbonoChevalier1995}, où l'on montre qu'un prédicteur de la forme $\mat{A}\Variable + \mat{B}\conj{\Variable}$ est strictement meilleur qu'un prédicteur linéaire dès que $\MPCov\neq\mat{0}$.}.
 \end{remark}
 
-Le cas où cette pseudo-covariance s'annule est celui que nous retiendrons, et il mérite une définition en propre.
+Le cas où cette pseudo-covariance s'annule est celui que je retiendrai, et il mérite une définition en propre.
 
 
 \begin{definition}[{Circularité}]
@@ -841,7 +841,7 @@ Le cas où cette pseudo-covariance s'annule est celui que nous retiendrons, et i
   L'équivalence des trois conditions se lit directement sur \cref{eq:context-complex-blocs}. La circularité stricte entraîne la circularité au second ordre dès lors que les moments existent, puisque $\E\{e^{j\alpha}\Variable(e^{j\alpha}\Variable)^\T\} = e^{2j\alpha}\MPCov_\Variable$ doit être indépendant de $\alpha$; la réciproque est fausse en général.
 \end{remark}
 
-  Sur le plan de la modélisation, la circularité traduit l'absence de référence de phase privilégiée. Elle est physiquement légitime pour un signal à bande étroite après démodulation, la phase absolue de l'écho résultant d'un trajet de propagation dont la longueur est très grande devant la longueur d'onde et pouvant être tenue pour uniforme: c'est le cas du fouillis radar, de l'écho RSO d'une cellule de résolution comportant de nombreux diffuseurs~\sidecite[-1cm]{GoodmanSpeckle1975}, et du bruit ambiant SONAR~\sidecite[-1cm]{AbrahamLyons2004}. La \cref{fig:context-complex-circularity} montre ce que l'hypothèse recouvre exactement: à covariance fixée, la pseudo-covariance déforme librement le nuage, et c'est bien elle, et non la covariance, qui porte l'information de forme dans le plan complexe. La circularité cesse en revanche d'être légitime en présence d'un déséquilibre entre les voies $I$ et $Q$, d'un signal réel modulé, ou de certaines modulations numériques. Nous supposerons la circularité acquise dans toute la suite de cette dissertation, mais il s'agit bien d'une hypothèse de modélisation et non d'une commodité d'écriture; le lecteur intéressé par le cas général se reportera à \sidecite[-1cm]{Picinbono1994,SchreierScharf2010}.
+  Sur le plan de la modélisation, la circularité traduit l'absence de référence de phase privilégiée. Elle est physiquement légitime pour un signal à bande étroite après démodulation, la phase absolue de l'écho résultant d'un trajet de propagation dont la longueur est très grande devant la longueur d'onde et pouvant être tenue pour uniforme: c'est le cas du fouillis radar, de l'écho RSO d'une cellule de résolution comportant de nombreux diffuseurs~\sidecite[-1cm]{GoodmanSpeckle1975}, et du bruit ambiant SONAR~\sidecite[-1cm]{AbrahamLyons2004}. La \cref{fig:context-complex-circularity} montre ce que l'hypothèse recouvre exactement: à covariance fixée, la pseudo-covariance déforme librement le nuage, et c'est bien elle, et non la covariance, qui porte l'information de forme dans le plan complexe. La circularité cesse en revanche d'être légitime en présence d'un déséquilibre entre les voies $I$ et $Q$, d'un signal réel modulé, ou de certaines modulations numériques. Je supposerai la circularité acquise dans toute la suite de cette dissertation, mais il s'agit bien d'une hypothèse de modélisation et non d'une commodité d'écriture; le lecteur intéressé par le cas général se reportera à \sidecite[-1cm]{Picinbono1994,SchreierScharf2010}.
 
 
 \begin{figure}[h]

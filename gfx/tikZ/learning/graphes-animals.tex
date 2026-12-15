@@ -1,0 +1,67 @@
+\figprepare
+% Graphes animals de ggm et egfm, a l'arret du code publie (gauche) et au
+% minimum du meme cout (droite). Extraction des aretes comme dans l'article.
+% Donnees : gfx/generated/learning_graph_convergence/graphes-animals/
+% (3-learning/graph_factor/convergence, graph_tables.py). *_nodes.dat : position
+% en cm, communaute a l'arret (published) et au minimum (best), 0 = isole ;
+% *_edges.dat : extremites et poids relatif au plus grand.
+\def\gadir{gfx/generated/learning_graph_convergence/graphes-animals}
+\tikzset{
+  ga nom/.style={font=\fontsize{6.6}{7}\selectfont, text height=1.25ex, text depth=.35ex, inner xsep=1.6pt, inner ysep=1.3pt, rounded corners=1.2pt, line width=.4pt},
+  ga g0/.style={text=plencre!55, fill=white},
+  ga g1/.style={draw=ctdefinition, fill=ctdefinition!9},
+  ga g2/.style={draw=cttheorem, fill=cttheorem!9},
+  ga g3/.style={draw=ctproperty, fill=ctproperty!12},
+  ga g4/.style={draw=ctcontributions, fill=ctcontributions!9},
+  ga g5/.style={draw=ctlemma!70!cttheorem, fill=ctlemma!22},
+  ga g6/.style={draw=plencre!75, fill=plencre!13},
+  ga g7/.style={draw=ctdefinition!60!cttheorem, fill=ctdefinition!30!cttheorem!20},
+  ga g8/.style={draw=ctcontributions!60!cttheorem, fill=ctcontributions!22!cttheorem!12},
+  ga g9/.style={draw=ctproperty!70!plencre, fill=ctproperty!28},
+  ga g10/.style={draw=ctdefinition!55, fill=ctdefinition!22},
+  ga cadre/.style={draw=plencre!25, line width=.35pt},
+  ga titre/.style={font=\footnotesize, text=plencre, anchor=south},
+}
+% \gapanel{methode}{published|best}
+\newcommand{\gapanel}[2]{%
+  \pgfplotstableread[col sep=tab]{\gadir/graph_animals_#1_nodes.dat}\ganodes
+  \pgfplotstableread[col sep=tab]{\gadir/graph_animals_#1_#2_edges.dat}\gaedges
+  \draw[ga cadre] (-.1,-.1) rectangle (6.1,5.3);
+  \foreach \k in {0,...,32}{%
+    \pgfplotstablegetelem{\k}{x}\of\ganodes \let\gax\pgfplotsretval
+    \pgfplotstablegetelem{\k}{y}\of\ganodes \let\gay\pgfplotsretval
+    \coordinate (ga\k) at (\gax,\gay);}
+  \pgfplotstablegetrowsof{\gaedges}\edef\gan{\pgfplotsretval}%
+  \ifnum\gan>0
+    \pgfmathtruncatemacro\galast{\gan-1}%
+    \foreach \k in {0,...,\galast}{%
+      \pgfplotstablegetelem{\k}{i}\of\gaedges \let\gai\pgfplotsretval
+      \pgfplotstablegetelem{\k}{j}\of\gaedges \let\gaj\pgfplotsretval
+      \pgfplotstablegetelem{\k}{weight}\of\gaedges
+      \pgfmathsetmacro\gaw{.25+1.5*\pgfplotsretval}%
+      \draw[draw=plencre!45, line width=\gaw pt] (ga\gai) -- (ga\gaj);}
+  \fi
+  \foreach \k in {0,...,32}{%
+    \pgfplotstablegetelem{\k}{nom}\of\ganodes \let\ganame\pgfplotsretval
+    \pgfplotstablegetelem{\k}{#2}\of\ganodes \let\gag\pgfplotsretval
+    \node[text=plencre, ga nom, ga g\gag/.try] at (ga\k) {\ganame};}}
+\begin{tikzpicture}
+  \begin{scope}
+    \node[ga titre] at (3,5.75) [text height=1.5ex, text depth=.4ex] {arrêt du code publié};
+    \node[ga titre] at (3,5.3) {\algname{ggm}, $93$ arêtes};
+    \gapanel{GGM}{published}
+  \end{scope}
+  \begin{scope}[xshift=6.6cm]
+    \node[ga titre] at (3,5.75) [text height=1.5ex, text depth=.4ex] {minimum du même coût};
+    \node[ga titre] at (3,5.3) {\algname{ggm}, $22$ arêtes};
+    \gapanel{GGM}{best}
+  \end{scope}
+  \begin{scope}[yshift=-6.1cm]
+    \node[ga titre] at (3,5.3) {\algname{egfm}, $64$ arêtes};
+    \gapanel{EGFM}{published}
+  \end{scope}
+  \begin{scope}[xshift=6.6cm, yshift=-6.1cm]
+    \node[ga titre] at (3,5.3) {\algname{egfm}, aucune arête};
+    \gapanel{EGFM}{best}
+  \end{scope}
+\end{tikzpicture}

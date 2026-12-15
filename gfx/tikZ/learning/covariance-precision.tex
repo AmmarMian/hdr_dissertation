@@ -1,0 +1,55 @@
+\figprepare
+% Un graphe a cinq sommets, sa matrice de precision et la covariance associee.
+% Precision : diagonale 1, aretes 12 (-0,5), 23 (-0,4), 24 (-0,4), 45 (-0,5) ;
+% covariance = inverse exacte, arrondie a deux decimales.
+% Utilise dans la \cref{subsec:learning-graphe-precision}.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \tikzset{
+    sommet/.style={circle, draw=plencre, fill=white, line width=.5pt, inner sep=0pt, minimum size=15pt, font=\footnotesize},
+    arete/.style={draw=ctdefinition, line width=1pt},
+    valeur/.style={font=\scriptsize, text=plencre, inner sep=0pt},
+  }
+  % ---------------------------------------------------------------- graphe
+  \node[sommet] (n1) at (0,0.85) {$x_1$};
+  \node[sommet] (n2) at (1.15,0.35) {$x_2$};
+  \node[sommet] (n3) at (0.2,-0.85) {$x_3$};
+  \node[sommet] (n4) at (2.35,0.75) {$x_4$};
+  \node[sommet] (n5) at (2.75,-0.75) {$x_5$};
+  \draw[arete] (n1)--(n2) (n2)--(n3) (n2)--(n4) (n4)--(n5);
+  \node[pl label, anchor=north] at (1.35,-1.75) {graphe $\graph$};
+  % ------------------------------------------------------------- precision
+  \def\cote{0.66}
+  \begin{scope}[shift={(4.1,1.65)}]
+    \foreach \l/\c in {1/2,2/1,2/3,3/2,2/4,4/2,4/5,5/4}
+      \path[fill=ctdefinition!16] ({(\c-1)*\cote},{-(\l-1)*\cote}) rectangle ++(\cote,-\cote);
+    \foreach \l in {1,...,5}
+      \path[fill=plencre!8] ({(\l-1)*\cote},{-(\l-1)*\cote}) rectangle ++(\cote,-\cote);
+    \draw[draw=plencre!25, line width=.25pt, step=\cote] (0,0) grid ({5*\cote},{-5*\cote});
+    \draw[draw=plencre, line width=.45pt] (0,0) rectangle ({5*\cote},{-5*\cote});
+    \foreach \l/\a/\b/\c/\d/\e in {
+      1/{1}/{-0{,}5}/0/0/0, 2/{-0{,}5}/1/{-0{,}4}/{-0{,}4}/0,
+      3/0/{-0{,}4}/1/0/0, 4/0/{-0{,}4}/0/1/{-0{,}5}, 5/0/0/0/{-0{,}5}/1}
+      \foreach \v [count=\k] in {\a,\b,\c,\d,\e}
+        \node[valeur] at ({(\k-.5)*\cote},{-(\l-.5)*\cote}) {$\v$};
+    \node[pl label, anchor=north] at ({2.5*\cote},-3.4) {précision $\Precision$};
+  \end{scope}
+  % --------------------------------------------------------------- inverse
+  \draw[pl arrow] (7.5,0) -- node[pl label, above] {inverse} (9.1,0);
+  % ------------------------------------------------------------ covariance
+  \begin{scope}[shift={(9.2,1.65)}]
+    \path[fill=cttheorem!10] (0,0) rectangle ({5*\cote},{-5*\cote});
+    \foreach \l in {1,...,5}
+      \path[fill=plencre!8] ({(\l-1)*\cote},{-(\l-1)*\cote}) rectangle ++(\cote,-\cote);
+    \draw[draw=plencre!25, line width=.25pt, step=\cote] (0,0) grid ({5*\cote},{-5*\cote});
+    \draw[draw=plencre, line width=.45pt] (0,0) rectangle ({5*\cote},{-5*\cote});
+    \foreach \l/\a/\b/\c/\d/\e in {
+      1/{1{,}66}/{1{,}33}/{0{,}53}/{0{,}71}/{0{,}35},
+      2/{1{,}33}/{2{,}65}/{1{,}06}/{1{,}42}/{0{,}71},
+      3/{0{,}53}/{1{,}06}/{1{,}42}/{0{,}57}/{0{,}28},
+      4/{0{,}71}/{1{,}42}/{0{,}57}/{2{,}09}/{1{,}04},
+      5/{0{,}35}/{0{,}71}/{0{,}28}/{1{,}04}/{1{,}52}}
+      \foreach \v [count=\k] in {\a,\b,\c,\d,\e}
+        \node[valeur] at ({(\k-.5)*\cote},{-(\l-.5)*\cote}) {$\v$};
+    \node[pl label, anchor=north] at ({2.5*\cote},-3.4) {covariance $\MCov$};
+  \end{scope}
+\end{tikzpicture}

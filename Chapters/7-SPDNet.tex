@@ -578,9 +578,11 @@ réseau, et les deux sections suivantes se placent dans ce cadre.
   rapport $\Npix/\Nfilter$ voisin de $3$; pour \layername{rcnet}, $\Nfilter=64$
   et $\Npix=28\times15=420$, soit un rapport voisin de $6{,}6$. Les positions
   voisines d'une carte de caractéristiques étant de plus corrélées, le nombre
-  effectif d'échantillons est inférieur à $\Npix$. La matrice obtenue est donc
-  mal conditionnée, et la réduction de dimension par \BiMap{} ainsi que le
-  seuil de \ReEig{} sont nécessaires pour que la couche \LogEig{} reste bien
+  effectif d'échantillons est inférieur à $\Npix$. On se trouve donc dans le
+  régime \cref{eq:learning-regime-rmt} du \cref{ch:learning}, où les valeurs
+  propres empiriques s'étalent autour des vraies. La couche \BiMap{} réduit ce
+  rapport de dimensions \cref{eq:learning-vers-spdnet}, et le seuil de
+  \ReEig{} relève les plus petites valeurs propres. Les deux sont nécessaires pour que la couche \LogEig{} reste bien
   définie et que ses gradients restent bornés.
 \end{remark}
 
@@ -764,7 +766,7 @@ simulations, et j'ai rédigé l'article. Une version conférence, présentée à
 \textsc{eusipco} en 2026 \cite{EUSIPCO26a}, propose en outre une couche dont
 la moyenne est paramétrée de façon à passer continûment de la moyenne
 arithmétique à la moyenne harmonique, le paramètre étant appris; je ne la
-détaillons pas ici.
+détaille pas ici.
 % A VERIFIER: l'article cite le depot
 % github.com/AmmarMian/on_batchnormalization_for_spdnet, introuvable au
 % 2026-08-26 (le code est dans sigpro_2026, prive). Ajouter l'URL en note une
@@ -1712,20 +1714,15 @@ une dispersion plus faible entre initialisations.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.6\linewidth]{gfx/chapter-spdnet/eusipco26b/convergence.png}
-  \caption[Apprentissage fédéré: convergence]{Score F1 en fonction du tour de
-    communication sur Weibo2014 (en haut) et PhysionetMI (en bas), avec
-    participation de tous les clients (traits pleins) ou de la moitié d'entre
-    eux (tirets). Les zones colorées donnent un écart type sur dix
-    initialisations; les courbes de \layername{projavg} et \layername{rlavg}
-    sont légèrement décalées horizontalement pour rester visibles. Figure
-    reprise de \cite{EUSIPCO26b}.}
+  \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/federe-convergence.tex}}
+  \caption[Apprentissage fédéré: convergence]{Score F1 de test en fonction du
+    tour de communication, avec participation de tous les clients (en haut) ou
+    de la moitié d'entre eux (en bas). Trait noir: EEGnet fédéré. Trait rouge:
+    \SPDnet{} avec \layername{projavg}; cercles: avec \layername{rlavg}, un
+    point sur cinq. Bandes: un écart type sur dix initialisations, pour EEGnet
+    et \layername{projavg}. Valeurs de \cite{EUSIPCO26b}.}
   \label{fig:spdnet-fed-convergence}
 \end{figure}
-\wipfig{Apprentissage fédéré: convergence (EUSIPCO26b, fig.~3 et 4)}{Capture
-de l'article, À REFAIRE. Pas de dépôt public pour ce travail: récupérer les
-journaux d'entraînement auprès de T.~Pautrel, redessiner sous qanat,
-franciser les légendes.}
 
 \begin{table}[htbp]
   \centering
@@ -1788,7 +1785,7 @@ articles sont reproduits \papersloc{} p.~\paperpage{JSTARS25},
 couvrent pas tout le travail mené: le premier a été précédé de deux versions
 préliminaires \cite{GRETSI23b,IGARSS24}, et la version conférence du deuxième
 \cite{EUSIPCO26a} introduit une moyenne paramétrée et apprise, que je
-n'avons pas détaillée.
+n'ai pas détaillée.
 
 \begin{table}[htbp]
   \centering

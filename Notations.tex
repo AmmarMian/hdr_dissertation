@@ -254,6 +254,12 @@
 \newcommand{\normriem}[2]{\left\lVert #1 \right\rVert_{#2}} % Norme induite par la metrique
 \newcommand{\projman}{\mathcal{P}} % Projection orthogonale sur l'espace tangent
 \newcommand{\geod}{\gamma} % Geodesique
+\newcommand{\totalman}{\overline{\Manifold}} % Espace total d'une variete quotient
+\newcommand{\Vertspace}[1]{\mathcal{V}_{#1}} % Espace vertical
+\newcommand{\Horspace}[1]{\mathcal{H}^{\mathrm{h}}_{#1}} % Espace horizontal (distinct de \Herm)
+\newcommand{\projhor}{\projman^{\mathrm{h}}} % Projection sur l'espace horizontal
+\newcommand{\lift}[1]{\overline{#1}} % Relevement horizontal
+\newcommand{\SPSD}[2]{\mathcal{S}^{+}_{#1,#2}} % Semi-definies positives, dimension et rang
 \newcommand{\geodmean}{\#} % Moyenne geodesique : A #_t B
 \newcommand{\geodist}{\delta} % Distance geodesique
 \newcommand{\connection}{\nabla} % Connexion de Levi-Civita
@@ -373,7 +379,7 @@
 \newcommand{\netfun}{f}                    % application realisee par le reseau
 \newcommand{\netparam}{\vector{\param}}    % ensemble des parametres du reseau
 \newcommand{\classlabel}{y}                % etiquette de classe
-\newcommand{\Nclass}{K}                    % nombre de classes
+\newcommand{\Nclass}{Z}                    % nombre de classes
 \newcommand{\iclass}{c}                    % index sur les classes
 \newcommand{\ibatch}{b}                    % index sur les batchs
 \newcommand{\Nbatch}{B}                    % nombre de batchs (taille du batch : \Nobs)
@@ -441,7 +447,7 @@
 % Theorie des matrices aleatoires
 \newcommand{\cratio}{c}                    % rapport de concentration p/n
 \newcommand{\eigvec}{\vector{\eig}}       % vecteur des valeurs propres
-\newcommand{\MPdens}{\rho_{\mathrm{mp}}}   % densite de Marchenko-Pastur
+\newcommand{\MPdens}{f_{\mathrm{mp}}}      % densite de Marchenko-Pastur
 \newcommand{\stieltjes}{\mathsf{m}}        % transformee de Stieltjes
 \newcommand{\Eigmat}{\mat{\eigset}}       % matrice diagonale des valeurs propres
 \newcommand{\distrmt}{\widehat{\geodist}}  % distance corrigee par la rmt
@@ -454,8 +460,8 @@
 
 % Apprentissage de graphes
 \newcommand{\graph}{\mathcal{G}}           % graphe
-\newcommand{\vertexset}{\mathsf{V}}        % ensemble des sommets
-\newcommand{\edgeset}{\mathsf{E}}          % ensemble des aretes (\ambient occupe deja E)
+\newcommand{\vertexset}{V}                % ensemble des sommets
+\newcommand{\edgeset}{E}                  % ensemble des aretes
 \newcommand{\Precision}{\mat{\Theta}}      % matrice de precision
 \newcommand{\Laplacian}{\mat{L}}           % laplacien du graphe
 \newcommand{\penfun}{h}                   % penalite de parcimonie
