@@ -18,36 +18,17 @@ d'images RSO, de signaux SONAR ou d'images hyperspectrales. Pour ce mémoire, j'
 choisi de ne reprendre aucune figure des articles et de rejouer l'ensemble de ces
 expériences avec un code écrit à cette occasion.
 
-Ce travail a mis au jour plusieurs erreurs d'implémentation, dans le code
-d'origine comme dans mes premières versions du nouveau code, et toutes
-produisaient des résultats plausibles. La détection de changements en ligne de la
-\cref{sec:detection-online-change-detection} en donne quatre exemples, détaillés
-en \cref{subsec:detection-online-implementation}:
-\begin{itemize}
-  \item le code diffusé avec \cite{SP24} initialisait l'estimée récursive à
-  l'identité. Sur les simulations de l'article, tirées à l'échelle unité, ce choix
-  est sans conséquence; sur les deux scènes UAVSAR munies d'une vérité terrain, il
-  ramène l'AUC du détecteur en ligne à $0{,}62$ et $0{,}63$, contre $0{,}949$ et
-  $0{,}985$ en partant du point fixe de la première date. La lente convergence
-  publiée décrivait donc en partie l'implémentation;
-  \item une première version de mon code omettait de ramener ce point de départ à
-  déterminant unité. L'erreur de l'estimateur récursif valait alors $10{,}2$ fois
-  la borne de Cramér-Rao intrinsèque à $\Ntime=2$, contre $4{,}3$ fois une fois
-  l'oubli corrigé, et ce retard passait pour le prix de la mise en ligne;
-  \item le pas par défaut y était dix fois plus petit que la valeur justifiée par
-  la théorie, ce qui ralentissait la convergence sans rien casser;
-  \item le plafond imposé aux mises à jour des textures était calculé sur tous les
-  pixels traités ensemble, si bien que la carte changeait avec le découpage de
-  l'image en tuiles.
-\end{itemize}
-Aucune de ces erreurs ne rendait les résultats aberrants, et chacune n'est
-apparue qu'avec une référence extérieure au code: la vérité terrain des scènes
-UAVSAR pour le point de départ, la borne de Cramér-Rao intrinsèque pour la
-renormalisation, la version hors ligne du détecteur pour le pas, l'image entière
-calculée d'un seul tenant pour le plafond. J'en retiens qu'une expérience
-numérique ne valide que les configurations qu'on lui soumet, et qu'une figure
-corrigée ne se distingue de celle qu'elle remplace que si l'on peut dire, pour
-chacune, de quel code et de quels paramètres elle provient.
+Cette reprise a parfois changé les résultats eux-mêmes. La détection de
+changements en ligne de la \cref{sec:detection-online-change-detection} en donne un
+exemple, détaillé en \cref{subsec:detection-online-implementation}. Le code diffusé
+avec \cite{SP24} initialisait l'estimée récursive à l'identité. Sur les simulations
+de l'article, tirées à l'échelle unité, ce choix est sans conséquence; sur les deux
+scènes UAVSAR munies d'une vérité terrain, il ramène l'AUC du détecteur en ligne à
+$0{,}62$ et $0{,}63$, contre $0{,}949$ et $0{,}985$ en partant du point fixe de la
+première date. La lente convergence publiée décrivait donc en partie
+l'implémentation. J'en retiens qu'une expérience numérique ne valide que les
+configurations qu'on lui soumet, et qu'une figure ne peut être jugée que si l'on
+peut dire de quel code et de quels paramètres elle provient.
 
 Ce chapitre décrit l'organisation mise en place à cet effet. Elle répond à
 deux exigences. La première est la reproductibilité: un lecteur doit pouvoir
@@ -283,10 +264,7 @@ de porter le code de NumPy vers PyTorch sans changer un résultat.
 Les autres vérifient des propriétés qui doivent tenir quelles que soient les
 données: le résultat d'un pixel ne doit pas dépendre des autres pixels du lot, et
 une carte calculée par tuiles doit être identique à la carte calculée d'un seul
-tenant, pour toute grille et tout pas de fenêtre. Ces derniers
-auraient signalé d'emblée l'erreur du plafond des textures décrite en
-\cref{subsec:detection-online-implementation}, où le pas d'un pixel dépendait de
-ses voisins dans le lot.
+tenant, pour toute grille et tout pas de fenêtre.
 
 \section*{Mesure des temps de calcul}
 \label{sec:simulations-temps}

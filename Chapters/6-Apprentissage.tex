@@ -1821,7 +1821,7 @@ Dans \cite{ICML24}, la moyenne corrigée l'emporte ainsi sur toutes les scènes 
 \subsection{Reprendre les expériences hyperspectrales}
 \label{subsec:learning-reprise}
 
-Les résultats du \cref{tab:learning-hyperspectral} proviennent de deux chaînes de traitement distinctes: les méthodes de référence passaient par la bibliothèque \texttt{pyriemann}, et la moyenne corrigée par un code écrit pour l'occasion. Pour ce mémoire, j'ai réimplémenté toute la chaîne dans un seul code, où la covariance empirique, Ledoit-Wolf et la moyenne corrigée suivent exactement les mêmes étapes, seul l'estimateur de la moyenne changeant d'une méthode à l'autre. Cette reprise n'a pas reproduit l'écart publié, et l'on décrit ici comment la cause en a été isolée.
+Les résultats du \cref{tab:learning-hyperspectral} proviennent de deux chaînes de traitement distinctes: les méthodes de référence passaient par la bibliothèque \texttt{pyriemann}, et la moyenne corrigée par un code écrit pour l'occasion. Pour ce mémoire, j'ai réimplémenté toute la chaîne dans un seul code, où la covariance empirique, Ledoit-Wolf et la moyenne corrigée suivent exactement les mêmes étapes, seul l'estimateur de la moyenne changeant d'une méthode à l'autre. À chaîne égale, l'écart publié disparaît presque entièrement: il venait pour l'essentiel du centrage des fenêtres, comme le montre l'ablation qui suit.
 
 \subsubsection{Données et protocole}
 
@@ -1847,7 +1847,7 @@ Dans ces conditions, et pour la graine 42, la moyenne corrigée atteint une pré
 En comparant les deux codes de \cite{ICML24}, on relève quatre différences, que j'ai rendues réglables dans l'implémentation reprise:
 \begin{itemize}
   \item l'initialisation des $K$-moyennes, par des étiquettes tirées au hasard pour la moyenne corrigée, par $\Nclass$ pixels tirés au hasard dans \texttt{pyriemann};
-  \item le sort d'un groupe qui se vide en cours d'itération, abandonné dans les deux cas, alors que mon implémentation le relançait;
+  \item le sort d'un groupe qui se vide en cours d'itération, abandonné dans les deux cas, alors que l'implémentation reprise le relance par défaut;
   \item le critère d'arrêt, $10^{-3}$ pour la moyenne corrigée et $10^{-6}$ dans \texttt{pyriemann};
   \item le centrage de chaque fenêtre sur sa propre moyenne avant le calcul de la covariance.
 \end{itemize}
@@ -1942,7 +1942,7 @@ Ce constat ne touche pas les résultats sur données simulées de la \cref{fig:l
 
 \begin{remark}[{Ce que l'ablation dit des expériences numériques}]
 \label{rem:learning-lecons}
-  L'écart publié venait d'une valeur par défaut. Personne n'a décidé de centrer les fenêtres des méthodes de référence et pas celles de la moyenne corrigée: \texttt{pyriemann} et le code écrit pour la correction faisaient chacun un choix raisonnable, et aucun des deux n'était écrit nulle part. Une expérience numérique repose sur des dizaines de choix de ce genre, et une comparaison n'est juste que si toutes les méthodes passent par le même code, à l'estimateur près. Un gain de plus de $20$ points sur une partition réelle, pour une correction qui ne réduit l'erreur quadratique que de $2{,}2$~dB en simulation à un rapport $\cratio$ voisin, aurait d'ailleurs dû éveiller les soupçons. De même, pour les modèles factoriels de la \cref{sec:learning-graphes}, le code publié confond par endroits le point courant et le vecteur tangent dans la projection horizontale. Les graphes obtenus restaient plausibles, et l'erreur est passée inaperçue. Elle déplace le point d'arrêt, mais l'arrêt prématuré vient surtout du choix de $\varepsilon$.
+  L'écart publié venait d'une valeur par défaut. Personne n'a décidé de centrer les fenêtres des méthodes de référence et pas celles de la moyenne corrigée: \texttt{pyriemann} et le code écrit pour la correction faisaient chacun un choix raisonnable, et aucun des deux n'était écrit nulle part. Une expérience numérique repose sur des dizaines de choix de ce genre, et une comparaison n'est juste que si toutes les méthodes passent par le même code, à l'estimateur près. De même, pour les modèles factoriels de la \cref{sec:learning-graphes}, le code publié confond par endroits le point courant et le vecteur tangent dans la projection horizontale. Cette erreur ne se voit pas sur les graphes obtenus, qui restent plausibles. Elle déplace le point d'arrêt, mais l'arrêt prématuré vient surtout du choix de $\varepsilon$.
 \end{remark}
 
 \section{Bilan}
