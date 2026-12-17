@@ -1281,22 +1281,17 @@ couche, cinq itérations du point fixe pour la moyenne géométrique), on fait
 varier tour à tour la taille des matrices, celle du batch, le nombre de
 couches empilées et le nombre d'itérations, et l'on mesure la mémoire que le
 graphe de calcul retient pour la passe arrière (\cref{fig:spdnet-bn-cout}).
-Les formules explicites en retiennent moins dans toutes les configurations. Le
-long des trois premiers axes, la mémoire croît au même rythme avec les deux
-approches, comme $\Nvar^2$ avec la taille des matrices et linéairement avec le
-batch et la profondeur, si bien que le rapport reste presque constant: de 2,7
-à 3,1 pour la moyenne géométrique, de 1,7 à 2,0 pour la moyenne \textsc{gah}.
-Le long des itérations, la mémoire croît dans les deux cas, mais deux fois plus
-vite avec la différentiation automatique, qui garde les intermédiaires de
-chaque itération, et le rapport passe de 1,7 pour une itération à 3,5 pour
-vingt. Les temps de calcul sont très proches pour la moyenne géométrique. Pour
-la moyenne \textsc{gah}, la différentiation automatique est un peu plus rapide
-jusqu'à la taille 128 et plus lente au-delà. Dans \cite{SP27}, nous mesurions
-le pic de mémoire du processeur graphique, qui comprend aussi les données et
-les poids, et l'écart croissait avec chaque paramètre jusqu'à un facteur 2. La
-mémoire retenue par le graphe isole la part qui dépend de la rétropropagation
-et donne un écart plus grand. Le gain apporté par les formules explicites
-porte donc sur la mémoire.
+Les formules explicites en retiennent moins dans toutes les configurations.
+Lorsque l'on fait varier la taille des matrices, celle du batch ou la
+profondeur, le rapport entre les deux approches reste presque constant, entre
+2,7 et 3,1 pour la moyenne géométrique et entre 1,7 et 2,0 pour la moyenne
+\textsc{gah}. Il augmente en revanche avec le nombre d'itérations, de 1,7 pour
+une itération à 3,5 pour vingt, car la différentiation automatique garde les
+intermédiaires de chaque itération. Les temps de calcul sont très proches pour la
+moyenne géométrique. Pour la moyenne \textsc{gah}, les formules explicites ne
+sont plus rapides qu'au-delà de la taille 128. Dans \cite{SP27}, nous mesurions
+le pic de mémoire du processeur graphique, qui comprend aussi les données et les
+poids, et l'écart n'y dépassait pas un facteur 2.
 
 \begin{figure}[htbp]
   \centering
@@ -1361,28 +1356,19 @@ est le F1 macro sur l'ensemble de test (\cref{fig:spdnet-bn-banc}).
   \label{fig:spdnet-bn-banc}
 \end{figure}
 
-Sur HDM05, HyperLeaf et GSOFF, la normalisation améliore le score: le
-meilleur modèle à moyenne en forme close gagne 5 points sur HDM05 (de
-$60{,}7\pm0{,}7$ à $66{,}0\pm2{,}2$), 25 points sur HyperLeaf (de
-$34{,}0\pm2{,}3$ à $59{,}3\pm1{,}2$) et 10 points sur GSOFF (de
-$41{,}2\pm2{,}7$ à $51{,}2\pm3{,}8$). Sur CI4R, les scores de toutes les
-normalisations sont compris entre 52 et 57 avec des écarts types de 4 à 15
-points, et aucune ne se distingue. La moyenne arithmétique n'apporte rien sur
-HDM05 ni sur HyperLeaf, où elle reste au niveau du modèle sans normalisation.
-Sur HDM05, les moyennes \textsc{gah}, \textsc{gah} adaptative,
-log-euclidienne et géométrique sont à moins d'un écart type l'une de l'autre,
-entre 65,3 et 66,0. Sur HyperLeaf, les moyennes harmonique, \textsc{gah} et
-géométrique obtiennent entre 53,7 et 54,5, avec des écarts types de 4 à 5
-points, et la moyenne log-euclidienne est la meilleure. Sur GSOFF, le score
-croît de l'arithmétique (44,8) à la log-euclidienne (51,2), et les écarts
-entre moyennes voisines restent inférieurs à la dispersion. La moyenne
-géométrique n'est donc jamais devant la meilleure moyenne en forme close, et
-son coût par époque est 2,5 à 3 fois plus élevé que celui de la moyenne
-\textsc{gah} sur la même machine (9,7 contre 3,8 secondes sur HDM05, 51 contre
-18 sur HyperLeaf). La normalisation \textsc{gbwbn} est la meilleure sur HDM05,
-avec $72{,}4\pm0{,}3$, soit six points de plus que toutes les autres, elle
-égale la moyenne log-euclidienne sur GSOFF, et elle est nettement en dessous
-sur HyperLeaf ($42{,}2\pm2{,}2$).
+Sur HDM05, HyperLeaf et GSOFF, la normalisation améliore le score: le meilleur
+modèle à moyenne en forme close y gagne respectivement 5, 25 et 10 points. Sur
+CI4R, aucune normalisation ne se distingue, et les écarts types vont de 4 à 15
+points. La moyenne arithmétique n'apporte rien sur HDM05 ni sur HyperLeaf. Sur
+HDM05, les moyennes \textsc{gah}, log-euclidienne et géométrique sont à moins
+d'un écart type l'une de l'autre, et sur GSOFF les écarts entre moyennes voisines
+restent inférieurs à la dispersion. Sur HyperLeaf, la moyenne log-euclidienne est
+la meilleure, avec $59{,}3\pm1{,}2$, contre 53,7 à 54,5 pour les moyennes
+harmonique, \textsc{gah} et géométrique. La moyenne géométrique n'est jamais devant la meilleure moyenne
+en forme close, et son coût par époque est 2,5 à 3 fois plus élevé que celui de
+la moyenne \textsc{gah}. La normalisation \textsc{gbwbn} est la meilleure sur
+HDM05, avec six points de plus que toutes les autres. Elle égale la moyenne
+log-euclidienne sur GSOFF, mais elle est nettement en dessous sur HyperLeaf.
 
 Ces résultats ne confirment pas la lecture que nous faisions de HyperLeaf
 dans \cite{SP27}. Nous y trouvions les moyennes arithmétique, harmonique et
@@ -1410,23 +1396,16 @@ explicites permettaient l'apprentissage. Pour savoir ce que recouvrait cet
 échec, j'ai repris le premier étage du réseau du banc (\BiMap{},
 normalisation, \ReEig{}, \LogEig{} et une couche linéaire) et calculé une
 passe avant et une passe arrière sur dix batchs de HDM05 et de HyperLeaf, avec
-les deux rétropropagations, en simple et en double précision, la couche
-\BiMap{} conservant la taille des matrices ou la divisant par deux. Aucun
-dépassement de mémoire n'apparaît. En double précision, les deux
-rétropropagations donnent des gradients finis pour toutes les moyennes de
-\cite{SP27}, sur les deux jeux, et les formules explicites réduisent la
-mémoire de pointe de 12 à 45~\%, l'écart le plus grand étant celui de la
-moyenne géométrique. En simple précision, la différentiation automatique
-donne des gradients non définis sur HDM05: pour les moyennes géométrique et
-log-euclidienne lorsque la couche \BiMap{} ramène la taille de 93 à 46, et
-pour toutes les moyennes, arithmétique comprise, lorsqu'elle la conserve. Les
-formules explicites restent utilisables dans tous ces cas. Sur HyperLeaf en
-simple précision et en pleine taille, c'est la décomposition spectrale de la
-passe avant qui ne converge pas, pour quatre batchs sur dix avec les moyennes
-géométrique et log-euclidienne, quelle que soit la rétropropagation. Enfin, la
-différentiation automatique de la normalisation de \textsc{gbwbn} donne des
-gradients non définis dans toutes les configurations, même en double
-précision.
+les deux rétropropagations, en simple et en double précision. Aucun dépassement
+de mémoire n'apparaît. En double précision, les deux rétropropagations donnent
+des gradients finis pour toutes les moyennes de \cite{SP27}. En simple
+précision, la différentiation automatique donne des gradients non définis sur
+HDM05, pour les moyennes géométrique et log-euclidienne lorsque la couche
+\BiMap{} divise la taille des matrices par deux, et pour toutes les moyennes,
+arithmétique comprise, lorsqu'elle la conserve. Les formules explicites restent
+utilisables dans tous ces cas. Sur HyperLeaf en simple précision, c'est la
+décomposition spectrale de la passe avant qui ne converge pas sur certains
+batchs, quelle que soit la rétropropagation.
 
 L'échec rapporté dans \cite{SP27} relève donc de la précision du calcul, et
 non de la mémoire. Les moyennes géométrique et log-euclidienne font intervenir

@@ -731,24 +731,21 @@ s'arrête alors sur l'un de ses autres critères, parmi
 \end{equation}
 où le pas est celui de la recherche linéaire. Seul le premier critère garantit un point stationnaire, et il n'est atteint
 dans aucune des huit configurations. Quatre d'entre elles s'arrêtent à
-$1000$ itérations et quatre sur un pas trop petit, \algname{egm} sur
-\texttt{animals} dès la deuxième itération à la valeur publiée de $\regparam$, avec une norme du gradient
+$1000$ itérations et quatre sur un pas trop petit, avec une norme du gradient
 comprise entre $3{,}5$ et $80$.
 
-Pour savoir où se trouve le minimum, il faut donc un autre moyen que la
-norme du gradient, qui reste grande au voisinage du minimum de
-$f_{\regparam,10^{-12}}$ lui-même. On part du point d'arrêt publié, puis on
-minimise successivement $f_{\regparam,\varepsilon}$ pour
+Cette norme reste cependant grande au voisinage même du minimum de
+$f_{\regparam,10^{-12}}$, et il faut un autre moyen pour savoir où il se trouve.
+On part du point d'arrêt publié, puis on minimise successivement
+$f_{\regparam,\varepsilon}$ pour
 $\varepsilon=10^{-3},10^{-5},10^{-7},10^{-9}$ et $10^{-12}$, chaque étape
-démarrant du point où la précédente s'est arrêtée, et l'on évalue le coût
-exact $f_{\regparam,10^{-12}}$ à la fin de chaque étape. La première étape
-s'arrête encore sur un pas trop petit, mais la norme du gradient y est descendue
-entre $1{,}7\times10^{-5}$ et $3{,}5\times10^{-3}$ selon la configuration, et \cref{eq:learning-ecart-lissage} garantit que les
-suivantes ne peuvent pas s'éloigner beaucoup de son coût. On note
-$f_{\regparam}^\star$ le plus petit coût exact rencontré, toutes
-trajectoires confondues. Le code de cette reprise a été vérifié contre le
-code publié: au point d'arrêt publié, les deux coûts coïncident à
-$10^{-10}$ près en valeur relative.
+démarrant du point où la précédente s'est arrêtée. Dès la première étape, la
+norme du gradient descend à $3{,}5\times10^{-3}$ au plus, et
+\cref{eq:learning-ecart-lissage} garantit que les suivantes ne peuvent pas
+s'éloigner beaucoup de son coût. On note $f_{\regparam}^\star$ le plus petit
+coût exact $f_{\regparam,10^{-12}}$ rencontré. Au point d'arrêt publié, le code
+de cette reprise et le code publié donnent le même coût, à $10^{-10}$ près en
+valeur relative.
 
 \begin{figure}[t]
   \centering
@@ -777,25 +774,22 @@ Le graphe change complètement entre les deux points. En comptant comme arêtes 
 \end{equation}
 supérieures à $10^{-2}$ en valeur absolue, les points d'arrêt en ont de $45$
 à $140$, et les minima aucune, à l'exception de \algname{ggm} sur
-\texttt{animals}, qui en garde $22$. Pour les modèles factoriels, on peut
-aussi poursuivre le gradient conjugué publié sur le coût exact. Il fait alors
-$164$ à $203$ itérations de plus avant de s'arrêter sur un pas trop petit,
-et le nombre d'arêtes tombe déjà à $0$, $2$, $6$ ou $33$. Pour les modèles
-sans contrainte de rang, il ne peut faire aucun pas.
+\texttt{animals}, qui en garde $22$.
 
 La \cref{fig:learning-graphes-animals} compare les deux graphes sur
 \texttt{animals}, pour \algname{ggm} et \algname{egfm}. Les arêtes y sont
 extraites comme dans l'article, par un seuil sur
-$\abs{\Precision_{\ivar\ivarbis}}$ et non sur
-\cref{eq:learning-rho-partiel}, d'où des nombres d'arêtes un peu différents
-de ceux de la \cref{fig:learning-convergence-ecml23}. À l'arrêt du code
-publié, \algname{egfm} sépare les animaux en six groupes sans lien entre eux,
-dont les félins et les canidés, les animaux marins, les grands herbivores, et
-les oiseaux avec les insectes. Aucune de ces arêtes ne subsiste au minimum. Le
-graphe de \algname{ggm} est moins lisible à l'arrêt, avec un grand groupe qui
-réunit tous les mammifères et le manchot. À son minimum, il garde $22$ arêtes
-entre des animaux proches, comme le chimpanzé et le gorille, ou les félins et
-les canidés.
+$\abs{\Precision_{\ivar\ivarbis}}$. À l'arrêt du code publié, \algname{egfm}
+sépare les animaux en six groupes sans lien entre eux, dont les félins et les
+canidés, les animaux marins et les grands herbivores, et aucune de ces arêtes ne
+subsiste au minimum. Le graphe de \algname{ggm} garde à son minimum $22$ arêtes,
+entre des animaux proches comme le chimpanzé et le gorille.
+
+Il existait pourtant un cadre théorique qui aurait pu nous aiguiller. Pour le
+lasso graphique, on sait depuis \cite{banerjee2008model} à partir de quelle
+valeur de la pénalité un nœud se retrouve isolé, et donc à partir de quelle
+valeur le graphe entier est vide. Ce résultat porte sur le cas gaussien sans
+contrainte de rang, et je l'étends ci-dessous à la loi $t$ et au modèle factoriel.
 
 \begin{figure}[t]
   \centering
@@ -1046,6 +1040,31 @@ complète donc par deux mesures: la stabilité du graphe lorsque l'on change les
 jours d'apprentissage, et, sur données simulées, la proportion des vraies
 arêtes qui sont retrouvées.
 
+Choisir la pénalité par la vraisemblance de données mises de côté est un usage
+courant pour le lasso graphique, déjà présent
+dans \cite{friedman2008sparse}. C'est un cas particulier de la sélection de
+modèle par validation croisée, dont \sidecite{arlot2010survey} font la
+synthèse. La note \cref{eq:learning-note} y a un sens précis: à une constante
+près, son espérance sur un nouveau jour est l'opposé de la divergence de
+Kullback-Leibler entre la vraie loi et la loi apprise. Le réglage que l'on
+cherche est donc celui qui donne la loi la plus proche de la vraie, même si
+aucun des modèles n'est exact.
+
+Ce critère ne garantit pas de retrouver les bonnes arêtes. Pour un problème
+voisin, où l'on régresse chaque variable sur les autres avec une pénalité
+$\ell_1$, \sidecite{meinshausen2006high} montrent que la pénalité la
+meilleure en prédiction laisse des arêtes en trop, et qu'il faut en prendre une
+plus grande pour retrouver le graphe. Les graphes \textsc{gnss} tracés plus loin ne
+gardent que les $2\Nvar$ corrélations partielles les plus fortes, mais ce nombre est une
+convention, que le protocole ne choisit pas. D'autres critères visent
+directement le graphe. Certains retiennent les arêtes qui se maintiennent
+lorsque l'on rééchantillonne les
+données \sidecite{liu2010stars,meinshausen2010stability}, et le critère
+\textsc{bic} étendu \cite{foygel2010extended} pénalise davantage le nombre
+d'arêtes. Ils n'ont pas été essayés ici. La note répond directement à la
+première question, celle de la loi des données, et moins bien à celle du
+graphe.
+
 \subsubsection{Le protocole}
 
 Un seul découpage des jours ne suffit pas. Si les mêmes jours servaient à
@@ -1258,8 +1277,34 @@ contre $0{,}76\pm0{,}07$ pour \algname{egm} et $0{,}54\pm0{,}10$ pour
 \algname{ggfm}. L'écart entre \algname{egfm} et \algname{egm} reste
 toutefois dans la dispersion entre examens.
 
-Le protocole garde une limite. Il suppose une seule structure de dépendance sur
-les trois années, alors qu'une éruption peut modifier les liens entre les
+Sur \textsc{gnss}, on ne peut pas savoir si ce gain en vraisemblance
+s'accompagne d'un meilleur graphe, puisque le vrai graphe est inconnu. On
+reprend donc les simulations du matériel supplémentaire de l'article, avec une
+matrice de précision $\Precision=\mat{L}+0{,}1\,\mat{I}$, où $\mat{L}$ est le
+laplacien pondéré (poids uniformes sur $[2,5]$) d'un graphe aléatoire à
+$\Nvar=50$ sommets. Quatre familles de graphes sont
+considérées\footnote{Barabási-Albert, Erd\H{o}s-Rényi, géométriques aléatoires
+et Watts-Strogatz. Les résultats par famille de graphes sont sur la page
+\url{https://ammarmian.fr/simulations_hdr/experiments/learning_graph_factor/}.},
+et l'on tire pour chacune $\Nobs=105$ ou $500$ observations, gaussiennes ou de
+loi $t_3$, dix fois par condition. Le réglage est choisi par
+\cref{eq:learning-selection}, et l'on mesure le F1 des $\abs{\edgeset}$ plus
+fortes corrélations partielles, qui vaut ici la proportion d'arêtes retrouvées.
+Sur les données de loi $t_3$, la loi $t$ gagne en moyenne de $0{,}04$ à
+$0{,}20$ sur la gaussienne selon la condition. Sur les données gaussiennes, elle
+perd au plus $0{,}05$, ce qui était attendu, puisqu'elle y repondère sans raison
+des observations qui n'ont pas de queue lourde.
+
+Pour la contrainte factorielle, ces simulations ne permettent pas de conclure.
+Elle n'augmente le F1 de plus de $0{,}05$ dans aucune condition, et le fait
+baisser jusqu'à $0{,}25$ sur les graphes d'Erd\H{o}s-Rényi. Cependant, $135$ des
+$160$ ajustements de \algname{ggfm} et $63$ de ceux d'\algname{egfm} s'arrêtent
+avec un gradient supérieur à $10^{-3}$, alors que tous ceux des modèles sans
+contrainte de rang convergent. Ces écarts mêlent donc l'effet du modèle et celui
+de l'optimisation.
+
+Sur \textsc{gnss}, le protocole garde une limite. Il suppose une seule
+structure de dépendance sur les trois années, alors qu'une éruption peut modifier les liens entre les
 stations. La loi $t$ donne moins de poids aux jours agités, mais elle ne
 décrit pas un tel changement, et le graphe obtenu est une moyenne sur la
 période.
@@ -1300,12 +1345,9 @@ règle descriptive, la même pour les quatre méthodes: on parcourt les $\regpar
 seuil \cref{eq:learning-seuil-vide} du cas gaussien, et l'on garde la première
 pour laquelle aucun animal n'est isolé. Les graphes obtenus sont donnés à la
 \cref{fig:learning-graphes-animals-converges}, qui est à comparer à la
-\cref{fig:learning-graphes-animals}. La règle donne $\regparam=0{,}041$ pour
-\algname{ggm}, $0{,}023$ pour \algname{ggfm}, $0{,}110$ pour \algname{egm} et
-$0{,}062$ pour \algname{egfm}, contre $0{,}075$, $3{,}5$, $0{,}20$ et $10$ dans
-les scripts publiés. Pour \algname{egm}, c'est la première valeur du
-parcours, mais ce choix pèse peu, car le graphe garde de $104$ à $110$ arêtes
-jusqu'à $\regparam=0{,}037$. Les groupes sont cette fois lisibles pour les quatre
+\cref{fig:learning-graphes-animals}. Les valeurs de $\regparam$ vont de
+$0{,}023$ à $0{,}110$ selon la méthode, contre $0{,}075$ à $10$ dans les scripts
+publiés. Les groupes sont cette fois lisibles pour les quatre
 méthodes: les grands herbivores, les félins et les canidés, les oiseaux et les
 mammifères marins se retrouvent partout, et les corrélations les plus fortes
 relient des paires attendues, comme le chimpanzé et le gorille ou le saumon et
@@ -1330,43 +1372,6 @@ modèles factoriels, mais ils venaient de l'arrêt précoce.
     $3\cdot10^{-3}$ pour \algname{ggfm}, $4\cdot10^{-4}$ pour \algname{egfm}.
     \provGraphesAnimalsConverges}
   \label{fig:learning-graphes-animals-converges}
-\end{figure}
-
-Sur données simulées, où le graphe est connu, on reprend le cadre du
-matériel supplémentaire de l'article: une matrice de précision
-$\Precision=\mat{L}+0{,}1\,\mat{I}$, avec $\mat{L}$ le laplacien pondéré
-(poids uniformes sur $[2,5]$) d'un graphe aléatoire à $\Nvar=50$ sommets,
-des données gaussiennes ou $t_3$ d'échelle $\inv{\Precision}$, et dix
-tirages par condition. Le réglage est choisi par \cref{eq:learning-selection}, et l'on mesure le F1 des $\abs{\edgeset}$ plus fortes
-corrélations partielles, qui vaut ici la proportion d'arêtes retrouvées. La
-\cref{fig:learning-protocole-synth} donne ce F1 pour les quatre méthodes, et
-l'on compare les méthodes tirage par tirage. La
-loi $t$ gagne de $0{,}04$ à $0{,}20$ sur les données $t_3$, dans tous les
-tirages sauf sur \textsc{rg} à $\Nobs=105$, et coûte de $0$ à $0{,}05$ sur
-les données gaussiennes, ce qui était attendu, puisque la loi $t$ y
-repondère sans raison des observations qui n'ont pas de queue lourde. Le modèle factoriel n'aide que sur les
-graphes de Barabási-Albert, d'au plus $0{,}05$, et dégrade les graphes
-d'Erd\H{o}s-Rényi, jusqu'à $0{,}25$, et de Watts-Strogatz. Ces graphes
-n'induisent pas une covariance de rang faible, comme l'article le notait
-déjà. Ce constat reste fragile: aux hyperparamètres
-choisis, $135$ des $160$ ajustements de \algname{ggfm} et $63$ de ceux
-d'\algname{egfm} s'arrêtent avec un gradient supérieur à $10^{-3}$, alors
-que tous ceux des modèles sans contrainte de rang convergent, de sorte que
-les écarts entre modèles factoriels et non factoriels mêlent l'effet du
-modèle et celui de l'optimisation.
-
-\begin{figure}[t]
-  \centering
-  \input{gfx/tikZ/learning/protocole-ecml23-synth.tex}
-  \provProtocoleEcmlQR
-  \caption[Protocole de sélection: données simulées]{F1 des $\abs{\edgeset}$
-    plus fortes corrélations partielles sur données simulées ($\Nvar=50$),
-    moyenne et écart type sur dix tirages. Graphes de Barabási-Albert
-    (\textsc{ba}), Erd\H{o}s-Rényi (\textsc{er}), géométriques aléatoires
-    (\textsc{rg}) et de Watts-Strogatz (\textsc{ws}); données gaussiennes ou
-    $t_3$. Mêmes marqueurs et même sélection qu'à la
-    \cref{fig:learning-protocole-gnss}. \provProtocoleEcml}
-  \label{fig:learning-protocole-synth}
 \end{figure}
 
 Une fois $\regparam$ choisi par les données et le minimum atteint, la
@@ -2077,7 +2082,7 @@ Dans \cite{ICML24}, la moyenne corrigée l'emporte ainsi sur toutes les scènes 
 \subsection{Reprendre les expériences hyperspectrales}
 \label{subsec:learning-reprise}
 
-Les résultats du \cref{tab:learning-hyperspectral} proviennent de deux chaînes de traitement distinctes: les méthodes de référence passaient par la bibliothèque \texttt{pyriemann}, et la moyenne corrigée par un code écrit pour l'occasion. Pour ce mémoire, j'ai réimplémenté toute la chaîne dans un seul code, où la covariance empirique, Ledoit-Wolf et la moyenne corrigée suivent exactement les mêmes étapes, seul l'estimateur de la moyenne changeant d'une méthode à l'autre. À chaîne égale, l'écart publié disparaît presque entièrement: il venait pour l'essentiel du centrage des fenêtres, comme le montre l'ablation qui suit.
+Les résultats du \cref{tab:learning-hyperspectral} proviennent de deux chaînes de traitement distinctes: les méthodes de référence passaient par la bibliothèque \texttt{pyriemann}, et la moyenne corrigée par un code écrit pour l'occasion. Pour ce mémoire, j'ai réimplémenté toute la chaîne dans un seul code, où la covariance empirique, Ledoit-Wolf et la moyenne corrigée suivent exactement les mêmes étapes, seul l'estimateur de la moyenne changeant d'une méthode à l'autre. À chaîne égale, l'écart publié disparaît presque entièrement: il venait pour l'essentiel du centrage des fenêtres.
 
 \subsubsection{Données et protocole}
 
@@ -2117,44 +2122,27 @@ Le dernier point demande une précision. Pour une fenêtre de $\Nobs$ pixels $\x
 \end{equation}
 Les données étant centrées par la moyenne globale de l'image, $\bar{\x}$ est l'écart entre le spectre moyen de la fenêtre et celui de l'image, et $\SCM$ le conserve sous la forme du terme de rang un $\bar{\x}\bar{\x}^\T$, que $\SCM_{\mathrm{c}}$ retire. Or la fonction \texttt{Covariances} de \texttt{pyriemann} centre chaque fenêtre par défaut, et les méthodes de référence de \cite{ICML24} utilisaient donc $\SCM_{\mathrm{c}}$, tandis que la moyenne corrigée était calculée sur $\SCM$\footnote{Centrer retire aussi un degré de liberté. Lorsque les fenêtres sont centrées, l'implémentation reprise calcule donc la correction avec $\cratio=\Nvar/(\Nobs-1)$.}. La \cref{fig:learning-chaine} situe cette divergence dans la chaîne complète\footnote{Code publié: \texttt{code/experiments/hyperspectral/main.py} dans \url{https://github.com/AmmarMian/icml-rmt-2024}. Reprise: \texttt{3-learning/hyperspectral-rmt/main.py} dans \url{https://github.com/AmmarMian/simulations_hdr}, où l'option \texttt{-{}-center-windows} active le centrage.}.
 
-\subsubsection{Ablation sur \texttt{Salinas}}
+\subsubsection{Effet du centrage}
 
-Pour mesurer la part de chacune de ces différences, on part de la chaîne appariée décrite plus haut et on les introduit une à une, puis par paires, pour les deux moyennes et avec la même graine. La \cref{fig:learning-ablation} donne la précision obtenue dans chaque configuration, avec en regard les valeurs publiées.
+Pour savoir laquelle de ces différences explique l'écart publié, je les ai d'abord introduites une à une dans la chaîne appariée, sur \texttt{Salinas} et avec la même graine\footnote{Le détail de ces configurations est sur la page \url{https://ammarmian.fr/simulations_hdr/experiments/learning_hyperspectral_rmt/}.}. Les choix propres aux $K$-moyennes ne déplacent la précision que de quelques points. Le centrage, en revanche, fait tomber celle de la covariance empirique de $0{,}720$ à $0{,}514$, et celle de la moyenne corrigée de $0{,}728$ à $0{,}492$. En effet, les cultures de \texttt{Salinas} se distinguent d'abord par leur spectre moyen, que le centrage retire de chaque covariance.
 
-\begin{figure}[t]
-  \centering
-  \input{gfx/tikZ/learning/ablation-salinas.tex}
-  \provAblationSalinasQR
-  \caption[Ablation de l'écart publié sur \texttt{Salinas}]{Précision globale du partitionnement de \texttt{Salinas} selon le traitement des fenêtres et le protocole des $K$-moyennes. $\circ$: moyenne de Fréchet des covariances empiriques; $\bullet$: moyenne corrigée \eqref{eq:learning-frechet-rmt}. Tirets verticaux: valeurs publiées dans \cite{ICML24}. $\Nvar=5$, fenêtre $5\times5$, $\Nclass=16$, cinq initialisations, graine 42. \provAblationSalinas}
-  \label{fig:learning-ablation}
-\end{figure}
-
-On remarque tout d'abord que les choix propres aux $K$-moyennes ne déplacent la précision que de quelques points. Partir de pixels tirés au hasard améliore les deux méthodes, qui passent à $0{,}755$ et $0{,}780$, abandonner les groupes vidés ne change rien, et le protocole publié de la moyenne corrigée la place à $0{,}735$. Le centrage, en revanche, fait tomber la covariance empirique de $0{,}720$ à $0{,}514$, et la moyenne corrigée subit la même chute, à $0{,}492$. Ce résultat s'explique par le fait que les cultures de \texttt{Salinas} se distinguent d'abord par leur spectre moyen, que le centrage retire de chaque covariance. La valeur publiée de la covariance empirique, $0{,}542$, se situe ainsi au niveau des fenêtres centrées, et celle de la moyenne corrigée, $0{,}777$, au niveau des fenêtres non centrées initialisées par des pixels tirés au hasard. L'écart publié de $23$ points mesure donc, pour l'essentiel, la différence entre fenêtres centrées et non centrées, et il se réduit à un ou deux points en faveur de la correction lorsque les deux méthodes reçoivent les mêmes fenêtres. Ces chiffres reposent cependant sur une seule graine.
-
-La \cref{fig:learning-cartes-salinas} montre les partitions correspondantes, pour le protocole de référence. Sans centrage, les deux moyennes donnent presque la même carte: elles affectent $90\,\%$ des pixels étiquetés à la même classe, et les parcelles y sont homogènes. Avec des fenêtres centrées, plusieurs parcelles se mélangent ou changent de classe, pour les deux méthodes. Dans les quatre cartes, la grande parcelle de vigne en haut à gauche est confondue avec sa voisine, une autre parcelle de vigne, ce qui représente à peu près $12\,\%$ des pixels étiquetés et ne dépend donc ni du centrage ni de la correction.
+La \cref{fig:learning-cartes-salinas} montre les partitions correspondantes. Sans centrage, les deux moyennes donnent presque la même carte: elles affectent $90\,\%$ des pixels étiquetés à la même classe, et les parcelles y sont homogènes. Avec des fenêtres centrées, plusieurs parcelles se mélangent ou changent de classe, pour les deux méthodes. Dans les quatre cartes, la grande parcelle de vigne en haut à gauche est confondue avec sa voisine, une autre parcelle de vigne, ce qui représente à peu près $12\,\%$ des pixels étiquetés et ne dépend donc ni du centrage ni de la correction.
 
 \begin{figure}[t]
   \centering
   \makebox[\textwidth][c]{\input{gfx/tikZ/learning/cartes-salinas.tex}}
   \provCartesSalinasQR
-  \caption[Partitions de \texttt{Salinas} avec et sans centrage]{Partitions de \texttt{Salinas} par la moyenne des covariances empiriques et par la moyenne corrigée \eqref{eq:learning-frechet-rmt}, fenêtres non centrées et centrées, avec la précision globale. Protocole de référence de la \cref{fig:learning-ablation}, graine 42. Un pixel par fenêtre; en blanc, les pixels sans étiquette; en gris, les groupes sans classe associée. \provCartesSalinas}
+  \caption[Partitions de \texttt{Salinas} avec et sans centrage]{Partitions de \texttt{Salinas} par la moyenne des covariances empiriques et par la moyenne corrigée \eqref{eq:learning-frechet-rmt}, fenêtres non centrées et centrées, avec la précision globale. Chaîne appariée, $\Nvar=5$, fenêtre $5\times5$, cinq initialisations, graine 42. Un pixel par fenêtre; en blanc, les pixels sans étiquette; en gris, les groupes sans classe associée. \provCartesSalinas}
   \label{fig:learning-cartes-salinas}
 \end{figure}
 
-\subsubsection{Protocole de validation}
+\subsubsection{Validation sur dix graines}
 
-Pour établir ce résultat, j'ai fixé avant de lancer les calculs un protocole sur deux scènes, \texttt{Salinas} et \texttt{Indian Pines}, au même réglage $\Nvar=5$ et fenêtre $5\times5$, et sur dix graines. Il compare quatre conditions: la chaîne appariée avec des fenêtres non centrées, la même avec des fenêtres centrées, et les deux chaînes de \cite{ICML24} reproduites à l'identique. La graine fixant les partitions initiales, les quatre conditions sont appariées graine par graine, et chacune des hypothèses suivantes est tranchée par un test de rangs signés de Wilcoxon sur les dix différences appariées:
-\begin{itemize}
-  \item les deux chaînes de \cite{ICML24} reproduisent l'écart publié;
-  \item le centrage dégrade la précision de chaque méthode;
-  \item à fenêtres identiques, la moyenne corrigée fait mieux que la meilleure des autres méthodes;
-  \item le seul protocole des $K$-moyennes publié modifie la précision de la moyenne corrigée.
-\end{itemize}
-Les « chaînes publiées » sont ici des reproductions dans mon code: les méthodes de référence y sont calculées sur des fenêtres centrées, avec l'initialisation et l'arrêt des $K$-moyennes de \texttt{pyriemann}, et la moyenne corrigée sur des fenêtres non centrées, avec l'arrêt du code publié. Pour \texttt{Indian Pines}, on prend toutes les fenêtres et dix initialisations par graine, pour \texttt{Salinas} une fenêtre sur trois dans chaque direction et cinq initialisations.
+Ces résultats reposent sur une seule graine. Pour les vérifier, j'ai fixé avant de lancer les calculs un protocole sur dix graines et deux scènes, \texttt{Salinas} et \texttt{Indian Pines}, au même réglage $\Nvar=5$ et fenêtre $5\times5$\footnote{Pour \texttt{Indian Pines}, on prend toutes les fenêtres et dix initialisations par graine, pour \texttt{Salinas} une fenêtre sur trois dans chaque direction et cinq initialisations.}. Il compare la chaîne appariée avec des fenêtres non centrées, la même avec des fenêtres centrées, et les deux chaînes de \cite{ICML24} reproduites dans mon code: les méthodes de référence y sont calculées sur des fenêtres centrées, avec l'initialisation et l'arrêt des $K$-moyennes de \texttt{pyriemann}, et la moyenne corrigée sur des fenêtres non centrées, avec l'arrêt du code publié. La graine fixe les partitions initiales, de sorte que les méthodes et les chaînes se comparent graine par graine, par un test de rangs signés de Wilcoxon sur les dix différences\footnote{Seize tests ont été menés. Avec une correction de Bonferroni, au seuil $0{,}05/16\simeq0{,}003$, seuls l'écart des chaînes publiées sur \texttt{Salinas} et l'effet du centrage sont significatifs.}.
 
-La \cref{fig:learning-protocole} donne la précision moyenne et l'écart type sur les dix graines, pour chaque méthode et chaque condition. Les deux chaînes publiées reproduisent l'écart de \texttt{Salinas}: la moyenne corrigée y dépasse la covariance empirique de $0{,}24\pm0{,}03$, sur les dix graines ($p=0{,}001$), pour $0{,}235$ dans \cite{ICML24}. Sur \texttt{Indian Pines}, l'écart n'est que de $0{,}03\pm0{,}05$, avec sept graines sur dix en faveur de la correction ($p=0{,}05$), pour $0{,}07$ publié. Le centrage dégrade toutes les méthodes sur les deux scènes, de $0{,}22$ à $0{,}25$ sur \texttt{Salinas} et de $0{,}05$ à $0{,}08$ sur \texttt{Indian Pines}, avec la plus petite $p$-valeur possible pour dix graines ($p=0{,}001$, et $0{,}002$ pour la covariance empirique sur \texttt{Indian Pines}). À fenêtres identiques et non centrées, la moyenne corrigée ne fait pas significativement mieux que la meilleure des autres méthodes, ici la covariance empirique: l'écart vaut $+0{,}003\pm0{,}022$ sur \texttt{Indian Pines} et $+0{,}004\pm0{,}020$ sur \texttt{Salinas} ($p=0{,}28$ dans les deux cas). Avec des fenêtres centrées, elle gagne un à deux points, $+0{,}012\pm0{,}025$ sur \texttt{Indian Pines} face au rétrécissement non linéaire ($p=0{,}08$) et $+0{,}017\pm0{,}013$ sur \texttt{Salinas} face à la covariance empirique ($p=0{,}007$). Enfin, le protocole des $K$-moyennes publié ne change pas la précision de la moyenne corrigée ($-0{,}004$, $p=0{,}82$, et $+0{,}003$, $p=0{,}63$).
+La \cref{fig:learning-protocole} donne la précision moyenne et l'écart type pour chaque méthode et chaque chaîne. Sur \texttt{Salinas}, les deux chaînes publiées reproduisent l'écart de l'article: la moyenne corrigée y dépasse la covariance empirique de $0{,}24\pm0{,}03$, pour $0{,}235$ dans \cite{ICML24}. Le centrage fait perdre à toutes les méthodes de $0{,}22$ à $0{,}25$ sur cette scène, et de $0{,}05$ à $0{,}08$ sur \texttt{Indian Pines}. À fenêtres identiques et non centrées, la moyenne corrigée ne fait plus significativement mieux que la covariance empirique, qui est ici la meilleure des autres méthodes: l'écart vaut $0{,}004\pm0{,}020$ sur \texttt{Salinas} et $0{,}003\pm0{,}022$ sur \texttt{Indian Pines} ($p=0{,}28$ dans les deux cas). Avec des fenêtres centrées, elle gagne un à deux points, mais cet écart n'est pas significatif une fois pris en compte le nombre de tests.
 
-L'écart publié sur \texttt{Salinas} tient donc entièrement au centrage, qui ne touchait que les méthodes de référence, ce qui confirme sur dix graines ce que l'ablation montrait sur une seule. Sur \texttt{Indian Pines}, où le centrage coûte moins, l'écart reproduit est plus faible que l'écart publié, et je n'en ai pas cherché la raison. Seize tests ont été menés: avec une correction de Bonferroni, au seuil $0{,}05/16\simeq0{,}003$, seuls l'écart des chaînes publiées sur \texttt{Salinas} et l'effet du centrage restent significatifs.
+L'écart publié sur \texttt{Salinas} tient donc au centrage, qui ne touchait que les méthodes de référence. Sur \texttt{Indian Pines}, où le centrage coûte moins, l'écart reproduit n'est que de $0{,}03\pm0{,}05$, pour $0{,}07$ publié, et je n'en ai pas cherché la raison.
 
 \begin{figure}[t]
   \centering
@@ -2166,7 +2154,9 @@ L'écart publié sur \texttt{Salinas} tient donc entièrement au centrage, qui n
 
 J'ai enfin repris la chaîne appariée sur trois scènes récentes acquises par drone, \texttt{LongKou}, \texttt{HanChuan} et \texttt{HongHu} \sidecite[2.2cm]{zhong2020whu}, à une résolution de $4$ à $46$~cm, avec $9$, $16$ et $22$ classes. En faisant varier la fenêtre de $5\times5$ à $9\times9$ pixels, le rapport $\cratio$ va de $0{,}07$ à $0{,}48$. Chaque fenêtre est traitée dans les trois réglages de la chaîne vus plus haut: la référence (départ sur une partition tirée au hasard, fenêtres non centrées), le départ sur des pixels tirés au hasard, comme dans \texttt{pyriemann}, et les fenêtres centrées. On prend une fenêtre sur trois à cinq dans chaque direction selon la taille de la scène, cinq initialisations et dix graines, soit $27$ configurations par méthode.
 
-La \cref{fig:learning-whuhi} résume ces résultats en donnant à chaque méthode son meilleur réglage, pour chaque scène et chaque fenêtre. Même ainsi avantagée, la moyenne corrigée ne se détache dans aucune configuration. Sur \texttt{LongKou}, les méthodes sont à leur meilleur avec des fenêtres centrées, à l'exception de Ledoit-Wolf en $5\times5$, et la moyenne corrigée s'y trouve entre $0{,}70$ et $0{,}72$, au niveau de la covariance empirique et du rétrécissement non linéaire. Sur \texttt{HanChuan}, toutes les méthodes sauf Ledoit-Wolf sont comprises entre $0{,}48$ et $0{,}54$. Sur \texttt{HongHu}, enfin, la moyenne corrigée reste derrière la covariance empirique pour les trois fenêtres, y compris à $\cratio=0{,}48$, où elle obtient $0{,}42$ contre $0{,}45$. La \cref{fig:learning-whuhi-c} donne le détail des $27$ configurations. La moyenne corrigée n'y est la meilleure méthode que dans quatre d'entre elles, toutes à fenêtres centrées, et d'au plus un point, alors que la covariance empirique l'est dans quatorze. Le départ sur pixels la pénalise particulièrement: elle y perd de $3$ à $7$ points face à la covariance empirique dans les neuf configurations. Le centrage, qui faisait perdre plus de vingt points sur \texttt{Salinas}, améliore ici \texttt{LongKou} de $7$ à $13$ points et dégrade \texttt{HongHu} de $4$ à $11$ points, pour toutes les méthodes à une exception près, ce qui confirme que son effet dépend de la scène plus que de l'estimateur. Ce résultat ne va pas dans le sens de la \cref{fig:learning-mse}, où l'avantage de la correction croît avec $\cratio$, et je n'en ai pas d'explication.
+La \cref{fig:learning-whuhi} donne la précision de chaque méthode dans son meilleur réglage, pour chaque scène et chaque fenêtre. Même dans ce cas, la moyenne corrigée ne se détache dans aucune configuration. Sur \texttt{LongKou}, elle est au niveau de la covariance empirique et du rétrécissement non linéaire, et sur \texttt{HanChuan}, ces trois méthodes sont comprises entre $0{,}48$ et $0{,}54$. Sur \texttt{HongHu}, elle reste derrière la covariance empirique pour les trois fenêtres, y compris à $\cratio=0{,}48$, où elle obtient $0{,}42$ contre $0{,}45$. Sur l'ensemble des $27$ configurations, la moyenne corrigée est en tête dans quatre, d'au plus un point, et la covariance empirique dans quatorze. La \cref{fig:learning-mse} laissait pourtant attendre un avantage de la correction aux plus grandes valeurs de $\cratio$, et je n'ai pas d'explication à cette différence.
+
+Le centrage n'a pas non plus le même effet que sur \texttt{Salinas}, où il faisait perdre plus de vingt points. Il améliore ici \texttt{LongKou} de $7$ à $13$ points et dégrade \texttt{HongHu} de $4$ à $11$ points, pour toutes les méthodes à une exception près. Son effet dépend donc de la scène plus que de l'estimateur.
 
 \begin{figure}[t]
   \centering
@@ -2174,14 +2164,6 @@ La \cref{fig:learning-whuhi} résume ces résultats en donnant à chaque méthod
   \provWhuhiMeilleurQR
   \caption[Partitionnement des scènes WHU-Hi, meilleur réglage par méthode]{Précision globale des quatre méthodes sur les scènes WHU-Hi, par scène et par fenêtre, chaque méthode étant prise dans le réglage de la chaîne qui lui donne la meilleure précision moyenne. La forme du marqueur indique ce réglage. Les trois panneaux ont la même échelle. Chaîne appariée: les quatre méthodes partagent fenêtres, départ et arrêt des $K$-moyennes et graines. Petits points: une graine; marqueur et trait: moyenne et écart type sur dix graines. \provWhuhiMeilleur}
   \label{fig:learning-whuhi}
-\end{figure}
-
-\begin{figure}[t]
-  \centering
-  \input{gfx/tikZ/learning/whuhi-c.tex}
-  \provWhuhiCQR
-  \caption[Partitionnement des scènes WHU-Hi, toutes configurations]{Précision globale des quatre méthodes dans les $27$ configurations, selon la fenêtre et le rapport $\cratio$ correspondant. Une colonne par scène, une rangée par réglage de la chaîne. Moyenne sur dix graines et intervalle de confiance de Student à $95\,\%$. \provWhuhiC}
-  \label{fig:learning-whuhi-c}
 \end{figure}
 
 La \cref{fig:learning-cartes-whuhi} montre les partitions des trois scènes pour la fenêtre $5\times5$, où $\cratio$ est le plus grand. Sur \texttt{LongKou}, l'eau représente un tiers des pixels étiquetés. Sans centrage, elle est coupée en deux groupes par la covariance empirique et en trois par la moyenne corrigée, alors qu'elle est retrouvée à plus de $90\,\%$ avec des fenêtres centrées. Pour cette graine, ceci explique l'essentiel du gain du centrage sur cette scène. Sur \texttt{HongHu}, la grande parcelle centrale contient à elle seule la plupart des pixels de la classe majoritaire, soit $42\,\%$ des pixels étiquetés, et toutes les méthodes la dispersent entre plusieurs groupes. Le nombre de groupes étant fixé à $\Nclass=22$, les $K$-moyennes en consacrent plusieurs à cette parcelle et confondent ailleurs des cultures différentes. Les erreurs les plus visibles tiennent donc à la taille très inégale des classes, que le choix de la moyenne ne corrige pas.
@@ -2196,7 +2178,7 @@ La \cref{fig:learning-cartes-whuhi} montre les partitions des trois scènes pour
 
 Ce constat ne touche pas les résultats sur données simulées de la \cref{fig:learning-mse}, où toutes les méthodes reçoivent les mêmes covariances et où la vérité est connue. Il ne devrait pas non plus toucher la classification \textsc{eeg}: la même asymétrie existait dans le code, mais les signaux y sont filtrés en bande avant le calcul des covariances, si bien que la moyenne de chaque essai est presque nulle et que $\SCM_{\mathrm{c}}\simeq\SCM$. Il change en revanche la lecture du \cref{tab:learning-hyperspectral}: à $\cratio=0{,}2$ et à chaîne égale, la correction n'apporte pas de gain significatif sur une partition réelle.
 
-\begin{remark}[{Ce que l'ablation dit des expériences numériques}]
+\begin{remark}[{Comparer des méthodes à code égal}]
 \label{rem:learning-lecons}
   L'écart publié venait d'une valeur par défaut. Personne n'a décidé de centrer les fenêtres des méthodes de référence et pas celles de la moyenne corrigée: \texttt{pyriemann} et le code écrit pour la correction faisaient chacun un choix raisonnable, et aucun des deux n'était écrit nulle part. Une expérience numérique repose sur des dizaines de choix de ce genre, et une comparaison n'est juste que si toutes les méthodes passent par le même code, à l'estimateur près. De même, pour les modèles factoriels de la \cref{sec:learning-graphes}, le code publié confond par endroits le point courant et le vecteur tangent dans la projection horizontale. Cette erreur ne se voit pas sur les graphes obtenus, qui restent plausibles. Elle déplace le point d'arrêt, mais l'arrêt prématuré vient surtout du choix de $\varepsilon$.
 \end{remark}
