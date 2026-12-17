@@ -891,7 +891,7 @@ L'algorithme de descente de gradient riemannien s'écrit alors
   \Retr_{\MCov_{(\iiter)}}\!\left(-\gamma_\iiter\,\Rgrad f(\MCov_{(\iiter)})\right),
   \label{eq:context-riemann-descente}
 \end{equation}
-où le pas $\gamma_\iiter$ est fixé ou obtenu par recherche linéaire. Un pas de cet algorithme est illustré en \cref{fig:context-riemann-descente}.
+où le pas $\gamma_\iiter$ est fixé ou obtenu par recherche linéaire \cite{nocedal2006numerical}. Un pas de cet algorithme est illustré en \cref{fig:context-riemann-descente}.
 
 \begin{figure}
   \centering
@@ -1067,7 +1067,7 @@ Plusieurs expressions de $\beta_\iiter$ ont été proposées dans le cas euclidi
 \end{equation}
 Les deux dernières ont un avantage pratique. Lorsque l'algorithme progresse peu, deux gradients successifs sont proches, $\vector{y}_{(\iiter)}$ est petit et la mémoire s'efface d'elle-même. On les emploie en général sous la forme $\max(0,\beta_\iiter)$, de sorte qu'un coefficient négatif ramène à un pas de descente de gradient. On parle alors de \emph{redémarrage}.
 
-Le pas $\gamma_\iiter$ est obtenu par recherche linéaire. Partant d'une valeur initiale, on le réduit d'un facteur constant jusqu'à obtenir une décroissance suffisante du coût, au sens de la condition d'Armijo:
+Le pas $\gamma_\iiter$ est obtenu par recherche linéaire. Partant d'une valeur initiale, on le réduit d'un facteur constant jusqu'à obtenir une décroissance suffisante du coût, au sens de la condition d'Armijo \sidecite[0cm]{nocedal2006numerical}, transposée aux variétés dans \cite{absil2008optimization}:
 \begin{equation}
   f\left(\Retr_{\param_{(\iiter)}}(\gamma_\iiter\tvec_{(\iiter)})\right)
   \leq
@@ -1097,7 +1097,7 @@ Cette condition n'est utile que si $\tvec_{(\iiter)}$ est une direction de desce
 \end{algorithmic}
 \end{algorithm}
 
-Par rapport à une descente de gradient, une itération ne demande en plus que deux transports et quelques produits scalaires. Les garanties de convergence sont en revanche plus délicates à établir. Pour la règle de Fletcher et Reeves, la convergence vers un point critique a été démontrée sous des conditions plus fortes que \cref{eq:context-riemann-armijo} sur le pas, dites de Wolfe, et à condition que le transport n'augmente pas la norme des vecteurs \sidecite[0cm]{ring2012optimization}. Sato et Iwai \sidecite[1.6cm]{sato2015new} s'affranchissent de cette seconde condition en réduisant les vecteurs transportés dont la norme a augmenté. Dans les bibliothèques d'optimisation, on emploie plutôt l'\cref{alg:context-riemann-cg}, sans ces garanties mais avec de bonnes performances en pratique.
+Par rapport à une descente de gradient, une itération ne demande en plus que deux transports et quelques produits scalaires. Les garanties de convergence sont en revanche plus délicates à établir. Pour la règle de Fletcher et Reeves, la convergence vers un point critique a été démontrée sous des conditions plus fortes que \cref{eq:context-riemann-armijo} sur le pas, dites de Wolfe \cite{nocedal2006numerical}, et à condition que le transport n'augmente pas la norme des vecteurs \sidecite[0cm]{ring2012optimization}. Sato et Iwai \sidecite[1.6cm]{sato2015new} s'affranchissent de cette seconde condition en réduisant les vecteurs transportés dont la norme a augmenté. Dans les bibliothèques d'optimisation, on emploie plutôt l'\cref{alg:context-riemann-cg}, sans ces garanties mais avec de bonnes performances en pratique.
 
 \begin{remark}[{Une erreur sur le transport ne se voit pas}]
   Le redémarrage et la recherche linéaire assurent la décroissance du coût quelle que soit la direction proposée. Une projection horizontale mal implémentée ne fait donc pas échouer l'algorithme. Elle dégrade les directions, et les itérations s'arrêtent avant d'avoir atteint le minimum. Il est donc utile de vérifier numériquement que le vecteur projeté est orthogonal à quelques directions verticales tirées au hasard.
@@ -1105,7 +1105,7 @@ Par rapport à une descente de gradient, une itération ne demande en plus que d
 
 \subsection{Autres méthodes}
 
-Les méthodes de quasi-Newton, qui construisent une approximation du hessien à partir des gradients successifs, demandent également un transport de vecteurs. Les méthodes du second ordre demandent quant à elles le hessien riemannien, que je n'introduis pas.
+Les méthodes de quasi-Newton, qui construisent une approximation du hessien à partir des gradients successifs, demandent également un transport de vecteurs \cite{ring2012optimization}. Les méthodes du second ordre demandent quant à elles le hessien riemannien, que je n'introduis pas et pour lequel on pourra consulter \cite{absil2008optimization,boumal2023introduction}.
 
 Signalons enfin, car on en aura directement besoin au \cref{ch:robust-detection}, que la descente de gradient \emph{stochastique} s'étend également à ce cadre \sidecite[0cm]{bonnabel2013stochastic,Zhou_2019}. C'est ce qui rend possible l'estimation récursive, où les observations arrivent une à une et où l'on ne peut pas se permettre de recalculer un point fixe à chaque nouvel échantillon.
 
