@@ -2,7 +2,8 @@ r"""Cartes de détection UAVSAR -> PNG en niveaux d'encre + prov.json + stats.
 
 Usage : python3 scripts/sar_maps.py <run_dir>
   <run_dir>/full/   : gaussian_*.npy, dcg_*.npy           -> cartes-uavsar
-  <run_dir>/repK/   : {offline,online}_{dcg,kronecker}    -> enligne-uavsar
+  <run_dir>/repK/   : {offline,online}_{dcg,kronecker}    -> enligne-uavsar (T = 68 K)
+  <run_dir>/datesN/ : idem, N premieres dates seulement   -> enligne-uavsar (T = N)
 
 Chaque carte est passée au log10 puis bornée aux centiles 2 et 99,5 d'une carte
 de référence (elle-même pour cartes-uavsar, la version hors ligne du même
@@ -101,40 +102,40 @@ def main(run: Path):
                  {"scene": "SDelta_28518_02 seg. 1, 500x800", "dates": 68, "backend": "torch-cuda"})
         (out / "prov.json").write_text(json.dumps(p, indent=2, ensure_ascii=False))
 
-    # Hors ligne / en ligne, zone 200x200, T = 68 x rep. Une carte en ligne
+    # Hors ligne / en ligne, zone 200x200, T = 68 x rep ou N dates. Une carte en ligne
     # absente (calcul en cours) est simplement sautée : la figure affiche alors
     # une case vide, remplie au build suivant.
-    reps = sorted(int(d.name[3:]) for d in run.glob("rep*"))
+    reps = sorted([(68 * int(d.name[3:]), d) for d in run.glob("rep*")]
+                  + [(int(d.name[5:]), d) for d in run.glob("dates*")])
     if reps:
         out = GEN / "enligne-uavsar"
         out.mkdir(parents=True, exist_ok=True)
         for old in out.glob("*.png"):
             old.unlink()
-        roman = {1: "I", 5: "V", 10: "X"}
-        rows, macros, metas = ["rep T det rho"], [], {}
-        for rep in reps:
-            d = run / f"rep{rep}"
+        rows, macros, metas = ["T det rho ratio_median"], [], {}
+        for i, (T, d) in enumerate(reps):
             for det, offp, onp in (("dcg", "dcg_torch", "dcg_online_"),
                                    ("kronecker", "kronecker_a3b4_torch", "kronecker_online_")):
-                tag = ("Rob" if det == "dcg" else "Kro") + roman[rep]
+                tag = ("Rob" if det == "dcg" else "Kro") + "ABCDEF"[i]  # rang de la ligne
                 if not list(d.glob(offp + "*.npy")):
                     continue
                 off, meta = load(d, offp)
                 metas[det] = meta
                 lo, hi = bounds(off)
-                to_png(off, lo, hi, out / f"off_{det}_r{rep}.png")
+                to_png(off, lo, hi, out / f"off_{det}_T{T}.png")
                 macros.append(echelle(tag, lo, hi))
                 macros.append(f"\\def\\toff{tag}{{{meta['elapsed_s']:.0f}}}")
                 if list(d.glob(onp + "*.npy")):
                     on, mon = load(d, onp)
-                    to_png(on, lo, hi, out / f"on_{det}_r{rep}.png")
+                    to_png(on, lo, hi, out / f"on_{det}_T{T}.png")
                     rho = spearman(off, on)
-                    rows.append(f"{rep} {68 * rep} {det} {rho:.3f}")
-                    macros.append(f"\\def\\rho{tag}{{{rho:.2f}}}".replace(".", "{,}"))
+                    ratio = float(np.median(10 ** (on - off)))
+                    rows.append(f"{T} {det} {rho:.4f} {ratio:.3f}")
+                    macros.append(f"\\def\\rho{tag}{{{rho:.3f}}}".replace(".", "{,}"))
                     macros.append(f"\\def\\ton{tag}{{{mon['elapsed_s']:.0f}}}")
-                    print(rep, det, off.shape, f"rho={rho:.3f}", f"it={mon['args'].get('iter_max')}")
+                    print(T, det, off.shape, f"rho={rho:.4f} ratio={ratio:.3f}", f"it={mon['args'].get('iter_max')}")
                 else:
-                    print(rep, det, "en ligne absent")
+                    print(T, det, "en ligne absent")
         (out / "rho.dat").write_text("\n".join(rows) + "\n")
         cmap = " ".join("rgb255=({},{},{})".format(*(np.array(JET(t)[:3]) * 255).round().astype(int))
                         for t in np.linspace(0, 1, 17))
@@ -142,7 +143,7 @@ def main(run: Path):
         (out / "echelles.tex").write_text("\n".join(macros) + "\n")
         p = prov(metas["dcg"], "enligne-uavsar",
                  {"scene": "SDelta_28518_02 seg. 1, l.150-350 c.300-500",
-                  "dates": "68 x " + ", ".join(map(str, reps)) + " (palindrome)",
+                  "dates": ", ".join(str(T) for T, _ in reps),
                   "iter_max_h1": 30, "backend": "torch-cuda"})
         (out / "prov.json").write_text(json.dumps(p, indent=2, ensure_ascii=False))
 

@@ -213,8 +213,8 @@ embed_npy = false
 
 [figures.enligne-uavsar]
 exp       = "sar_det_uavsar"
-sha       = "147a8ce"
-run_date  = "2026-12-10"
+sha       = "53a0b93"
+run_date  = "2026-12-17"
 seed      = "deterministic"
 embed_npy = false
 
