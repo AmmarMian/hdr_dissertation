@@ -101,8 +101,8 @@ embed_npy = false
 
 [figures.convergence-ecml]
 exp       = "learning_graph_convergence"
-sha       = "9587274"
-run_date  = "2026-12-14"
+sha       = "bda2919"
+run_date  = "2026-12-17"
 seed      = "deterministic"
 embed_npy = false
 

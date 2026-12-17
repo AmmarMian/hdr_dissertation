@@ -60,6 +60,19 @@ intervient comme une correction asymptotique: la moyenne de Fréchet des
 covariances empiriques est biaisée, et la théorie des matrices aléatoires
 fournit de quoi corriger la distance qu'elle minimise.
 
+Le chapitre contient aussi un travail qui ne figure dans aucun des deux
+articles. Pour ce mémoire, j'ai repris leurs codes et refait une partie de leurs
+expériences, ce qui m'a conduit à revenir sur certaines de nos conclusions. Pour
+les graphes, l'optimisation s'arrêtait avant le minimum, et le paramètre de
+pénalité était choisi trop grand. La \cref{subsec:learning-graphe-validation}
+propose de le choisir sur des données non vues. Pour la moyenne de Fréchet,
+l'écart publié sur les images hyperspectrales venait surtout d'une étape de
+prétraitement, le centrage des fenêtres, qui n'était pas la même pour toutes les
+méthodes. À traitement égal, la correction n'améliore plus significativement le
+partitionnement (\cref{subsec:learning-reprise}). Cette reprise confirme en
+revanche l'intérêt de la loi $t$ pour les graphes, et celui de la correction pour
+l'erreur d'estimation de la moyenne.
+
 Au \cref{ch:spdnet}, aucune vraisemblance n'intervient plus: les paramètres y
 sont appris à partir d'étiquettes. Les données d'entrée restent cependant des
 covariances empiriques, et l'on y retrouvera la moyenne de Fréchet et le biais
@@ -90,6 +103,9 @@ mobilise.
 
 \begin{contributions}
   Cette section reprend \fullcite{ECML23}, reproduit \papersloc{} p.~\paperpage{ECML23}.
+  Les \cref{subsec:learning-graphe-rejeu,subsec:learning-graphe-validation} y
+  ajoutent un travail nouveau, fait pour ce mémoire, qui corrige le choix de
+  $\regparam$ dans l'article.
 \end{contributions}
 
 Ce travail a été publié à la conférence \textsc{ecml pkdd} en 2023. Les modèles graphiques
@@ -262,7 +278,7 @@ données réelles, en comptant sur la robustesse des $M$-estimateurs à une
 erreur sur $\densgen$. Cette famille a l'avantage de ne laisser qu'un
 paramètre, $\dof$, qui règle l'épaisseur des queues et redonne la gaussienne
 lorsque $\dof\to\infty$. On peut alors le choisir par la vraisemblance de
-données non vues, comme je le fais en \cref{subsec:learning-graphe-rejeu}, où
+données non vues, comme je le fais en \cref{subsec:learning-graphe-validation}, où
 les données \textsc{gnss} désignent justement $\dof=5$.
 
 La seconde objection tient à l'absence de structure. Lorsque $\Nobs\simeq\Nvar$
@@ -656,16 +672,22 @@ extérieure au modèle, comme annoncé en introduction.
 \subsection{Rejouer l'article}
 \label{subsec:learning-graphe-rejeu}
 
-Pour refaire les figures de cette section, j'ai relancé le code publié, à la
+Ce qui suit, jusqu'à la fin de la section, ne figure pas dans l'article. Pour
+refaire les figures précédentes, j'ai relancé le code publié, à la
 version qui a produit l'article\footnote{Dépôt
 \texttt{ahippert/graphfactormodel}, commit \texttt{c9489d3}, avec la version
 de \texttt{pymanopt} qu'il embarque, sous Python~3.10.}, sur les jeux
 \texttt{animals} et \textsc{gnss}, avec les réglages des scripts de
-l'article. Deux faits en ressortent. Dans les huit configurations,
-l'optimiseur s'arrête loin du minimum, et aux valeurs de $\regparam$
-retenues, ce minimum est presque toujours le graphe vide. On
-détaille ici les deux constats, puis le protocole qui les corrige et ce
-qu'il en reste.
+l'article. J'y ai trouvé deux
+erreurs\footnote{Je les ai trouvées avec Claude Code (Anthropic, modèle
+Opus~5.5), qui a relu le code publié et son historique, refait les calculs et
+comparé les résultats à ceux de l'article. Sans cet outil, je ne les aurais pas
+trouvées. L'usage que j'en ai fait dans le reste du mémoire est décrit dans le
+colophon.}. Dans les huit configurations, l'optimiseur s'arrête loin du
+minimum, et nous avions choisi des valeurs de $\regparam$ pour lesquelles ce
+minimum est presque toujours le graphe vide. Cette sous-section détaille les deux
+constats, et la \cref{subsec:learning-graphe-validation} propose une autre
+façon de choisir $\regparam$.
 
 \subsubsection{Le coût minimisé et l'arrêt de l'optimiseur}
 
@@ -708,9 +730,9 @@ s'arrête alors sur l'un de ses autres critères, parmi
   \label{eq:learning-arret-pymanopt}
 \end{equation}
 où le pas est celui de la recherche linéaire. Seul le premier critère garantit un point stationnaire, et il n'est atteint
-dans aucune des huit configurations. Cinq d'entre elles s'arrêtent à
-$1000$ itérations et trois sur un pas trop petit, \algname{egm} sur
-\texttt{animals} dès la deuxième itération, avec une norme du gradient
+dans aucune des huit configurations. Quatre d'entre elles s'arrêtent à
+$1000$ itérations et quatre sur un pas trop petit, \algname{egm} sur
+\texttt{animals} dès la deuxième itération à la valeur publiée de $\regparam$, avec une norme du gradient
 comprise entre $3{,}5$ et $80$.
 
 Pour savoir où se trouve le minimum, il faut donc un autre moyen que la
@@ -720,8 +742,8 @@ minimise successivement $f_{\regparam,\varepsilon}$ pour
 $\varepsilon=10^{-3},10^{-5},10^{-7},10^{-9}$ et $10^{-12}$, chaque étape
 démarrant du point où la précédente s'est arrêtée, et l'on évalue le coût
 exact $f_{\regparam,10^{-12}}$ à la fin de chaque étape. La première étape
-converge au sens de \cref{eq:learning-arret-pymanopt}, avec un gradient de
-l'ordre de $10^{-5}$, et \cref{eq:learning-ecart-lissage} garantit que les
+s'arrête encore sur un pas trop petit, mais la norme du gradient y est descendue
+entre $1{,}7\times10^{-5}$ et $3{,}5\times10^{-3}$ selon la configuration, et \cref{eq:learning-ecart-lissage} garantit que les
 suivantes ne peuvent pas s'éloigner beaucoup de son coût. On note
 $f_{\regparam}^\star$ le plus petit coût exact rencontré, toutes
 trajectoires confondues. Le code de cette reprise a été vérifié contre le
@@ -793,7 +815,7 @@ les canidés.
 \subsubsection{Le minimum est le graphe vide}
 
 Le minimum vide découle de la valeur de $\regparam$, et l'on peut le
-prévoir directement sur les données. Notons
+prévoir directement sur les données, en comparant $\regparam$ à un seuil. Notons
 \begin{equation}
   \SCM_\weight(\MCov)
   =\frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}
@@ -807,174 +829,365 @@ cas gaussien, où $\SCM_\weight=\SCM$.
 
 \begin{proposition}[{Seuil du graphe vide}]
 \label{prop:learning-graphe-vide}
-  Soit $\varepsilon\to0$ et $\MCov$ parcourant $\SPD{\Nvar}$. Une matrice
-  diagonale $\Diagpart$ telle que $\Diagpart=\operatorname{diag}(\SCM_\weight(\Diagpart))$
-  est un point stationnaire de $f_{\regparam,0}$ si et seulement si
+  Soit $\Diagpart$ une matrice diagonale telle que
+  $\Diagpart=\operatorname{diag}(\SCM_\weight(\Diagpart))$, et
   \begin{equation}
-    2\regparam\;\geq\;\max_{\ivar\neq\ivarbis}\abs{[\SCM_\weight(\Diagpart)]_{\ivar\ivarbis}}.
+    \regparam_{\max}
+    =\frac{1}{2}\max_{\ivar\neq\ivarbis}\abs{[\SCM_\weight(\Diagpart)]_{\ivar\ivarbis}}.
     \label{eq:learning-seuil-vide}
   \end{equation}
-  Dans le cas gaussien, le coût est convexe en $\Precision=\inv{\MCov}$, et
-  ce point stationnaire est le minimum global: le graphe appris est vide si
-  et seulement si $2\regparam\geq\max_{\ivar\neq\ivarbis}\abs{\SCM_{\ivar\ivarbis}}$.
+  Pour le coût non lissé $f_{\regparam,0}$, dans le cas gaussien comme pour la loi $t$:
+  \begin{enumerate}
+    \item si $\regparam>\regparam_{\max}$, $\Diagpart$ est un minimum local, et
+      si $\regparam<\regparam_{\max}$, il n'en est pas un;
+    \item dans le cas gaussien, $\Diagpart=\operatorname{diag}(\SCM)$, et le
+      minimum global est un graphe vide si et seulement si
+      $\regparam\geq\regparam_{\max}$.
+  \end{enumerate}
+  Ces énoncés sont vrais sur $\SPD{\Nvar}$, et aussi sur
+  $\Factorman{\Nvar}{\Nrank}$ pour $1\leq\Nrank<\Nvar$.
 \end{proposition}
 
 \begin{proof}
-  Exprimé en $\Precision$, le terme d'attache aux données a pour gradient
-  $\frac{1}{2}(\SCM_\weight(\MCov)-\MCov)$. La condition d'optimalité
-  s'écrit donc
-  $\frac{1}{2}(\SCM_\weight(\MCov)-\MCov)+\regparam\,\mat{Z}=\mat{0}$, où
-  $\mat{Z}$ est nulle sur la diagonale et vérifie
-  $\mat{Z}_{\ivar\ivarbis}\in\partial\abs{\cdot}(\Precision_{\ivar\ivarbis})$
-  hors de la diagonale, chaque coefficient étant pénalisé une fois en
-  $(\ivar,\ivarbis)$ et une fois en $(\ivarbis,\ivar)$. En $\MCov=\Diagpart$,
-  la partie diagonale est satisfaite par définition de $\Diagpart$, et les
-  coefficients hors diagonale demandent
-  $\frac{1}{2}[\SCM_\weight(\Diagpart)]_{\ivar\ivarbis}+\regparam\mat{Z}_{\ivar\ivarbis}=0$
-  avec $\abs{\mat{Z}_{\ivar\ivarbis}}\leq1$, soit
-  \cref{eq:learning-seuil-vide}. Dans le cas gaussien,
-  $-\frac{1}{2}\log\Det(\Precision)+\frac{1}{2}\trace{\SCM\Precision}$ est
-  convexe en $\Precision$, comme la pénalité, et la condition est suffisante.
+  Plaçons nous d'abord sur $\SPD{\Nvar}$. Exprimé en $\Precision=\inv{\MCov}$,
+  le terme d'attache aux données a pour gradient
+  $\frac{1}{2}(\SCM_\weight(\MCov)-\MCov)$. En $\MCov=\Diagpart$, sa diagonale
+  est nulle par définition de $\Diagpart$, et ses autres coefficients valent
+  $\frac{1}{2}[\SCM_\weight(\Diagpart)]_{\ivar\ivarbis}$. Faire passer
+  $\Precision_{\ivar\ivarbis}$ de $0$ à une petite valeur $t$, du signe opposé
+  à celui de ce coefficient, change donc le coût de
+  \begin{equation}
+    2\abs{t}\left(\regparam
+    -\tfrac{1}{2}\abs{[\SCM_\weight(\Diagpart)]_{\ivar\ivarbis}}\right)
+    +o(t),
+    \label{eq:learning-cout-arete}
+  \end{equation}
+  le facteur $2$ venant de ce que chaque arête compte en $(\ivar,\ivarbis)$ et
+  en $(\ivarbis,\ivar)$. Si $\regparam<\regparam_{\max}$, une arête au moins
+  fait baisser le coût. Si $\regparam>\regparam_{\max}$, on a par
+  continuité, au voisinage de $\Diagpart$, un coût plus élevé pour toute matrice
+  que pour sa partie diagonale en $\Precision$. Or, restreint aux matrices
+  diagonales $\Precision=\operatorname{diag}(e^{\vector{u}})$, le coût est convexe en
+  $\vector{u}$ et minimal en $\Diagpart$, qui est donc un minimum local.
+
+  Dans le cas gaussien, $\weight=1$ et le coût est convexe en $\Precision$. Les
+  conditions d'optimalité, satisfaites en $\operatorname{diag}(\SCM)$ dès que
+  $\regparam\geq\regparam_{\max}$, en font un minimum global. Réciproquement,
+  un minimum dont le graphe est vide est diagonal, et le coût restreint aux
+  matrices diagonales n'est minimal qu'en $\operatorname{diag}(\SCM)$, ce que
+  \cref{eq:learning-cout-arete} exclut si $\regparam<\regparam_{\max}$.
+
+  Pour le modèle factoriel, toute matrice diagonale définie positive appartient
+  à $\Factorman{\Nvar}{\Nrank}$: il suffit de placer une partie de $\Nrank$ de
+  ses coefficients dans la partie de rang faible et le reste dans la partie
+  diagonale. Un minimum
+  sur $\SPD{\Nvar}$ atteint en une telle matrice est donc aussi un minimum sur
+  $\Factorman{\Nvar}{\Nrank}$. De plus, pour $\Nrank<\Nvar$ et $t$ assez petit, la
+  matrice obtenue en ajoutant à une matrice diagonale le seul coefficient
+  $\MCov_{\ivar\ivarbis}=\MCov_{\ivarbis\ivar}=t$ reste dans
+  $\Factorman{\Nvar}{\Nrank}$, car ce terme s'écrit comme une matrice de rang
+  un moins une matrice diagonale. Au premier ordre, elle ne modifie que le coefficient
+  $(\ivar,\ivarbis)$ de $\Precision$, et \cref{eq:learning-cout-arete}
+  s'applique encore lorsque $\regparam<\regparam_{\max}$.
 \end{proof}
 
-Le seuil \cref{eq:learning-seuil-vide} est celui, classique, du lasso
-graphique \sidecite{friedman2008sparse}, à un facteur $2$ près qui vient de
-la normalisation de \cref{eq:learning-cout-publie}. Le
-\cref{tab:learning-rejeu-ecml23} le compare aux valeurs de $\regparam$ des
-scripts publiés. Sur \textsc{gnss}, dont les séries sont réduites, les
-coefficients de $\SCM$ sont des corrélations, inférieures à $1$ en valeur
-absolue, et toutes les valeurs publiées sont au-dessus du seuil. Sur
-\texttt{animals}, dont les réponses binaires sont seulement centrées, les
-coefficients de $\SCM$ ne dépassent pas $0{,}22$, et seule la valeur
-$\regparam=0{,}075$ de \algname{ggm} est en dessous, ce qui est exactement la
-configuration dont le minimum garde des arêtes. La proposition ne s'applique
-pas telle quelle aux modèles factoriels, dont la variété ne contient pas les
-matrices diagonales, mais leurs valeurs de $\regparam$ dépassent le seuil
-d'un facteur $1$ à $95$, et la continuation y trouve des corrélations
-partielles toutes inférieures à $10^{-2}$.
+Sans contrainte de rang et dans le cas gaussien, on retrouve le seuil du lasso
+graphique \sidecite[-5.5cm]{banerjee2008model,witten2011new,mazumder2012exact}, au facteur $\frac{1}{2}$
+près, qui vient de la normalisation de \cref{eq:learning-cout-publie}. La loi
+$t$ remplace $\SCM$ par une covariance pondérée qui dépend de la solution, et le
+coût n'est plus convexe, d'où un énoncé seulement local. Avec le lissage,
+$\varepsilon>0$, les coefficients de $\Precision$ qui devraient être nuls sont
+de l'ordre de $\varepsilon$.
+
+Nous n'avions pas tenu compte de ce seuil dans l'article. Les paramètres de
+toutes les méthodes y étaient réglés pour obtenir les meilleurs résultats, en
+l'absence de vérité terrain, et $\regparam$ n'a pas été comparé à
+$\regparam_{\max}$. Le \cref{tab:learning-rejeu-ecml23} fait cette
+comparaison pour les valeurs des scripts publiés. Sept configurations sur huit sont au-dessus du
+seuil, et leur minimum n'a plus aucune arête. Dans ces sept cas, le plus petit
+coût trouvé par la continuation est égal, à $10^{-4}$ près, au coût en la
+matrice $\Diagpart$ de la proposition. La huitième, \algname{ggm} sur \texttt{animals}, est
+la seule dont le minimum garde des arêtes. Le seuil ne dépend que des données et
+de la loi. Sur \textsc{gnss}, il est plus bas pour la loi $t$ que pour la
+gaussienne, parce que la pondération réduit toutes les covariances, et non parce
+que les stations seraient moins corrélées.
 
 \begin{table}[t]
   \centering
   \small
+  \setlength{\tabcolsep}{5pt}
   \begin{tabular}{@{}llccccccc@{}}
     \toprule
-    & & & & \multicolumn{2}{c}{arrêt publié} & & \multicolumn{2}{c}{modularité $\modularity$} \\
-    \cmidrule(lr){5-6}\cmidrule(l){8-9}
-    & & $2\regparam$ & $\max\abs{[\SCM_\weight]_{\ivar\ivarbis}}$ & $t$ & $\norm{\operatorname{grad}f}$ & $f-f^\star$ & rejeu & article \\
+    & & & & & \multicolumn{2}{c}{arêtes} & \multicolumn{2}{c}{modularité $\modularity$} \\
+    \cmidrule(lr){6-7}\cmidrule(l){8-9}
+    & & $\regparam$ publié & $\regparam_{\max}$ & itérations & à l'arrêt & au minimum & article & rejeu \\
     \midrule
-    \texttt{animals} & \algname{ggm}  & $0{,}15$ & $0{,}22$ & $999$ & $6{,}6$ & $1{,}7$  & $0{,}51$ & $0{,}54$ \\
-                     & \algname{egm}  & $0{,}40$ & $0{,}21$ & $1$   & $17$    & $17$     & $0{,}53$ & $0{,}44$ \\
-                     & \algname{ggfm} & $7$      & $0{,}22$ & $999$ & $25$    & $37$     & $0{,}80$ & $0{,}79$ \\
-                     & \algname{egfm} & $20$     & $0{,}21$ & $999$ & $80$    & $65$     & $0{,}79$ & $0{,}80$ \\
+    \texttt{animals} & \algname{ggm}  & $0{,}075$ & $0{,}11$ & $1000$ & $125$ & $22$ & $0{,}54$ & $0{,}51$ \\
+                     & \algname{egm}  & $0{,}20$  & $0{,}11$ & $1042$ & $140$ & $0$  & $0{,}44$ & $0{,}53$ \\
+                     & \algname{ggfm} & $3{,}5$   & $0{,}11$ & $1000$ & $56$  & $0$  & $0{,}79$ & $0{,}80$ \\
+                     & \algname{egfm} & $10$      & $0{,}11$ & $1000$ & $67$  & $0$  & $0{,}80$ & $0{,}79$ \\
     \addlinespace
-    \textsc{gnss}    & \algname{ggm}  & $2$      & $0{,}98$ & $947$ & $15$    & $5{,}6$  & $0{,}39$ & $0{,}51$ \\
-                     & \algname{egm}  & $1{,}12$ & $0{,}79$ & $984$ & $8{,}7$ & $3{,}9$  & $0{,}37$ & $0{,}59$ \\
-                     & \algname{ggfm} & $1$      & $0{,}98$ & $370$ & $3{,}5$ & $2{,}0$  & $0{,}59$ & $0{,}61$ \\
-                     & \algname{egfm} & $3$      & $0{,}79$ & $999$ & $11$    & $6{,}4$  & $0{,}59$ & $0{,}60$ \\
+    \textsc{gnss}    & \algname{ggm}  & $1$       & $0{,}49$ & $966$  & $48$  & $0$  & $0{,}51$ & $0{,}67$ \\
+                     & \algname{egm}  & $0{,}56$  & $0{,}39$ & $1015$ & $65$  & $0$  & $0{,}59$ & $0{,}74$ \\
+                     & \algname{ggfm} & $0{,}5$   & $0{,}49$ & $371$  & $51$  & $0$  & $0{,}61$ & $0{,}61$ \\
+                     & \algname{egfm} & $1{,}5$   & $0{,}39$ & $1000$ & $45$  & $0$  & $0{,}60$ & $0{,}61$ \\
     \bottomrule
   \end{tabular}
-  \caption[Rejeu du code publié de \cite{ECML23}]{Rejeu du code publié sur
-    les huit configurations de l'article. $2\regparam$ et le plus grand
-    coefficient hors diagonale de $\SCM_\weight$ au point fixe diagonal
-    \cref{eq:learning-seuil-vide}; nombre d'itérations $t$, norme du
-    gradient et écart au plus petit coût connu au point d'arrêt publié;
-    modularité du graphe extrait du point d'arrêt comme dans le code de
-    l'article (seuil $10^{-1}$ sur $\abs{\Precision_{\ivar\ivarbis}}$ pour
-    \algname{ggm} et \algname{egm}, $10^{-2}$ pour les modèles factoriels),
-    et valeur publiée. \provConvergenceEcml}
+  \caption[Les réglages de \cite{ECML23} minimisés jusqu'au bout]{Les huit
+    réglages de l'article, minimisés jusqu'au bout. $\regparam_{\max}$: valeur
+    au-dessus de laquelle le graphe est vide \cref{eq:learning-seuil-vide}.
+    Itérations: total fait par le code publié avant de s'arrêter, dans mon
+    rejeu\footnotemark. Arêtes: corrélations partielles
+    \cref{eq:learning-rho-partiel} supérieures à $10^{-2}$ en valeur absolue,
+    au point où le code s'arrête, puis au minimum du même coût, avec le même
+    $\regparam$. Modularité: valeur imprimée dans l'article, et valeur du
+    graphe obtenu au point d'arrêt, extrait comme dans les scripts publiés
+    (seuil sur $\abs{\Precision_{\ivar\ivarbis}}$ de $10^{-2}$ pour les modèles
+    factoriels; pour \algname{ggm} et \algname{egm}, de $10^{-1}$ sur
+    \texttt{animals} et de $2{,}5\times10^{-2}$ sur \textsc{gnss}). \provConvergenceEcml}
   \label{tab:learning-rejeu-ecml23}
 \end{table}
+\footnotetext{Les scripts de trois configurations enchaînent plusieurs valeurs
+de $\regparam$, chacune partant du résultat de la précédente. Pour \algname{egm}
+sur \texttt{animals}, $\regparam=0$, $0{,}1$ puis $0{,}2$ demandent $40$, $1000$
+et $2$ itérations. Sur \textsc{gnss}, $\regparam=0$ demande $18$ itérations pour
+\algname{ggm} et $30$ pour \algname{egm}, avant $948$ et $985$ à la valeur
+publiée.}
 
-Les graphes de l'article sont donc des points d'arrêt. Pour les modèles factoriels, le rejeu retrouve la modularité publiée à
-$0{,}02$ près, et sur \textsc{gnss} le graphe d'\algname{egfm} se
-partage bien en trois groupes, à l'ouest, à l'est et aux basses altitudes. Pour \algname{ggm} et \algname{egm}, en revanche, la modularité
-du rejeu s'écarte de la valeur publiée, jusqu'à $0{,}22$ sur \textsc{gnss},
-et je n'en connais pas la raison. Les listes d'arêtes de l'article n'ont pas
-été conservées, et il se peut que ces graphes aient été obtenus avec
-d'autres valeurs de $\regparam$ que celles des scripts. Dans tous les cas,
-la structure lue sur ces graphes dépend du nombre d'itérations faites et du
-point de départ, et non seulement du modèle, ce qui interdit de comparer
-les modèles par ce moyen.
+Les graphes obtenus avec les réglages de l'article ne sont donc pas ceux qui
+minimisent le coût. Ils correspondent à la matrice obtenue au moment où
+l'optimiseur s'est arrêté. Pour les modèles factoriels, le rejeu retrouve la
+modularité publiée à $0{,}01$ près, et sur \textsc{gnss} le graphe
+d'\algname{egfm} se partage bien en trois groupes, à l'ouest, à l'est et aux
+basses altitudes. Pour \algname{ggm} et \algname{egm}, en revanche, la modularité
+du rejeu s'écarte de la valeur publiée, jusqu'à $0{,}16$ sur
+\textsc{gnss}\footnote{Sur \texttt{animals}, une version antérieure du script de
+\algname{ggm} commençait par une étape à $\regparam=0$ avant $0{,}075$. En la
+rétablissant, on retrouve la modularité publiée, $0{,}54$. Je n'ai pas trouvé
+d'explication pour les trois autres écarts. Les listes d'arêtes de l'article
+n'ont pas été conservées, et il se peut que ces graphes aient été obtenus avec
+d'autres réglages que ceux des scripts.}. Dans tous les cas, la structure lue
+sur ces graphes dépend du nombre d'itérations faites et du point de départ, en
+plus du modèle, ce qui interdit de comparer les modèles par ce moyen.
 
-\subsubsection{Choisir \texorpdfstring{$\regparam$}{gamma} par validation croisée}
+\subsection{Valider un graphe que le modèle ne juge pas}
+\label{subsec:learning-graphe-validation}
 
-Garder le minimum impose de choisir $\regparam$ en dessous du seuil
-\cref{eq:learning-seuil-vide}, et de le choisir sans regarder le graphe
-obtenu. J'ai fixé, avant de lancer les calculs, un protocole qui choisit
-tous les hyperparamètres par la vraisemblance de données non vues, et qui
-pose deux questions: la loi $t$ décrit-elle mieux les données que la
-gaussienne, et la contrainte factorielle apporte-t-elle quelque chose une
-fois $\regparam$ bien choisi? Les quatre méthodes partagent la même grille,
+Garder le minimum du coût impose de choisir $\regparam$ en dessous du seuil
+\cref{eq:learning-seuil-vide}, et ce choix décide en grande partie du graphe.
+Au-dessus du seuil, il n'y a plus d'arête, et pour $\regparam=0$ rien ne
+pousse un coefficient de $\Precision$ à s'annuler. Le coût
+\cref{eq:learning-cout-publie} ne permet pas de choisir entre les deux, car sa
+valeur au minimum ne peut qu'augmenter avec $\regparam$: s'en remettre à lui
+reviendrait à prendre toujours $\regparam=0$. Choisir la valeur qui donne le
+graphe le plus lisible ne convient pas non plus, puisque l'on jugerait alors la
+méthode sur ce que l'on a soi-même réglé.
+
+On retrouve ici la situation décrite au début du chapitre. Au
+\cref{ch:robust-detection}, le modèle fournissait, avec la statistique de
+décision, la loi de cette statistique sous $\hypothesis_0$, et l'on pouvait
+fixer un seuil pour une $\pfa$ donnée. Pour un graphe, le modèle fournit
+l'estimateur, et rien qui permette de juger ce qu'il produit. La validation se
+fait donc après coup, sur des données que l'estimateur n'a pas vues. On veut
+ainsi régler $\regparam$ sans regarder le graphe, puis répondre à deux
+questions: la loi $t$ décrit-elle mieux les données que la gaussienne, et la
+contrainte factorielle apporte-t-elle quelque chose une fois $\regparam$ bien
+choisi?
+
+\subsubsection{Noter un modèle sur des jours qu'il n'a pas vus}
+
+Prenons le réseau \textsc{gnss}. Chaque jour $\iobs$ donne un vecteur
+$\x_\iobs\in\R^{\Nvar}$, qui contient les déplacements des $\Nvar$ stations,
+et l'on suppose que tous les jours suivent une même loi, centrée, de matrice
+$\MCov$. Estimer $\MCov$ ne donne pas seulement un graphe. On obtient une loi
+de probabilité complète sur les déplacements d'un jour, qui attribue une
+densité à n'importe quel vecteur, y compris à celui d'un jour que l'on a mis
+de côté. Si le modèle a appris que deux stations se déplacent ensemble, et que
+c'est bien le cas ce jour-là, la densité est élevée. S'il a pris une
+coïncidence pour une dépendance, le nouveau jour a peu de chances de la
+reproduire, et la densité est plus faible.
+
+Pour un jour $\x$, la log-densité vaut, dans le cas gaussien et pour la loi
+$t$,
+\begin{equation}
+\begin{aligned}
+  \ell(\x;\MCov,\infty)
+  &=-\tfrac{1}{2}\left(\Nvar\log2\pi+\log\Det(\MCov)+\x^\T\inv{\MCov}\x\right),
+  \\[2pt]
+  \ell(\x;\MCov,\dof)
+  &=\log\frac{\Gamma\!\left(\frac{\dof+\Nvar}{2}\right)}
+             {\Gamma\!\left(\frac{\dof}{2}\right)(\dof\pi)^{\Nvar/2}}
+   -\tfrac{1}{2}\log\Det(\MCov)
+   -\tfrac{\dof+\Nvar}{2}\log\!\left(1+\tfrac{1}{\dof}\x^\T\inv{\MCov}\x\right),
+\end{aligned}
+  \label{eq:learning-score-test}
+\end{equation}
+où $\dof=\infty$ désigne par convention la gaussienne. Les constantes, que l'on
+omet d'habitude, sont nécessaires ici, car elles diffèrent d'une famille à
+l'autre\footnote{Lorsqu'une station manque un jour donné, on retire sa ligne et
+sa colonne de $\MCov$ et l'on remplace $\Nvar$ par le nombre de stations
+observées. On obtient ainsi la densité marginale exacte, pour les deux
+familles.}. La note d'un modèle sur un ensemble de jours $\mathcal{B}$ est la
+moyenne
+\begin{equation}
+  L(\mathcal{B};\MCov,\dof)
+  =\frac{1}{\abs{\mathcal{B}}}\sum_{\iobs\in\mathcal{B}}
+  \ell(\x_\iobs;\MCov,\dof),
+  \label{eq:learning-note}
+\end{equation}
+et l'on préfère le modèle dont la note est la plus élevée. Cette note pénalise
+les deux erreurs possibles sur $\regparam$. Trop petit, il laisse le modèle
+retenir les coïncidences des jours d'apprentissage. Trop grand, il efface des
+dépendances réelles.
+
+La note juge la loi apprise, et l'on ne dispose sur \textsc{gnss} d'aucun
+graphe de référence qui permettrait de vérifier les arêtes une à une. On la
+complète donc par deux mesures: la stabilité du graphe lorsque l'on change les
+jours d'apprentissage, et, sur données simulées, la proportion des vraies
+arêtes qui sont retrouvées.
+
+\subsubsection{Le protocole}
+
+Un seul découpage des jours ne suffit pas. Si les mêmes jours servaient à
+choisir $\regparam$ puis à noter le modèle, la note serait trop favorable,
+puisque $\regparam$ aurait été choisi pour la rendre élevée. On sépare donc les
+deux usages par une validation croisée
+imbriquée \sidecite{varma2006bias}, dont la \cref{fig:learning-protocole-schema}
+donne le principe. Un bloc de jours est réservé à l'examen. Sur les autres, on
+essaie tous les réglages et l'on retient le meilleur. Le modèle est alors
+réappris avec ce réglage, puis noté une seule fois sur l'examen. On recommence
+en changeant de bloc d'examen, jusqu'à ce que chacun ait servi.
+
+\begin{figure}[t]
+  \centering
+  \input{gfx/tikZ/learning/protocole-schema.tex}
+  \caption[Validation croisée imbriquée]{Protocole de choix et de notation
+    d'une méthode, pour un bloc d'examen $\mathcal{E}_b$ parmi cinq. (a)
+    Découpage des jours; en blanc, les jours retirés de part et d'autre des
+    blocs. (b) Choix du réglage $\eta=(\regparam,\dof,\Nrank)$ sur les seuls
+    jours d'apprentissage $\mathcal{A}_b$: chacun des quatre blocs
+    $\mathcal{V}_{b,c}$ sert une fois de validation. (c) Modèle réappris
+    avec le réglage retenu, et note sur l'examen. L'ensemble est répété pour
+    $b=1,\dots,5$.}
+  \label{fig:learning-protocole-schema}
+\end{figure}
+
+Plus précisément, on note $\eta=(\regparam,\dof,\Nrank)$ un réglage, et
+$\widehat{\MCov}_\eta(\mathcal{A})$ la matrice apprise avec ce réglage sur les
+jours $\mathcal{A}$:
+\begin{equation}
+  \widehat{\MCov}_\eta(\mathcal{A})
+  =\argmin_{\MCov}\;
+  \frac{1}{2}\log\Det(\MCov)
+  +\frac{1}{\abs{\mathcal{A}}}\sum_{\iobs\in\mathcal{A}}
+  \rho\!\left(\x_\iobs^\T\inv{\MCov}\x_\iobs\right)
+  +\regparam\sum_{\ivar\neq\ivarbis}
+  \penaltyelem_\varepsilon\!\left([\inv{\MCov}]_{\ivar\ivarbis}\right),
+  \label{eq:learning-apprentissage-reglage}
+\end{equation}
+c'est-à-dire le minimiseur de \cref{eq:learning-cout-publie} calculé sur
+$\mathcal{A}$, où $\dof$ intervient par $\rho$ et où $\MCov$ parcourt
+$\SPD{\Nvar}$, ou $\Factorman{\Nvar}{\Nrank}$ pour les modèles factoriels. Pour
+un bloc d'examen $\mathcal{E}_b$, d'apprentissage $\mathcal{A}_b$, le réglage
+retenu est celui dont la note moyenne sur les quatre blocs de validation est la
+plus élevée:
+\begin{equation}
+  \hat\eta_b
+  =\argmax_{\eta\in\mathcal{H}}\;
+  \frac{1}{4}\sum_{c=1}^{4}
+  L\!\left(\mathcal{V}_{b,c};\,\widehat{\MCov}_\eta(\mathcal{A}_{b,c}),\dof\right),
+  \label{eq:learning-selection}
+\end{equation}
+où $\mathcal{A}_{b,c}$ désigne les jours de $\mathcal{A}_b$ qui restent lorsque
+l'on écarte $\mathcal{V}_{b,c}$. La note de la méthode à l'examen $b$ est enfin
+\begin{equation}
+  L_b
+  =L\!\left(\mathcal{E}_b;\,
+  \widehat{\MCov}_{\hat\eta_b}(\mathcal{A}_b),\hat\dof_b\right).
+  \label{eq:learning-note-examen}
+\end{equation}
+L'\cref{alg:learning-protocole} rassemble ces étapes. Il est appliqué
+séparément à \algname{ggm}, \algname{egm}, \algname{ggfm} et \algname{egfm},
+avec les mêmes blocs, de sorte que les méthodes se comparent examen par examen.
+
+\begin{algorithm}[htbp]
+\caption{Choix du réglage d'une méthode et note à l'examen}
+\label{alg:learning-protocole}
+\begin{algorithmic}[1]
+  \Require jours $\x_1,\dots,\x_\Nobs$, réglages $\mathcal{H}$ de la méthode, cinq blocs d'examen $\mathcal{E}_1,\dots,\mathcal{E}_5$
+  \For{$b=1,\dots,5$}
+    \State $\mathcal{A}_b \gets$ jours à plus de dix jours de $\mathcal{E}_b$
+    \State découper $\mathcal{A}_b$ en quatre blocs contigus $\mathcal{V}_{b,1},\dots,\mathcal{V}_{b,4}$
+    \For{$c=1,\dots,4$}
+      \State $\mathcal{A}_{b,c} \gets$ jours de $\mathcal{A}_b$ à plus de dix jours de $\mathcal{V}_{b,c}$
+      \State pour tout $\eta\in\mathcal{H}$, apprendre $\widehat{\MCov}_\eta(\mathcal{A}_{b,c})$ par \cref{eq:learning-apprentissage-reglage} et le noter sur $\mathcal{V}_{b,c}$ par \cref{eq:learning-note}
+    \EndFor
+    \State $\hat\eta_b \gets$ réglage de meilleure note moyenne, par \cref{eq:learning-selection}
+    \State réapprendre $\widehat{\MCov}_b=\widehat{\MCov}_{\hat\eta_b}(\mathcal{A}_b)$ sur tous les jours d'apprentissage
+    \State $L_b \gets$ note de $\widehat{\MCov}_b$ sur $\mathcal{E}_b$, par \cref{eq:learning-note-examen}
+  \EndFor
+  \Ensure notes $L_1,\dots,L_5$ et graphes donnés par $\widehat{\MCov}_1,\dots,\widehat{\MCov}_5$
+\end{algorithmic}
+\end{algorithm}
+
+Les réglages essayés sont
 \begin{equation}
   \regparam\in\{0\}\cup\{10^{-3},\dots,0{,}3\},
   \quad
-  \dof\in\{\infty,30,10,5,3\},
+  \dof\in\{30,10,5,3\},
   \quad
   \Nrank\in\{1,2,3,4,6,8,12,16\},
   \label{eq:learning-grille}
 \end{equation}
-avec sept valeurs de $\regparam$ en progression géométrique, $\dof=\infty$
-pour les méthodes gaussiennes et $\Nrank$ pour les seuls modèles
-factoriels. Les minimiseurs sont calculés avec $\varepsilon=10^{-3}$, pour
-lequel \cref{eq:learning-ecart-lissage} borne l'erreur sur le coût à
-$0{,}08$ au plus, jusqu'à une norme du gradient de $10^{-6}$ ou $20\,000$
-itérations, le chemin en $\regparam$ étant parcouru par valeurs croissantes
-et démarré à chaud\footnote{Pour les modèles factoriels, on écrit
+avec sept valeurs non nulles de $\regparam$ en progression géométrique. La
+grille de $\dof$ ne concerne que la loi $t$, et celle de $\Nrank$ que les
+modèles factoriels: \algname{ggm} a donc $8$ réglages à départager, et
+\algname{egfm} en a $256$. Les minimiseurs sont calculés avec
+$\varepsilon=10^{-3}$, pour lequel \cref{eq:learning-ecart-lissage} borne
+l'erreur sur le coût à $0{,}08$ au plus, jusqu'à une norme du gradient de
+$10^{-6}$ ou $20\,000$ itérations\footnote{Les $\regparam$ sont parcourus par
+valeurs croissantes, chaque calcul partant du minimum précédent. Pour les
+modèles factoriels, on écrit
 $\MCov=\mat{L}\mat{L}^\T+\operatorname{diag}(e^{\vector{s}})$, de même coût, et
-l'on minimise par \textsc{l-bfgs}, plus rapide que le gradient conjugué sur
-la variété quotient. À partir de $\Nrank=10$, le coût a plusieurs minima
-locaux, et le chemin part de cinq points, dont on garde, pour chaque
-$\regparam$, celui de plus faible coût d'apprentissage.}.
+l'on minimise par \textsc{l-bfgs}, plus rapide que le gradient conjugué sur la
+variété quotient. À partir de $\Nrank=10$, le coût a plusieurs minima locaux, et
+l'on part de cinq points, dont on garde, pour chaque $\regparam$, celui de plus
+faible coût d'apprentissage.}. Le protocole a été fixé avant les
+calculs\footnote{Deux points ont été modifiés après un premier passage, et tous
+les calculs ont alors été repris: la résolution des modèles factoriels, qui ne
+convergeait pas, et les rangs $12$ et $16$, ajoutés parce que \algname{egfm}
+retenait le plus grand rang de la grille.}.
 
-Le critère est la log-densité normalisée des observations de test, avec ses
-constantes, faute de quoi les deux familles ne sont pas comparables. Pour un
-jour $\iobs$ dont seules les stations $\mathcal{O}_\iobs$ sont observées,
-avec $q=\abs{\mathcal{O}_\iobs}$ et
-$a=\x_{\iobs,\mathcal{O}}^\T\inv{\MCov_{\mathcal{O}\mathcal{O}}}\x_{\iobs,\mathcal{O}}$,
-\begin{equation}
-  \ell_\iobs(\MCov,\dof)=
-  \begin{cases}
-    -\frac{1}{2}\left(q\log2\pi+\log\Det\MCov_{\mathcal{O}\mathcal{O}}+a\right),
-      & \dof=\infty,\\[4pt]
-    \log\frac{\Gamma(\frac{\dof+q}{2})}{\Gamma(\frac{\dof}{2})(\dof\pi)^{q/2}}
-      -\frac{1}{2}\log\Det\MCov_{\mathcal{O}\mathcal{O}}
-      -\frac{\dof+q}{2}\log\!\left(1+\frac{a}{\dof}\right),
-      & \dof<\infty,
-  \end{cases}
-  \label{eq:learning-score-test}
-\end{equation}
-qui est la densité marginale exacte sur les coordonnées observées dans les
-deux familles. Sur \textsc{gnss}, la validation croisée est imbriquée et
-découpée dans le temps: cinq blocs externes contigus, dont chacun sert de
-test une fois, et dans l'apprentissage restant, quatre blocs internes qui
-servent au choix de $(\regparam,\dof,\Nrank)$ par
-\begin{equation}
-  (\hat\regparam,\hat\dof,\hat\Nrank)
-  =\argmax_{(\regparam,\dof,\Nrank)}\;
-  \frac{1}{4}\sum_{b=1}^{4}\frac{1}{\abs{\mathcal{V}_b}}
-  \sum_{\iobs\in\mathcal{V}_b}\ell_\iobs\!\left(\widehat{\MCov}_{-b}(\regparam,\dof,\Nrank),\dof\right),
-  \label{eq:learning-selection}
-\end{equation}
-où $\mathcal{V}_b$ est le bloc interne $b$ et $\widehat{\MCov}_{-b}$ le
-minimiseur appris sans lui. Le modèle est ensuite réappris sur tout
-l'apprentissage externe et évalué sur le bloc de test, qui ne sert jamais
-au choix. Dix jours sont retirés de l'apprentissage de part et d'autre de
-chaque bloc de validation ou de test.
+\subsubsection{Les données auxquelles il s'applique}
 
-Ce protocole demande deux changements de données. D'abord, la variable est
-l'incrément journalier d'altitude $x_\iobs-x_{\iobs-1}$, et non la position,
-dont l'autocorrélation à un jour vaut $0{,}997$ et dont les jours ne peuvent
-pas être traités comme des tirages. L'incrément garde une autocorrélation de
-$-0{,}29$ à un jour, d'où la marge de dix jours. Ensuite, les stations à plus
-de $20\,\%$ d'incréments manquants sont retirées, ce qui laisse $\Nvar=20$
-stations et $1056$ jours. Enfin, la stabilité du graphe est mesurée par
-l'indice de Jaccard
+Le protocole suppose que chaque observation est une nouvelle mesure du même
+phénomène. Les trois jeux de données ne s'y prêtent pas de la même façon.
+
+Sur \textsc{gnss}, une observation est un jour. L'altitude d'une station change
+peu d'un jour à l'autre, avec une autocorrélation de $0{,}997$, et deux jours
+voisins ne sont donc pas deux mesures distinctes. On travaille par conséquent
+sur l'incrément journalier $\x_\iobs-\x_{\iobs-1}$. Il garde une
+autocorrélation de $-0{,}29$ à un jour, et c'est pourquoi les blocs sont
+contigus et séparés de l'apprentissage par dix jours. Les stations à plus de
+$20\,\%$ d'incréments manquants sont retirées, ce qui laisse $\Nvar=20$
+stations et $1056$ jours, soit environ $211$ jours par examen. La stabilité du
+graphe est mesurée par l'indice de Jaccard
 $J(\edgeset_a,\edgeset_b)=\abs{\edgeset_a\cap\edgeset_b}/\abs{\edgeset_a\cup\edgeset_b}$
 entre les ensembles des $2\Nvar$ plus fortes corrélations partielles
-\cref{eq:learning-rho-partiel} appris sur deux blocs externes, moyenné sur
-les paires de blocs. Les données \texttt{animals}, binaires et dont les
-observations ne sont pas des tirages, n'admettent aucun critère de
-vraisemblance, et le protocole les laisse de côté.
+\cref{eq:learning-rho-partiel} appris pour deux examens, moyenné sur les paires
+d'examens.
+
+Sur données simulées, les observations sont indépendantes et le graphe est
+connu. Le choix de $\eta$ se fait de la même façon, avec quatre blocs tirés au
+hasard, et le bloc d'examen devient inutile, puisque l'on compare directement
+le graphe appris au vrai.
+
+Sur \texttt{animals}, une observation est une question, posée sur tous les
+animaux. Les $102$ questions sont liées entre elles et leurs réponses sont
+binaires. En cacher une partie ne reviendrait pas à cacher de nouvelles mesures,
+et une densité gaussienne ou $t$ n'a pas de sens pour des réponses par oui ou
+par non. Ce jeu de données reste donc en dehors du protocole, et l'on n'en
+donnera qu'une description.
 
 \subsubsection{Ce qu'il reste de la loi \texorpdfstring{$t$}{t} et du modèle factoriel}
 
@@ -987,38 +1200,74 @@ vraisemblance, et le protocole les laisse de côté.
     hyperparamètres choisis par \cref{eq:learning-selection}. $\circ$,
     $\square$: modèles gaussiens; $\bullet$, $\blacksquare$: loi $t$; ronds
     noirs: sans contrainte de rang; carrés rouges: modèles factoriels. À
-    gauche, log-vraisemblance de test \cref{eq:learning-score-test} par jour,
-    un petit point par bloc externe, marqueur et trait pour la moyenne et
-    l'écart type sur les cinq blocs. À droite, indice de Jaccard entre les
-    $2\Nvar$ plus fortes corrélations partielles de deux blocs externes,
+    gauche, note à l'examen \cref{eq:learning-note-examen}, c'est-à-dire la
+    log-vraisemblance de test par jour,
+    un petit point par examen, marqueur et trait pour la moyenne et
+    l'écart type sur les cinq examens. À droite, indice de Jaccard entre les
+    $2\Nvar$ plus fortes corrélations partielles de deux examens,
     moyenne et écart type sur les paires. \provProtocoleEcml}
   \label{fig:learning-protocole-gnss}
 \end{figure}
 
 Sur \textsc{gnss}, la loi $t$ est choisie avec $\hat\dof=5$ dans les cinq
-blocs externes, et elle porte la log-vraisemblance de test de $-25{,}0\pm1{,}8$ à
-$-18{,}2\pm1{,}5$ par jour (\cref{fig:learning-protocole-gnss}). Les blocs
-diffèrent beaucoup entre eux, mais l'écart apparié, de $6{,}8\pm2{,}9$, est
-positif dans les cinq. Ce gain vient surtout des quelques
-jours de déplacement brusque, où la gaussienne perd en moyenne $328$ par
-jour contre $62$ pour la loi $t$, mais il subsiste sur les jours calmes,
-de $2{,}7$ à $4{,}9$ selon le bloc. La contrainte factorielle, en revanche,
-ne change pas la vraisemblance, avec $-0{,}03$ pour \algname{ggfm} face à
-\algname{ggm} et $-0{,}00$ pour \algname{egfm} face à \algname{egm}. Cela
+examens, et elle porte la note moyenne de $-25{,}0\pm1{,}8$ à
+$-18{,}2\pm1{,}5$ par jour (\cref{fig:learning-protocole-gnss}). Les cinq
+blocs ne sont pas équivalents, car les déplacements brusques n'y sont pas aussi
+fréquents.
+On appelle ici jour agité un jour dont l'incrément dépasse, en norme, le
+quantile à $99\,\%$ des jours d'apprentissage. Il y en a $12$ en tout, et le
+\cref{tab:learning-gnss-examens} montre qu'ils sont répartis inégalement. Ils
+sont gardés dans l'apprentissage comme dans l'examen. La comparaison reste
+possible parce qu'elle se fait dans un même bloc, qui est aussi difficile pour
+une méthode que pour l'autre. La loi $t$ obtient la meilleure note dans les
+cinq examens, avec un écart moyen de $6{,}8\pm2{,}9$. Une partie de ce gain vient des
+jours agités, où la note moyenne vaut $-328$ pour la gaussienne et $-62$ pour la
+loi $t$, mais il subsiste sur les jours calmes.
+
+\begin{table}[htb]
+  \centering
+  \small
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Examen $b$ & $1$ & $2$ & $3$ & $4$ & $5$ \\
+    \midrule
+    Jours agités & $3$ & $0$ & $2$ & $1$ & $6$ \\
+    Écart de note, tous les jours & $5{,}8$ & $3{,}9$ & $11{,}2$ & $4{,}9$ & $8{,}0$ \\
+    Écart de note, jours calmes & $2{,}7$ & $3{,}9$ & $4{,}8$ & $4{,}6$ & $4{,}9$ \\
+    \addlinespace
+    $\hat\regparam_b$, \algname{ggm} & $0{,}045$ & $0{,}116$ & $0{,}116$ & $0{,}116$ & $0{,}116$ \\
+    $\hat\regparam_b$, \algname{egm} & $0{,}0026$ & $0{,}0026$ & $0{,}0026$ & $0{,}0026$ & $0{,}0026$ \\
+    \bottomrule
+  \end{tabular}
+  \caption[Protocole examen par examen sur \textsc{gnss}]{Les cinq examens sur
+    les incréments \textsc{gnss}, d'environ $211$ jours chacun. Écart de note:
+    $L_b$ d'\algname{egm} moins $L_b$ de \algname{ggm}
+    \cref{eq:learning-note-examen}, par jour. $\hat\regparam_b$: valeur retenue
+    par \cref{eq:learning-selection}. \provProtocoleEcml}
+  \label{tab:learning-gnss-examens}
+\end{table}
+
+La contrainte factorielle, en revanche,
+ne change pas la note, avec un écart moyen de $-0{,}03$ pour \algname{ggfm} face à
+\algname{ggm} et de $-0{,}00$ pour \algname{egfm} face à \algname{egm}. Cela
 s'explique par les valeurs choisies: le rang retenu va de $3$ à $16$ pour
 \algname{ggfm} et vaut $8$ ou $12$ pour \algname{egfm}, sur $20$ stations,
-si bien que la contrainte reste peu active. Le choix de $\regparam$ est
-d'ailleurs petit pour la loi $t$, de l'ordre de $10^{-3}$, et de l'ordre de
-$0{,}1$ pour la gaussienne. Enfin, le graphe d'\algname{egfm} est le plus
-stable d'un bloc à l'autre, avec un indice de Jaccard de $0{,}81\pm0{,}08$,
+si bien que la contrainte reste peu active. Le graphe d'\algname{egfm} est le plus
+stable d'un examen à l'autre, avec un indice de Jaccard de $0{,}81\pm0{,}08$,
 contre $0{,}76\pm0{,}07$ pour \algname{egm} et $0{,}54\pm0{,}10$ pour
 \algname{ggfm}. L'écart entre \algname{egfm} et \algname{egm} reste
-toutefois dans la dispersion entre blocs.
+toutefois dans la dispersion entre examens.
+
+Le protocole garde une limite. Il suppose une seule structure de dépendance sur
+les trois années, alors qu'une éruption peut modifier les liens entre les
+stations. La loi $t$ donne moins de poids aux jours agités, mais elle ne
+décrit pas un tel changement, et le graphe obtenu est une moyenne sur la
+période.
 
 La \cref{fig:learning-graphes-valides} montre les graphes obtenus. Pour chaque
-méthode, on retient dans chacun des cinq blocs les $2\Nvar=40$ plus fortes
-corrélations partielles, et l'on trace les arêtes retenues dans trois blocs
-au moins. Le nombre d'arêtes communes aux cinq blocs va de $18$ pour
+méthode, on retient pour chacun des cinq examens les $2\Nvar=40$ plus fortes
+corrélations partielles, et l'on trace les arêtes retenues dans trois examens
+au moins. Le nombre d'arêtes communes aux cinq examens va de $18$ pour
 \algname{ggfm} à $32$ pour \algname{egfm}. La contrainte factorielle change
 peu le graphe, puisque \algname{egm} et \algname{egfm} ont $37$ arêtes en
 commun sur $39$. Le modèle ne connaît pas la position des stations, et
@@ -1038,7 +1287,7 @@ propre à la contrainte factorielle.
   \caption[Graphes \textsc{gnss} aux hyperparamètres validés]{Graphes appris
     sur les incréments journaliers du réseau \textsc{gnss}, aux
     hyperparamètres choisis par \cref{eq:learning-selection}. Trait épais:
-    arête retenue dans les cinq blocs externes; trait fin: dans trois ou
+    arête retenue dans les cinq examens; trait fin: dans trois ou
     quatre. Couleurs: communautés du graphe tracé, en blanc une station
     isolée. Étoile: cratère sommital. En bas: agrandissement du sommet
     (cadre noir). Fond de carte: WebObs/IPGP, relief SRTM/NASA.
@@ -1046,11 +1295,8 @@ propre à la contrainte factorielle.
   \label{fig:learning-graphes-valides}
 \end{figure}
 
-Pour \texttt{animals}, il n'y a pas de critère équivalent. Les $102$ réponses
-sont binaires et portent sur des questions liées entre elles, et leur
-vraisemblance gaussienne ou $t$ sur des données non vues n'aurait pas de
-sens. Je me suis donc donné une règle descriptive, la même pour les quatre
-méthodes: on parcourt les $\regparam$ par valeurs décroissantes, à partir du
+Pour \texttt{animals}, que le protocole laisse de côté, je me suis donné une
+règle descriptive, la même pour les quatre méthodes: on parcourt les $\regparam$ par valeurs décroissantes, à partir du
 seuil \cref{eq:learning-seuil-vide} du cas gaussien, et l'on garde la première
 pour laquelle aucun animal n'est isolé. Les graphes obtenus sont donnés à la
 \cref{fig:learning-graphes-animals-converges}, qui est à comparer à la
@@ -1091,8 +1337,7 @@ matériel supplémentaire de l'article: une matrice de précision
 $\Precision=\mat{L}+0{,}1\,\mat{I}$, avec $\mat{L}$ le laplacien pondéré
 (poids uniformes sur $[2,5]$) d'un graphe aléatoire à $\Nvar=50$ sommets,
 des données gaussiennes ou $t_3$ d'échelle $\inv{\Precision}$, et dix
-tirages par condition. Le choix se fait par validation croisée à quatre
-blocs aléatoires, et l'on mesure le F1 des $\abs{\edgeset}$ plus fortes
+tirages par condition. Le réglage est choisi par \cref{eq:learning-selection}, et l'on mesure le F1 des $\abs{\edgeset}$ plus fortes
 corrélations partielles, qui vaut ici la proportion d'arêtes retrouvées. La
 \cref{fig:learning-protocole-synth} donne ce F1 pour les quatre méthodes, et
 l'on compare les méthodes tirage par tirage. La
@@ -1133,11 +1378,22 @@ Les graphes très lisibles de l'article, groupés par le rang, tenaient pour
 une bonne part à un arrêt précoce de l'optimisation, qui agit comme une
 régularisation non écrite dans le modèle.
 
+Revenir sur le code d'un article de 2023 s'est donc révélé utile au-delà de
+la vérification. On a pu séparer ce qui venait du modèle, comme l'apport de la loi
+$t$, de ce qui venait de l'optimiseur et de ses réglages, et l'article ne
+permettait pas de faire cette distinction. Cela n'a été possible que parce que le
+code, les données et l'historique des scripts avaient été rendus publics. Les
+seules figures publiées n'auraient pas suffi à voir que l'optimisation s'était
+arrêtée trop tôt.
+
 \section{Corriger la moyenne: matrices aléatoires et moyenne de Fréchet}
 \label{sec:learning-frechet}
 
 \begin{contributions}
   Cette section reprend \fullcite{ICML24}, reproduit \papersloc{} p.~\paperpage{ICML24}.
+  La \cref{subsec:learning-reprise} y ajoute un travail nouveau, fait pour ce
+  mémoire, qui reprend les expériences hyperspectrales avec le même traitement
+  pour toutes les méthodes.
 \end{contributions}
 
 Dans la section précédente, la covariance empirique était estimée avec peu
@@ -1996,7 +2252,7 @@ confirmé et ce qu'elle a corrigé.
   \caption[Les deux travaux du chapitre et leur reprise]{Les deux travaux du
     chapitre en regard. Les deux dernières lignes résument la reprise des
     expériences faite pour ce mémoire
-    (\cref{subsec:learning-graphe-rejeu,subsec:learning-reprise}).}
+    (\cref{subsec:learning-graphe-rejeu,subsec:learning-graphe-validation,subsec:learning-reprise}).}
   \label{tab:learning-deux-facons}
 \end{table}
 
@@ -2004,7 +2260,7 @@ Pour les graphes, la reprise a permis d'évaluer séparément la loi elliptique 
 la contrainte factorielle. Le choix du générateur $\densgen$ relève de la
 modélisation, et nous l'avions fait a priori en fixant une loi $t$ à $\dof=5$
 degrés de liberté. La validation croisée sur les données \textsc{gnss} retient
-la même valeur dans les cinq blocs externes, et la loi $t$ y gagne $6{,}8$ en
+la même valeur dans les cinq examens, et la loi $t$ y gagne $6{,}8$ en
 log-vraisemblance de test par jour sur la gaussienne. Sur données simulées,
 elle coûte au plus $0{,}05$ de F1 lorsque les données sont gaussiennes. Je
 recommande donc de partir d'une loi $t$ et de choisir $\dof$ sur des données

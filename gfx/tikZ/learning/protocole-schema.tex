@@ -1,0 +1,58 @@
+\figprepare
+% Validation croisee imbriquee du protocole (subsec:learning-graphe-validation) :
+% (a) decoupage des jours, (b) choix du reglage, (c) note a l'examen.
+% Style « planche » (design-tikz.tex). Vermillon : examen ; outremer :
+% validation ; ocre : apprentissage ; blanc : jours retires.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \tikzset{
+    pr app/.style={fill=ctproperty!14, draw=plencre!80, line width=.35pt},
+    pr val/.style={pl footprint},
+    pr exa/.style={pl cut},
+    pr vide/.style={draw=plencre!45, line width=.3pt, dash pattern=on 1.5pt off 1.3pt}}
+  % \prbande{y}{hauteur}{bloc de validation, 0 si aucun}{exa|vide}
+  % cinq blocs de largeur 1.7 ; l'examen est le bloc 2 ; marge .1
+  \def\prbande#1#2#3#4{%
+    \foreach \kk in {1,3,4,5}{%
+      \pgfmathsetmacro\xa{1.7*(\kk-1)}\pgfmathsetmacro\xb{1.7*\kk}%
+      \pgfmathsetmacro\xa{\xa+(\kk==3)*.1+(\kk==#3+1)*(\kk>3)*.1}%
+      \pgfmathsetmacro\xb{\xb-(\kk==1)*.1-(\kk==#3-1)*(\kk>2)*.1}%
+      \ifnum\kk=#3\relax
+        \path[pr val] (\xa,#1) rectangle (\xb,#1+#2);
+      \else
+        \path[pr app] (\xa,#1) rectangle (\xb,#1+#2);
+      \fi}
+    \path[pr #4] (1.7,#1) rectangle (3.4,#1+#2);}
+
+  % ======================================================= a. decouper
+  \begin{scope}[yshift=5.55cm]
+    \pltitle{a}{Mettre un bloc de jours de côté}{13.1}{1.35}
+    \prbande{.35}{.5}{0}{exa}
+    \draw[pl track] (0,.1) -- (8.7,.1) node[pl label, anchor=west] {jours};
+    \node[fill=white, inner sep=1.5pt, font=\footnotesize, text=ctdefinition] at (2.55,.6) {$\mathcal{E}_b$};
+    \foreach \x in {.8,4.3,5.95,7.65} \node[font=\footnotesize] at (\x,.6) {$\mathcal{A}_b$};
+    \node[pl label, anchor=west, text width=3.5cm] at (9.5,.62) {$\mathcal{E}_b$: examen, caché\\$\mathcal{A}_b$: apprentissage};
+  \end{scope}
+
+  % ======================================================= b. choisir
+  \begin{scope}[yshift=1.95cm]
+    \pltitle{b}{Choisir le réglage, sans toucher à l'examen}{13.1}{2.45}
+    \foreach \c/\k/\y in {1/1/1.75, 2/3/1.25, 3/4/.75, 4/5/.25}{
+      \prbande{\y}{.34}{\k}{vide}
+      \pgfmathsetmacro\xm{1.7*(\k-.5)}
+      \node[fill=white, inner sep=1pt, font=\scriptsize, text=cttheorem] at (\xm,\y+.17) {$\mathcal{V}_{b,\c}$};
+      \draw[pl arrow, shorten <=1pt, shorten >=1pt] (8.55,\y+.17) -- (9.05,\y+.17);
+      \node[pl label, anchor=west, font=\footnotesize] at (9.05,\y+.17) {note \c};}
+    \draw[pl brace] (10.1,2.12) -- (10.1,.22);
+    \node[pl label, anchor=west, text width=2.6cm] at (10.35,1.17) {moyenne pour\\chaque $\eta$, puis\\le meilleur: $\hat\eta_b$};
+  \end{scope}
+
+  % ======================================================= c. noter
+  \begin{scope}
+    \pltitle{c}{Réapprendre avec ce réglage, et noter une fois}{13.1}{1.15}
+    \prbande{.2}{.5}{0}{exa}
+    \node[fill=white, inner sep=1.5pt, font=\footnotesize, text=ctdefinition] at (2.55,.45) {$\mathcal{E}_b$};
+    \foreach \x in {.8,4.3,5.95,7.65} \node[font=\footnotesize] at (\x,.45) {$\mathcal{A}_b$};
+    \draw[pl arrow, shorten <=1pt, shorten >=1pt] (8.55,.45) -- (9.05,.45);
+    \node[pl label, anchor=west] at (9.05,.45) {note $L_b$ sur $\mathcal{E}_b$ seul};
+  \end{scope}
+\end{tikzpicture}
