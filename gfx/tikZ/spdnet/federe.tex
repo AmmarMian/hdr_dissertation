@@ -1,0 +1,49 @@
+\figprepare%
+% Un tour d'apprentissage federe (\cref{fig:spdnet-federe}). Les covariances ne
+% quittent pas les sites (cadres) ; seuls les parametres circulent.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \input{gfx/tikZ/spdnet/style.tex}
+  \newcommand\poids[3]{% \poids{x}{y}{couleur} : W en haut, tete euclidienne dessous
+    \path[fill=#3!14, draw=#3, line width=.55pt] (#1,#2) rectangle ++(.42,.75);
+    \foreach \k in {1,2} \draw[#3!50, line width=.3pt] (#1+.14*\k,#2) -- ++(0,.75);
+    \path[fill=plencre!10, draw=plencre!70, line width=.4pt] (#1+.52,#2+.2) rectangle ++(.5,.35);}
+  % serveur
+  \draw[plencre, line width=.6pt, fill=white] (3.3,1.55) rectangle (9.8,3.55);
+  \node[pl op, anchor=south west, inner xsep=0pt] at (3.3,3.6) {\textsc{serveur}};
+  \foreach \x in {3.55,4.75,5.95} {\poids{\x}{2.35}{cttheorem}}
+  \draw[pl arrow] (7.1,2.72) -- (8.3,2.72);
+  \poids{8.45}{2.35}{ctdefinition}
+  \node[pl label, anchor=north] at (4.95,2.3) {$\netparam_{\iround}^{(1)},\dots,\netparam_{\iround}^{(\Nclient)}$};
+  \node[pl label, pl labelA, anchor=north] at (8.95,2.3) {$\netparam_{\iround+1}$};
+  \node[pl op, anchor=south] at (7.7,2.78) {\textsc{agréger}};
+  % clients
+  \foreach \x/\c/\i in {0/1/1, 4.55/2/2, 9.1/{\Nclient}/3} {
+    \draw[plencre, line width=.6pt, fill=white] (\x,-3.3) rectangle (\x+4.0,-.75);
+    \node[pl op, anchor=south west, inner xsep=0pt] at (\x,-3.72) {\textsc{site} $\c$};
+    % donnees locales : des covariances reelles, tuiles de la figure EEG
+    \foreach \d in {.24,.12,0} {
+      \node[inner sep=0pt, anchor=south west] at (\x+.1+\d,-2.3+\d) {\includegraphics[width=.85cm]{gfx/generated/spdnet_eeg_covariance/eeg-covariance/cov.png}};
+      \draw[plencre, line width=.35pt] (\x+.1+\d,-2.3+\d) rectangle ++(.85,.85);}
+    \node[pl label, anchor=north] at (\x+.65,-2.37) {$\dataclient^{(\c)}$};
+    \draw[pl arrow] (\x+1.4,-1.75) -- (\x+2.75,-1.75);
+    \node[pl label, anchor=north, align=center] at (\x+2.1,-1.85) {$\Nepoch$ époques\\locales};
+    \poids{\x+2.9}{-2.12}{cttheorem}
+    \node[pl label, anchor=north] at (\x+3.4,-2.17) {$\netparam_{\iround}^{(\c)}$};}
+  \node[pl label] at (8.83,-2.0) {$\cdots$};
+  % echanges
+  \foreach \xs/\xd/\a/\b in {3.9/3.35/1.2/.7, 6.35/5.9/0/0, 9.1/9.65/0/0}
+    \draw[draw=ctdefinition, line width=.8pt, -{Latex[length=4.5pt,width=3pt]}] (\xs,1.45) -- ({\xs+(\xs-6.55)*.75-.12},-.65);
+  \foreach \xs in {4.4, 6.85, 9.6}
+    \draw[draw=cttheorem, line width=.8pt, -{Latex[length=4.5pt,width=3pt]}] ({\xs+(\xs-6.55)*.75+.1},-.65) -- (\xs,1.45);
+  \node[pl label, pl labelA, anchor=west, inner xsep=0pt] at (0,1.1) {1. envoi de $\netparam_{\iround}$};
+  \node[pl label, anchor=north west, inner xsep=0pt, align=left] at (0,.85) {2. apprentissage\\\phantom{2. }local};
+  \node[pl label, pl labelB, anchor=west] at (11.2,.75) {3. retour};
+  \node[pl label, anchor=west] at (11.2,.25) {4. agrégation};
+  % legende
+  \path[fill=cttheorem!14, draw=cttheorem, line width=.55pt] (.1,-4.45) rectangle ++(.2,.36);
+  \node[pl op, anchor=west] at (.36,-4.27) {poids $\Wlayer_\ilayer\in\Stiefel{\dlayer{\ilayer-1}}{\dlayer{\ilayer}}$};
+  \path[fill=plencre!10, draw=plencre!70, line width=.4pt] (4.5,-4.38) rectangle ++(.34,.22);
+  \node[pl op, anchor=west] at (4.9,-4.27) {sortie $\MSoftmax,\Vsoftmax$ (euclidienne)};
+  \node[pl label, anchor=east] at (13.1,-4.27) {les covariances restent sur leur site};
+  \pgfresetboundingbox \path (-.02,-4.6) rectangle (13.12,4.0);
+\end{tikzpicture}

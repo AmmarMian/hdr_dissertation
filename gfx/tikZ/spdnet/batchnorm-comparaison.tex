@@ -1,0 +1,56 @@
+\figprepare%
+% La normalisation par batch dans R^2 et sur SPD(2) (\cref{fig:spdnet-bn-comparaison}).
+% Points calcules : en haut, neuf vecteurs centres, reduits, puis affines ; en bas,
+% neuf matrices 2x2 placees dans le cone, recentrees par leur moyenne geometrique
+% puis par le biais B. Projection oblique (x+.25y, z+.18y).
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \input{gfx/tikZ/spdnet/style.tex}
+  \tikzset{pt/.style={fill=plencre!70}, moy/.style={fill=ctdefinition}}
+  % ---------------------------------------------------------- euclidien
+  \pltitle{a}{Dans $\R^2$}{13.1}{1.55}
+  \newcommand\axes{\draw[pl axe, plencre!60, ->] (-1.55,0) -- (1.6,0); \draw[pl axe, plencre!60, ->] (0,-1.15) -- (0,1.2);}
+  \begin{scope}[shift={(1.75,0)}, scale=.62]
+    \draw[plencre!60, line width=.4pt, ->] (-.9,-.9) -- (2.6,-.9);\draw[plencre!60, line width=.4pt, ->] (-.6,-1.2) -- (-.6,1.6);
+    \foreach \x/\y in {-.055/.749,.972/.41,1.652/1.429,1.255/.716,1.514/1.141,2.273/1.726,1.607/1.532,1.387/.821,1.821/1.471}
+      \fill[pt] (\x,\y-.9) circle (1.7pt);
+    \fill[moy] (1.381,.21) circle (2.6pt); \node[pl label, pl labelA, anchor=north west] at (1.4,.15) {$\mu$};
+  \end{scope}
+  \begin{scope}[shift={(6.55,0)}, scale=.62]
+    \axes
+    \foreach \x/\y in {-2.344/-.843,-.667/-1.637,.443/.745,-.205/-.922,.218/.071,1.457/1.437,.369/.985,.01/-.676,.719/.842}
+      \fill[pt] (.7*\x,.7*\y) circle (1.7pt);
+    \fill[moy] (0,0) circle (2.6pt); \node[pl label, pl labelA, anchor=north west] at (0,0) {$0$};
+  \end{scope}
+  \begin{scope}[shift={(11.15,0)}, scale=.62]
+    \axes
+    \foreach \x/\y in {-1.838/.194,-1.167/-.282,-.723/1.147,-.982/.147,-.813/.742,-.317/1.562,-.753/1.291,-.896/.294,-.612/1.205}
+      \fill[pt] (.8*\x,.8*\y) circle (1.7pt);
+    \fill[moy] (-.72,.56) circle (2.6pt); \node[pl label, pl labelA, anchor=north east] at (-.72,.5) {$\beta$};
+  \end{scope}
+  \draw[pl arrow] (3.55,0) -- node[pl op, above] {$\dfrac{x-\mu}{\sigma}$} (5.35,0);
+  \draw[pl arrow] (8.0,0) -- node[pl op, above] {$\gamma\,x+\beta$} (10.15,0);
+  % -------------------------------------------------------------- le cone
+  \begin{scope}[shift={(0,-4.4)}]
+    \pltitle{b}{Dans $\SPD{2}$}{13.1}{2.35}
+    \newcommand\cone{%
+      \path[pl cone] (0,0) -- plot[domain=3.98:204.09, samples=40] ({2.45*(cos(\x)+.25*sin(\x))},{2.45*(1+.18*sin(\x))}) -- cycle;
+      \draw[pl spdedge, plencre!70] plot[domain=0:360, samples=70] ({2.45*(cos(\x)+.25*sin(\x))},{2.45*(1+.18*sin(\x))});
+      \draw[pl spdedge, plencre!70] (0,0) -- (2.45*1.015,2.45*1.0125) (0,0) -- (-2.45*1.0149,2.45*.9265);}
+    \foreach \X/\pts/\mx/\my/\nom/\anc in {
+      1.95/{1.658/2.137,.56/1.084,.901/1.753,.638/1.147,1.039/1.712,1.023/1.735,.987/1.776,.739/1.34,1.146/2.023}/.885/1.521/{\Fmean}/west,
+      6.55/{.347/1.394,-.197/.923,-.021/1.036,-.124/.906,.068/1.075,.089/1.022,.034/1.058,-.061/.923,-.02/1.323}/0/1/{\Id{2}}/west,
+      11.15/{.616/2.349,-.135/1.462,.061/1.057,-.048/1.4,.197/1.408,.209/1.197,.139/1.186,.021/1.242,.11/1.712}/.105/1.331/{\Covbias^2}/east}
+      {\begin{scope}[shift={(\X,-1.15)}, scale=.76]
+        \cone
+        \foreach \x/\y in \pts \fill[pt] (\x,\y) circle (1.05pt);
+        \fill[moy] (\mx,\my) circle (1.7pt);
+        \node[pl label, pl labelA, anchor=\anc, inner sep=4pt] (n) at ({\mx+ifthenelse(\mx>.5,-.75,ifthenelse(\mx<.05,.28,-.22))},{\my-.12}) {$\nom$};
+      \end{scope}}
+    \draw[pl arrow] (3.35,-.6) -- node[pl op, below=2pt] {$\Fmean^{-1/2}\MCov\Fmean^{-1/2}$} (5.2,-.6);
+    \draw[pl arrow] (7.95,-.6) -- node[pl op, below=2pt] {$\Covbias\,\bnnorm\,\Covbias$} (9.8,-.6);
+  \end{scope}
+  \node[pl label] at (1.95,-5.9) {batch};
+  \node[pl label] at (6.55,-5.9) {batch recentré};
+  \node[pl label] at (11.15,-5.9) {position apprise};
+  \pgfresetboundingbox \path (0,-6.15) rectangle (13.1,2.0);
+\end{tikzpicture}

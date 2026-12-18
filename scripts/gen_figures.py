@@ -12,7 +12,7 @@ INFRA_PARAMS = {"storage_path", "export_path", "output_dir"}
 # Options d'execution sans effet sur le resultat : absentes de la marge.
 RUN_OPTIONS = {"backend", "n_workers", "export", "show_interactive", "debug",
                "chunk_size", "batch", "export_tikz", "quiet", "log_debug",
-               "report_memory", "splitting", "iteration_chunk", "data_path", "workers"}
+               "report_memory", "splitting", "iteration_chunk", "data_path", "workers", "with"}
 # Options de mise en page, et options heritees du parseur commun que
 # l'experience n'utilise pas.
 LAYOUT_PARAMS = {"axis_width", "axis_height"}

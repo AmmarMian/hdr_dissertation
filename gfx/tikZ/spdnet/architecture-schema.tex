@@ -1,0 +1,39 @@
+\figprepare%
+% Schema general d'un reseau SPDnet (\cref{fig:spdnet-architecture}).
+% Une boite par couche, avec sa formule ; au-dessus des fleches, la representation
+% qui passe ; sous les boites, les parametres (appris en outremer, seuil fixe en
+% vermillon) ; en bas, l'espace ou vivent les representations.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \input{gfx/tikZ/spdnet/style.tex}
+  \tikzset{couche/.style={pl box, minimum height=11mm, inner xsep=3pt, inner ysep=3pt}}
+  % couches
+  \node[couche, minimum width=19mm] (bimap) at (2.05,0) {\BiMap\\[2pt]$\Wlayer_\ilayer^\T\MCov_{\ilayer-1}\Wlayer_\ilayer$};
+  \node[couche, minimum width=23mm] (reeig) at (4.75,0) {\ReEig\\[2pt]$\Unit\max(\eigset,\reeigeps)\Unit^\T$};
+  \node[couche, minimum width=17mm] (logeig) at (7.65,0) {\LogEig\\[2pt]$\Unit\log(\eigset)\Unit^\T$};
+  \node[couche, minimum width=15mm] (tete) at (10.2,0) {\textsc{linéaire}\\[2pt]$\MSoftmax\vector{v}+\Vsoftmax$};
+  \node[couche, minimum width=10mm] (soft) at (11.95,0) {$\softmax$};
+  % bloc repete
+  \draw[plencre!60, line width=.4pt, rounded corners=1.5pt] (.9,-.78) rectangle (6.1,.78);
+  \node[pl label, anchor=south] at (3.5,.8) {bloc \BiRe{}, pour $\ilayer=1,\dots,\Nlayer$};
+  % fleches et representations
+  \node[pl op, anchor=east] (entree) at (.5,0) {$\MCov_0$};
+  \draw[pl arrow] (entree.east) -- (bimap.west);
+  \draw[pl arrow] (bimap) -- (reeig);
+  \draw[pl arrow] (reeig) -- (logeig);
+  \node[pl op, anchor=south] at (6.39,.04) {$\MCov_\Nlayer$};
+  \draw[pl arrow] (logeig) -- node[pl op, above=1pt] {$\vech$} (tete);
+  \draw[pl arrow] (tete) -- (soft);
+  \draw[pl arrow] (soft) -- (12.85,0) node[pl op, anchor=west, inner sep=0pt] {$\hat{\vector{y}}$};
+  % parametres
+  \node[pl op, text=cttheorem] at (2.05,-1.06) {$\Wlayer_\ilayer\in\Stiefel{\dlayer{\ilayer-1}}{\dlayer{\ilayer}}$};
+  \node[pl op, text=ctdefinition] at (4.75,-1.06) {$\reeigeps$ fixé};
+  \node[pl op, text=cttheorem] at (10.2,-1.06) {$\MSoftmax,\;\Vsoftmax$};
+  % retropropagation
+  \draw[pl back, rounded corners=2pt] (soft.south) -- (11.95,-1.5) -- (.25,-1.5) -- (.25,-.25);
+  \node[pl label, pl labelB, fill=white, inner xsep=3pt] at (7.6,-1.5) {rétropropagation des gradients};
+  % espaces
+  \path[pl spd] (0,-2.0) rectangle (6.55,-1.89);
+  \path[pl tangentband] (6.65,-2.0) rectangle (13.1,-1.89);
+  \node[pl label, anchor=north west] at (0,-2.03) {matrices définies positives};
+  \node[pl label, anchor=north west] at (6.65,-2.03) {espaces vectoriels};
+\end{tikzpicture}

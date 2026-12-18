@@ -1,0 +1,46 @@
+\figprepare%
+% Le probleme de classification (\cref{fig:spdnet-probleme}) : trois fenetres de
+% Salinas, leurs covariances, la fonction a apprendre et ses sorties. Donnees :
+% qanat run 96.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \input{gfx/tikZ/spdnet/style.tex}
+  \input{gfx/generated/spdnet_architecture/probleme-spdnet/data.tex}
+  \path (0,-5.1) rectangle (13.1,1.55);
+  \foreach \row/\tag/\nom in {0/a/jachère, 1/b/chaume, 2/c/laitue} {
+    \begin{scope}[shift={(0,-1.75*\row)}]
+      % spectres centres de la fenetre
+      \edef\courbes{\csname probspectres\tag\endcsname}
+      \foreach \c in \courbes
+        \draw[plencre, line width=.2pt, opacity=.45, shift={(0,0)}, x=3.1cm/33, y=.62cm] plot coordinates {\c};
+      \draw[pl axe] (0,-.7) -- (3.1,-.7);
+      % covariance
+      \node[inner sep=0pt] (S\tag) at (5.15,0)
+        {\includegraphics[width=1.4cm]{gfx/generated/spdnet_architecture/probleme-spdnet/probleme\row.png}};
+      \draw[plencre, line width=.4pt] (S\tag.south west) rectangle (S\tag.north east);
+      \draw[pl arrow] (3.3,0) -- (4.3,0);
+      \draw[pl arrow] (6,0) -- (7.15,0);
+      % probabilites
+      \draw[pl arrow] (8.65,0) -- (9.55,0);
+      \draw[pl axe] (9.75,-.55) -- (11.6,-.55);
+      \edef\probas{\csname probproba\tag\endcsname}
+      \edef\bonne{\csname problabel\tag\endcsname}
+      \foreach \i/\v in \probas {
+        \ifnum\i=\bonne\relax
+          \fill[ctdefinition] (9.82+.11*\i,-.55) rectangle +(.07,1.1*\v);
+        \else
+          \fill[plencre!55] (9.82+.11*\i,-.55) rectangle +(.07,1.1*\v);
+        \fi}
+      \node[pl label, anchor=west] at (11.85,0) {\nom};
+    \end{scope}}
+  % la fonction, commune aux trois lignes
+  \draw[cttheorem, line width=.8pt, fill=white] (7.2,-4.25) rectangle (8.6,.75);
+  \node[text=cttheorem] at (7.9,-1.6) {$\netfun_{\netparam}$};
+  \node[pl label, text=cttheorem, align=center] at (7.9,-2.15) {à régler};
+  % titres
+  \node[pl op, anchor=south] at (1.55,.95) {$\X_\iobs\in\R^{\dlayer{0}\times n}$};
+  \node[pl op, anchor=south] at (5.15,.95) {$\MCov_\iobs\in\SPD{\dlayer{0}}$};
+  \node[pl op, anchor=south] at (10.7,.95) {$\hat{\vector{y}}_\iobs$};
+  \node[pl op, anchor=south west] at (11.85,.95) {$\classlabel_\iobs$};
+  \node[pl label, anchor=north] at (1.55,-4.3) {bandes spectrales};
+  \node[pl label, anchor=north] at (10.7,-4.15) {seize classes};
+\end{tikzpicture}

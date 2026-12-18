@@ -1,0 +1,49 @@
+\figprepare%
+% Les quatre changements de conditions d'acquisition (\cref{fig:spdnet-gpr-scenarios}).
+% Effectifs : apprentissage + validation, puis test (JSTARS25, tableau 4).
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \input{gfx/tikZ/spdnet/style.tex}
+  % \antenne{x}{hauteur en cm}{couleur du trait} : 100 cm = 1 cm de dessin
+  \newcommand\antenne[3]{%
+    \draw[pl elem, draw=#3] (#1-.2,{#2/100}) rectangle ++(.4,.2);
+    \draw[#3, line width=.35pt, dash pattern=on 1.4pt off 1.2pt] (#1,{#2/100}) -- (#1,0);}
+  % \solp{x gauche}{largeur}{lavis}{motif}
+  \newcommand\solp[4]{\path[fill=#3] (#1,-.42) rectangle ++(#2,.42);
+    \path[pattern=#4, pattern color=plencre!55] (#1,-.42) rectangle ++(#2,.42);
+    \draw[pl groundline] (#1,0) -- ++(#2,0);}
+  % \goutte{x} : sol humide
+  \newcommand\eau[2]{\foreach \k in {.3,.9,1.5,2.1} \fill[cttheorem!75] ({#1+\k*#2/2.4},-.52) circle (.045);}
+  \node[pl op] at (5.0,1.75) {apprentissage et validation};
+  \node[pl op] at (10.2,1.75) {test};
+  \foreach \l/\t/\y in {A/hauteur/0, B/fréquence/-2.15, C/gravier/-4.3, D/sable/-6.45} {
+    \node[anchor=west, inner sep=0pt, text=ctdefinition] at (0,\y+.55) {\cttitlefont\l.~\textcolor{plencre}{\t}};}
+  \foreach \y in {1.5,-.75,-2.9,-5.05} \draw[plencre!25, line width=.3pt] (0,\y) -- (13.1,\y);
+  \foreach \y in {0,-2.15,-4.3,-6.45} \draw[pl arrow] (7.45,\y+.35) -- (8.35,\y+.35);
+  % A : 75 et 100 cm -> 50 cm
+  \solp{3.0}{4.0}{ctproperty!10}{{Lines[angle=45,distance=2.6pt,line width=.25pt]}}\solp{8.8}{2.8}{ctproperty!10}{{Lines[angle=45,distance=2.6pt,line width=.25pt]}}
+  \antenne{4.1}{75}{plencre}\antenne{5.7}{100}{plencre}\antenne{10.0}{50}{ctdefinition}
+  \node[pl op, anchor=west] at (4.35,.85) {75~cm};\node[pl op, anchor=west] at (5.95,1.1) {100~cm};
+  \node[pl op, anchor=west, text=ctdefinition] at (10.25,.6) {50~cm};
+  \node[pl label, anchor=east] at (13.1,-.2) {713 / 79};
+  % B : 350 -> 200 MHz (ondelettes de Ricker a l'echelle)
+  \begin{scope}[shift={(0,-2.15)}]
+    \draw[plencre, line width=.8pt] plot[domain=-1.6:1.6, samples=160] ({5.0+\x},{.3+.75*(1-2*(3.5*\x)^2)*exp(-(3.5*\x)^2)});
+    \draw[ctdefinition, line width=.8pt] plot[domain=-1.3:1.3, samples=160] ({10.2+\x},{.3+.75*(1-2*(2*\x)^2)*exp(-(2*\x)^2)});
+    \node[pl op, anchor=west] at (5.5,.85) {350~MHz};\node[pl op, anchor=west, text=ctdefinition] at (10.9,.85) {200~MHz};
+    \node[pl label, anchor=east] at (13.1,-.2) {443 / 49};
+  \end{scope}
+  % C : gravier sec -> gravier humide ; D : sable humide -> sable sec
+  \begin{scope}[shift={(0,-4.3)}]
+    \solp{3.0}{4.0}{ctproperty!10}{{Dots[distance=3pt,radius=.75pt]}}\solp{8.8}{2.8}{ctproperty!10}{{Dots[distance=3pt,radius=.75pt]}}
+    \path[fill=cttheorem!22, fill opacity=.6] (8.8,-.42) rectangle ++(2.8,.42);
+    \node[pl op] at (5.0,.4) {sec};\node[pl op, text=ctdefinition] at (10.2,.4) {humide};
+    \node[pl label, anchor=east] at (13.1,-.2) {443 / 49};
+  \end{scope}
+  \begin{scope}[shift={(0,-6.45)}]
+    \solp{3.0}{4.0}{ctproperty!10}{{Dots[distance=1.7pt,radius=.28pt]}}\solp{8.8}{2.8}{ctproperty!10}{{Dots[distance=1.7pt,radius=.28pt]}}
+    \path[fill=cttheorem!22, fill opacity=.6] (3.0,-.42) rectangle ++(4.0,.42);
+    \node[pl op] at (5.0,.4) {humide};\node[pl op, text=ctdefinition] at (10.2,.4) {sec};
+    \node[pl label, anchor=east] at (13.1,-.2) {756 / 84};
+  \end{scope}
+  \pgfresetboundingbox \path (0,-6.95) rectangle (13.15,2.0);
+\end{tikzpicture}

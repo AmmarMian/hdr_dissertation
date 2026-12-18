@@ -1,0 +1,48 @@
+\figprepare%
+% Acquisition d'un radargramme (\cref{fig:spdnet-gpr-acquisition}). A gauche, le
+% radar se deplace au-dessus du sol ; a droite, le radargramme obtenu : pour un
+% objet en (x0, z0), antenne a la hauteur h, l'echo arrive au temps de trajet
+% aller-retour. L'hyperbole est calculee avec la geometrie du panneau de gauche
+% (trajet droit, meme vitesse dans l'air et le sol).
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \input{gfx/tikZ/spdnet/style.tex}
+  \def\xo{3.0}\def\zo{1.55}\def\ho{.75}
+  \begin{scope}
+    \pltitle{a}{Acquisition}{6.1}{2.0}
+    % sol
+    \path[pl ground] (0,-2.6) rectangle (6.1,0);
+    \draw[pl groundline] (0,0) -- (6.1,0);
+    % trajets vers l'objet
+    \foreach \x/\o in {1.0/.45, 3.0/1, 5.0/.45} {
+      \draw[pl beamedge, opacity=\o, line width=.6pt] (\x,\ho) -- (\xo,-\zo);
+      \draw[pl elem, opacity=\o] (\x-.22,\ho) rectangle ++(.44,.26);}
+    \draw[pl guide] (0,\ho) -- (6.1,\ho);
+    \draw[pl track] (3.5,1.3) -- (5.3,1.3) node[pl label, midway, above] {déplacement $x$};
+    \node[pl label, anchor=east] at (2.75,1.3) {antenne};
+    \draw[pl leader, {Bar[width=3pt]}-{Bar[width=3pt]}] (.35,0) -- (.35,\ho) node[pl label, midway, right] {$h$};
+    % objet
+    \fill[ctdefinition] (\xo,-\zo) circle (.13);
+    \node[pl label, pl labelA, fill=white, anchor=west, inner sep=1.5pt] at (\xo+.35,-\zo-.12) {objet enfoui};
+    \node[pl label, fill=white, inner sep=1.5pt, anchor=south west] at (.15,-2.45) {sol: sable ou gravier, sec ou humide};
+  \end{scope}
+  \begin{scope}[shift={(7.2,0)}]
+    \pltitle{b}{Radargramme}{5.9}{2.0}
+    \draw[pl spdedge, fill=white] (0,-2.6) rectangle (5.9,1.45);
+    \begin{scope}
+      \clip (0,-2.6) rectangle (5.9,1.45);
+      % surface du sol : echo plat a la distance h
+      \foreach \d/\c in {0/plencre, .1/plencre!35}
+        \draw[\c, line width=.9pt] (0,{1.45-.95*\ho-\d}) -- (5.9,{1.45-.95*\ho-\d});
+      % echo de l'objet : racine de (x-x0)^2 + (h+z0)^2
+      \foreach \d/\c/\w in {-.12/plencre!35/.8, 0/ctdefinition/1.2, .12/plencre!35/.8}
+        \draw[\c, line width=\w pt] plot[domain=0:5.9, samples=60] (\x,{1.45-.95*sqrt((\x-2.95)^2+(\ho+\zo)^2)-\d});
+    \end{scope}
+    \draw[pl track] (0,1.45) -- (0,-2.95) node[pl label, anchor=west, inner sep=3pt] {temps $t$};
+    \node[pl label, anchor=south east] at (5.9,1.47) {position $x$};
+    \node[pl label, fill=white, anchor=west, inner sep=1.5pt] at (3.6,.98) {surface du sol};
+    \draw[pl guide] (2.95,{1.45-.95*(\ho+\zo)}) -- (2.95,1.45);
+    \node[pl label, pl labelA, anchor=north, fill=white, inner sep=1pt, align=center] at (2.95,-1.2) {sommet au-dessus\\de l'objet};
+    \node[pl label, anchor=south] at (2.95,-2.55) {$t(x)=\frac{2}{v}\sqrt{(x-x_0)^2+(h+z_0)^2}$};
+  \end{scope}
+  \pgfresetboundingbox \path (0,-3.05) rectangle (13.15,2.5);
+\end{tikzpicture}

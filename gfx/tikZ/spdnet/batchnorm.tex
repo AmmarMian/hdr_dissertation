@@ -1,7 +1,7 @@
 \figprepare
 % Normalisation par batch, en style « planche » : deux bandes de la largeur du
-% texte. En haut la passe avant (de gauche a droite), le batch dessine comme un
-% nuage de matrices que l'on recentre en I puis en B. En bas la passe arriere
+% texte. En haut la passe avant (de gauche a droite), le batch dessine comme une
+% pile de matrices, recentree en I puis deplacee par B. En bas la passe arriere
 % (de droite a gauche, tirets outremer). L'entree agit sur la sortie par deux
 % chemins : par la moyenne (chaine principale) et directement (vermillon), a
 % l'aller comme au retour, d'ou la somme de deux termes a gauche.
@@ -9,41 +9,39 @@
 \input{gfx/tikZ/spdnet/style.tex}
 \begin{tikzpicture}[x=1cm, y=1cm, planche]
 
-  % \nuage{centre}{teinte des points}{nom} : un batch de matrices SPD
+  % \nuage{centre}{teinte}{nom} : un batch de matrices SPD, en pile de tuiles
   \newcommand\nuage[3]{%
-    \path[pl spd] (#1) ellipse[x radius=0.62, y radius=0.44];
-    \foreach \a/\r in {15/.40,75/.28,135/.42,195/.33,250/.25,315/.38}
-      \fill[#2] ($(#1)+(\a:\r*1.2 and \r*0.85)$) circle (1.3pt);
+    \foreach \d in {.16,.08,0}
+      \draw[draw=plencre, line width=.4pt, fill=white] ($(#1)+(-.36+\d,-.42+\d)$) rectangle ++(.64,.64);
+    \foreach \i in {0,...,3} \foreach \j in {0,...,3} {%
+      \pgfmathtruncatemacro\t{max(6,58-20*abs(\i-\j))}%
+      \fill[#2!\t!white] ($(#1)+(-.34+.15*\i,.05-.15*\j)$) rectangle ++(.15,.15);}
     \coordinate (#3) at (#1);}
 
   % ================================================================ passe avant
   \begin{scope}[yshift=3.1cm]
     \pltitle{a}{Passe avant}{13.1}{1.25}
-    \nuage{1.0,0}{plencre!75}{S}
+    \nuage{1.0,0}{plencre}{S}
     \node[pl label, anchor=north] at (1.0,-0.5) {$\{\MCov_\iobs\}_{\iobs=1}^{\Nobs}$};
 
-    % moyenne du batch : le nuage pale et son barycentre
-    \nuage{4.4,0}{plencre!25}{G}
-    \fill[plencre] (G) circle (1.9pt);
-    \draw[plencre, line width=.45pt] (G) circle (3.6pt);
+    % moyenne du batch : une seule matrice
+    \draw[draw=plencre, line width=.4pt, fill=white] (4.06,-.34) rectangle ++(.64,.64);
+    \foreach \i in {0,...,3} \foreach \j in {0,...,3} {%
+      \pgfmathtruncatemacro\t{max(6,58-20*abs(\i-\j))}%
+      \fill[ctdefinition!\t!white] (4.08+.15*\i,.13-.15*\j) rectangle ++(.15,.15);}
     \node[pl label, anchor=north] at (4.4,-0.5) {moyenne $\Fmean$ du batch};
 
     % normalisation : recentre en I
-    \nuage{8.0,0}{plencre!75}{N}
-    \draw[plencre, line width=.45pt] ($(N)+(-3pt,0)$) -- ++(6pt,0) ($(N)+(0,-3pt)$) -- ++(0,6pt);
+    \nuage{8.0,0}{plencre}{N}
     \node[pl label, anchor=north] at (8.0,-0.5) {$\bnnorm_\iobs=\Fmean^{-1/2}\MCov_\iobs\Fmean^{-1/2}$};
-    \node[pl label, anchor=south west, inner sep=1pt] at (8.05,0.05) {$\Id{}$};
 
     % biais : recentre en B
-    \nuage{11.6,0}{plencre!75}{O}
-    \draw[plencre, line width=.45pt] (O) circle (2.6pt);
+    \nuage{11.6,0}{plencre}{O}
     \node[pl label, anchor=north] at (11.6,-0.5) {$\bnout_\iobs=\Covbias\,\bnnorm_\iobs\,\Covbias$};
-    \node[pl label, anchor=south west, inner sep=1pt] at (11.65,0.07) {$\Covbias$};
 
     \draw[pl arrow, shorten <=0pt, shorten >=0pt] (1.7,0) -- (3.7,0);
     \draw[pl arrow, shorten <=0pt, shorten >=0pt] (5.1,0) -- (7.3,0);
     \draw[pl arrow, shorten <=0pt, shorten >=0pt] (8.7,0) -- (10.9,0);
-    \node[pl label, anchor=south] at (2.7,0.02) {Karcher};
 
     % chemin direct : l'entree entre aussi dans la normalisation
     \draw[draw=ctdefinition, line width=.6pt, -{Latex[length=4pt,width=2.6pt]}]

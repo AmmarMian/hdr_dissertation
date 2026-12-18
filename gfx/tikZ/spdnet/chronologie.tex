@@ -1,0 +1,64 @@
+\figprepare%
+% Les reseaux sur matrices de covariance, 2015-2026 (\cref{fig:spdnet-chronologie}).
+% Une bande par question ; en vermillon, nos travaux. Reprise de la carte des
+% articles de l'expose POPILLS 2026.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \input{gfx/tikZ/spdnet/style.tex}
+  % annees : abscisses irregulieres, les annees vides sont omises
+  \foreach \a/\x in {2015/.7, 2017/2.2, 2018/3.75, 2019/5.1, 2020/6.35, 2022/7.8, 2023/9.3, 2025/10.75, 2026/12.35} {
+    \draw[plencre!18, line width=.3pt] (\x,.1) -- (\x,-9.0);
+    \node[pl op, anchor=base] at (\x,.22) {\a};
+    \coordinate (a\a) at (\x,0);}
+  % bandes
+  \foreach \y/\h/\t in {-.1/1.35/{Calcul du gradient}, -1.65/1.35/{Covariance de cartes de filtres}, -3.2/2.5/{Couches et architectures}, -5.9/1.35/{Normalisation par batch}, -7.45/1.55/{Apprentissage fédéré}} {
+    \path[fill=ctproperty!6] (0,\y) rectangle (13.1,\y-\h);
+    \node[pl label, anchor=north west, text=plencre!75] at (.05,\y-.03) {\t};}
+  \tikzset{art/.style={fill=white, draw=plencre!60, line width=.35pt, inner xsep=2pt, inner ysep=2pt, align=center,
+      font=\fontsize{6.8}{8}\selectfont, text=plencre},
+    nous/.style={art, draw=ctdefinition, line width=.8pt, text=ctdefinition},
+    racine/.style={art, draw=plencre, line width=.9pt},
+    lien/.style={draw=plencre!45, line width=.35pt, -{Latex[length=3pt,width=2.1pt]}, shorten >=1pt},
+    lienA/.style={lien, draw=ctdefinition!80}}
+  % gradient
+  \node[art] (ion) at (a2015 |- 0,-.95) {Ionescu\\et al.};
+  \node[art] (eng) at (a2018 |- 0,-.95) {Engin\\et al.};
+  \node[art] (dar) at (a2026 |- 0,-.95) {Darley\\et Bonnet};
+  % covariance de cartes
+  \node[art] (mpn) at (a2017 |- 0,-2.5) {\textsc{mpn-cov}\\Li et al.};
+  \node[art] (ach) at (a2018 |- 0,-2.5) {Acharya\\et al.};
+  \node[art] (ako) at (a2020 |- 0,-2.5) {Akodad\\et al.};
+  \node[nous] (gal) at (a2022 |- 0,-2.5) {Gallet\\et al.};
+  \node[nous] (jaf) at (a2025 |- 0,-2.5) {Jafuno et al.\\(\cref{sec:spdnet-covpool})};
+  % architectures
+  \node[racine] (spd) at (a2017 |- 0,-4.55) {\SPDnet{}\\Huang et\\Van Gool};
+  \node[art] (dre) at (a2022 |- 0,-4.0) {DreamNet\\Wang et al.};
+  \node[art] (mat) at (a2022 |- 0,-5.1) {MAtt\\Pan et al.};
+  \node[art] (usp) at (a2023 |- 0,-3.85) {U-SPDNet\\Wang et al.};
+  \node[art] (loc) at (a2023 |- 0,-4.6) {Chen et al.};
+  \node[art] (res) at (a2023 |- 0,-5.3) {RResNet\\Katsman et al.};
+  \node[art] (spo) at (a2025 |- 0,-4.1) {SpodNet\\Pouliquen\\et al.};
+  % normalisation
+  \node[art] (bro) at (a2019 |- 0,-6.72) {Brooks\\et al.};
+  \node[art] (kob) at (a2022 |- 0,-6.72) {Kobler\\et al.};
+  \node[art] (gbw) at (a2025 |- 0,-6.72) {\textsc{gbwbn}\\Wang et al.};
+  \node[nous] (bn) at (a2026 |- 0,-6.72) {Gallet et al.\\(\cref{sec:spdnet-batchnorm})};
+  % federe
+  \node[art] (fed) at (a2017 |- 0,-8.4) {FedAvg\\McMahan et al.};
+  \node[art] (lim) at (a2022 |- 0,-8.4) {Li et Ma\\(variétés)};
+  \node[nous] (pau) at (a2026 |- 0,-8.4) {Pautrel et al.\\(\cref{sec:spdnet-federe})};
+  % filiations
+  \draw[lien] (ion) -- (eng); \draw[lien] (eng) -- (dar);
+  \draw[lien] (ion.south) to[out=-80,in=150] (mpn.west);
+  \draw[lien] (ion.south) to[out=-95,in=160] (spd.west);
+  \draw[lien] (spd.north east) to[out=45,in=-110] (ach.south);
+  \draw[lien] (mpn) -- (ach);
+  \draw[lien] (ako) -- (gal); \draw[lienA] (gal) -- (jaf);
+  \draw[lien] (spd.east) to[out=15,in=180] (dre.west);
+  \draw[lien] (spd.east) to[out=-12,in=180] (mat.west);
+  \draw[lien] (dre.east) -- (usp.west);
+  \draw[lien] (spd.south east) to[out=-40,in=160] (bro.west);
+  \draw[lien] (bro) -- (kob); \draw[lien] (kob) -- (gbw);
+  \draw[lienA] (bro.south east) to[out=-18,in=198] (bn.south west);
+  \draw[lien] (fed) -- (lim); \draw[lienA] (lim) -- (pau);
+  \pgfresetboundingbox \path (0,-9.05) rectangle (13.1,.6);
+\end{tikzpicture}

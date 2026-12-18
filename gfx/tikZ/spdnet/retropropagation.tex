@@ -1,0 +1,42 @@
+\figprepare%
+% Retropropagation a travers des couches matricielles (\cref{fig:spdnet-retropropagation}),
+% d'apres la figure de JSTARS25. Traits pleins : aller ; tirets outremer : retour,
+% depuis la derniere couche. En haut, les couts partiels L^(l-i).
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \input{gfx/tikZ/spdnet/style.tex}
+  \tikzset{couche/.style={pl box, minimum height=8mm, minimum width=11.5mm},
+    jac/.style={pl box, draw=cttheorem!75!plencre, dash pattern=on 2pt off 1.4pt, minimum height=8mm, minimum width=11.5mm, text=cttheorem!85!plencre}}
+  \node[pl op] (x0) at (0,0) {$\mat{X}_0$};
+  \node[couche] (f1) at (1.95,0) {$f_1$};
+  \node[pl op] (d) at (3.95,0) {$\cdots$};
+  \node[couche] (fa) at (6.05,0) {$f_{\ilayer-1}$};
+  \node[couche] (fb) at (9.0,0) {$f_{\ilayer}$};
+  \node[pl op] (y) at (10.95,0) {$\hat{\vector{y}}$};
+  \node[couche, draw=ctdefinition, text=ctdefinition, minimum width=8mm] (l) at (12.4,0) {$\loss$};
+  \node[pl op] (lab) at (12.4,1.0) {$\classlabel$};
+  \draw[pl arrow] (x0) -- (f1);
+  \draw[pl arrow] (f1) -- node[pl op, above] {$\mat{X}_1$} (d);
+  \draw[pl arrow] (d) -- node[pl op, above] {$\mat{X}_{\ilayer-2}$} (fa);
+  \draw[pl arrow] (fa) -- node[pl op, above] {$\mat{X}_{\ilayer-1}$} (fb);
+  \draw[pl arrow] (fb) -- (y);
+  \draw[pl arrow] (y) -- (l);
+  \draw[pl arrow] (lab) -- (l);
+  % parametres et retour
+  \foreach \n/\x/\i in {1/1.95/1, a/6.05/{\ilayer-1}, b/9.0/{\ilayer}} {
+    \node[pl op, text=cttheorem] (t\n) at (\x,-1.05) {$\netparam_{\i}$};
+    \draw[pl arrow] (t\n) -- (f\n);
+    \node[jac] (g\n) at (\x,-2.15) {$\diff f_{\i}$};
+    \node[pl op, text=cttheorem!85!plencre] (p\n) at (\x,-3.45) {$\err{\loss^{(\i)}}{\netparam_{\i}}$};
+    \draw[pl back] (g\n) -- (p\n);}
+  \node[pl op] (gd) at (3.95,-2.15) {$\cdots$};
+  \draw[pl back, rounded corners=3pt] (l.south) |- (gb.east);
+  \node[pl op, text=cttheorem!85!plencre, anchor=south] at (10.95,-2.12) {$\err{\loss}{\hat{\vector{y}}}$};
+  \draw[pl back] (gb) -- node[pl op, text=cttheorem!85!plencre, above] {$\err{\loss^{(\ilayer)}}{\mat{X}_{\ilayer-1}}$} (ga);
+  \draw[pl back] (ga) -- node[pl op, text=cttheorem!85!plencre, above] {$\err{\loss^{(\ilayer-1)}}{\mat{X}_{\ilayer-2}}$} (gd);
+  \draw[pl back] (gd) -- node[pl op, text=cttheorem!85!plencre, above] {$\err{\loss^{(2)}}{\mat{X}_1}$} (g1);
+  \draw[pl back] (g1) -- (0,-2.15);
+  % couts partiels
+  \foreach \n/\h/\t in {fb/1.35/{\loss^{(\ilayer)}}, fa/1.95/{\loss^{(\ilayer-1)}}, f1/2.55/{\loss^{(1)}}}
+    \draw[pl brace] ([xshift=-1mm]\n.west |- 0,\h) -- node[pl op, above=4pt] {$\t$} (12.85,\h);
+  \pgfresetboundingbox \path (-.3,-3.95) rectangle (12.95,3.25);
+\end{tikzpicture}

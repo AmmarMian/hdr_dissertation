@@ -1,0 +1,16 @@
+\figprepare%
+% Un radargramme de la base Geolithe et les masques annotes
+% (\cref{fig:spdnet-gpr-radargramme}). Images de JSTARS25, recoloriees.
+\begin{tikzpicture}[x=1cm, y=1cm, planche]
+  \input{gfx/tikZ/spdnet/style.tex}
+  \definecolor{gprvert}{RGB}{74,120,84}\definecolor{gprocre}{RGB}{176,125,32}
+  \foreach \f/\y in {radargramme/0, masques/-3.75} {
+    \node[inner sep=0pt, anchor=north west] (\f) at (0,\y) {\includegraphics[width=13.1cm, height=3.45cm]{gfx/chapter-spdnet/jstars25/\f.png}};
+    \draw[plencre, line width=.4pt] (\f.north west) rectangle (\f.south east);}
+  \node[pl op, anchor=south west, inner xsep=0pt] at (0,.05) {radargramme mesuré};
+  \node[pl op, anchor=south east, inner xsep=0pt] at (13.1,.05) {position $\rightarrow$, temps $\downarrow$};
+  \node[pl label, fill=white, anchor=south west, inner sep=2pt] at (.08,-7.12) {masques annotés};
+  \foreach \x/\c/\t in {.1/cttheorem/{abri en bois}, 3.3/ctdefinition/{objet métallique}, 7.0/gprvert/{objet non métallique}, 11.2/gprocre/{vide}} {
+    \draw[\c, line width=1pt] (\x,-7.72) rectangle ++(.4,.24);
+    \node[pl op, anchor=west] at (\x+.48,-7.6) {\t};}
+\end{tikzpicture}

@@ -4,22 +4,29 @@
 \section{Introduction}
 \label{sec:spdnet-introduction}
 
-\ctinitial{L}{es trois travaux} présentés ici portent sur les réseaux de
-neurones dont les représentations sont des matrices symétriques définies
-positives. Ils sont issus de trois collaborations de nature différente, dont
-je précise ici le statut. Le premier est l'aboutissement de la thèse
-\textsc{cifre} de Douba Jafuno, menée de 2022 à 2025 avec l'entreprise
-Géolithe et soutenue le 4 novembre 2025, que j'ai co-encadrée à 45~\% avec
-Guillaume Ginolhac et Nickolas Stelzenmuller. Le deuxième a été mené avec
-Matthieu Gallet, Florent Bouchard et Guillaume Ginolhac. J'avais encadré
-Matthieu Gallet lors de son stage de master~2 en 2020; il est aujourd'hui
-maître de conférences au LISTIC, et ce travail, postérieur à cet encadrement,
-relève d'une collaboration entre collègues. Le troisième est issu du stage de
-master~2 de Thibault Pautrel en 2025, co-encadré à 33~\% avec Florent Bouchard
-et Guillaume Ginolhac, qu'il prolonge depuis comme post-doctorant. Il s'agit du
-travail le plus récent présenté dans ce mémoire.
-% A PRECISER (Ammar): ta part dans l'article federe (EUSIPCO26b), comme pour
-% les deux autres sections.
+\ctinitial{A}{u premier chapitre}, la covariance était le paramètre d'un test. Au
+deuxième, elle devenait la donnée elle-même, que l'on compare à d'autres et dont
+on calcule la moyenne. Elle est ici une représentation, qu'un réseau de neurones
+apprend à former et à transformer pour la tâche qu'on lui confie. Le modèle
+statistique, qui donnait les détecteurs du \cref{ch:robust-detection} et les
+corrections du \cref{ch:learning}, cède alors sa place aux exemples étiquetés,
+tandis que la géométrie des matrices définies positives continue de dire quelles
+opérations ont un sens.
+
+J'ai abordé cette question par l'apprentissage supervisé classique, pendant mon
+post-doctorat à Aalto, en comparant avec Elias Raninen et Esa Ollila des
+classifieurs de covariances pour la détection de
+piétons \sidecite[-1.6cm]{EUSIPCO20}. J'avais découvert \SPDnet{} en 2019, et les
+travaux menés depuis mon arrivée au \textsc{listic} en sont partis. Le premier
+est l'aboutissement de la thèse \textsc{cifre} de Douba Jafuno, menée de 2022 à
+2025 avec l'entreprise Géolithe et soutenue le 4 novembre 2025, que j'ai
+co-encadrée à 45~\% avec Guillaume Ginolhac et Nickolas Stelzenmuller. Le
+deuxième a été commencé avec Florent Bouchard et Guillaume Ginolhac, puis repris
+et considérablement enrichi par Matthieu Gallet, que j'avais encadré lors de son
+stage de master~2 en 2020 et qui est aujourd'hui maître de conférences au
+\textsc{listic}. Le plus récent est issu du stage de master~2 de Thibault Pautrel
+en 2025, co-encadré à 33~\% avec Florent Bouchard et Guillaume Ginolhac, et se
+poursuit dans son post-doctorat; j'y ai eu surtout un rôle de conseil.
 
 \begin{contributions}
   Ce chapitre rend compte des travaux suivants, dont les versions publiées sont
@@ -28,466 +35,571 @@ travail le plus récent présenté dans ce mémoire.
     \item \fullcite{JSTARS25};
     \item \fullcite{IGARSS24};
     \item \fullcite{SP27};
+    \item \fullcite{EUSIPCO26a};
     \item \fullcite{EUSIPCO26b}.
   \end{itemize}
 \end{contributions}
 
-Un réseau qui opère sur des matrices définies positives est une composition
-d'applications entre variétés: chaque représentation intermédiaire appartient
-à un cône $\SPD{\dlayer{\ilayer}}$, et les poids appartiennent à des variétés
-de Stiefel. Les trois travaux portent sur trois endroits différents d'un tel
-réseau. Le premier concerne la donnée d'entrée, c'est-à-dire la formation
-d'une matrice de covariance à partir d'une image. Le deuxième concerne
-l'intérieur du réseau, avec la normalisation des représentations d'un batch.
-Le troisième concerne les paramètres, avec leur agrégation entre plusieurs
-clients en apprentissage fédéré. Dans chacun de ces cas, l'opération usuelle
-de l'apprentissage profond repose sur une moyenne euclidienne. Pour la donnée
-d'entrée, cette moyenne est la covariance empirique elle-même, calculée sur
-peu d'échantillons. Dans les deux autres cas, elle n'a pas de sens sur la
-variété considérée, et l'on doit lui substituer une moyenne de Fréchet,
-comme celle que j'ai utilisée au \cref{ch:learning} pour classer des
-covariances.
+Décrire un signal ou une image par une covariance est une idée ancienne en
+reconnaissance des formes. En vision, Tuzel et ses collègues résument une région
+par la covariance de quelques attributs calculés en chaque
+pixel \sidecite[-1.2cm]{tuzel2006region}, et détectent
+des piétons en tenant compte de la géométrie de ces
+matrices \cite{tuzel2008pedestrian}. En télédétection,
+Akodad, Bombrun et leurs collègues classent des scènes à haute résolution à partir
+de la covariance des sorties d'un réseau
+convolutif \sidecite[0cm]{akodad2020ensemble}. L'électroencéphalographie
+(\textsc{eeg}) en est peut-être l'exemple le plus parlant
+(\cref{fig:spdnet-eeg}). Une électrode mesure un mélange d'activités cérébrales,
+et son tracé, pris isolément, change d'un essai à l'autre. En revanche, les
+électrodes qui varient ensemble, et l'intensité avec laquelle elles le font,
+dépendent de ce que fait le sujet. Cette information est dans la covariance des
+signaux, et un classifieur aussi simple que le plus proche centroïde, muni d'une
+distance adaptée, suffit à l'exploiter \sidecite[0.6cm]{barachant2012multiclass}.
 
-Au \cref{ch:robust-detection}, le modèle statistique fournissait les
-détecteurs, et au \cref{ch:learning} il servait à contraindre ou à corriger
-un estimateur. Dans ce chapitre, les paramètres sont appris à partir des
-données et aucune vraisemblance n'intervient. Le modèle réapparaît cependant à
-travers le choix de la moyenne utilisée dans le réseau. Choisir une moyenne
-revient en effet à choisir une géométrie sur le cône, et donc un modèle pour
-les données: la moyenne arithmétique est l'estimateur du maximum de
-vraisemblance sous un modèle de Wishart, la moyenne harmonique sous un modèle
-de Wishart inverse, et la moyenne géométrique est associée à la métrique de
-Fisher du modèle gaussien. Une comparaison expérimentale entre moyennes
-renseigne donc aussi sur le modèle qui convient aux données, comme on le
-verra dans la \cref{sec:spdnet-batchnorm-moyennes}.
-
-Les deux derniers travaux ont aussi en commun une difficulté de calcul. La
-moyenne la mieux fondée géométriquement y est définie par un algorithme
-itératif, trop
-coûteux pour être calculé à chaque batch ou à chaque tour de communication.
-Il faut alors choisir une approximation en forme close et en dériver le
-gradient à la main. Sur la normalisation par batch, la différentiation
-automatique retient de 1,7 à 3,5 fois plus de mémoire que les formules
-explicites, et en simple précision elle produit des gradients non définis sur
-des données réelles où les formules explicites restent utilisables.
-
-La \cref{sec:spdnet-covpool}, consacrée au radar géologique, est la plus
-courte. Elle est placée en premier car elle est la seule à évaluer la
-robustesse d'un modèle du second ordre face à des données rares, à des
-étiquettes erronées et à un changement des conditions d'acquisition.
-
-Comme aux chapitres précédents, je ne reprends pas le détail des articles,
-reproduits \papersloc{} p.~\paperpage{JSTARS25}, \paperpage{SP27},
-\paperpage{EUSIPCO26a} et \paperpage{EUSIPCO26b}. Le chapitre peut se lire sans
-revenir à l'état des lieux du volume~II. Plusieurs objets ont déjà été rencontrés dans
-les deux chapitres précédents et ne sont pas présentés à nouveau: la métrique
-affine invariante sur $\SPD{\Nvar}$, la moyenne de Fréchet qu'elle définit et
-son algorithme de point fixe (\cref{sec:learning-frechet}), ainsi que la
-descente de gradient riemannienne (\cref{sec:detection-online-change-detection,sec:learning-graphes}).
-Les autres points d'appui sont rappelés sur place lorsqu'ils interviennent: la
-variété de Stiefel\sideref{def:context-riemann-stiefel}{Variété de Stiefel},
-sur laquelle vivent les poids du réseau; la métrique
-log-euclidienne\sideref[0.3cm]{def:context-riemann-logeuclidienne}{Métrique
-log-euclidienne}; les divergences entre lois
-gaussiennes\sideref[0.6cm]{sec:context-geometry-divergences}{Divergences}, qui
-donnent sa lecture statistique au choix d'une moyenne; enfin le régime où le
-nombre d'échantillons n'est pas grand devant la dimension, qui éclaire à la
-fois le seuil de la couche \ReEig{} et le mauvais conditionnement des données.
-
-% ================================ TODO decision =====================================
-% Ajouts a la partie contexte identifies en construisant ce chapitre, et
-% volontairement non faits pour l'instant. Chacun rendrait une partie de ce
-% chapitre plus courte et mieux ancree:
-%  1. \cref{sec:context-geometry-divergences}: sous-section « moyennes associees
-%     aux divergences » (KL a gauche -> arithmetique, KL a droite -> harmonique,
-%     KL symetrisee -> GAH), avec la lecture Wishart / Wishart inverse. Sans
-%     elle, \cref{prop:spdnet-moyennes-frechet} doit tout poser sur place.
-%     C'est l'ajout le plus rentable des cinq.
-%  2. \cref{sec:context-riemann-orthogonal}: retraction polaire sur Stiefel et
-%     notion de releve (lifting) comme logarithme approche. Actuellement seule
-%     la retraction QR est mentionnee, en passant, dans
-%     \cref{rem:context-riemann-stiefelvscone}.
-%  3. \cref{sec:context-riemann-moyennes}: remarque sur la moyenne de Frechet
-%     sur Stiefel et sur son inaccessibilite. C'est le pivot de
-%     \cref{sec:spdnet-federe-obstacle}.
-%  4. \cref{sec:context-riemann-notion}: proposition donnant les derivees
-%     directionnelles de \expm{} et \logm{} (formule de Daleckii-Krein). Elles
-%     servent dans toutes les propositions de \cref{sec:spdnet-batchnorm}, et
-%     elles expliquent l'instabilite en $1/(\eig_\ivar-\eig_\ivarbis)$ de
-%     \cref{prop:spdnet-gradevd}. Elles sont posees ici en
-%     \cref{prop:spdnet-diffm} faute de mieux.
-%  5. Figure: etendre l'experience qanat context_riemann_moyennes (aujourd'hui
-%     arithmetique, log-euclidienne, Frechet) aux moyennes harmonique et GAH.
-%     Elle servirait a la fois l'ajout 1 et
-%     \cref{sec:spdnet-batchnorm-moyennes}, pour le cout d'un seul run.
-% ====================================================================================
-
-
-\section{Cadre commun: un réseau sous contrainte géométrique}
-\label{sec:spdnet-cadre}
-
-Cette section ne reprend aucun des trois articles en particulier. Elle
-rassemble, dans les notations du mémoire, les éléments communs aux trois
-travaux, comme le faisait la \cref{sec:detection-cadre} pour les détecteurs.
-Un réseau convolutif classique est une composition d'applications linéaires
-et de non-linéarités entre espaces vectoriels. L'architecture \SPDnet{}
-conserve cette structure en remplaçant chaque espace vectoriel par un cône de
-matrices définies positives et chaque matrice de poids par un point d'une
-variété de Stiefel. Les couches doivent alors préserver la structure définie
-positive, et l'apprentissage doit respecter la contrainte portant sur les
-poids. Je présente d'abord les couches, puis l'apprentissage sous
-contrainte et la rétropropagation, et j'indique enfin où interviennent
-des moyennes dans un tel réseau.
-
-\subsection{Les couches de \SPDnet}
-\label{sec:spdnet-couches}
-
-\begin{definition}[{Couche \BiMap}]
-\label{def:spdnet-bimap}
-  La couche \BiMap{} est la contrepartie de la convolution: à la transformation
-  linéaire $\x\mapsto\Wlayer^\T\x$ d'un vecteur elle substitue la congruence
-  \begin{equation}
-    \MCov_\ilayer
-    =
-    \Wlayer_\ilayer^\T\,\MCov_{\ilayer-1}\,\Wlayer_\ilayer,
-    \qquad
-    \Wlayer_\ilayer\in\Stiefel{\dlayer{\ilayer-1}}{\dlayer{\ilayer}},
-    \label{eq:spdnet-bimap}
-  \end{equation}
-  avec $\dlayer{\ilayer}\leq\dlayer{\ilayer-1}$ \sidecite[-0.5cm]{huang2017riemannian}.
-  L'orthonormalité des colonnes de $\Wlayer_\ilayer$ garantit
-  $\MCov_\ilayer\in\SPD{\dlayer{\ilayer}}$ dès que $\MCov_{\ilayer-1}\in\SPD{\dlayer{\ilayer-1}}$.
-\end{definition}
-
-\begin{definition}[{Couche \ReEig}]
-\label{def:spdnet-reeig}
-  La couche \ReEig{} est la contrepartie de la fonction d'activation \textsc{relu}:
-  celle-ci s'appliquant terme à terme détruirait la structure SPD, elle est
-  appliquée aux valeurs propres. Pour $\MCov_{\ilayer-1}=\Unit\eigset\Unit^\T$,
-  \begin{equation}
-    \MCov_\ilayer
-    =
-    \Unit\,\max\!\left(\reeigeps\Id{\dlayer{\ilayer}},\eigset\right)\Unit^\T,
-    \label{eq:spdnet-reeig}
-  \end{equation}
-  où le seuil $\reeigeps>0$ n'est pas appris et est fixé avant l'entraînement.
-\end{definition}
-
-\begin{definition}[{Couche \LogEig}]
-\label{def:spdnet-logeig}
-  La couche \LogEig{} envoie la représentation dans un espace euclidien en la
-  projetant sur l'espace tangent en l'identité
-  (\cref{eq:context-riemann-explogspd}), puis en la vectorisant:
-  \begin{equation}
-    \MCov_{\Nlayer}
-    =
-    \logm\!\left(\MCov_{\Nlayer-1}\right),
-    \qquad
-    \hat{\classlabel}
-    =
-    \softmax\!\left(\MSoftmax\,\vech(\MCov_{\Nlayer})+\Vsoftmax\right),
-    \label{eq:spdnet-logeig}
-  \end{equation}
-  avec $\MSoftmax\in\R^{\Nclass\times\dlayer{\Nlayer}(\dlayer{\Nlayer}+1)/2}$ et
-  $\Vsoftmax\in\R^{\Nclass}$.
-\end{definition}
-
-\begin{definition}[{Architecture \SPDnet}]
-\label{def:spdnet-architecture}
-  Un réseau \SPDnet{} est la composition de $\Nlayer$ blocs \BiRe{}
-  --- une couche \BiMap{} suivie d'une couche \ReEig{}, éventuellement d'une
-  couche de normalisation par batch (\cref{def:spdnet-batchnorm}) ---, d'une
-  couche \LogEig{} et d'une tête euclidienne. Ses paramètres sont
-  \begin{equation}
-    \netparam
-    =
-    \left(\Wlayer_1,\dots,\Wlayer_{\Nlayer},\MSoftmax,\Vsoftmax\right)
-    \in
-    \Stiefel{\dlayer{0}}{\dlayer{1}}\times\cdots\times
-    \Stiefel{\dlayer{\Nlayer-1}}{\dlayer{\Nlayer}}\times\R^{\Nclass\times\frac{\dlayer{\Nlayer}(\dlayer{\Nlayer}+1)}{2}}\times\R^{\Nclass},
-    \label{eq:spdnet-parametres}
-  \end{equation}
-  et l'application qu'il réalise est notée $\netfun_{\netparam}$.
-\end{definition}
-
-La \cref{fig:spdnet-architecture} représente cet enchaînement de couches.
-
-\begin{figure}[htbp]
+\begin{figure}[t]
   \begin{center}
-    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/architecture.tex}}
+    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/eeg.tex}}
   \end{center}
-  \caption{Architecture \SPDnet{} \sidecite[0cm]{huang2017riemannian}: une chaîne
-    de $\Nlayer$ blocs \BiRe, suivie du passage au plan tangent par \LogEig{} et
-    d'une tête euclidienne. Les poids $\Wlayer_\ilayer$ des couches \BiMap{}
-    appartiennent à des variétés de Stiefel, alors que les paramètres
-    $\MSoftmax$ et $\Vsoftmax$ de la tête sont euclidiens. Les poids contraints
-    sont en bleu. Chaque couche est dessinée par son effet sur la matrice, et
-    le bandeau ocre marque les couches dont les représentations restent dans
-    le cône.
-  }
-  \label{fig:spdnet-architecture}
+  \provEegCovarianceQR
+  \caption[Un essai \textsc{eeg} et sa covariance]{Un essai d'imagerie motrice de
+    la base PhysioNet \cite{goldberger2000physionet,schalk2004bci2000}, où le
+    sujet imagine serrer le poing gauche: 19 électrodes, $n=640$ échantillons en
+    $4$~s, filtrés entre $8$ et $32$~Hz. À gauche, les électrodes vues de dessus, le
+    nez en haut, reliées lorsque leur corrélation dépasse $0{,}55$ en valeur
+    absolue: en rouge si elle est positive, en bleu si elle est négative, avec une
+    épaisseur croissante. Au milieu, la première seconde des signaux. À droite,
+    leur covariance, chaque canal étant ramené à une variance unité.
+    \provEegCovariance}
+  \label{fig:spdnet-eeg}
 \end{figure}
 
-Le seuil de la couche \ReEig{} rejoint une question traitée dans l'état des
-lieux, celle de l'estimation d'une covariance mal
-conditionnée\sideref{sec:context-covariance-regularized-estimation}{Estimation
-régularisée}.
+Ce classifieur est celui de la \cref{def:learning-centroide}, que l'on a utilisé au
+\cref{ch:learning} avec les $K$-moyennes. Ces deux algorithmes appartiennent à
+l'apprentissage statistique que l'on dit aujourd'hui peu profond: la
+représentation, une covariance et une distance, est choisie par l'utilisateur, et
+seule la dernière étape dépend des données. L'apprentissage profond a pris le
+parti inverse, celui d'apprendre aussi la représentation. Il possède une
+contrepartie pour les matrices définies positives, le réseau \SPDnet{} de Huang et
+Van Gool \sidecite[-0.8cm]{huang2017riemannian}, dont les couches successives
+transforment une covariance en une autre sans jamais quitter le cône.
 
-\begin{remark}[{Le seuil de \ReEig{} comme régularisation}]
-\label{rem:spdnet-reeig-retrecissement}
-  Remplacer par $\reeigeps$ les valeurs propres inférieures à $\reeigeps$
-  revient à régulariser le spectre de la représentation. L'opération est de la
-  même famille que le rétrécissement des estimateurs de covariance: on accepte
-  un biais sur les petites valeurs propres pour garantir l'inversibilité et
-  borner le nombre de conditionnement. La différence tient à ce que la matrice
-  régularisée est ici produite par le réseau lui-même. Les données des
-  expériences de la \cref{sec:spdnet-batchnorm-resultats} sont mal
-  conditionnées. Le nombre de conditionnement moyen des matrices de HyperLeaf
-  vaut $4{,}7\times10^{6}$, du même ordre que les $6{,}0\times10^{6}$ de
-  \cite{SP27}. Celui de la version de HDM05 distribuée avec le code de
-  \SPDnet{} (19\,491 matrices de taille 93) ne vaut que $8{,}2\times10^{2}$,
-  et aucune de ces matrices ne dépasse $10^{3}$. La valeur de
-  $9{,}1\times10^{5}$ que nous donnions dans \cite{SP27} portait sur une
-  autre préparation des mêmes enregistrements. Dans ce régime, le seuil $\reeigeps$ fixe aussi
-  l'amplitude des gradients des couches spectrales, qui font intervenir les
-  inverses des écarts entre valeurs propres (\cref{prop:spdnet-gradevd}).
-\end{remark}
+La \cref{sec:spdnet-cadre} construit ce réseau à partir du classifieur du
+\cref{ch:learning}, et fait apparaître ce qu'il tient pour acquis: les canaux
+dont on calcule la covariance, la position des matrices dans le cône, et la
+présence de toutes les données au même endroit. La suite du chapitre revient
+sur chacune de ces hypothèses, dans l'ordre où l'on parcourt le réseau. Pour
+classer des objets enfouis, la \cref{sec:spdnet-covpool} fait remonter
+l'apprentissage en amont de la covariance, jusqu'aux filtres qui en forment les
+canaux. La \cref{sec:spdnet-batchnorm} recentre les représentations entre deux
+couches, ce qui ramène à la moyenne de Fréchet du \cref{ch:learning} et à son
+coût. La \cref{sec:spdnet-federe} partage les poids du réseau entre des sites qui ne
+peuvent pas échanger leurs données.
 
-La couche \LogEig{} engage elle aussi un choix. Elle représente les données
-dans l'espace tangent en $\Id{}$, c'est-à-dire qu'elle linéarise le cône
-autour de l'identité, et cette approximation n'est fidèle que si les
-représentations restent peu dispersées autour de ce point. On remarquera que
-la couche de normalisation de la \cref{sec:spdnet-batchnorm} recentre
-précisément les représentations en l'identité.
+Contrairement aux deux chapitres précédents, je n'ai pas refait pour ce mémoire
+toutes les expériences des articles. Les radargrammes de la
+\cref{sec:spdnet-covpool} appartiennent à Géolithe et ne sont pas publics. Pour la
+normalisation, Matthieu Gallet a déjà mené un important travail de reproduction,
+sous la forme d'un banc d'essai sur lequel je
+m'appuie\footnote{\label{fn:spdnet-banc}\url{https://github.com/Yet-Another-Research-Organisation/spdnet-benchmark-demo}.}.
+Le chapitre peut se lire sans le volume~II: on suppose connus la métrique affine
+invariante, la moyenne de Fréchet et le gradient riemannien, déjà employés dans
+les chapitres précédents, et l'on rappelle les autres notions au moment de s'en
+servir.
 
-\subsection{Apprendre sous contrainte de Stiefel}
-\label{sec:spdnet-apprentissage}
 
-L'apprentissage du réseau suit le schéma habituel de l'apprentissage profond.
-Les paramètres sont choisis pour minimiser le risque empirique associé à
-l'entropie croisée, et la minimisation est conduite par descente de gradient
-stochastique sur des sous-ensembles du jeu d'apprentissage, appelés batchs.
-La seule particularité tient aux poids $\Wlayer_\ilayer$, qui appartiennent à
-des variétés de Stiefel et dont la mise à jour est un pas de descente
-riemannienne\sideref{sec:context-riemann-optimization}{Optimisation
-riemannienne}. Les deux chapitres précédents ont déjà employé ce type
-d'algorithme. Au \cref{ch:robust-detection}, l'estimée était mise à jour en
-ligne par un pas de gradient naturel stochastique
-(\cref{def:detection-online-sgd}), et au \cref{ch:learning} la vraisemblance
-pénalisée était minimisée sur le cône avec la rétraction
-\cref{eq:learning-retraction-spd}, tandis que le modèle factoriel faisait déjà
-intervenir un facteur sur la variété de Stiefel. Le schéma reste le même ici:
-on projette le gradient euclidien sur l'espace tangent pour obtenir le gradient
-riemannien, puis on revient sur la variété par une rétraction $\Retr$. Les
-paramètres $\MSoftmax$ et $\Vsoftmax$ de la tête sont mis à jour par un pas
-euclidien ordinaire. Pour un jeu d'apprentissage $\{(\MCov_\iobs,\classlabel_\iobs)\}$ de
-$\SPD{\dlayer{0}}\times\intrange{1}{\Nclass}$, le risque empirique associé à
-l'entropie croisée s'écrit
+\section{Du descripteur au réseau}
+\label{sec:spdnet-cadre}
+
+Le réseau \SPDnet{} reprend la chaîne du \cref{ch:learning}, réduire la dimension
+puis comparer des covariances, et en confie les réglages aux données. On précise
+d'abord ce qu'apprendre à partir d'étiquettes change au problème. On présente
+ensuite le réseau dans son ensemble, avant d'en détailler chaque couche et la façon
+dont on les entraîne.
+
+\subsection{Apprendre à partir d'étiquettes}
+\label{sec:spdnet-probleme}
+
+Au \cref{ch:learning}, les covariances de \texttt{Salinas} étaient partitionnées
+sans étiquettes. La \cref{def:learning-tache-partition} demandait de regrouper les
+matrices semblables, l'algorithme voyait toute la scène, et la vérité terrain ne
+servait qu'à évaluer le résultat, après alignement des groupes sur les
+cultures\footnote{Comme dans \cite{SP27}, $\Nobs$ compte dans ce chapitre les
+matrices, et $n$ les échantillons qui servent à estimer chacune d'elles. Au
+\cref{ch:learning}, ces nombres étaient notés $\Nmat$ et $\Nobs$.}.
+On change ici de situation: pour une partie des fenêtres, on connaît la culture, et
+l'on veut apprendre à la prédire sur les autres.
+
+\begin{definition}[{Classification supervisée de covariances}]
+\label{def:spdnet-supervise}
+  Soit $\mathcal{P}$ une loi inconnue sur les couples $(\MCov,\classlabel)$
+  formés d'une matrice $\MCov\in\SPD{\dlayer{0}}$ et d'une classe
+  $\classlabel\in\intrange{1}{\Nclass}$. On dispose d'un ensemble
+  d'apprentissage et d'un ensemble de test,
+  \begin{equation}
+    \mathcal{D}_{\mathrm{app}}
+    =
+    \{(\MCov_\iobs,\classlabel_\iobs)\}_{\iobs=1}^{\Nobs},
+    \qquad
+    \mathcal{D}_{\mathrm{test}}
+    =
+    \{(\MCov'_\iobs,\classlabel'_\iobs)\}_{\iobs=1}^{\Nobs'},
+    \label{eq:spdnet-ensembles}
+  \end{equation}
+  disjoints et tirés indépendamment selon $\mathcal{P}$. On cherche une fonction
+  $\netfun_{\netparam}$, qui associe à une matrice les probabilités des $\Nclass$
+  classes. Ses paramètres $\netparam$ sont choisis à partir de
+  $\mathcal{D}_{\mathrm{app}}$ seul, et la qualité de la
+  prédiction
+  \begin{equation}
+    \hat{\classlabel}(\MCov)
+    =
+    \argmax_{\iclass\in\intrange{1}{\Nclass}}\,[\netfun_{\netparam}(\MCov)]_\iclass
+    \label{eq:spdnet-decision}
+  \end{equation}
+  est mesurée sur $\mathcal{D}_{\mathrm{test}}$.
+\end{definition}
+
+La séparation entre les deux ensembles n'avait pas lieu d'être pour le
+partitionnement, puisque les étiquettes n'entraient pas dans le critère. Elle est
+ici indispensable, car un réseau qui a suffisamment de paramètres peut retenir les
+réponses de $\mathcal{D}_{\mathrm{app}}$ sans rien savoir des autres matrices. Elle
+demande aussi du soin: sur une image, deux fenêtres voisines partagent une partie
+de leurs pixels, et les répartir au hasard entre les deux ensembles suffit à fausser
+l'évaluation. On retrouvera cette difficulté dans la
+\cref{sec:spdnet-batchnorm-resultats}. Lorsque des réglages restent à choisir, on
+met de côté une partie de l'ensemble d'apprentissage, dite de validation.
+
+On demande à $\netfun_{\netparam}$ de donner une grande probabilité à la bonne
+classe, ce qui revient à minimiser l'opposé de la log-vraisemblance des étiquettes,
+appelé entropie croisée:
 \begin{equation}
   \loss(\netparam)
   =
-  -\frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}\sum_{\iclass=1}^{\Nclass}
-  \mathbf{1}_{\{\classlabel_\iobs=\iclass\}}
-  \log\left[\netfun_{\netparam}(\MCov_\iobs)\right]_\iclass,
+  -\frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}
+  \log\left[\netfun_{\netparam}(\MCov_\iobs)\right]_{\classlabel_\iobs}.
   \label{eq:spdnet-risque}
 \end{equation}
-et le pas de descente s'écrit, pour les poids contraints,
+Une vraisemblance demeure donc, mais elle porte sur les étiquettes sachant les
+matrices, et plus rien n'est supposé de la loi des observations elles-mêmes. La
+\cref{fig:spdnet-probleme} reprend \texttt{Salinas} sous cet angle.
+
+\begin{figure}[t]
+  \begin{center}
+    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/probleme.tex}}
+  \end{center}
+  \provProblemeSpdnetQR
+  \caption[Classer des matrices de covariance]{Classification supervisée sur
+    données réelles: trois fenêtres de $11\times11$ pixels de la scène
+    \texttt{Salinas}, dont les $204$ bandes sont moyennées six par six. De gauche
+    à droite: les spectres des pixels de la fenêtre, centrés, un trait par pixel;
+    leur covariance, en rouge pour les coefficients positifs et en bleu pour les
+    négatifs; les probabilités des seize cultures données par un réseau \SPDnet{}
+    entraîné pour cette illustration, la bonne en rouge.
+    \provProblemeSpdnet}
+  \label{fig:spdnet-probleme}
+\end{figure}
+
+Le classifieur au plus proche centroïde est une première fonction
+$\netfun_{\netparam}$, dont les paramètres sont les moyennes de Fréchet des
+classes. Chacune est calculée sans regarder les autres, et tout le reste est fixé
+par la distance affine invariante. Le réseau \SPDnet{} conserve l'idée de travailler
+dans le cône, mais il règle toute la chaîne pour diminuer
+\cref{eq:spdnet-risque}.
+
+\subsection{Vue d'ensemble du réseau}
+\label{sec:spdnet-couches}
+
+La \cref{fig:spdnet-architecture} montre ce réseau. Sa première partie enchaîne
+$\Nlayer$ blocs, notés \BiRe{}, qui transforment une matrice définie positive en une
+autre, plus petite. Chaque bloc comporte une couche \BiMap{}, qui combine les
+canaux avec des poids appris, et une couche \ReEig{}, qui apporte la
+non-linéarité. La seconde partie quitte le cône: la couche \LogEig{} envoie la
+matrice dans un espace vectoriel, où une couche linéaire ordinaire donne les
+probabilités des classes.
+
+\begin{figure}[htb]
+  \begin{center}
+    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/architecture-schema.tex}}
+  \end{center}
+  \caption[Architecture d'un réseau \SPDnet]{Le réseau \SPDnet{}
+    \cite{huang2017riemannian}. En bleu, les paramètres appris et le parcours des
+    gradients; en rouge, le seuil fixé avant l'apprentissage.}
+  \label{fig:spdnet-architecture}
+\end{figure}
+
+Dans sa version d'origine, ce réseau repose sur la métrique
+log-euclidienne\sideref{def:context-riemann-logeuclidienne}{Métrique
+log-euclidienne}, et non sur la métrique affine invariante des chapitres
+précédents. La couche \LogEig{} remplace en effet chaque matrice par son
+logarithme, et la distance euclidienne entre deux logarithmes est la distance
+log-euclidienne entre les deux matrices. La classification finale se fait donc dans
+cette géométrie, plus simple à calculer, et qui possède moins d'invariances. On
+verra ce que cela implique pour les données que l'on présente au réseau.
+
+\begin{definition}[{Réseau \SPDnet{} \cite{huang2017riemannian}}]
+\label{def:spdnet-architecture}
+  Un réseau \SPDnet{} à $\Nlayer$ couches cachées est la fonction
+  $\netfun_{\netparam}$ obtenue en enchaînant $\Nlayer$ blocs \BiRe{}, une couche
+  \LogEig{} et une couche linéaire suivie d'un softmax. Ses paramètres sont
+  \begin{equation}
+    \netparam
+    =
+    \left(\Wlayer_1,\dots,\Wlayer_{\Nlayer},\MSoftmax,\Vsoftmax\right),
+    \qquad
+    \Wlayer_\ilayer\in\Stiefel{\dlayer{\ilayer-1}}{\dlayer{\ilayer}},
+    \label{eq:spdnet-parametres}
+  \end{equation}
+  où $\Stiefel{\Nvar}{k}$ est l'ensemble des matrices $\Nvar\times k$ à colonnes
+  orthonormées\sideref{def:context-riemann-stiefel}{Variété de Stiefel}. La matrice
+  $\MSoftmax$ et le vecteur $\Vsoftmax$ sont les poids et le biais de la couche
+  linéaire.
+\end{definition}
+
+\subsection{\BiMap: une projection apprise}
+\label{sec:spdnet-reduction}
+
+Réduire le nombre de canaux avant de comparer des covariances est une étape que l'on
+a déjà rencontrée: au \cref{ch:learning}, les $204$ bandes de \texttt{Salinas}
+étaient ramenées à quelques composantes par une analyse en composantes principales
+(\textsc{acp}). Rappelons ce qu'elle fait. Soit $\x\in\R^{\dlayer{0}}$ un pixel
+centré, de covariance $\MCov$. Une direction de l'espace des canaux est un vecteur
+unitaire $\vector{u}$, et projeter le pixel sur cette direction donne la combinaison
+de bandes $\vector{u}^\T\x$, dont la variance est $\vector{u}^\T\MCov\vector{u}$. Les
+vecteurs propres de $\MCov$, rangés par valeurs propres décroissantes, sont les
+directions orthogonales qui maximisent tour à tour cette variance, et la valeur
+propre est la variance obtenue. Garder $\dlayer{1}$ directions revient à remplacer
+$\x$ par $\Wlayer^\T\x$, où les colonnes de
+$\Wlayer\in\Stiefel{\dlayer{0}}{\dlayer{1}}$ sont les directions choisies, et
+l'\textsc{acp} retient
+\begin{equation}
+  \Wlayer_{\textsc{acp}}
+  \in
+  \argmax_{\Wlayer\in\Stiefel{\dlayer{0}}{\dlayer{1}}}
+  \trace{\Wlayer^\T\MCov\,\Wlayer},
+  \label{eq:spdnet-acp}
+\end{equation}
+dont une solution est formée des $\dlayer{1}$ premiers vecteurs propres. La
+covariance des canaux réduits est $\Wlayer^\T\MCov\Wlayer$, comme on l'a écrit en
+\cref{eq:learning-vers-spdnet}. Le critère \cref{eq:spdnet-acp} ignore les
+étiquettes, et la variance n'est pas toujours ce qui distingue deux classes: dans
+une image, une grande part vient de l'éclairement, qui varie au sein d'une même
+culture. La première couche de \SPDnet{} effectue la même projection, en demandant
+aux étiquettes quelles directions conserver.
+
+\begin{definition}[{Couche \BiMap{} \cite{huang2017riemannian}}]
+\label{def:spdnet-bimap}
+  La couche $\ilayer$ transforme
+  $\MCov_{\ilayer-1}\in\SPD{\dlayer{\ilayer-1}}$ en
+  \begin{equation}
+    \MCov_\ilayer
+    =
+    \Wlayer_\ilayer^\T\,\MCov_{\ilayer-1}\,\Wlayer_\ilayer
+    \in\SPD{\dlayer{\ilayer}},
+    \qquad
+    \Wlayer_\ilayer\in\Stiefel{\dlayer{\ilayer-1}}{\dlayer{\ilayer}},
+    \quad
+    \dlayer{\ilayer}\leq\dlayer{\ilayer-1},
+    \label{eq:spdnet-bimap}
+  \end{equation}
+  où $\Wlayer_\ilayer$ est apprise en minimisant \cref{eq:spdnet-risque}.
+\end{definition}
+
+On peut se représenter cette couche comme une \textsc{acp} qui aurait accès aux
+étiquettes. L'analogie aide l'intuition et ne va pas plus loin: aucune variance
+n'est maximisée, les colonnes de $\Wlayer_\ilayer$ ne sont pas ordonnées, et le
+choix dépend de tout ce que le réseau calcule ensuite. Apprendre une projection à
+partir d'étiquettes est d'ailleurs plus ancien que ces réseaux. En \textsc{eeg}, les
+colonnes de $\Wlayer$ sont appelées filtres
+spatiaux \sidecite[-1.8cm]{blankertz2008optimizing}, et Harandi et ses collègues ont
+proposé une telle réduction pour des matrices définies positives quelconques, réglée
+avant le classifieur \sidecite[-0.5cm]{harandi2014manifold}. Dans \SPDnet{}, les deux
+sont appris ensemble.
+
+L'orthonormalité des colonnes peut sembler restrictive, puisque des colonnes
+linéairement indépendantes suffiraient à préserver la définie positivité. La
+distance affine invariante en éclaire la portée: comme elle est inchangée lorsque
+l'on applique une même transformation inversible à toutes les
+matrices\sideref[0.2cm]{eq:context-riemann-invcongruence}{Invariance par
+congruence}, elle ne dépend de $\Wlayer_\ilayer$ que par le sous-espace qu'engendrent
+ses colonnes, et l'on ne perd rien à en prendre une base orthonormée. La contrainte
+a de plus une vertu pratique. Les valeurs propres de la sortie restent comprises
+entre la plus petite et la plus grande de celles de l'entrée, quelle que soit la
+profondeur du réseau.
+
+\subsection{\ReEig: une non-linéarité qui reste dans le cône}
+\label{sec:spdnet-reeig}
+
+Deux couches \BiMap{} qui se suivent n'en font qu'une, car
+\begin{equation}
+  \Wlayer_2^\T\left(\Wlayer_1^\T\,\MCov\,\Wlayer_1\right)\Wlayer_2
+  =
+  \left(\Wlayer_1\Wlayer_2\right)^\T\MCov\left(\Wlayer_1\Wlayer_2\right),
+  \label{eq:spdnet-bimap-composee}
+\end{equation}
+et $\Wlayer_1\Wlayer_2$ a encore des colonnes orthonormées. Comme dans tout réseau
+profond, il faut intercaler une fonction non linéaire. La plus courante, \textsc{relu},
+remplace les valeurs négatives par zéro. Appliquée à chaque coefficient d'une
+covariance, elle efface les corrélations négatives et peut faire perdre la définie
+positivité\footnote{Prenons quatre variables de variance $1$, dont les covariances
+valent $0{,}65$ entre $1$ et $2$, entre $2$ et $3$ et entre $3$ et $4$, $-0{,}65$
+entre $1$ et $4$, et $0$ sinon. La plus petite valeur propre de cette matrice est
+$0{,}08$. Si l'on remplace $-0{,}65$ par $0$, elle devient $-0{,}05$.}. Huang et Van
+Gool l'appliquent donc aux valeurs propres, avec un seuil strictement positif.
+
+\begin{definition}[{Couche \ReEig{} \cite{huang2017riemannian}}]
+\label{def:spdnet-reeig}
+  Soit $\MCov=\Unit\eigset\Unit^\T$ la décomposition spectrale de l'entrée, de
+  valeurs propres $\eig_1,\dots,\eig_{\Nvar}$. La couche \ReEig{} de seuil
+  $\reeigeps>0$ renvoie
+  \begin{equation}
+    \Unit\,\Diag\!\left(\max(\eig_1,\reeigeps),\dots,\max(\eig_{\Nvar},\reeigeps)\right)\Unit^\T.
+    \label{eq:spdnet-reeig}
+  \end{equation}
+\end{definition}
+
+Cette couche est aussi un garde-fou. Les covariances empiriques sont souvent mal
+conditionnées, en particulier lorsque $n$ est proche de
+$\dlayer{0}$\sideref[-0.6cm]{sec:context-covariance-regularized-estimation}{Estimation
+régularisée}, et en simple précision les arrondis suffisent à rendre négative une
+très petite valeur propre. \ReEig{} joue alors le rôle d'une assertion dans un
+programme, à ceci près qu'elle répare au lieu d'interrompre: à chaque étage, elle
+certifie que la matrice est dans le cône, à distance $\reeigeps$ au moins de son
+bord. C'est une régularisation, plus rudimentaire que celles que l'on emploie pour
+estimer une covariance, et dont le prix est une décomposition spectrale par matrice
+et par couche.
+
+Comme non-linéarité, elle agit moins souvent qu'on ne l'attendrait. La couche
+\BiMap{} ne pouvant pas faire descendre les valeurs propres sous la plus petite de
+celles de son entrée, un même seuil appliqué partout n'a d'effet, aux arrondis près,
+qu'au premier étage. Ce ne sera plus le cas lorsque la normalisation de la
+\cref{sec:spdnet-batchnorm} déplacera les valeurs propres entre deux couches.
+
+\subsection{\LogEig: quitter le cône pour classer}
+\label{sec:spdnet-logistique}
+
+Après le dernier bloc, il reste à passer d'une matrice à $\Nclass$ probabilités. Un
+classifieur linéaire demande un espace vectoriel, que le logarithme de matrice
+fournit: il envoie le cône, de façon bijective, sur l'espace des matrices
+symétriques. La sortie du réseau est alors
+\begin{equation}
+  \hat{\vector{y}}
+  =
+  \softmax\!\left(\MSoftmax\,\vech(\logm\MCov_{\Nlayer})+\Vsoftmax\right),
+  \qquad
+  \left[\softmax(\vector{s})\right]_\iclass
+  =
+  \frac{e^{s_\iclass}}{\sum_{j=1}^{\Nclass}e^{s_j}},
+  \label{eq:spdnet-logeig}
+\end{equation}
+où $\logm$ applique le logarithme aux valeurs propres et où $\vech$ range dans un
+vecteur la partie triangulaire inférieure. Pour classer des signaux \textsc{eeg},
+Barachant et ses collègues projetaient déjà les covariances sur un espace tangent, pris
+en la moyenne de Fréchet des données \cite{barachant2012multiclass}, et
+deux des classifieurs que nous avons comparés pour la détection de piétons
+procèdent ainsi \cite{EUSIPCO20}. Dans \SPDnet{}, le point de référence est
+l'identité, fixé une fois pour toutes. Le seuil de \ReEig{} prend ici toute son
+importance, car le logarithme n'est pas défini pour une valeur propre négative et
+tend vers $-\infty$ en zéro: les directions les moins bien estimées y pèseraient le
+plus.
+
+\begin{figure}[t]
+  \begin{center}
+    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/architecture.tex}}
+  \end{center}
+  \provArchitectureSpdnetQR
+  \caption[Une covariance à travers un réseau \SPDnet]{Une covariance de
+    \texttt{Salinas} à travers le réseau de la \cref{fig:spdnet-probleme}, à deux
+    couches cachées. Les matrices sont à la même échelle, un carré par coefficient,
+    rouge s'il est positif et bleu s'il est négatif, avec une échelle de couleur
+    propre à chacune. À droite, les probabilités des seize cultures, la bonne en
+    rouge. En bas, les valeurs propres de l'entrée et des sorties des couches
+    \BiMap{}, avec en rouge ce que \ReEig{} leur ajoute pour atteindre
+    $\reeigeps$. \provArchitectureSpdnet}
+  \label{fig:spdnet-trajet}
+\end{figure}
+
+La \cref{fig:spdnet-trajet} suit une covariance à travers ces couches. Sur la matrice
+d'entrée, on reconnaît les groupes de bandes voisines, qui varient ensemble. Après la
+première couche, chaque canal est une combinaison apprise de toutes les bandes, et
+leur ordre n'a plus de signification. \ReEig{} relève neuf des vingt valeurs propres
+au premier étage, et aucune de façon visible au second, conformément à ce qui
+précède.
+
+\subsection{Entraîner le réseau}
+\label{sec:spdnet-apprentissage}
+
+Minimiser \cref{eq:spdnet-risque} sous la contrainte \cref{eq:spdnet-parametres} est
+un problème d'optimisation sur une variété, comme ceux des deux chapitres
+précédents\sideref{sec:context-riemann-optimization}{Optimisation riemannienne}. On
+en connaît déjà les deux ingrédients: le gradient stochastique, que l'on a suivi au
+\cref{ch:robust-detection} une donnée à la fois et qui est calculé ici sur un petit
+groupe d'exemples, ou batch; et la variété de Stiefel, où vivait au
+\cref{ch:learning} l'un des facteurs de la covariance. La matrice $\MSoftmax$ et le
+vecteur $\Vsoftmax$ sont mis à jour par un pas de gradient ordinaire, et chaque
+$\Wlayer_\ilayer$ par
 \begin{equation}
   \Wlayer_\ilayer
   \gets
-  \Retr_{\Wlayer_\ilayer}\!\left(-\lrate\,\Rgrad\loss(\Wlayer_\ilayer)\right),
+  \Retr_{\Wlayer_\ilayer}\!\left(
+    -\lrate\,\projman_{\Wlayer_\ilayer}\!\left(\err{\loss}{\Wlayer_\ilayer}\right)
+  \right),
   \qquad
-  \Rgrad\loss(\Wlayer_\ilayer)
+  \projman_{\Wlayer}(\mat{Z})
   =
-  \projman_{\Wlayer_\ilayer}\!\left(\err{\loss}{\Wlayer_\ilayer}\right),
+  \mat{Z}-\Wlayer\,\symop\!\left(\Wlayer^\T\mat{Z}\right),
   \label{eq:spdnet-descente}
 \end{equation}
-avec $\projman$ la projection de \cref{eq:context-riemann-projstiefel} sur
-l'espace tangent à la variété de Stiefel.
+où $\lrate$ est le pas, $\projman_{\Wlayer}$ la projection sur l'espace tangent et
+$\Retr$ une rétraction. On peut aussi paramétrer $\Wlayer_\ilayer$ par une matrice
+sans contrainte, ce qui donne accès aux optimiseurs usuels comme
+Adam\footnote{Par exemple par un produit de réflexions de Householder, ou par une
+paramétrisation locale remise à jour au cours de l'apprentissage.}.
 
-Ce qui distingue ce pas de ceux des chapitres précédents est la façon
-d'obtenir le gradient euclidien $\err{\loss}{\Wlayer_\ilayer}$. Aux
-\cref{ch:robust-detection,ch:learning}, le critère était une vraisemblance
-dont le gradient s'écrivait en forme close
-(\cref{prop:detection-online-gradient,prop:learning-gradient-nll}). Ici, le
-risque dépend de $\Wlayer_\ilayer$ à travers toutes les couches qui suivent,
-et son gradient doit être calculé par rétropropagation, de la sortie du réseau
-jusqu'à la couche considérée, comme le décrit la
-\cref{sec:spdnet-backprop}. En pratique, les articles de ce chapitre
-utilisent soit une rétraction explicite, soit une paramétrisation des poids,
-par trivialisation locale \sidecite[-0.4cm]{ablin2024infeasible} ou par
-produits de réflexions de Householder, qui ramène le problème à une
-optimisation euclidienne et permet d'employer les optimiseurs usuels comme
-Adam. Ce choix d'implémentation n'intervient pas dans la suite.
-
-\subsection{Rétropropagation matricielle}
 \label{sec:spdnet-backprop}
+La nouveauté est dans le calcul de $\err{\loss}{\Wlayer_\ilayer}$, puisque le coût
+dépend maintenant de $\Wlayer_\ilayer$ à travers toutes les couches qui suivent. La
+rétropropagation organise ce calcul à partir de la fin
+(\cref{fig:spdnet-retropropagation}). Voyons le réseau comme une suite de fonctions
+$f_1,\dots,f_\ilayer$, où $f_\ilayer$ est ici la dernière, avec
+$\mat{X}_j=f_j(\mat{X}_{j-1},\netparam_j)$. On introduit des coûts partiels, en
+partant de la sortie:
+\begin{equation}
+  \loss^{(\ilayer)}=\loss\circ f_\ilayer,
+  \qquad
+  \loss^{(\ilayer-i)}=\loss^{(\ilayer-i+1)}\circ f_{\ilayer-i},
+  \quad i=1,\dots,\ilayer-1.
+  \label{eq:spdnet-couts-partiels}
+\end{equation}
+Le coût partiel $\loss^{(\ilayer-i)}$ est celui que voit la couche $\ilayer-i$: une
+fonction de son entrée et de ses paramètres, où tout l'aval est contenu dans
+$\loss^{(\ilayer-i+1)}$. Si l'on connaît le gradient de ce dernier par rapport à la
+sortie $\mat{X}_{\ilayer-i}$, la règle de dérivation des fonctions composées donne celui
+de $\loss^{(\ilayer-i)}$, défini par
+\begin{equation}
+  \left\langle \err{\loss^{(\ilayer-i)}}{\mat{X}_{\ilayer-i-1}},\,\diff\mat{X}_{\ilayer-i-1}\right\rangle
+  +
+  \left\langle \err{\loss^{(\ilayer-i)}}{\netparam_{\ilayer-i}},\,\diff\netparam_{\ilayer-i}\right\rangle
+  =
+  \left\langle \err{\loss^{(\ilayer-i+1)}}{\mat{X}_{\ilayer-i}},\,\diff\mat{X}_{\ilayer-i}\right\rangle
+  \label{eq:spdnet-chaine}
+\end{equation}
+pour toutes les variations de l'entrée et des paramètres, avec le produit scalaire de
+Frobenius. Chaque couche n'a donc besoin que de sa propre différentielle
+$\diff f_{\ilayer-i}$. Elle reçoit une erreur, en tire le gradient de ses paramètres, et
+transmet une erreur à la couche précédente.
 
-Dans un réseau ordinaire, la rétropropagation enchaîne des produits entre
-matrices et vecteurs. Dans \SPDnet{}, les variables sont des matrices et
-plusieurs couches font intervenir une décomposition spectrale. La règle de
-chaîne s'écrit alors au niveau des différentielles, en associant à chaque
-variable l'erreur qui lui correspond par le produit scalaire de Frobenius
-\sidecite[0cm]{ionescu2015matrix}. Elle fournit le gradient euclidien de la
-perte par rapport à chaque variable, et en particulier par rapport aux poids;
-le pas \cref{eq:spdnet-descente} n'en retient ensuite que la projection sur
-l'espace tangent.
-
-Les bibliothèques d'apprentissage profond fournissent ces gradients par
-différentiation automatique. Celle-ci présente deux défauts dans le contexte
-de ce chapitre. Elle conserve en mémoire le graphe complet des calculs, donc
-toutes les itérées d'un algorithme de point fixe comme celui qui calcule la
-moyenne géométrique (\cref{eq:spdnet-geometrique-iteration}), et la mémoire
-occupée croît avec le nombre d'itérations. Elle différentie en outre la
-décomposition spectrale terme à terme, ce qui fait apparaître les instabilités
-numériques de la \cref{prop:spdnet-gradevd} ci-dessous. Les deux effets sont
-mesurés dans la \cref{sec:spdnet-batchnorm-resultats}.
-
-\begin{proposition}[{Règle de chaîne matricielle}]
-\label{prop:spdnet-chainrule}
-  Soit une couche $\netfun_\ilayer$ transformant $\mat{X}_{\ilayer-1}$ en
-  $\mat{X}_\ilayer=\netfun_\ilayer(\mat{X}_{\ilayer-1})$, et $\loss^{\ilayer}$ la
-  perte vue depuis cette couche. L'erreur rétropropagée
-  $\err{\loss^{\ilayer}}{\mat{X}_{\ilayer-1}}$ est l'unique matrice vérifiant,
-  pour toute direction admissible $\diff\mat{X}_{\ilayer-1}$,
-  \begin{equation}
-    \trace{\err{\loss^{\ilayer}}{\mat{X}_{\ilayer-1}}^\T\diff\mat{X}_{\ilayer-1}}
-    =
-    \trace{\err{\loss^{\ilayer+1}}{\mat{X}_{\ilayer}}^\T\diff\mat{X}_{\ilayer}},
-    \qquad
-    \diff\mat{X}_\ilayer=\dirderiv\netfun_\ilayer(\mat{X}_{\ilayer-1})[\diff\mat{X}_{\ilayer-1}].
-    \label{eq:spdnet-chainrule}
-  \end{equation}
-\end{proposition}
-
-\begin{proposition}[{Dérivées directionnelles de $\expm$ et $\logm$}]
-\label{prop:spdnet-diffm}
-  Soit $\mat{X}=\Unit\eigset\Unit^\T$ la décomposition spectrale d'une matrice
-  symétrique, $\eigset=\Diag(\eig_1,\dots,\eig_\Nvar)$, et $h$ une fonction
-  scalaire appliquée au spectre. Pour toute direction symétrique $\tvec$,
-  \begin{equation}
-    \dirderiv h(\mat{X})[\tvec]
-    =
-    \Unit\left(\mat{G}\had\left(\Unit^\T\tvec\,\Unit\right)\right)\Unit^\T,
-    \qquad
-    \mat{G}_{\ivar\ivarbis}
-    =
-    \left\{
-    \begin{array}{ll}
-      \dfrac{h(\eig_\ivar)-h(\eig_\ivarbis)}{\eig_\ivar-\eig_\ivarbis}
-        & \text{si } \eig_\ivar\neq\eig_\ivarbis,\\[8pt]
-      h'(\eig_\ivar) & \text{sinon,}
-    \end{array}
-    \right.
-    \label{eq:spdnet-daleckii}
-  \end{equation}
-  où $\had$ est le produit de Hadamard. Les cas $h=\exp$ et $h=\log$ donnent
-  $\dirderiv\expm$ et $\dirderiv\logm$.
-\end{proposition}
-
-La \cref{prop:spdnet-diffm} est la formule de Daleckii-Krein, que
-j'admets\footnote{Elle aurait sa place au \cref{ch:context-riemann}, où les
-fonctions $\expm$ et $\logm$ sont introduites sans leurs dérivées.}. Avec la
-règle de chaîne, elle suffit pour différentier toutes les couches spectrales
-de ce chapitre.
-
-\begin{proposition}[{Gradients des couches spectrales}]
-\label{prop:spdnet-gradevd}
-  Soit une couche s'écrivant $\mat{X}_\ilayer=\Unit\,h(\eigset)\,\Unit^\T$ à
-  partir de $\mat{X}_{\ilayer-1}=\Unit\eigset\Unit^\T$. L'erreur rétropropagée est
-  \begin{equation}
-    \err{\loss^{\ilayer}}{\mat{X}_{\ilayer-1}}
-    =
-    2\,\Unit\left(\mat{P}^\T\had\symop\!\left(\Unit^\T\err{\loss^{\ilayer+1}\circ h}{\Unit}\right)\right)\Unit^\T
-    +
-    \Unit\,\Diag\!\left(\err{\loss^{\ilayer+1}\circ h}{\eigset}\right)\Unit^\T,
-    \label{eq:spdnet-gradevd}
-  \end{equation}
-  où $\mat{P}_{\ivar\ivarbis}=(\eig_\ivar-\eig_\ivarbis)^{-1}$ pour
-  $\ivar\neq\ivarbis$ et $\mat{P}_{\ivar\ivar}=0$
-  \sidecite[-0.5cm]{ionescu2015matrix,brooks2019riemannian}. Pour la couche
-  \ReEig{} de \cref{eq:spdnet-reeig},
-  \begin{equation}
-    \err{\loss^{\ilayer+1}\circ h}{\Unit}
-    =
-    2\,\symop\!\left(\err{\loss^{\ilayer+1}}{\mat{X}_{\ilayer}}\right)\Unit\max(\reeigeps\Id{},\eigset),
-    \qquad
-    \err{\loss^{\ilayer+1}\circ h}{\eigset}
-    =
-    \mat{Q}\,\Unit^\T\symop\!\left(\err{\loss^{\ilayer+1}}{\mat{X}_{\ilayer}}\right)\Unit,
-    \label{eq:spdnet-gradreeig}
-  \end{equation}
-  avec $\mat{Q}=\Diag(\mathbf{1}_{\{\eig_1>\reeigeps\}},\dots)$; pour la couche
-  \LogEig{} de \cref{eq:spdnet-logeig}, les mêmes expressions avec
-  $\max(\reeigeps\Id{},\eigset)$ remplacé par $\log(\eigset)$ et $\mat{Q}$ par
-  $\inv{\eigset}$.
-\end{proposition}
-
-\begin{remark}[{Équations de Sylvester}]
-\label{rem:spdnet-sylvester}
-  Des équations de la forme $\mat{Z}\mat{S}+\mat{S}\mat{Z}=\mat{R}$, avec
-  $\mat{S}\in\SPD{\Nvar}$ et $\mat{R}$ symétrique, apparaissent à plusieurs
-  reprises dans ce chapitre
-  (\cref{prop:spdnet-batchnorm-backprop,prop:spdnet-grad-geo,prop:spdnet-grad-gah}).
-  Elles se résolvent par une décomposition spectrale
-  $\mat{S}=\mat{V}\Diag(s_1,\dots,s_\Nvar)\mat{V}^\T$. Dans la base propre, la
-  solution s'écrit en effet:
-  \begin{equation*}
-    \left(\mat{V}^\T\mat{Z}\mat{V}\right)_{\ivar\ivarbis}
-    =
-    \frac{\left(\mat{V}^\T\mat{R}\mat{V}\right)_{\ivar\ivarbis}}{s_\ivar+s_\ivarbis}.
-  \end{equation*}
-  Le coût est celui d'une décomposition spectrale, et la solution symétrique
-  est unique puisque $s_\ivar+s_\ivarbis>0$. Le dénominateur est ici une
-  somme de valeurs propres, alors que \cref{eq:spdnet-gradevd} fait
-  intervenir leurs différences. Les formules de rétropropagation fondées sur
-  ces équations restent donc bien définies lorsque des valeurs propres sont
-  proches, ce qui n'est pas le cas de la différentiation terme à terme d'une
-  décomposition spectrale.
-\end{remark}
-
-\subsection{Où se cachent les moyennes}
-\label{sec:spdnet-feuille-route}
-
-\begin{figure}[htbp]
+\begin{figure}[t]
   \begin{center}
-    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/trois_moyennes.tex}}
+    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/retropropagation.tex}}
   \end{center}
-  \caption{Feuille de route du chapitre: les trois endroits d'un réseau
-    \SPDnet{} où une opération usuelle repose sur une moyenne (la donnée
-    d'entrée, un batch de représentations, les paramètres), et la section qui
-    traite chacun d'eux, avec en rouge la difficulté qu'y pose la moyenne.
-  }
-  \label{fig:spdnet-feuille-route}
+  \caption[Rétropropagation entre couches matricielles]{Rétropropagation à travers
+    des couches matricielles, d'après \cite{JSTARS25}. À l'aller (traits pleins),
+    chaque couche $f_j$ transforme $\mat{X}_{j-1}$ en $\mat{X}_j$. Au retour
+    (tirets), elle reçoit le gradient du coût partiel suivant et en déduit ceux de
+    ses paramètres et de son entrée. Les accolades indiquent ce que contient chaque
+    coût partiel.}
+  \label{fig:spdnet-retropropagation}
 \end{figure}
 
-Les trois sections qui suivent (\cref{fig:spdnet-feuille-route}) traitent trois
-problèmes qui semblent d'abord indépendants: former la matrice d'entrée du réseau à partir d'une image,
-normaliser les représentations d'un batch, et agréger des poids appris par
-plusieurs clients. Dans le cas euclidien, chacune de ces opérations fait
-intervenir une moyenne. La covariance d'entrée est la moyenne empirique des
-produits extérieurs des vecteurs de caractéristiques, la normalisation par
-batch soustrait la moyenne du batch, et l'agrégation fédérée calcule la
-moyenne des poids des clients.
+Notons $\mat{E}$ l'erreur reçue par une couche, gradient par rapport à sa sortie, et
+$\mat{X}$ son entrée. Pour la couche \BiMap{} de poids $\Wlayer$,
+\cref{eq:spdnet-chaine} donne
+\begin{equation}
+  \err{\loss}{\Wlayer}=2\,\mat{X}\,\Wlayer\,\mat{E},
+  \qquad
+  \err{\loss}{\mat{X}}=\Wlayer\,\mat{E}\,\Wlayer^\T,
+  \label{eq:spdnet-grad-bimap}
+\end{equation}
+et l'erreur remonte par les poids mêmes de l'aller. Les couches \ReEig{} et \LogEig{}
+appliquent toutes deux une fonction $h$ aux valeurs propres. Si
+$\mat{X}=\Unit\eigset\Unit^\T$, la formule de
+Daleckii-Krein \sidecite[-0.6cm]{higham2008functions} donne
+\begin{equation}
+  \err{\loss}{\mat{X}}
+  =
+  \Unit\left(\mat{G}\had\left(\Unit^\T\mat{E}\,\Unit\right)\right)\Unit^\T,
+  \quad
+  \mat{G}_{\ivar\ivarbis}
+  =
+  \left\{
+  \begin{array}{ll}
+    \dfrac{h(\eig_\ivar)-h(\eig_\ivarbis)}{\eig_\ivar-\eig_\ivarbis}
+      & \text{si } \eig_\ivar\neq\eig_\ivarbis,\\[8pt]
+    h'(\eig_\ivar) & \text{sinon,}
+  \end{array}
+  \right.
+  \label{eq:spdnet-gradevd}
+\end{equation}
+où $\had$ est le produit terme à terme. Pour \ReEig{}, les poids $\mat{G}_{\ivar\ivarbis}$
+valent $1$ entre deux valeurs propres supérieures au seuil et $0$ entre deux valeurs
+propres relevées, qui ne transmettent pas d'erreur, comme les composantes négatives
+avec \textsc{relu}. Pour \LogEig{}, ils ne dépassent pas $1/\reeigeps$: le garde-fou
+protège aussi le chemin du retour.
 
-Sur une variété, la contrepartie de la moyenne est la moyenne de
-Fréchet\sideref{def:context-riemann-frechet}{Moyenne de Fréchet}, que
-j'ai utilisée au \cref{ch:learning} pour classer et regrouper des
-covariances. Elle n'a en général pas de forme close, et son calcul par un
-algorithme itératif devient trop coûteux lorsqu'il doit être répété à chaque
-batch ou à chaque tour de communication. La difficulté augmente d'une section
-à l'autre. Pour la covariance d'entrée, la moyenne reste euclidienne, et la
-difficulté vient du faible nombre d'échantillons sur lesquels elle est
-calculée. Sur le cône, la moyenne de Fréchet associée à la métrique affine
-invariante est calculable par l'algorithme de point fixe du
-\cref{ch:learning}, mais chaque itération coûte plusieurs décompositions
-spectrales. Sur la variété de Stiefel, le logarithme riemannien n'a pas de
-forme close (\cref{sec:spdnet-federe-obstacle}), et l'on ne dispose plus d'un
-tel algorithme. Deux façons de contourner l'obstacle sont présentées: adopter
-une autre géométrie, dont la moyenne est en forme close
-(\cref{sec:spdnet-batchnorm-moyennes}), ou conserver la géométrie et en
-approcher les opérateurs (\cref{sec:spdnet-federe-agregation}).
+Ionescu et ses collègues avaient d'abord obtenu ce gradient en dérivant séparément
+les valeurs et les vecteurs propres \sidecite[-1.4cm]{ionescu2015matrix}. Les dérivées des vecteurs propres
+contiennent des termes en $1/(\eig_\ivar-\eig_\ivarbis)$, que rien ne borne lorsque
+deux valeurs propres se rapprochent, même si le résultat final est régulier. Engin et
+ses collègues ont proposé d'utiliser plutôt \cref{eq:spdnet-gradevd}, où ces
+différences n'apparaissent que dans des quotients bornés, en montrant que les deux
+calculs sont équivalents et que le second est plus
+stable \sidecite[-0.7cm]{engin2018deepkspd}. Brooks et ses collègues l'ont ensuite
+adoptée pour \SPDnet{} \cite{brooks2019riemannian}. Plus récemment,
+Darley et Bonnet ont réuni ces formules dans un même cadre, qu'ils étendent aux
+matrices diagonalisables \sidecite[0.6cm]{darley2026}. La différentiation
+automatique des bibliothèques usuelles suit la première voie. La bibliothèque
+\texttt{yetanotherspdnet}, que je développe avec mes collègues et qui sert de
+référence pour ce chapitre, suit la
+seconde\footnote{\url{https://github.com/Yet-Another-Research-Organisation/yetanotherspdnet}.}.
 
+\subsection{Ce que ces réseaux ont apporté, et ce qu'ils supposent}
+\label{sec:spdnet-limites}
+
+Huang et Van Gool ont évalué \SPDnet{} sur la reconnaissance d'émotions, d'actions et
+de visages en vidéo. L'architecture a trouvé ses meilleurs terrains là où les signaux
+sont multivariés et les exemples peu nombreux. Pour reconnaître des drones à leur
+signature micro-Doppler, Brooks et ses collègues montrent qu'un \SPDnet{} d'environ
+cinq cents paramètres perd moins de deux points de précision lorsque l'on n'apprend
+que sur un dixième des données, alors qu'un réseau convolutif de dix mille
+paramètres en perd plus de vingt \cite{brooks2019riemannian}. La reconnaissance de
+gestes à partir du squelette de la main en est un autre
+exemple \sidecite[-1.5cm]{nguyen2019neural}. En \textsc{eeg}, ces réseaux ont
+servi au transfert entre sessions et entre
+sujets \cite{kobler2022spd} et au décodage de l'imagerie
+motrice \sidecite[-0.2cm]{ju2022tensor,pan2022matt}.
+
+\begin{figure}[t]
+  \begin{center}
+    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/chronologie.tex}}
+  \end{center}
+  \caption[Réseaux sur matrices de covariance, 2015--2026]{Réseaux profonds sur
+    matrices de covariance, de 2015 à 2026. Une bande par question, une flèche par
+    filiation directe, et en rouge les travaux auxquels j'ai contribué. Gradient:
+    \cite{ionescu2015matrix,engin2018deepkspd,darley2026}. Covariance de cartes:
+    \cite{li2017second,acharya2018covariance,akodad2020ensemble,gallet2022classification,JSTARS25}.
+    Architectures:
+    \cite{huang2017riemannian,wang2022dreamnet,pan2022matt,wang2023u,chen2023riemannian,katsman2023riemannian,pouliquen2025schur}.
+    Normalisation: \cite{brooks2019riemannian,kobler2022spd,11092776,SP27}. Fédéré:
+    \cite{mcmahan2017communication,li2022federated,EUSIPCO26b}.}
+  \label{fig:spdnet-chronologie}
+\end{figure}
+
+La \cref{fig:spdnet-chronologie} situe nos travaux dans cette littérature. Une grande
+part de l'activité porte sur l'architecture: réseaux plus profonds à connexions
+résiduelles, encodeurs et décodeurs, mécanismes d'attention ou voisinages locaux. Nos
+contributions regardent plutôt ce que le réseau de la \cref{fig:spdnet-architecture}
+suppose donné.
+
+Il suppose d'abord que les canaux existent. C'est vrai d'électrodes ou de bandes
+spectrales, mais une image radar n'a qu'une valeur par pixel, et il faut lui fabriquer
+les canaux dont la covariance sera la description. Il suppose ensuite que les matrices
+arrivent bien placées. Le seuil de \ReEig{} et le logarithme pris en l'identité
+attachent le réseau à une échelle et à un point du cône, alors que la distance affine
+invariante ne dépendait ni de l'une ni de l'autre: multiplier toutes les matrices par
+une constante change ici le résultat. Il suppose enfin que les $\Nobs$ exemples de
+\cref{eq:spdnet-risque} sont réunis sur une même machine, ce que le caractère personnel
+des signaux \textsc{eeg} n'autorise pas toujours.
 
 \FloatBarrier
 \section{Former la matrice: la covariance comme couche apprise}
@@ -498,255 +610,309 @@ approcher les opérateurs (\cref{sec:spdnet-federe-agregation}).
   \fullcite{IGARSS24} et \fullcite{GRETSI23b}.
 \end{contributions}
 
-Ce travail est l'aboutissement de la thèse de Douba Jafuno, menée en
-convention \textsc{cifre} avec l'entreprise Géolithe, qui a fourni les
-données. Il a été publié en 2025 dans la revue \textsc{ieee}
-\textsc{jstars}, après deux versions préliminaires présentées au
-\textsc{gretsi} en 2023 et à \textsc{igarss} en 2024. Il prolonge une
-première étude, menée avec Matthieu Gallet sur un problème de classification
-binaire, où la covariance était calculée sur les caractéristiques d'un réseau
-pré-entraîné \sidecite[-0.4cm]{gallet2022classification}. Deux architectures y
-sont proposées, \layername{rcnet} et \layername{srcnet}, qui forment une
-matrice de covariance à partir des premières couches d'un réseau résiduel et
-la classent par un réseau \SPDnet{}, l'ensemble étant appris de bout en bout.
-Elles sont comparées à un réseau convolutif peu profond conçu pour le
-\textsc{gpr} et à un réseau résiduel profond, sur une base de données
-industrielle. J'ai proposé l'idée de départ de ce travail et j'en ai
-accompagné de près l'implémentation et la rédaction. Le code des couches est
+La première de ces hypothèses, l'existence des canaux, est mise en défaut par le
+géoradar. Géolithe, entreprise d'ingénierie géologique et géotechnique,
+souhaitait reconnaître la nature d'objets enfouis à partir d'images radar, avec
+peu d'exemples étiquetés et des conditions de mesure qui changent d'un chantier à
+l'autre. J'ai proposé l'idée de départ de ce travail, et j'en ai accompagné de près
+l'implémentation et la rédaction. Le code des couches est
 public\footnote{\url{https://github.com/ammarmian/anotherspdnet}.}.
 
-Le radar géologique (\textsc{gpr}) émet une onde électromagnétique dans le sol
-en se déplaçant le long d'un axe. Un objet enfoui apparaît sur l'image
-obtenue, appelée radargramme, sous la forme d'une hyperbole. On suppose ici
-que les hyperboles ont déjà été détectées et localisées, et l'on cherche à
-classer l'objet à partir d'une vignette centrée sur chacune d'elles. La forme
-de l'hyperbole dépend de l'objet, mais aussi de la fréquence du radar, de sa
-hauteur au-dessus du sol et de la nature du sol. Un classifieur doit donc être
-aussi peu sensible que possible à ces conditions d'acquisition, qui varient
-d'une campagne à l'autre et pour lesquelles on ne dispose pas toujours de
-données étiquetées.
+\subsection{Voir sous la surface}
+\label{sec:spdnet-gpr}
 
-Une représentation du second ordre décrit les corrélations entre les canaux
-d'un réseau convolutif sans tenir compte de la position des motifs dans
-l'image, et l'on peut en attendre une moindre sensibilité aux déformations de
-l'hyperbole. La contribution méthodologique tient en la
-\cref{prop:spdnet-covpool-grad}: le gradient est propagé à travers la couche
-de mise en covariance jusqu'aux convolutions, qui sont donc apprises pour la
-tâche. La matrice définie positive devient ainsi une représentation interne du
-réseau, et les deux sections suivantes se placent dans ce cadre.
+Un géoradar (\textsc{gpr}, pour \emph{ground-penetrating radar}) émet une impulsion
+électromagnétique vers le sol et enregistre ce qui en revient au cours du temps. En le
+déplaçant le long d'un axe, on juxtapose ces enregistrements dans une image, le
+radargramme, dont l'abscisse est la position de l'antenne et l'ordonnée le temps de
+trajet. Les interfaces planes, comme la surface du sol, y dessinent des lignes
+horizontales. Un objet enfoui est vu plusieurs fois: l'antenne s'en approche puis s'en
+éloigne, si bien que le temps de trajet diminue puis augmente, et l'écho trace une
+hyperbole dont le sommet est à l'aplomb de l'objet
+(\cref{fig:spdnet-gpr-acquisition}).
 
-\subsection{La couche de mise en covariance}
+\begin{figure}[t]
+  \begin{center}
+    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/gpr-acquisition.tex}}
+  \end{center}
+  \caption[Acquisition d'un radargramme]{Formation d'un radargramme. (a) L'antenne se
+    déplace à la hauteur $h$ au-dessus du sol, et l'objet, situé en $x_0$ à la
+    profondeur $z_0$, reste visible sur une partie du trajet. (b) Temps d'arrivée des
+    échos, calculés pour la géométrie du panneau a avec une même vitesse $v$ dans l'air
+    et dans le sol.}
+  \label{fig:spdnet-gpr-acquisition}
+\end{figure}
+
+La forme de l'hyperbole renseigne sur l'objet, mais elle dépend tout autant de la
+fréquence émise, de la hauteur de l'antenne et de la vitesse de l'onde, donc de la
+nature du sol et de son humidité. Sur des mesures réelles
+(\cref{fig:spdnet-gpr-radargramme}), elle est de plus mêlée à du fouillis et à d'autres
+échos, et deux objets d'une même classe peuvent se ressembler très peu. On suppose dans
+la suite que les hyperboles ont été localisées, et l'on cherche à classer l'objet à
+partir d'une vignette découpée autour de chacune.
+
+\begin{figure}[t]
+  \begin{center}
+    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/gpr-radargramme.tex}}
+  \end{center}
+  \caption[Un radargramme et sa vérité terrain]{Un radargramme mesuré par Géolithe et,
+    en regard, les masques annotés qui l'accompagnent. Les rectangles délimitent les
+    vignettes à classer, colorées selon la classe de l'objet. Celles de la classe vide
+    sont placées au hasard. Contraste rehaussé pour
+    l'impression. Données de \cite{JSTARS25}.}
+  \label{fig:spdnet-gpr-radargramme}
+\end{figure}
+
+\subsection{Emprunter ses canaux à un réseau convolutif}
 \label{sec:spdnet-covpool-couche}
 
-\begin{definition}[{Couche \CovPool}]
-\label{def:spdnet-covpool}
-  Soit $\Tstack\in\R^{\Nfilter\times\Npix}$ la matrice regroupant les $\Nfilter$
-  cartes de filtres d'un réseau convolutif, chacune aplatie en $\Npix$ pixels.
-  La couche de mise en covariance produit
-  \begin{equation}
-    \CovPooled
-    =
-    \Tstack\,\centermat\,\Tstack^\T
-    \in\SPD{\Nfilter},
-    \qquad
-    \centermat
-    =
-    \frac{1}{\Npix}\left(\Id{\Npix}-\frac{1}{\Npix}\vector{1}_{\Npix}\vector{1}_{\Npix}^\T\right),
-    \label{eq:spdnet-covpool}
-  \end{equation}
-  c'est-à-dire la matrice de covariance empirique des $\Nfilter$ canaux, estimée
-  sur les $\Npix$ positions spatiales.
-\end{definition}
+Une vignette n'a qu'une valeur par pixel, et sa covariance serait un nombre. On lui
+fabrique des canaux en la faisant passer par les premières couches d'un réseau
+convolutif, dont chaque filtre répond à un motif, un bord ou une texture, par une carte
+de la taille de l'image. Deux motifs qui apparaissent aux mêmes endroits ont des cartes
+corrélées. La covariance entre cartes décrit donc quels motifs vont ensemble, sans
+retenir où ils se trouvent, ce qui est souhaitable pour des hyperboles dont
+l'ouverture et la position varient avec l'acquisition.
 
-La \cref{fig:spdnet-covpool} situe cette couche entre les convolutions et le réseau \SPDnet{}.
+Cette façon d'employer les premières couches d'un réseau comme extracteur de
+caractéristiques est courante en apprentissage profond, où l'on parle de
+\emph{backbone}: une base entraînée une fois sur un grand jeu de données, sur laquelle
+on greffe une tête propre à chaque tâche. Akodad, Bombrun et leurs collègues ont choisi
+pour tête une covariance suivie d'un classifieur, pour des scènes de télédétection,
+d'abord avec les cartes d'une couche \cite{akodad2020ensemble}, puis avec celles de
+plusieurs \sidecite[-1.4cm]{akodad:hal-04263872}. Nous en avions
+repris le principe avec Matthieu Gallet sur les premières données de Géolithe: les
+cartes d'un réseau pré-entraîné, leur covariance, puis les classifieurs riemanniens du
+\cref{ch:learning} \sidecite[-0.8cm]{gallet2022classification}. Les filtres restaient
+cependant ceux d'un réseau entraîné sur des photographies, auxquelles un radargramme
+ressemble peu.
 
-\begin{figure}[htbp]
+\begin{figure}[t]
   \begin{center}
     \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/covpool.tex}}
   \end{center}
-  \caption{Mise en covariance des cartes d'un réseau convolutif: les
-    $\Nfilter$ cartes de taille $h\times w$ sont aplaties en
-    $\Tstack\in\R^{\Nfilter\times\Npix}$, dont la covariance empirique
-    alimente un réseau \SPDnet{}. La rétropropagation (en bleu) traverse la
-    couche de mise en covariance (en rouge) jusqu'aux convolutions.
-  }
+  \caption[Covariance des cartes d'un réseau convolutif]{Covariance des cartes d'un
+    réseau convolutif. Les $\Nfilter$ cartes sont aplaties en
+    $\Tstack\in\R^{\Nfilter\times\Npix}$, dont la covariance $\CovPooled$ alimente un
+    réseau \SPDnet{} qui en réduit la taille. La rétropropagation (en bleu) traverse la
+    couche \CovPool{} (en rouge) jusqu'aux convolutions.}
   \label{fig:spdnet-covpool}
 \end{figure}
 
-\begin{remark}[{Le régime de la mise en covariance}]
-\label{rem:spdnet-covpool-regime}
-  La matrice \cref{eq:spdnet-covpool} est une covariance empirique de
-  $\Nfilter$ variables estimée sur $\Npix$ échantillons, dans un régime où
-  $\Npix$ n'est pas grand devant $\Nfilter$. Pour \layername{srcnet}, on a
-  $\Nfilter=8\times32=256$ canaux et $\Npix=38\times20=760$ positions, soit un
-  rapport $\Npix/\Nfilter$ voisin de $3$; pour \layername{rcnet}, $\Nfilter=64$
-  et $\Npix=28\times15=420$, soit un rapport voisin de $6{,}6$. Les positions
-  voisines d'une carte de caractéristiques étant de plus corrélées, le nombre
-  effectif d'échantillons est inférieur à $\Npix$. On se trouve donc dans le
-  régime \cref{eq:learning-regime-rmt} du \cref{ch:learning}, où les valeurs
-  propres empiriques s'étalent autour des vraies. La couche \BiMap{} réduit ce
-  rapport de dimensions \cref{eq:learning-vers-spdnet}, et le seuil de
-  \ReEig{} relève les plus petites valeurs propres. Les deux sont nécessaires pour que la couche \LogEig{} reste bien
-  définie et que ses gradients restent bornés.
-\end{remark}
+Il faut donc que l'erreur de classification remonte jusqu'aux filtres, et que la
+covariance devienne une couche comme les autres (\cref{fig:spdnet-covpool}).
 
-\subsection{Deux architectures: \layername{rcnet} et \layername{srcnet}}
-\label{sec:spdnet-covpool-archi}
-
-\begin{definition}[{\layername{rcnet} et \layername{srcnet}}]
-\label{def:spdnet-rcnet}
-  Les deux architectures diffèrent par la façon de former $\Tstack$ à partir des
-  $\ilayer$ premières couches d'un réseau résiduel:
-  \begin{itemize}
-    \item \layername{rcnet}: seules les sorties de la dernière couche retenue
-      sont utilisées, $\Tstack\in\R^{\Nfilter\times\Npix}$ avec
-      $\Npix=h_\ilayer w_\ilayer$;
-    \item \layername{srcnet}: les sorties des $\ilayer$ couches sont empilées
-      après interpolation à une taille commune, ce qui donne
-      $\Nfilter=\ilayer\cdot\bar{\Nfilter}$ cartes.
-  \end{itemize}
-  Dans les deux cas, $\CovPooled$ de \cref{eq:spdnet-covpool} alimente un réseau
-  \SPDnet{} au sens de \cref{def:spdnet-architecture}.
+\begin{definition}[{Couche \CovPool{} \cite{li2017second}}]
+\label{def:spdnet-covpool}
+  Soit $\Tstack\in\R^{\Nfilter\times\Npix}$ la matrice dont les lignes sont les
+  $\Nfilter$ cartes d'un réseau convolutif, aplaties en $\Npix$ pixels. La couche
+  \CovPool{} renvoie leur covariance empirique
+  \begin{equation}
+    \CovPooled
+    =
+    \Tstack\,\centermat\,\Tstack^\T,
+    \qquad
+    \centermat
+    =
+    \frac{1}{\Npix}\left(\Id{\Npix}-\frac{1}{\Npix}\vector{1}_{\Npix}\vector{1}_{\Npix}^\T\right).
+    \label{eq:spdnet-covpool}
+  \end{equation}
 \end{definition}
 
-\begin{figure}[htbp]
+Cette couche n'a pas de paramètre. Si $\mat{E}$ est l'erreur symétrique qu'elle reçoit,
+elle transmet aux cartes
+\begin{equation}
+  \err{\loss}{\Tstack}
+  =
+  2\,\mat{E}\,\Tstack\,\centermat,
+  \label{eq:spdnet-covpool-grad}
+\end{equation}
+et la suite de la rétropropagation est celle d'un réseau convolutif ordinaire. Elle est
+empruntée au réseau \textsc{mpn-cov} de Li et ses
+collègues \sidecite[-1.8cm]{li2017second}, dont nous ne gardons que cette étape. Leur
+réseau calcule ensuite la racine carrée de $\CovPooled$, ce qui approche la géométrie
+log-euclidienne, puis traite le résultat comme un vecteur ordinaire. Ils écartent le
+logarithme parce que leurs covariances, estimées sur trop peu de pixels, sont
+singulières. Les couches \BiMap{} et \ReEig{} lèvent cette objection, car elles
+réduisent la matrice et relèvent ses petites valeurs propres avant que le logarithme
+n'intervienne. On peut donc rester dans le cône jusqu'au bout, comme l'ont fait Acharya
+et ses collègues pour la reconnaissance d'expressions
+faciales \sidecite[-0.9cm]{acharya2018covariance}. Notre travail étudie ce que cette
+construction apporte au géoradar, où les données sont rares et les conditions de mesure
+changeantes, et propose une seconde manière de former $\Tstack$.
+
+\subsection{Une couche ou toutes: \layername{rcnet} et \layername{srcnet}}
+\label{sec:spdnet-covpool-archi}
+
+Un réseau convolutif décrit l'image à plusieurs échelles. Ses premières couches
+répondent à des contrastes locaux, les suivantes à des formes plus étendues, et rien ne
+dit a priori lesquelles distinguent le mieux un abri en bois d'un objet métallique. Les
+deux architectures proposées partent des mêmes huit premières couches d'un réseau
+résiduel ResNet-34 \sidecite{he2016deep}, et répondent différemment à cette question
+(\cref{fig:spdnet-rcnet-srcnet}).
+
+\begin{figure}[t]
   \begin{center}
     \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/rcnet_srcnet.tex}}
   \end{center}
-  \caption{Les deux façons de former $\Tstack$ à partir des $\ilayer$ premières
-    couches d'un réseau résiduel. \layername{rcnet} ne retient que les cartes
-    de la dernière couche, dont les caractéristiques sont les plus profondes.
-    \layername{srcnet} empile des cartes issues de toutes les couches,
-    interpolées à une taille commune, ce qui mêle plusieurs échelles; pour
-    limiter la mémoire, seules $\bar{\Nfilter}=32$ cartes sont retenues par
-    couche.
-  }
+  \caption[Les architectures \layername{rcnet} et \layername{srcnet}]{Les deux façons
+    de former $\Tstack$ à partir des $\ilayer=8$ premières couches d'un réseau résiduel.
+    \layername{rcnet} ne retient que les cartes de la dernière. \layername{srcnet} empile
+    $\bar{\Nfilter}=32$ cartes de chaque couche, ramenées à une taille commune.}
   \label{fig:spdnet-rcnet-srcnet}
 \end{figure}
 
-% ============================ TODO decision =========================================
-% Voir \cref{fig:spdnet-rcnet-srcnet}. Les valeurs de reglage ($\ilayer=8$, $\bar{\Nfilter}=32$, $h=112$, $w=60$,
-% interpolation a $38\times20$) sont dans l'article. Proposition: ne pas les
-% reprendre ici, elles appartiennent au pdf joint, sauf celles qui servent
-% l'argument du regime dimensionnel de rem:spdnet-covpool-regime. A confirmer.
-% ====================================================================================
+Le réseau \layername{rcnet} fait confiance à la profondeur: seules les $64$ cartes de
+la dernière couche sont retenues, en supposant qu'elles résument ce que les précédentes
+ont extrait. La covariance reste petite et le calcul rapide. Le réseau
+\layername{srcnet} mêle au contraire les échelles. Il prélève $32$ cartes dans chacune
+des huit couches et les interpole à une même taille, ce qui donne $256$ canaux. Les
+blocs hors de la diagonale de $\CovPooled$ contiennent alors les corrélations entre un
+motif fin et un motif étendu, que \layername{rcnet} ne peut pas voir. Il faut en
+contrepartie estimer une matrice seize fois plus grande.
 
-\subsection{Rétropropager jusqu'aux convolutions}
-\label{sec:spdnet-covpool-backprop}
+Ce choix ramène à une question qui traverse ce mémoire, celle du nombre
+d'échantillons disponibles par variable. Les échantillons sont ici les pixels des
+cartes. On en compte $\Npix=28\times15=420$ pour les $64$ canaux de
+\layername{rcnet}, et $\Npix=38\times20=760$ pour les $256$ de \layername{srcnet},
+soit des rapports $\Npix/\Nfilter$ de $6{,}6$ et de $3{,}0$. Les pixels voisins
+étant de plus corrélés, l'effectif réel est inférieur. On se trouve dans le régime
+\cref{eq:learning-regime-rmt} du \cref{ch:learning}, où les valeurs propres empiriques
+s'étalent autour des vraies, et la réduction de dimension opérée par \BiMap{} joue le
+rôle annoncé en \cref{eq:learning-vers-spdnet}. Dans les deux architectures, quatre
+blocs \BiRe{} ramènent ainsi la matrice de $64$ à $32$ canaux, ou de $256$ à $128$.
 
-\begin{proposition}[{Gradient de la couche \CovPool}]
-\label{prop:spdnet-covpool-grad}
-  La couche \CovPool{} de \cref{eq:spdnet-covpool} n'a pas de paramètre à
-  apprendre. L'erreur rétropropagée vers les cartes de filtres est
-  \begin{equation}
-    \err{\loss^{\ilayer}}{\Tstack}
-    =
-    2\,\centermat\,\Tstack^\T\,\err{\loss^{\ilayer+1}}{\CovPooled}.
-    \label{eq:spdnet-covpool-grad}
-  \end{equation}
-\end{proposition}
+\subsection{Données et protocole}
+\label{sec:spdnet-covpool-protocole}
 
-Avec la \cref{prop:spdnet-covpool-grad}, la chaîne des gradients va de la
-couche softmax jusqu'aux convolutions du réseau résiduel. Dans la première
-étude sur le \textsc{gpr}, comme dans plusieurs travaux de télédétection
-\sidecite{akodad2020ensemble}, la covariance était calculée sur les
-caractéristiques d'un réseau pré-entraîné sur une autre tâche, dont les poids
-restaient figés. Ici, les convolutions sont apprises en même temps que les
-poids des couches \BiMap{}. La propagation du gradient à travers une couche
-de covariance avait déjà été employée en vision par ordinateur
-\sidecite{li2017second}; la nouveauté tient à son association avec les
-couches \SPDnet{}, dont les poids sont appris sous contrainte de Stiefel par
-le pas \cref{eq:spdnet-descente}. Cet apprentissage de bout en bout compte
-pour des images \textsc{gpr}, très différentes des images naturelles: lors des
-essais préliminaires, des premières couches apprises à partir de zéro ont
-donné de meilleurs résultats que des couches pré-entraînées sur ImageNet.
+La base réunie par Géolithe comprend $699$ radargrammes, acquis avec deux antennes, à
+plusieurs hauteurs et sur quatre sols. On en a extrait $1584$ vignettes, redimensionnées
+à $112\times60$ pixels et réparties en quatre classes équilibrées: abris en bois, objets
+métalliques, objets non métalliques, et vignettes sans objet. Chaque classe compte aussi
+le même nombre d'exemples à chaque hauteur, mais les sols et les fréquences ne sont pas
+équilibrés (\cref{tab:spdnet-gpr-donnees}).
 
-\subsection{Classification d'objets enfouis en \textsc{gpr}}
+\begin{table}[htb]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}llrrrrr@{}}
+    \toprule
+    & & Bois & Métal & Non-métal & Vide & Total \\
+    \midrule
+    Sol & gravier humide & $52$ & $47$ & $42$ & $62$ & $203$ \\
+        & gravier sec & $78$ & $54$ & $53$ & $73$ & $258$ \\
+        & sable sec    & $183$ & $193$ & $176$ & $183$ & $735$ \\
+        & sable humide & $83$ & $102$ & $125$ & $78$ & $388$ \\
+    \midrule
+    Fréquence & $200$~MHz & $202$ & $74$ & $100$ & $171$ & $547$ \\
+              & $350$~MHz & $194$ & $322$ & $296$ & $225$ & $1037$ \\
+    \midrule
+    Hauteur & $25$, $50$, $75$ et $100$~cm & \multicolumn{4}{c}{$99$ par classe et par hauteur} & $1584$ \\
+    \midrule
+    Total & & $396$ & $396$ & $396$ & $396$ & $1584$ \\
+    \bottomrule
+  \end{tabular}
+  \caption[Base de données \textsc{gpr}]{Nombre de vignettes de la base de Géolithe par
+    classe, selon le sol, la fréquence de l'antenne et sa hauteur. D'après
+    \cite{JSTARS25}.}
+  \label{tab:spdnet-gpr-donnees}
+\end{table}
+
+On compare cinq modèles. Les deux premiers sont \layername{rcnet} et
+\layername{srcnet}. Le troisième, noté \textsc{s-cnn}, est un réseau convolutif peu
+profond conçu pour le \textsc{gpr} \sidecite{almaimani2018classifying}. Les deux
+derniers sont le réseau ResNet-34 complet, entraîné depuis une initialisation aléatoire
+(\textsc{rrt}) ou pré-entraîné sur ImageNet puis ajusté (\textsc{rft}). Ils indiquent si
+le gain vient de la covariance, puisqu'ils partagent leurs premières couches avec nos
+modèles. Tous sont entraînés de la même façon, par gradient stochastique avec une inertie
+de $0{,}9$, un pas de $0{,}007$ et des batchs de huit vignettes.
+
+La base est découpée en $1108$ vignettes d'apprentissage, $238$ de validation et $238$
+de test, et ce découpage est retiré au hasard cent fois pour chaque expérience. Trois
+questions sont posées. La première est celle de la quantité de données, et l'on fait
+varier la fraction de la base utilisée pour l'apprentissage de $10$ à $90$~\%. La
+deuxième est celle de la qualité des étiquettes, qu'un expert pose à l'œil sur des images
+bruitées, et l'on remplace une partie de celles de l'apprentissage par des étiquettes
+fausses. La troisième concerne le changement de conditions entre l'apprentissage et le
+test, pour lequel on construit les quatre scénarios de la
+\cref{fig:spdnet-gpr-scenarios}. Elle est la plus proche de l'usage, où l'on emporte un
+modèle déjà entraîné sur un nouveau chantier.
+
+\begin{figure}[htb]
+  \begin{center}
+    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/gpr-scenarios.tex}}
+  \end{center}
+  \caption[Changements de conditions d'acquisition]{Les quatre changements de
+    conditions entre l'apprentissage et le test: hauteur de l'antenne, fréquence émise,
+    humidité du gravier, humidité du sable. À droite, en italique, le nombre de
+    vignettes d'apprentissage et de validation, puis de test.}
+  \label{fig:spdnet-gpr-scenarios}
+\end{figure}
+
+\subsection{Peu de données, mal étiquetées, acquises ailleurs}
 \label{sec:spdnet-covpool-resultats}
 
-La base de données fournie par Géolithe comprend 699 radargrammes, acquis à
-deux fréquences (200 et 350~MHz), à six hauteurs du radar entre 0 et 150~cm
-et sur quatre types de sol (sable humide ou sec, gravier humide ou sec). Les
-vignettes extraites autour des hyperboles, au nombre de 1584, sont réparties
-en quatre classes: objets métalliques, objets non métalliques, abris en bois,
-et vignettes vides tirées au hasard dans les radargrammes. Les modèles
-comparés sont un réseau convolutif peu profond conçu pour le \textsc{gpr}
-\sidecite{almaimani2018classifying}, noté \textsc{s-cnn}, un réseau résiduel
-ResNet-34 \sidecite{he2016deep}, appris à partir de zéro (\textsc{rrt}) ou
-pré-entraîné puis ajusté (\textsc{rft}), et les deux architectures proposées,
-dont la partie \SPDnet{} comporte quatre blocs \BiRe{}. Chaque expérience est
-répétée sur 100 tirages de la partition entre apprentissage et test, et les
-figures donnent la moyenne ou la médiane ainsi que les quantiles à 5~\% et
-95~\%. Ces données ne sont pas distribuables, et je n'ai pas rejoué ces
-expériences pour le mémoire: les résultats qui suivent sont ceux de
-\cite{JSTARS25}.
+À gauche de la \cref{fig:spdnet-gpr-donnees}, la précision croît avec la quantité de
+données pour tous les modèles, mais ceux du second ordre partent de plus haut. Avec un
+cinquième de la base, \layername{rcnet} et \layername{srcnet} dépassent $74$~\%, contre
+$68$~\% pour le meilleur des réseaux résiduels. L'écart se referme lorsque la moitié de la
+base est disponible, et le réseau résiduel entraîné depuis zéro fait ensuite jeu égal ou
+mieux. La dispersion d'un tirage à l'autre reste en revanche plus faible pour nos
+modèles jusqu'aux plus grandes fractions. Décrire l'image par une covariance dispense le réseau
+d'apprendre seul à ignorer la position des motifs, ce qui compte surtout quand les
+exemples manquent.
 
-La \cref{fig:spdnet-gpr-donnees} rassemble les deux premières expériences. À
-gauche, la précision est tracée en fonction de la fraction de la base utilisée
-pour l'apprentissage. Les deux modèles du second ordre sont au-dessus des
-autres pour toutes les fractions, avec une dispersion plus faible d'un tirage à
-l'autre, et l'écart est le plus net lorsque les données sont rares: avec
-10~\% de la base, \layername{rcnet} atteint environ 66~\% de précision,
-contre 62~\% pour le réseau résiduel et 59~\% pour le réseau peu profond. Les
-courbes se rejoignent autour de 80~\% lorsque l'on dispose de presque toute la
-base. À droite, une fraction croissante des étiquettes d'apprentissage est
-volontairement faussée. Avec 20~\% d'étiquettes erronées, \layername{rcnet}
-conserve une précision proche de 80~\%, alors que le réseau résiduel descend
-entre 65 et 70~\% et que le réseau peu profond s'effondre sous 40~\%.
-
-\begin{figure}[htbp]
+\begin{figure}[htb]
   \centering
   \input{gfx/tikZ/spdnet/gpr-donnees.tex}
   \provGprDonneesQR
   \caption[Classification \textsc{gpr}: données rares et étiquettes
-    erronées]{Précision de test en fonction de la fraction de la base utilisée
-    pour l'apprentissage (à gauche) et du taux d'étiquettes erronées dans
-    l'ensemble d'apprentissage (à droite), sur 100 tirages. Les courbes donnent
-    la moyenne, les zones grisées les quantiles à 5~\% et 95~\% (en rouge pour
-    \layername{rcnet}). Valeurs reprises de \cite{JSTARS25}.
-    \provGprDonnees}
+    erronées]{Précision de test selon la fraction de la base utilisée pour
+    l'apprentissage (à gauche) et selon le taux d'étiquettes erronées dans l'ensemble
+    d'apprentissage (à droite), sur 100 tirages. Les courbes donnent la moyenne, les
+    zones grisées les quantiles à 5~\% et 95~\% (en rouge pour \layername{rcnet}).
+    Valeurs reprises de \cite{JSTARS25}. \provGprDonnees}
   \label{fig:spdnet-gpr-donnees}
 \end{figure}
 
-La troisième expérience porte sur le changement des conditions d'acquisition
-entre l'apprentissage et le test, selon quatre scénarios: la hauteur du radar
-(apprentissage à 75 et 100~cm, test à 50~cm), sa fréquence (200~MHz contre
-350~MHz), et la nature du sol, avec du gravier sec contre du gravier, puis du
-sable humide contre du sable sec. La \cref{fig:spdnet-gpr-decalage} montre que
-l'un des deux modèles du second ordre obtient la meilleure médiane dans les
-quatre scénarios, avec une dispersion plus faible que celle des réseaux
-résiduels. Pour le changement de hauteur et pour les deux changements de sol,
-l'écart avec le meilleur des autres modèles est de plusieurs points. Le
-changement de fréquence dégrade en revanche fortement tous les modèles, dont
-aucun ne dépasse 65~\% de précision médiane. La fréquence détermine en effet
-la profondeur de pénétration de l'onde et la résolution du radargramme, et les
-images obtenues aux deux fréquences diffèrent trop pour qu'une invariance de
-la représentation suffise.
+Les étiquettes fausses, à droite, séparent plus nettement les modèles. Avec une étiquette
+erronée sur cinq, \layername{rcnet} ne perd que trois points et reste à $81$~\%, alors que
+les réseaux résiduels en perdent entre douze et quinze et que le réseau peu profond
+s'effondre sous $40$~\%. Le modèle \layername{srcnet}, dont la matrice est plus grande,
+résiste un peu moins bien que \layername{rcnet}.
 
-\begin{figure}[htbp]
+Le changement de conditions est l'épreuve la plus sévère
+(\cref{fig:spdnet-gpr-decalage}). Dans les quatre scénarios, l'un de nos deux modèles
+obtient la meilleure précision médiane, avec, sauf pour la fréquence, une dispersion
+plus faible que celle des réseaux résiduels. L'avance est de quatre points lorsque la hauteur change, et de neuf à
+quatorze lorsque l'humidité du sol change. Le scénario A fait exception pour
+\layername{srcnet}, légèrement dépassé par un réseau résiduel. Le changement de fréquence
+dégrade en revanche tous les modèles, dont aucun n'atteint $65$~\% de précision médiane.
+Modifier la hauteur ou l'humidité déforme l'hyperbole, et une représentation qui ignore la
+position des motifs s'en accommode; modifier la fréquence change la résolution de l'image
+et la profondeur atteinte, donc les motifs eux-mêmes.
+
+\begin{figure}[htb]
   \centering
   \input{gfx/tikZ/spdnet/gpr-decalage.tex}
   \provGprDecalageQR
   \caption[Classification \textsc{gpr}: changement des conditions
-    d'acquisition]{Précision de test lorsque les conditions d'acquisition
-    diffèrent entre apprentissage et test, sur 100 tirages: (A) hauteur du
-    radar, 75 et 100~cm contre 50~cm; (B) fréquence, 200 contre 350~MHz; (C)
-    gravier sec contre gravier; (D) sable humide contre sable sec. Boîte:
-    quartiles; trait blanc: médiane; trait fin: moustaches; cercles: valeurs
-    atypiques. Valeurs reprises de \cite{JSTARS25}. \provGprDecalage}
+    d'acquisition]{Précision de test pour les quatre scénarios de la
+    \cref{fig:spdnet-gpr-scenarios}, sur 100 tirages: (A) hauteur, (B) fréquence, (C)
+    humidité du gravier, (D) humidité du sable. Boîte: quartiles; trait blanc:
+    médiane; trait fin: moustaches; cercles: valeurs atypiques. Valeurs reprises de
+    \cite{JSTARS25}. \provGprDecalage}
   \label{fig:spdnet-gpr-decalage}
 \end{figure}
 
-Dans l'ensemble, l'avantage des modèles du second ordre est faible lorsque
-les données sont abondantes et homogènes, et il apparaît lorsque les données
-sont rares, mal étiquetées ou acquises dans des conditions différentes. Ces
-résultats portent cependant sur une seule base de données, et le changement
-de fréquence montre que l'invariance apportée par la représentation ne
-suffit pas toujours. Le coût de calcul de \layername{rcnet} est par ailleurs inférieur à
-celui des réseaux résiduels pour la plupart des fractions d'apprentissage,
-alors que \layername{srcnet}, qui travaille sur des matrices de taille
-$256$, est le plus lent des modèles comparés.
-
+Ces résultats portent sur une seule base, et certains des ensembles de test des scénarios
+ne comptent qu'une cinquantaine de vignettes. Ils indiquent néanmoins qu'une
+représentation du second ordre est un bon choix lorsque les données sont rares et les
+conditions incertaines, ce qui est la situation ordinaire de nombreuses applications
+radar. Ils montrent aussi ce qu'elle ne fait pas d'elle-même. Lorsque les conditions
+changent, les covariances se déplacent dans le cône, alors que les seuils et les points
+de référence du réseau restent en place. La section suivante cherche à les
+replacer.
 
 \FloatBarrier
 \section{Normaliser un batch: quelle moyenne sur le cône?}
@@ -756,59 +922,42 @@ $256$, est le plus lent des modèles comparés.
   Cette section reprend \fullcite{SP27}.
 \end{contributions}
 
-La section précédente a montré qu'une matrice de covariance peut servir de
-représentation interne à un réseau appris de bout en bout. Une fois ce cadre
-admis, on souhaite y transposer les autres couches de l'apprentissage
-profond, à commencer par la normalisation par batch, et ce travail en traite
-le cas. Il a été mené avec Matthieu Gallet, Florent Bouchard et Guillaume
-Ginolhac, et publié dans la revue \emph{Signal Processing} en 2026. Il apporte
-deux contributions: la dérivation explicite de la rétropropagation à travers
-la couche de normalisation, y compris lorsque la moyenne est calculée par un
-algorithme itératif, et l'emploi de quatre moyennes en forme close à la place
-de la moyenne géométrique. J'en ai assuré l'implémentation et les
-simulations, et j'ai rédigé l'article. Une version conférence, présentée à
-\textsc{eusipco} en 2026 \cite{EUSIPCO26a}, propose en outre une couche dont
-la moyenne est paramétrée de façon à passer continûment de la moyenne
-arithmétique à la moyenne harmonique, le paramètre étant appris; je ne la
-détaille pas ici.
-% A VERIFIER: l'article cite le depot
-% github.com/AmmarMian/on_batchnormalization_for_spdnet, introuvable au
-% 2026-08-26 (le code est dans sigpro_2026, prive). Ajouter l'URL en note une
-% fois le depot public.
+Les réseaux profonds ordinaires connaissent la même difficulté: la distribution des
+données se déplace d'une couche à l'autre, et au fil de l'apprentissage. Ils y répondent
+par la normalisation par batch \sidecite[-1cm]{ioffe2015batch}, qui centre et réduit les
+activations sur chaque batch, puis laisse au réseau le soin de choisir leur nouvelle
+position. Brooks et ses collègues ont transposé cette idée à
+\SPDnet{} \sidecite[-0.2cm]{brooks2019riemannian}, en remplaçant la moyenne arithmétique
+par la moyenne de Fréchet de la métrique affine invariante, ou moyenne géométrique.
+Leur couche améliore sensiblement l'apprentissage, et Kobler et ses collègues en ont fait
+l'élément central d'un réseau pour l'\textsc{eeg}, où chaque session est recentrée par sa
+propre moyenne \sidecite[0.7cm]{kobler2022spd}.
 
-Dans un réseau euclidien, la normalisation par batch
-\sidecite[-0.4cm]{ioffe2015batch} centre et réduit les activations de chaque
-batch, puis leur applique une transformation affine apprise, qui laisse à la
-couche le choix de la distribution de ses sorties. Cette opération stabilise et
-accélère l'apprentissage des réseaux profonds. Sa transposition au cône
-\sidecite[0.4cm]{brooks2019riemannian,kobler2022spd} remplace la moyenne
-empirique du batch par sa moyenne géométrique, c'est-à-dire sa moyenne de
-Fréchet pour la métrique affine invariante: chaque batch est recentré de sorte
-que sa moyenne soit l'identité, puis déplacé vers une moyenne apprise. Ce
-choix présente deux limites. La moyenne géométrique se calcule par un
-algorithme itératif dont chaque itération demande des logarithmes et une
-exponentielle de matrices, ce qui est coûteux à chaque batch. La
-rétropropagation à travers la couche n'avait par ailleurs pas été dérivée, et
-les implémentations reposaient sur la différentiation automatique.
+Nous avons commencé à travailler sur cette couche avec Florent Bouchard et Guillaume
+Ginolhac, pour deux raisons. La moyenne géométrique est coûteuse, car elle est calculée à
+chaque batch par un algorithme itératif. Son gradient, lui, n'était pas explicité:
+Brooks comme Kobler s'en remettent, pour traverser la moyenne, à la différentiation
+automatique. Cette première version,
+soumise à \textsc{aaai}, n'a pas été acceptée. Matthieu Gallet l'a reprise pour en faire
+un article de journal, en y apportant une campagne d'expériences bien plus riche et un
+protocole expérimental soigné. Une version conférence présente en outre une moyenne dont la
+forme est apprise \cite{EUSIPCO26a}.
 
-Le choix de la moyenne est aussi celui d'une géométrie sur le cône, et donc
-d'un modèle statistique pour les représentations
-(\cref{prop:spdnet-moyennes-frechet}). Le constat expérimental selon lequel la
-moyenne géométrique ne donne pas les meilleurs résultats peut alors
-s'interpréter comme une information sur les données. Certains travaux
-normalisent aussi la dispersion du batch autour de sa moyenne
-\sidecite{kobler2022spd,9746629}. Cette étape a été laissée de côté, car
-elle est plus coûteuse et devient instable pour des matrices mal
-conditionnées, pour un gain limité.
-
-\subsection{La couche de normalisation}
+\subsection{Centrer et déplacer des matrices}
 \label{sec:spdnet-batchnorm-couche}
+
+Dans un espace vectoriel, centrer un batch consiste à lui soustraire sa moyenne. Sur le
+cône, la soustraction peut produire une matrice qui n'est plus définie positive.
+L'opération qui joue son rôle est la congruence par $\Fmean^{-1/2}$, où $\Fmean$ est la
+moyenne du batch: elle envoie $\Fmean$ sur l'identité et toute autre matrice dans le
+cône. C'est le blanchiment que l'on pratiquait en détection, appliqué ici à des
+covariances plutôt qu'à des observations.
 
 \begin{definition}[{Normalisation par batch sur $\SPD{\Nvar}$}]
 \label{def:spdnet-batchnorm}
-  Soit $\{\MCov_\iobs\}_{\iobs=1}^{\Nobs}$ un batch de $\SPD{\Nvar}$ et $\Fmean$
-  une moyenne de ce batch. La couche recentre le batch en l'identité puis lui
-  applique un biais $\Covbias\in\SPD{\Nvar}$ appris:
+  Soit $\{\MCov_\iobs\}_{\iobs=1}^{\Nobs}$ un batch de $\SPD{\Nvar}$ et $\Fmean$ une
+  moyenne de ce batch. La couche le recentre autour de l'identité puis lui applique un
+  biais appris $\Covbias\in\SPD{\Nvar}$:
   \begin{equation}
     \bnnorm_\iobs
     =
@@ -816,102 +965,74 @@ conditionnées, pour un gain limité.
     \qquad
     \bnout_\iobs
     =
-    \Covbias\,\bnnorm_\iobs\,\Covbias,
+    \Covbias\,\bnnorm_\iobs\,\Covbias.
     \label{eq:spdnet-batchnorm}
   \end{equation}
-  de sorte que la moyenne du batch de sortie est $\Covbias^2$. En inférence, la
-  moyenne du batch est remplacée par une moyenne globale $\Fmeanglob$ accumulée
-  pendant l'apprentissage.
 \end{definition}
 
-\begin{remark}[{Paramétrisation du biais et isométrie}]
-\label{rem:spdnet-biais-carre}
-  Dans \cite{brooks2019riemannian,kobler2022spd}, le biais est paramétré de
-  sorte que la moyenne du batch de sortie soit $\Covbias$ plutôt que
-  $\Covbias^2$. Le choix retenu ici évite de manipuler $\Covbias^{1/2}$ et
-  simplifie les dérivations qui suivent, sans changer l'expressivité de la
-  couche puisque $\Covbias\mapsto\Covbias^2$ est une bijection de
-  $\SPD{\Nvar}$. On remarquera aussi que la couche applique au batch la
-  congruence $\MCov\mapsto\mat{A}\MCov\mat{A}^\T$ avec
-  $\mat{A}=\Covbias\Fmean^{-1/2}$, sous laquelle la métrique affine invariante
-  est invariante (\cref{eq:context-riemann-invcongruence}). Pour cette
-  géométrie, la couche est donc une isométrie: elle déplace le batch sans
-  modifier les distances entre ses éléments.
-\end{remark}
+La \cref{fig:spdnet-bn-comparaison} met cette couche en regard de son modèle euclidien. Si
+la moyenne utilisée commute avec les congruences, le batch recentré a pour moyenne
+l'identité, et le batch de sortie $\Covbias^2$. Le réseau place ainsi ses représentations
+où il le souhaite par rapport au seuil de \ReEig{} et au logarithme. Contrairement au cas
+euclidien, la dispersion n'est pas modifiée: une congruence préserve les distances
+affines invariantes entre les matrices, et la couche déplace le nuage sans le déformer.
+Certains auteurs normalisent aussi cette
+dispersion \sidecite{9746629}, au prix d'un calcul supplémentaire et d'une moindre
+stabilité sur des matrices mal conditionnées. Nous nous en sommes tenus à la moyenne.
 
-\begin{property}[{Mise à jour de la moyenne globale}]
-\label{prop:spdnet-momentum}
-  La moyenne globale est mise à jour à chaque batch le long de la géodésique de
-  la géométrie associée à la moyenne retenue. Pour la moyenne géométrique,
-  \begin{equation}
-    \Fmeanglob
-    \gets
-    \Fmeanglob\,\geodmean_{\momentum}\,\Fmean
-    =
-    (\Fmeanglob)^{1/2}\left((\Fmeanglob)^{-1/2}\Fmean(\Fmeanglob)^{-1/2}\right)^{\momentum}(\Fmeanglob)^{1/2},
-    \label{eq:spdnet-momentum-geo}
-  \end{equation}
-  où $\momentum$ est le momentum et $\geodmean$ la géodésique de
-  \cref{eq:context-riemann-geodspd}; les formules correspondantes pour les
-  autres moyennes sont données en
-  \cref{eq:spdnet-momentum-le,eq:spdnet-momentum-ari,eq:spdnet-momentum-harm,eq:spdnet-momentum-gah}.
-\end{property}
+\begin{figure}[t]
+  \begin{center}
+    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/batchnorm-comparaison.tex}}
+  \end{center}
+  \caption[Normalisation par batch, euclidienne et sur le cône]{Normalisation d'un
+    batch de neuf points. (a) Dans $\R^2$, on retire la moyenne $\mu$, on divise par
+    l'écart type $\sigma$, puis on applique une échelle $\gamma$ et un décalage $\beta$
+    appris. (b) Dans le cône des matrices $2\times2$, une congruence amène la moyenne
+    géométrique $\Fmean$ sur l'identité, une seconde la déplace en $\Covbias^2$. En
+    rouge, la moyenne du nuage. Points calculés par les formules du texte.}
+  \label{fig:spdnet-bn-comparaison}
+\end{figure}
 
-\begin{remark}[{Le momentum comme point d'une géodésique}]
-\label{rem:spdnet-momentum-geodesique}
-  Dans le cas euclidien, la moyenne globale est mise à jour par la moyenne
-  glissante $(1-\momentum)\Fmeanglob+\momentum\Fmean$, qui relève du détail
-  d'implémentation. La mise à jour \cref{eq:spdnet-momentum-geo} est le point
-  d'abscisse $\momentum$ sur la géodésique qui relie l'ancienne moyenne globale
-  à la moyenne du batch courant, et la moyenne glissante euclidienne en est le
-  cas particulier où la géodésique est un segment. La règle de mise à jour
-  dépend donc de la géométrie, et chacune des moyennes de la
-  \cref{sec:spdnet-batchnorm-moyennes} conduit à une règle différente.
-\end{remark}
+Lorsque le réseau est utilisé sur une matrice isolée, il n'y a plus de batch. On emploie
+alors une moyenne globale $\Fmeanglob$, accumulée pendant l'apprentissage. La moyenne
+glissante euclidienne $(1-\momentum)\Fmeanglob+\momentum\Fmean$ est le point d'abscisse
+$\momentum$ du segment qui relie l'ancienne moyenne à celle du batch, et sa contrepartie
+pour la moyenne géométrique est le point de même abscisse sur la géodésique:
+\begin{equation}
+  \Fmeanglob
+  \gets
+  \Fmeanglob\,\geodmean_{\momentum}\,\Fmean
+  =
+  (\Fmeanglob)^{1/2}\left((\Fmeanglob)^{-1/2}\Fmean(\Fmeanglob)^{-1/2}\right)^{\momentum}(\Fmeanglob)^{1/2}.
+  \label{eq:spdnet-momentum-geo}
+\end{equation}
 
-\begin{figure}[htbp]
+\subsection{Rétropropager à travers la normalisation}
+\label{sec:spdnet-batchnorm-backprop}
+
+Nous avons dérivé explicitement la rétropropagation de cette couche. Une matrice
+$\MCov_\iobs$ agit sur la sortie par deux chemins (\cref{fig:spdnet-batchnorm}): elle est
+normalisée, et elle participe à la moyenne qui normalise toutes les autres. Le gradient a
+donc deux termes.
+
+\begin{figure}[t]
   \begin{center}
     \input{gfx/tikZ/spdnet/batchnorm.tex}
   \end{center}
-  \caption{Normalisation par batch sur le cône. Chaque entrée $\MCov_\iobs$
-    agit sur la sortie $\bnout_\iobs$ par deux chemins: directement, par la
-    normalisation, et indirectement, par la moyenne $\Fmean$ du batch, qui
-    dépend de toutes les entrées. Le chemin direct est en couleur, à l'aller
-    comme au retour. La passe arrière emprunte les deux chemins,
-    d'où les deux termes de \cref{eq:spdnet-backprop-entree}.
-  }
+  \caption[Les deux chemins du gradient dans la normalisation]{Chaque entrée
+    $\MCov_\iobs$ agit sur la sortie $\bnout_\iobs$ directement, par la normalisation (en
+    rouge), et indirectement, par la moyenne $\Fmean$ du batch, qui dépend de toutes les
+    entrées. Le retour emprunte les deux chemins, d'où les deux termes de
+    \cref{eq:spdnet-backprop-entree}.}
   \label{fig:spdnet-batchnorm}
 \end{figure}
 
-\begin{algorithm}[htb]
-  \caption{Normalisation par batch pour \SPDnet}
-  \label{algo:spdnet-batchnorm}
-  \begin{algorithmic}[1]
-    \Statex\hspace*{-\algorithmicindent}\textbf{Apprentissage}
-    \Require $\Nbatch$ batchs $\{\MCov_{\iobs,\ibatch}\}_{\iobs=1}^{\Nobs}$ de $\SPD{\Nvar}$, momentum $\momentum$
-    \State Initialiser la moyenne globale $\Fmeanglob=\Id{\Nvar}$
-    \For{$\ibatch\in\intrange{1}{\Nbatch}$}
-      \State Calculer la moyenne du batch $\Fmean_\ibatch$
-      \State Normaliser et biaiser selon \cref{eq:spdnet-batchnorm}
-      \State Mettre à jour $\Fmeanglob$ selon \cref{eq:spdnet-momentum-geo}
-    \EndFor
-    \Ensure batchs transformés; paramètre appris $\Covbias$; moyenne estimée $\Fmeanglob$
-    \Statex\hspace*{-\algorithmicindent}\textbf{Inférence}
-    \Require $\MCov\in\SPD{\Nvar}$
-    \Ensure $\Covbias\,(\Fmeanglob)^{-1/2}\,\MCov\,(\Fmeanglob)^{-1/2}\,\Covbias$
-  \end{algorithmic}
-\end{algorithm}
-
-\subsection{Rétropropagation de la couche}
-\label{sec:spdnet-batchnorm-backprop}
-
 \begin{proposition}[{Rétropropagation de la normalisation par batch}]
 \label{prop:spdnet-batchnorm-backprop}
-  Soit $\{\err{\loss}{\bnout_\iobs}\}_{\iobs=1}^{\Nobs}$ les erreurs en
-  sortie de la couche de \cref{def:spdnet-batchnorm}. L'erreur servant à mettre
-  à jour le biais est
+  Soit $\err{\loss}{\bnout_\iobs}$ les erreurs, symétriques, en sortie de la couche. Le
+  gradient du biais est
   \begin{equation}
-    \err{\loss_{\bnout}}{\Covbias}
+    \err{\loss}{\Covbias}
     =
     \sum_{\iobs=1}^{\Nobs}
     \left(
@@ -921,8 +1042,7 @@ conditionnées, pour un gain limité.
     \right),
     \label{eq:spdnet-backprop-biais}
   \end{equation}
-  et les erreurs de l'entrée se décomposent en deux contributions, l'une par la
-  normalisation et l'autre par le calcul de la moyenne,
+  et celui des entrées
   \begin{equation}
     \err{\loss}{\MCov_\iobs}
     =
@@ -935,21 +1055,15 @@ conditionnées, pour un gain limité.
     \Fmean^{-1/2}\Covbias\err{\loss}{\bnout_\iobs}\Covbias\Fmean^{-1/2}.
     \label{eq:spdnet-backprop-entree}
   \end{equation}
-  La seconde contribution s'obtient de $\err{\loss_{\bnnorm}}{\Fmean}$ par
-  \begin{equation}
-    \sum_{\iobs=1}^{\Nobs}\trace{\err{\loss_{\Fmean}}{\MCov_\iobs}\diff\MCov_\iobs}
-    =
-    \trace{\err{\loss_{\bnnorm}}{\Fmean}\diff\Fmean},
-    \label{eq:spdnet-backprop-moyenne}
-  \end{equation}
-  où $\err{\loss_{\bnnorm}}{\Fmean}$ est l'unique solution symétrique de
-  l'équation de Sylvester
+  Le second terme s'obtient en rétropropageant à travers le calcul de la moyenne le
+  gradient $\err{\loss_{\bnnorm}}{\Fmean}$, unique solution symétrique de l'équation de
+  Sylvester
   \begin{equation}
     \err{\loss_{\bnnorm}}{\Fmean}\Fmean^{1/2}
     +
     \Fmean^{1/2}\err{\loss_{\bnnorm}}{\Fmean}
     =
-    \sum_{\iobs=1}^{\Nobs}
+    -\sum_{\iobs=1}^{\Nobs}
     \left(
       \err{\loss_{\bnnorm}}{\MCov_\iobs}\MCov_\iobs\Fmean^{-1/2}
       +
@@ -959,87 +1073,22 @@ conditionnées, pour un gain limité.
   \end{equation}
 \end{proposition}
 
-Dans la couche de la \cref{def:spdnet-batchnorm}, chaque entrée
-$\MCov_\iobs$ agit sur la sortie par deux chemins: directement, à travers la
-normalisation, et indirectement, à travers la moyenne $\Fmean$ du batch. Les
-deux termes de \cref{eq:spdnet-backprop-entree} correspondent à ces deux
-chemins, représentés sur la \cref{fig:spdnet-batchnorm}. L'erreur
-\cref{eq:spdnet-backprop-biais} sert à mettre à jour le biais $\Covbias$, qui
-doit rester défini positif. On pourrait le faire par un pas de descente
-riemannienne sur le cône, comme au \cref{ch:learning}. Le choix retenu est une
-paramétrisation, qui applique la fonction softplus aux valeurs propres d'une
-matrice symétrique et ramène la mise à jour à un pas euclidien. Toutes les expressions de la
-\cref{prop:spdnet-batchnorm-backprop} sont explicites, à l'exception du
-passage \cref{eq:spdnet-backprop-moyenne} de l'erreur sur la moyenne aux
-erreurs sur les entrées. Ce passage dépend de la moyenne choisie, et la
-\cref{sec:spdnet-batchnorm-gradmoyennes} le traite pour chacune d'elles.
+Une équation de Sylvester $\mat{Z}\mat{S}+\mat{S}\mat{Z}=\mat{R}$, avec
+$\mat{S}\in\SPD{\Nvar}$, se résout dans la base propre de $\mat{S}$ en divisant chaque
+coefficient de $\mat{R}$ par la somme $s_\ivar+s_\ivarbis$ des valeurs propres
+correspondantes. Cette somme est strictement positive, là où la dérivée des vecteurs
+propres faisait intervenir une différence. Tout est donc explicite et stable, à
+l'exception du passage du gradient de $\Fmean$ à ceux des $\MCov_\iobs$, qui dépend de la
+moyenne choisie.
 
-\subsection{Cinq moyennes, cinq géométries}
-\label{sec:spdnet-batchnorm-moyennes}
+\subsection{La moyenne géométrique et ses limites}
+\label{sec:spdnet-batchnorm-geometrique}
 
-\begin{proposition}[{Les moyennes considérées sont des moyennes de Fréchet}]
-\label{prop:spdnet-moyennes-frechet}
-  Chacune des moyennes utilisées dans la couche de \cref{def:spdnet-batchnorm}
-  est la moyenne de Fréchet (\cref{def:context-riemann-frechet}) du batch
-  $\{\MCov_\iobs\}_{\iobs=1}^{\Nobs}$ pour une géométrie ou une divergence
-  identifiée dans l'état des lieux du volume~II:
-  \begin{equation}
-    \begin{array}{rcl}
-      \Fmean_{\meanlabel{G}}
-        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\iobs}\geodist^2_{\meanlabel{AI}}(\Fmean,\MCov_\iobs),
-        \\[10pt]
-      \Fmean_{\meanlabel{LE}}
-        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\iobs}\geodist^2_{\meanlabel{LE}}(\Fmean,\MCov_\iobs)
-        \;=\; \expm\left(\frac{1}{\Nobs}\sum_{\iobs}\logm\MCov_\iobs\right),
-        \\[10pt]
-      \meanari
-        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\iobs}\KL(\Fmean\,\|\,\MCov_\iobs)
-        \;=\; \frac{1}{\Nobs}\sum_{\iobs}\MCov_\iobs,
-        \\[10pt]
-      \meanharm
-        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\iobs}\KL(\MCov_\iobs\,\|\,\Fmean)
-        \;=\; \left(\frac{1}{\Nobs}\sum_{\iobs}\inv{\MCov_\iobs}\right)^{-1},
-        \\[10pt]
-      \Fmean_{\meanlabel{GAH}}
-        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\iobs}\left[\KL(\Fmean\,\|\,\MCov_\iobs)+\KL(\MCov_\iobs\,\|\,\Fmean)\right]
-        \;=\; \meanari\,\geodmean_{1/2}\,\meanharm,
-    \end{array}
-    \label{eq:spdnet-moyennes-frechet}
-  \end{equation}
-  où $\geodist_{\meanlabel{AI}}$ et $\geodist_{\meanlabel{LE}}$ sont les distances
-  affine invariante \cref{eq:context-riemann-distspd} et log-euclidienne, et où
-  $\KL$ est la divergence de Kullback-Leibler entre lois normales centrées
-  \cref{eq:context-geometry-kldivergence}
-  \sidecite[-1cm]{moakher2012divergence,congedo2015approximate}.
-\end{proposition}
-
-Chacune des cinq moyennes de la \cref{prop:spdnet-moyennes-frechet} est la
-moyenne de Fréchet associée à une distance ou à une divergence sur le cône.
-Choisir l'une d'elles revient donc à choisir la manière de mesurer l'écart
-entre deux covariances, au même titre que le choix d'une métrique parmi celles
-de l'état des lieux\sideref{sec:context-geometry-divergences}{Divergences}.
-
-Ces divergences ont aussi une lecture statistique. Si les matrices du batch
-sont des réalisations indépendantes d'une loi de Wishart dont la moyenne est
-$\Fmean$\sideref{def:context-distributions-wishart}{Loi de Wishart},
-l'estimateur du maximum de vraisemblance de $\Fmean$ est la moyenne
-arithmétique; sous une loi de Wishart inverse, c'est la moyenne harmonique. La
-moyenne géométrique est associée à la distance de Rao du modèle
-gaussien\sideref[0.4cm]{sec:context-geometry-gaussian}{Géométrie du modèle
-gaussien}, et la moyenne \textsc{gah}, qui symétrise la divergence de
-Kullback-Leibler, réalise un compromis entre les deux premières. La
-comparaison des moyennes menée dans la \cref{sec:spdnet-batchnorm-resultats}
-porte donc aussi sur ces modèles. Lorsque la moyenne géométrique y est
-dépassée par une moyenne en forme close, on peut y voir l'indication que
-l'hypothèse associée à cette dernière convient mieux aux représentations que
-celle qui sous-tend la géométrie affine invariante.
-
-La moyenne géométrique est la seule des cinq qui n'ait pas de forme close, et
-l'on retrouve ici l'obstacle annoncé dans la \cref{sec:spdnet-feuille-route}.
-Le travail le contourne en adoptant une autre géométrie, alors que la
-\cref{sec:spdnet-federe} conservera la géométrie et en approchera les
-opérateurs. La moyenne géométrique s'obtient par l'algorithme de point fixe
-déjà utilisé au \cref{ch:learning} \sidecite[0cm]{jeuris2012survey}:
+La moyenne géométrique est le choix naturel. Elle minimise la somme des carrés des
+distances affines invariantes, qui sont celles de la métrique de Fisher du modèle
+gaussien. Elle commute avec les congruences, si bien que la couche recentre exactement le
+batch, et avec l'inversion. On la calcule, comme au \cref{ch:learning}, par un algorithme
+de point fixe \sidecite[-0.5cm]{jeuris2012survey}:
 \begin{equation}
   \Fmean_{\iiter+1}
   =
@@ -1050,183 +1099,84 @@ déjà utilisé au \cref{ch:learning} \sidecite[0cm]{jeuris2012survey}:
   \qquad \Fmean_0=\Id{\Nvar},
   \label{eq:spdnet-geometrique-iteration}
 \end{equation}
-arrêté après un nombre fixé $\Niterm$ d'itérations. Chaque itération demande
-$\Nobs$ logarithmes, une exponentielle et une racine carrée de matrices. On
-remarquera que la moyenne log-euclidienne coïncide avec la première itérée
-de \cref{eq:spdnet-geometrique-iteration}, puisque celle-ci est initialisée en
-$\Id{\Nvar}$. Les mises à jour de la
-moyenne globale correspondant aux quatre autres moyennes s'écrivent
-\begin{align}
-  \Fmeanglob &\gets \expm\!\left((1-\momentum)\logm\Fmeanglob+\momentum\logm\Fmean_{\meanlabel{LE}}\right),
-  \label{eq:spdnet-momentum-le}\\
-  \Fmeanglob &\gets (1-\momentum)\,\Fmeanglob+\momentum\,\meanari,
-  \label{eq:spdnet-momentum-ari}\\
-  \Fmeanglob &\gets \left((1-\momentum)\inv{\Fmeanglob}+\momentum\inv{\meanharm}\right)^{-1},
-  \label{eq:spdnet-momentum-harm}\\
-  \Fmeanglob &\gets \left((1-\momentum)\Fmeanglob_{\meanari}+\momentum\,\meanari\right)
-    \geodmean_{1/2}
-    \left((1-\momentum)\inv{\Fmeanglob_{\meanharm}}+\momentum\inv{\meanharm}\right)^{-1}.
-  \label{eq:spdnet-momentum-gah}
-\end{align}
+arrêté après un nombre fixé $\Niterm$ d'itérations.
 
-La mise à jour \cref{eq:spdnet-momentum-gah} impose de conserver séparément
-les moyennes globales arithmétique et harmonique, ce qui constitue le seul
-surcoût en mémoire de la moyenne \textsc{gah} par rapport aux autres.
+Au \cref{ch:learning}, on calculait une telle moyenne par classe. Ici, il en faut une par
+couche et par batch, c'est-à-dire des milliers au cours d'un entraînement, et chaque
+itération demande $\Nobs$ logarithmes de matrices. Il faut encore dériver le résultat. La
+différentiation automatique conserve pour cela les intermédiaires de toutes les
+itérations, et différencie à chacune des décompositions spectrales, avec les termes
+$1/(\eig_\ivar-\eig_\ivarbis)$ de la \cref{sec:spdnet-apprentissage}. Nous avons obtenu un
+gradient explicite, qui remonte les itérations une à une sans ces termes. Son expression
+est plus longue que les précédentes, et elle est donnée à la fin du chapitre
+(\cref{prop:spdnet-grad-geo}). Il réduit la mémoire et stabilise le calcul, sans
+supprimer les itérations elles-mêmes. C'est ce qui nous a conduits à chercher d'autres
+moyennes.
 
-\subsection{Rétropropagation des moyennes}
-\label{sec:spdnet-batchnorm-gradmoyennes}
+\subsection{Quatre moyennes en forme close}
+\label{sec:spdnet-batchnorm-moyennes}
 
-\begin{proposition}[{Rétropropagation de la moyenne géométrique}]
-\label{prop:spdnet-grad-geo}
-  Soit $\Fmean=\Fmean_{\Niterm}$ la sortie du point fixe
-  \cref{eq:spdnet-geometrique-iteration} et $\err{\loss}{\Fmean}$ son erreur. En
-  notant $\mat{\Gamma}_{\iobs,\iiter}=\Fmean_\iiter^{-1/2}\MCov_\iobs\Fmean_\iiter^{-1/2}$
-  et
+L'itération \cref{eq:spdnet-geometrique-iteration} en suggère une première. Arrêtée après
+un seul pas depuis l'identité, elle donne la moyenne log-euclidienne
+\begin{equation}
+  \Fmean_{\meanlabel{LE}}
+  =
+  \expm\left(\frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}\logm\MCov_\iobs\right),
+  \label{eq:spdnet-moyenne-le}
+\end{equation}
+qui est la moyenne de Fréchet de la géométrie dans laquelle la couche \LogEig{} classe
+déjà les matrices. Elle ne commute pas avec les congruences. Le batch recentré par
+\cref{eq:spdnet-batchnorm} n'a donc plus exactement l'identité pour moyenne, et la couche
+ne le recentre qu'approximativement.
+
+Les suivantes viennent d'un autre point de vue, rencontré avec les divergences entre lois
+gaussiennes\sideref{sec:context-geometry-divergences}{Divergences}. Plutôt qu'une
+distance, on peut demander à la moyenne d'être proche des matrices du batch au sens de la
+divergence de Kullback-Leibler entre lois normales centrées. Cette divergence n'est pas
+symétrique, et chacun de ses deux sens donne une moyenne familière.
+
+\begin{proposition}[{Moyennes associées à la divergence de Kullback-Leibler}]
+\label{prop:spdnet-moyennes-frechet}
+  Notons $\KL(\mat{A}\,\|\,\mat{B})$ la divergence entre les lois normales centrées de
+  covariances $\mat{A}$ et $\mat{B}$. Alors
   \begin{equation}
-    \mat{E}_\iiter
-    =
-    \dirderiv\expm\!\left(\tfrac{1}{\Nobs}\textstyle\sum_{\iobs}\logm\mat{\Gamma}_{\iobs,\iiter}\right)
-    \left[\Fmean_\iiter^{1/2}\err{\loss^{(\Niterm-\iiter-1)}}{\Fmean_{\iiter+1}}\Fmean_\iiter^{1/2}\right],
-    \label{eq:spdnet-grad-geo-E}
-  \end{equation}
-  les erreurs de l'entrée s'obtiennent en accumulant les contributions de toutes
-  les itérations,
-  \begin{equation}
-    \err{\loss}{\MCov_\iobs}
-    =
-    \sum_{\iiter=0}^{\Niterm-1}
-    \frac{1}{\Nobs}\,
-    \Fmean_\iiter^{-1/2}\,
-    \dirderiv\logm(\mat{\Gamma}_{\iobs,\iiter})\!\left[\mat{E}_\iiter\right]\,
-    \Fmean_\iiter^{-1/2},
-    \label{eq:spdnet-grad-geo}
-  \end{equation}
-  l'erreur sur l'itérée courante étant obtenue récursivement par
-  $\err{\loss^{(\Niterm-\iiter)}}{\Fmean_\iiter}=\mat{M}_\iiter-\inv{\Fmean_\iiter}\mat{N}_\iiter\inv{\Fmean_\iiter}$,
-  où $\mat{M}_\iiter$ et $\mat{N}_\iiter$ sont les uniques solutions symétriques des
-  équations de Sylvester
-  \begin{equation}
-    \mat{M}_\iiter\Fmean_\iiter^{1/2}+\Fmean_\iiter^{1/2}\mat{M}_\iiter
-    =
-    \Fmean_\iiter^{-1/2}\Fmean_{\iiter+1}\err{\loss^{(\Niterm-\iiter-1)}}{\Fmean_{\iiter+1}}
-    +
-    \err{\loss^{(\Niterm-\iiter-1)}}{\Fmean_{\iiter+1}}\Fmean_{\iiter+1}\Fmean_\iiter^{-1/2},
-    \label{eq:spdnet-grad-geo-M}
-  \end{equation}
-  \begin{equation}
-    \mat{N}_\iiter\Fmean_\iiter^{-1/2}+\Fmean_\iiter^{-1/2}\mat{N}_\iiter
-    =
-    \frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}
-    \left(
-      \MCov_\iobs\Fmean_\iiter^{-1/2}\dirderiv\logm(\mat{\Gamma}_{\iobs,\iiter})[\mat{E}_\iiter]
-      +
-      \dirderiv\logm(\mat{\Gamma}_{\iobs,\iiter})[\mat{E}_\iiter]\Fmean_\iiter^{-1/2}\MCov_\iobs
-    \right).
-    \label{eq:spdnet-grad-geo-N}
+    \begin{array}{rcl}
+      \meanari
+        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\iobs}\KL(\MCov_\iobs\,\|\,\Fmean)
+        \;=\; \frac{1}{\Nobs}\sum_{\iobs}\MCov_\iobs,
+        \\[10pt]
+      \meanharm
+        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\iobs}\KL(\Fmean\,\|\,\MCov_\iobs)
+        \;=\; \left(\frac{1}{\Nobs}\sum_{\iobs}\inv{\MCov_\iobs}\right)^{-1},
+        \\[10pt]
+      \Fmean_{\meanlabel{GAH}}
+        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\iobs}\left[\KL(\Fmean\,\|\,\MCov_\iobs)+\KL(\MCov_\iobs\,\|\,\Fmean)\right]
+        \;=\; \meanari\,\geodmean_{1/2}\,\meanharm.
+    \end{array}
+    \label{eq:spdnet-moyennes-frechet}
   \end{equation}
 \end{proposition}
 
-\begin{proposition}[{Rétropropagation de la moyenne log-euclidienne}]
-\label{prop:spdnet-grad-le}
-  Pour la moyenne log-euclidienne de \cref{eq:spdnet-moyennes-frechet},
-  \begin{equation}
-    \err{\loss}{\MCov_\iobs}
-    =
-    \frac{1}{\Nobs}\,\dirderiv\logm(\MCov_\iobs)\!\left[\mat{E}\right],
-    \qquad
-    \mat{E}
-    =
-    \dirderiv\expm\!\left(\tfrac{1}{\Nobs}\textstyle\sum_{\iobs}\logm\MCov_\iobs\right)\!\left[\err{\loss}{\Fmean}\right].
-    \label{eq:spdnet-grad-le}
-  \end{equation}
-  C'est le cas $\Niterm=1$ de \cref{prop:spdnet-grad-geo}.
-\end{proposition}
+La moyenne arithmétique est aussi l'estimateur du maximum de vraisemblance lorsque les
+$\MCov_\iobs$ suivent une même loi de
+Wishart\sideref{def:context-distributions-wishart}{Loi de Wishart}, et la moyenne
+harmonique lorsqu'elles suivent une loi de Wishart inverse. La première est attirée par
+les grandes valeurs propres, la seconde par les petites. La troisième, la moyenne
+géométrique des deux autres ou \textsc{gah}, équilibre ces
+tendances \sidecite[0.2cm]{moakher2012divergence,congedo2015approximate}. C'est la seule
+moyenne en forme close de cette liste qui partage avec la moyenne géométrique les
+invariances par congruence et par inversion (\cref{tab:spdnet-moyennes}), ce qui en fait
+sa remplaçante la plus fidèle.
 
-\begin{proposition}[{Rétropropagation des moyennes arithmétique et harmonique}]
-\label{prop:spdnet-grad-arith-harm}
-  Pour les moyennes $\meanari$ et $\meanharm$ de
-  \cref{eq:spdnet-moyennes-frechet},
-  \begin{equation}
-    \err{\loss}{\MCov_\iobs}
-    =
-    \frac{1}{\Nobs}\err{\loss}{\meanari}
-    \qquad\text{et}\qquad
-    \err{\loss}{\MCov_\iobs}
-    =
-    \frac{1}{\Nobs}\,\inv{\MCov_\iobs}\,\meanharm\,\err{\loss}{\meanharm}\,\meanharm\,\inv{\MCov_\iobs}.
-    \label{eq:spdnet-grad-arith-harm}
-  \end{equation}
-\end{proposition}
-
-\begin{proposition}[{Rétropropagation de la moyenne GAH}]
-\label{prop:spdnet-grad-gah}
-  Pour $\Fmean_{\meanlabel{GAH}}=\meanari\geodmean_{1/2}\meanharm$,
-  \begin{equation}
-    \err{\loss}{\MCov_\iobs}
-    =
-    \frac{1}{\Nobs}\err{\loss}{\meanari}
-    +
-    \frac{1}{\Nobs}\inv{\MCov_\iobs}\meanharm\err{\loss}{\meanharm}\meanharm\inv{\MCov_\iobs},
-    \label{eq:spdnet-grad-gah}
-  \end{equation}
-  où
-  $\err{\loss}{\meanari}=\meanharm^{-1/2}\mat{M}\meanharm^{-1/2}$ et
-  $\err{\loss}{\meanharm}=\meanari^{-1/2}\mat{N}\meanari^{-1/2}$, avec $\mat{M}$
-  et $\mat{N}$ les uniques solutions symétriques des équations de Sylvester
-  \begin{equation}
-    \mat{M}\left(\meanharm^{-1/2}\meanari\meanharm^{-1/2}\right)^{1/2}
-    +
-    \left(\meanharm^{-1/2}\meanari\meanharm^{-1/2}\right)^{1/2}\mat{M}
-    =
-    \meanharm^{1/2}\err{\loss}{\Fmean}\meanharm^{1/2},
-    \label{eq:spdnet-grad-gah-M}
-  \end{equation}
-  \begin{equation}
-    \mat{N}\left(\meanari^{-1/2}\meanharm\meanari^{-1/2}\right)^{1/2}
-    +
-    \left(\meanari^{-1/2}\meanharm\meanari^{-1/2}\right)^{1/2}\mat{N}
-    =
-    \meanari^{1/2}\err{\loss}{\Fmean}\meanari^{1/2}.
-    \label{eq:spdnet-grad-gah-N}
-  \end{equation}
-\end{proposition}
-
-Ces propositions font apparaître une hiérarchie de complexité. Le gradient de
-la moyenne arithmétique est le plus simple possible, celui de la moyenne
-\textsc{gah} demande la résolution de deux équations de Sylvester, et celui de
-la moyenne géométrique en demande deux à chaque itération du point fixe. Ce
-dernier point explique aussi le comportement de la différentiation
-automatique, qui doit conserver les $\Niterm$ itérées pour pouvoir
-rétropropager. Les démonstrations sont données dans les matériels
-supplémentaires de \cite{SP27}.
-
-\subsection{Invariances et complexité}
-\label{sec:spdnet-batchnorm-cout}
-
-\begin{property}[{Invariances des moyennes}]
-\label{prop:spdnet-invariances}
-  Une moyenne est dite invariante par congruence si la moyenne de
-  $\{\mat{A}\MCov_\iobs\mat{A}^\T\}$ vaut $\mat{A}\Fmean\mat{A}^\T$ pour toute
-  $\mat{A}$ inversible, et invariante par inversion si la moyenne de
-  $\{\inv{\MCov_\iobs}\}$ vaut $\inv{\Fmean}$. Les cinq moyennes de
-  \cref{eq:spdnet-moyennes-frechet} se répartissent comme indiqué dans
-  \cref{tab:spdnet-moyennes}: seules la moyenne géométrique et la moyenne GAH
-  possèdent les deux.
-\end{property}
-
-\begin{table}[htbp]
+\begin{table}[htb]
   \centering
-  \caption{Les cinq moyennes de \cref{prop:spdnet-moyennes-frechet}: géométrie
-    sous-jacente, lecture statistique, invariances et coût de calcul pour un
-    batch de $\Nobs$ matrices de taille $\Nvar$.}
-  \label{tab:spdnet-moyennes}
   \footnotesize
   \begin{tabular}{@{}llccc@{}}
     \toprule
-    Moyenne & Géométrie / divergence & Congruence & Inversion & Coût \\
+    Moyenne & Distance ou divergence & Congruence & Inversion & Coût \\
     \midrule
     Géométrique
-      & affine invariante (Rao gaussien)
+      & affine invariante
       & \checkmark & \checkmark
       & $\bigO(\Niterm\Nobs\Nvar^3)$ \\
     Log-euclidienne
@@ -1234,11 +1184,11 @@ supplémentaires de \cite{SP27}.
       & $\times$ & \checkmark
       & $\bigO(\Nobs\Nvar^3)$ \\
     Arithmétique
-      & $\KL$ à gauche (Wishart)
+      & $\KL(\MCov_\iobs\,\|\,\Fmean)$
       & \checkmark & $\times$
       & $\bigO(\Nobs\Nvar^2)$ \\
     Harmonique
-      & $\KL$ à droite (Wishart inverse)
+      & $\KL(\Fmean\,\|\,\MCov_\iobs)$
       & \checkmark & $\times$
       & $\bigO(\Nobs\Nvar^3)$ \\
     \textsc{gah}
@@ -1247,617 +1197,455 @@ supplémentaires de \cite{SP27}.
       & $\bigO(\Nobs\Nvar^3)$ \\
     \bottomrule
   \end{tabular}
+  \caption[Moyennes de matrices définies positives]{Les moyennes considérées: quantité
+    minimisée, invariances, et coût pour un batch de $\Nobs$ matrices de taille $\Nvar$
+    ($\Niterm$ est le nombre d'itérations du point fixe).}
+  \label{tab:spdnet-moyennes}
 \end{table}
 
-Du point de vue des invariances, la moyenne \textsc{gah} est la seule moyenne
-en forme close qui conserve à la fois l'invariance par congruence et
-l'invariance par inversion de la moyenne géométrique. La moyenne
-log-euclidienne perd l'invariance par congruence, comme la métrique dont elle
-est issue\sideref{def:context-riemann-logeuclidienne}{Métrique
-log-euclidienne}, en échange d'opérations euclidiennes une fois les
-logarithmes calculés. Le facteur $\Niterm$ de la première ligne du
-\cref{tab:spdnet-moyennes} est le seul écart de complexité asymptotique, et il
-s'accompagne du coût en mémoire de la différentiation automatique décrit plus
-haut. La couche complète reste enfin de complexité
-$\bigO(\Nobs\Nvar^2+\Nvar^3)$ même avec la moyenne arithmétique, en raison de
-l'étape de normalisation, qui demande la racine carrée inverse de $\Fmean$.
+Leurs gradients se dérivent en quelques lignes. Pour les moyennes arithmétique et
+harmonique,
+\begin{equation}
+  \err{\loss}{\MCov_\iobs}
+  =
+  \frac{1}{\Nobs}\err{\loss}{\meanari}
+  \qquad\text{et}\qquad
+  \err{\loss}{\MCov_\iobs}
+  =
+  \frac{1}{\Nobs}\,\inv{\MCov_\iobs}\,\meanharm\,\err{\loss}{\meanharm}\,\meanharm\,\inv{\MCov_\iobs}.
+  \label{eq:spdnet-grad-arith-harm}
+\end{equation}
+L'erreur se répartit également entre les matrices du batch dans le premier cas, alors que
+dans le second elle pèse davantage sur celles qui ont de petites valeurs propres. Le
+gradient de la moyenne \textsc{gah} est la somme de ces deux contributions, où
+$\err{\loss}{\meanari}$ et $\err{\loss}{\meanharm}$ sont obtenus par deux équations de
+Sylvester, et celui de la moyenne log-euclidienne applique deux fois
+\cref{eq:spdnet-gradevd}, pour l'exponentielle puis pour les logarithmes. Les formules
+complètes et les mises à jour de $\Fmeanglob$ propres à chaque moyenne sont dans
+l'article, reproduit \papersloc{} p.~\paperpage{SP27}.
 
-\subsection{Coût mesuré et performances de classification}
+\subsection{Ce que coûte une moyenne, et ce qu'elle rapporte}
 \label{sec:spdnet-batchnorm-resultats}
 
-L'évaluation comporte deux volets: le coût de la rétropropagation, mesuré sur
-des données simulées, puis les performances de classification sur quatre jeux
-de données réels. Les jeux de données sont publics et les deux volets
-peuvent être rejoués, ce qui n'est pas le cas des résultats de la
-\cref{sec:spdnet-covpool-resultats}.
+Le coût se mesure sur des données simulées. Autour d'une configuration de référence, un
+batch de $64$ matrices de taille $64$, une seule couche et cinq itérations du point fixe, on
+fait varier un paramètre à la fois et l'on relève la mémoire que le graphe de calcul retient
+en vue du retour. On compare les formules explicites à la différentiation automatique,
+pour les moyennes géométrique et \textsc{gah} (\cref{fig:spdnet-bn-cout}).
 
-Le premier volet compare, pour la moyenne géométrique et la moyenne
-\textsc{gah}, la rétropropagation explicite des
-\cref{prop:spdnet-grad-geo,prop:spdnet-grad-gah} à la différentiation
-automatique. Je l'ai refait sur processeur graphique, en double précision,
-avec des matrices tirées avec un nombre de conditionnement voisin de $10^5$.
-Autour d'un réglage de référence (matrices de taille 64, batch de 64, une
-couche, cinq itérations du point fixe pour la moyenne géométrique), on fait
-varier tour à tour la taille des matrices, celle du batch, le nombre de
-couches empilées et le nombre d'itérations, et l'on mesure la mémoire que le
-graphe de calcul retient pour la passe arrière (\cref{fig:spdnet-bn-cout}).
-Les formules explicites en retiennent moins dans toutes les configurations.
-Lorsque l'on fait varier la taille des matrices, celle du batch ou la
-profondeur, le rapport entre les deux approches reste presque constant, entre
-2,7 et 3,1 pour la moyenne géométrique et entre 1,7 et 2,0 pour la moyenne
-\textsc{gah}. Il augmente en revanche avec le nombre d'itérations, de 1,7 pour
-une itération à 3,5 pour vingt, car la différentiation automatique garde les
-intermédiaires de chaque itération. Les temps de calcul sont très proches pour la
-moyenne géométrique. Pour la moyenne \textsc{gah}, les formules explicites ne
-sont plus rapides qu'au-delà de la taille 128. Dans \cite{SP27}, nous mesurions
-le pic de mémoire du processeur graphique, qui comprend aussi les données et les
-poids, et l'écart n'y dépassait pas un facteur 2.
-
-\begin{figure}[htbp]
+\begin{figure}[htb]
   \centering
   \input{gfx/tikZ/spdnet/cout-bn.tex}
   \provCoutBnQR
-  \caption[Normalisation par batch: coût de la rétropropagation]{Mémoire
-    retenue par le graphe de calcul pour la passe arrière d'une couche de
-    normalisation, en échelles logarithmiques, avec les formules explicites
-    (traits pleins) ou la différentiation automatique (tirets), pour les
-    moyennes géométrique et \textsc{gah}. Chaque panneau fait varier un
-    paramètre autour du réglage $\Nvar=64$, $\Nobs=64$, une couche et
-    $\Niterm=5$. Le panneau d ne concerne que la moyenne géométrique, la seule
-    qui soit itérative. Moyenne de cinq répétitions sur processeur graphique,
-    en double précision. \provCoutBn}
+  \caption[Normalisation par batch: coût de la rétropropagation]{Mémoire retenue par le
+    graphe de calcul pour la passe arrière d'une couche de normalisation, en échelles
+    logarithmiques. Chaque panneau fait varier un paramètre autour du réglage
+    $\Nvar=64$, $\Nobs=64$, une couche et $\Niterm=5$. Le panneau d ne concerne que la
+    moyenne géométrique, la seule qui soit itérative. Moyenne de cinq répétitions sur
+    processeur graphique, en double précision. \provCoutBn}
   \label{fig:spdnet-bn-cout}
 \end{figure}
 
-Pour le second volet, je ne reprends pas les chiffres de \cite{SP27}. Je
-m'appuie sur un banc d'essai construit depuis avec les bibliothèques
-\texttt{yetanotherspdnet} et \texttt{spdnet-datasets}, qui fixe les graines,
-les versions du code et les découpages des données\footnote{Le code du banc
-  (dépôt \texttt{spdnet-benchmark-demo}, version \texttt{1aa9e62}) peut être
-  transmis sur demande, et il sera bientôt public. Les deux bibliothèques le
-  sont déjà.}. Le réseau comporte deux blocs \BiRe{}, chacun suivi de la
-couche de normalisation, et seule la moyenne change d'un modèle à l'autre. Le
-banc compare les cinq moyennes de la \cref{tab:spdnet-moyennes}, la version
-adaptative de la moyenne \textsc{gah} introduite dans \cite{EUSIPCO26a}, dont
-le paramètre est appris, et la normalisation \textsc{gbwbn}, construite sur la
-géométrie de Bures-Wasserstein, comme référence extérieure. Quatre jeux de
-données sont utilisés. Le jeu HDM05 \sidecite{muller2007mocap}, de
-reconnaissance d'actions à partir de capture de mouvement, fournit ici 1482
-matrices de taille $93$ réparties en 104 classes. Le jeu HyperLeaf
-\sidecite{Laprade_2024_CVPR} fournit 1590 images hyperspectrales de feuilles
-de blé de quatre variétés, résumées par des covariances spectrales de taille
-$204$. % TODO (2026-12-14) : references bibliographiques de GSOFF et de CI4R a ajouter
-% (pas d'entree dans les .bib pour l'instant).
-Le jeu GSOFF est une image hyperspectrale aéroportée d'une forêt
-domaniale chinoise, découpée en 1244 fenêtres de $15\times15$ pixels étiquetées
-parmi 12 essences, avec une bande sur deux ($\Nvar=63$). Le jeu CI4R comprend
-645 spectrogrammes micro-Doppler d'un radar à 77\,GHz pour 11 activités
-humaines, résumés par des covariances de taille $64$. Les découpages sont
-groupés lorsque les données le permettent: toutes les feuilles d'une même
-parcelle d'HyperLeaf sont du même côté, et les fenêtres de GSOFF sont
-réparties par blocs de $96\times96$ pixels. Chaque modèle est appris avec cinq
-graines (vingt exécutions sur quatre découpages pour CI4R), et le score retenu
-est le F1 macro sur l'ensemble de test (\cref{fig:spdnet-bn-banc}).
+À la configuration de référence, les formules explicites divisent la mémoire par $2{,}7$
+pour la moyenne géométrique et par $1{,}8$ pour la moyenne \textsc{gah}, et ces rapports
+varient peu avec la taille des matrices, celle du batch ou le nombre de couches. Le
+panneau d isole l'effet des itérations: la différentiation automatique retient $1{,}7$ fois
+plus de mémoire pour une seule, et $3{,}5$ fois plus pour vingt. Même avec un gradient
+explicite, la moyenne géométrique reste deux fois plus gourmande que la moyenne
+\textsc{gah}, et ce surcoût se paie à chaque couche et à chaque batch. En simple précision,
+j'ai aussi constaté que la différentiation automatique renvoie des gradients non définis
+sur des données réelles de capture de mouvement, alors que les formules explicites restent
+utilisables.
 
-\begin{figure}[htbp]
+Reste à savoir si l'on perd en précision ce que l'on gagne en calcul. Le banc d'essai de
+Matthieu Gallet entraîne pour cela le même réseau, à deux blocs \BiRe{}, en ne changeant que
+la normalisation\footnote{Les résultats qui suivent correspondent à la version
+\texttt{1aa9e62} du banc cité dans l'introduction du chapitre.}. Il comprend quatre jeux de
+données, choisis pour leur diversité (\cref{tab:spdnet-bn-donnees}). Les ensembles
+d'apprentissage et de test y sont séparés par groupe lorsque la structure des données
+l'exige: deux feuilles d'une même parcelle, ou deux fenêtres voisines d'une même image,
+restent du même côté. On mesure le score F1 macro, moyenne sur les classes des scores F1,
+qui ne favorise pas les classes les plus nombreuses.
+
+\begin{table}[htb]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    Jeu & Matrices & Nombre & Taille & Classes \\
+    \midrule
+    HDM05 \cite{muller2007mocap} & squelettes en mouvement & $1482$ & $93$ & $104$ \\
+    HyperLeaf \cite{Laprade_2024_CVPR} & feuilles de blé, hyperspectral & $1590$ & $204$ & $4$ \\
+    GSOFF\footnotemark & forêt, hyperspectral aérien & $1244$ & $63$ & $12$ \\
+    CI4R \cite{gurbuz2020cross} & activités, micro-Doppler & $645$ & $64$ & $11$ \\
+    \bottomrule
+  \end{tabular}
+  \caption[Jeux de données du banc d'essai]{Jeux de données du banc d'essai de la
+    normalisation: nombre de matrices, taille et nombre de classes.}
+  \label{tab:spdnet-bn-donnees}
+\end{table}
+\footnotetext{Données distribuées par
+\href{https://github.com/Bin-Zh/Three-dimensional-convolutional-neural-network-model-for-tree-species-classification-using-airborne-}{\texttt{github.com/Bin-Zh}}.}
+
+\begin{figure}[htb]
   \centering
   \input{gfx/tikZ/spdnet/benchmark-bn.tex}
   \provBenchmarkBnQR
-  \caption[Normalisation par batch: banc d'essai sur données réelles]{Score
-    F1 macro de test d'un \SPDnet{} à deux blocs selon la normalisation, sur
-    quatre jeux de données à découpage groupé. \cpointplein{} moyenne sur les graines;
-    trait: $\pm$ un écart type; points fins: une graine. Bande grise: réseau
-    sans normalisation (moyenne $\pm$ écart type). En vermillon, les moyennes
-    proposées dans \cite{SP27,EUSIPCO26a}. Pour HyperLeaf, \cpointcreux{} score avec un
-    découpage aléatoire des feuilles, qui mélange les parcelles entre
-    apprentissage et test. Résultats du banc
-    \texttt{spdnet-benchmark-demo} (version \texttt{1aa9e62}).
-    \provBenchmarkBn}
+  \caption[Normalisation par batch: banc d'essai sur données réelles]{Score F1 macro de
+    test selon la normalisation. \cpointplein{} moyenne sur les graines (cinq, vingt pour
+    CI4R); trait: $\pm$ un écart type; points fins: une graine. Bande grise: réseau sans
+    normalisation. En vermillon, les moyennes proposées dans \cite{SP27,EUSIPCO26a}. La
+    normalisation \textsc{gbwbn} \cite{11092776}, fondée sur la géométrie de
+    Bures-Wasserstein, sert de référence extérieure. Pour HyperLeaf, \cpointcreux{} score
+    avec un découpage aléatoire des feuilles. \provBenchmarkBn}
   \label{fig:spdnet-bn-banc}
 \end{figure}
 
-Sur HDM05, HyperLeaf et GSOFF, la normalisation améliore le score: le meilleur
-modèle à moyenne en forme close y gagne respectivement 5, 25 et 10 points. Sur
-CI4R, aucune normalisation ne se distingue, et les écarts types vont de 4 à 15
-points. La moyenne arithmétique n'apporte rien sur HDM05 ni sur HyperLeaf. Sur
-HDM05, les moyennes \textsc{gah}, log-euclidienne et géométrique sont à moins
-d'un écart type l'une de l'autre, et sur GSOFF les écarts entre moyennes voisines
-restent inférieurs à la dispersion. Sur HyperLeaf, la moyenne log-euclidienne est
-la meilleure, avec $59{,}3\pm1{,}2$, contre 53,7 à 54,5 pour les moyennes
-harmonique, \textsc{gah} et géométrique. La moyenne géométrique n'est jamais devant la meilleure moyenne
-en forme close, et son coût par époque est 2,5 à 3 fois plus élevé que celui de
-la moyenne \textsc{gah}. La normalisation \textsc{gbwbn} est la meilleure sur
-HDM05, avec six points de plus que toutes les autres. Elle égale la moyenne
-log-euclidienne sur GSOFF, mais elle est nettement en dessous sur HyperLeaf.
-
-Ces résultats ne confirment pas la lecture que nous faisions de HyperLeaf
-dans \cite{SP27}. Nous y trouvions les moyennes arithmétique, harmonique et
-\textsc{gah} devant la moyenne géométrique d'au moins quatre points, et nous
-y voyions le signe que les modèles de Wishart et de Wishart inverse
-décrivent mieux ces représentations que le modèle gaussien de la géométrie
-affine invariante. Avec un découpage groupé, la moyenne arithmétique est la
-moins bonne des normalisations, les moyennes harmonique et \textsc{gah}
-égalent la moyenne géométrique, et la meilleure est la moyenne
-log-euclidienne, qui ne correspond à aucun des deux modèles. Les niveaux
-diffèrent aussi: les scores publiés, de 83 à 94 points, sont ceux que le banc
-obtient lorsqu'il tire les feuilles au hasard, de $86{,}7\pm0{,}7$ sans
-normalisation à $95{,}0\pm0{,}9$ avec la moyenne log-euclidienne (cercles
-vides de la \cref{fig:spdnet-bn-banc}). Avec ce découpage, des feuilles d'une
-même parcelle se retrouvent en apprentissage et en test, et le réseau peut
-reconnaître la parcelle plutôt que la variété. Les scores de \cite{SP27} sur
-HyperLeaf relèvent vraisemblablement de ce cas. Le gain apporté par la
-normalisation subsiste dans les deux découpages, mais le classement des
-moyennes, sur lequel reposait la lecture statistique, change.
-
-Le dernier résultat de \cite{SP27} concerne la stabilité numérique. Nous y
-rapportions que, sur HyperLeaf, la différentiation automatique échouait pour
-les moyennes géométrique et log-euclidienne, alors que les formules
-explicites permettaient l'apprentissage. Pour savoir ce que recouvrait cet
-échec, j'ai repris le premier étage du réseau du banc (\BiMap{},
-normalisation, \ReEig{}, \LogEig{} et une couche linéaire) et calculé une
-passe avant et une passe arrière sur dix batchs de HDM05 et de HyperLeaf, avec
-les deux rétropropagations, en simple et en double précision. Aucun dépassement
-de mémoire n'apparaît. En double précision, les deux rétropropagations donnent
-des gradients finis pour toutes les moyennes de \cite{SP27}. En simple
-précision, la différentiation automatique donne des gradients non définis sur
-HDM05, pour les moyennes géométrique et log-euclidienne lorsque la couche
-\BiMap{} divise la taille des matrices par deux, et pour toutes les moyennes,
-arithmétique comprise, lorsqu'elle la conserve. Les formules explicites restent
-utilisables dans tous ces cas. Sur HyperLeaf en simple précision, c'est la
-décomposition spectrale de la passe avant qui ne converge pas sur certains
-batchs, quelle que soit la rétropropagation.
-
-L'échec rapporté dans \cite{SP27} relève donc de la précision du calcul, et
-non de la mémoire. Les moyennes géométrique et log-euclidienne font intervenir
-des logarithmes de matrices, dont la différentiation automatique passe par
-celle de la décomposition spectrale, et les termes en
-$(\eig_\ivar-\eig_\ivarbis)^{-1}$ de la \cref{prop:spdnet-gradevd} y
-deviennent très grands lorsque des valeurs propres sont proches. Le cas de
-HDM05 en pleine taille, où même la moyenne arithmétique échoue, suggère que
-les couches \ReEig{} et \LogEig{}, qui différencient elles aussi une
-décomposition spectrale, suffisent à produire ces termes en simple précision.
+Normaliser aide sur trois jeux sur quatre (\cref{fig:spdnet-bn-banc}): la meilleure des
+moyennes en forme close gagne environ $5$ points sur HDM05, $25$ sur HyperLeaf et $10$ sur
+GSOFF. Sur CI4R, aucune normalisation ne se distingue de la dispersion entre les graines.
+La moyenne géométrique n'est nulle part meilleure que la moyenne log-euclidienne au-delà de
+cette dispersion, et la moyenne \textsc{gah} reste à son niveau. On peut donc lui substituer une
+moyenne en forme close sans perte visible. La moyenne arithmétique, la plus simple, est en
+revanche insuffisante sur HDM05 et sur HyperLeaf. Aucune moyenne ne l'emporte partout:
+\textsc{gbwbn} domine sur HDM05 et se trouve loin derrière sur HyperLeaf, où la moyenne
+log-euclidienne est la meilleure. Les cercles vides rappellent enfin l'avertissement de la
+\cref{sec:spdnet-probleme}. En répartissant les feuilles au hasard, sans tenir compte des
+parcelles, les scores sur HyperLeaf dépassent $85$~\% et les écarts entre méthodes se
+resserrent, car le réseau peut alors reconnaître la parcelle plutôt que la variété de blé.
 
 
 \FloatBarrier
-\section{Agréger des poids: moyenner sur Stiefel}
+\section{Partager un réseau sans partager les données}
 \label{sec:spdnet-federe}
 
 \begin{contributions}
   Cette section reprend \fullcite{EUSIPCO26b}.
 \end{contributions}
 
-La section précédente a remplacé la moyenne géométrique par des moyennes en
-forme close, en adoptant une autre géométrie sur le cône. Les poids des
-couches \BiMap{} appartiennent quant à eux à des variétés de Stiefel, sur
-lesquelles cette solution n'est pas disponible, et le travail présenté ici
-conserve la géométrie de Stiefel pour en approcher les opérateurs. Il est issu
-du stage de master~2 de Thibault Pautrel, co-encadré avec Florent Bouchard et
-Guillaume Ginolhac, et sera présenté à \textsc{eusipco} en 2026. Il propose
-deux méthodes d'agrégation des poids d'un réseau \SPDnet{} entre plusieurs
-clients, qui préservent la contrainte de Stiefel tout en restant aussi
-simples à calculer qu'une moyenne euclidienne, et les évalue sur des données
-\textsc{eeg} d'imagerie motrice. Thibault Pautrel poursuit ce travail comme
-post-doctorant.
+Les deux sections précédentes supposaient les données réunies. Avec l'\textsc{eeg},
+l'application par laquelle on a ouvert ce chapitre, cette dernière hypothèse devient
+difficile à tenir. Un enregistrement cérébral est une donnée de santé: il renseigne sur
+l'état d'une personne, et peut permettre de la reconnaître. Les hôpitaux et les
+laboratoires ne peuvent généralement pas le transmettre, et chacun ne dispose que de
+quelques patients. Or les signaux varient tellement d'un sujet à l'autre qu'un modèle appris
+sur quelques personnes se transpose mal aux suivantes. On aimerait profiter de tous les
+enregistrements sans en déplacer aucun.
 
-L'apprentissage fédéré \sidecite[-0.4cm]{mcmahan2017communication} permet
-d'apprendre un modèle commun à plusieurs détenteurs de données, appelés
-clients, sans rassembler les données en un même lieu. Chaque tour de
-communication alterne des entraînements locaux, menés par les clients sur
-leurs propres données, et une agrégation des paramètres locaux par un serveur.
-Le cas qui motive ce travail est celui d'enregistrements \textsc{eeg} répartis
-entre plusieurs sites cliniques, qui ne peuvent pas être mis en commun. Dans
-l'algorithme de référence, l'agrégation est la moyenne arithmétique des
-paramètres, qui ne convient pas aux poids des couches \BiMap{}. Sur la
-variété de Stiefel, la moyenne de Fréchet est bien définie, mais le
-logarithme riemannien n'a pas de forme close
-(\cref{prop:spdnet-federe-obstacle}), et l'obstacle rencontré dans la
-\cref{sec:spdnet-batchnorm} se présente ici sous une forme plus sévère.
+La normalisation avait demandé de moyenner des matrices définies positives. Apprendre à
+plusieurs va demander de moyenner les poids du réseau, qui vivent sur une autre variété.
+Ce travail est issu du stage de master~2 de Thibault Pautrel, co-encadré avec Florent
+Bouchard et Guillaume Ginolhac.
 
-Plusieurs travaux récents ont étendu l'apprentissage fédéré aux variétés
-riemanniennes \sidecite{li2022federated,zhang2024nonconvex,huang2024riemannian}.
-Ils traitent des variétés générales et ne concernent pas \SPDnet{} en
-particulier. Celui dont s'inspire la seconde méthode proposée ici
-\cite{huang2024riemannian} évite de calculer une moyenne sur la variété en
-moyennant des gradients locaux transportés, mais il impose à chaque client une
-descente de gradient stochastique riemannienne particulière. Les méthodes
-proposées ici agrègent directement les poids et sont indépendantes de
-l'optimiseur local. Chaque client entraîne son réseau comme dans la
-\cref{sec:spdnet-apprentissage}, par un pas riemannien sur la variété de
-Stiefel ou par une paramétrisation qui le ramène à un pas euclidien, et
-peut employer par exemple Adam.
-
-\subsection{Apprentissage fédéré et risque global}
+\subsection{Un tour d'apprentissage fédéré}
 \label{sec:spdnet-federe-probleme}
 
-Soit $\clientset=\intrange{1}{\Nclient}$ l'ensemble des clients, le client
-$\iclient$ disposant du jeu local
-$\dataclient^{(\iclient)}=\{(\MCov_\iobs^{(\iclient)},\classlabel_\iobs^{(\iclient)})\}_{\iobs=1}^{|\dataclient^{(\iclient)}|}$
-et du risque empirique local $\riskloc_\iclient(\netparam)$ défini comme en
-\cref{eq:spdnet-risque}. L'objectif du serveur est
+L'apprentissage fédéré \sidecite[-0.4cm]{mcmahan2017communication} fait circuler le modèle à
+la place des données (\cref{fig:spdnet-federe}). Un serveur envoie les paramètres courants à
+des sites, appelés clients. Chacun poursuit l'apprentissage sur ses propres exemples et
+renvoie les paramètres obtenus, que le serveur combine en un nouveau modèle commun. Pour un
+\SPDnet{} appliqué à l'\textsc{eeg}, ni les signaux ni leurs covariances ne quittent le
+site où ils ont été enregistrés.
+
+\begin{figure}[t]
+  \begin{center}
+    \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/federe.tex}}
+  \end{center}
+  \caption[Apprentissage fédéré d'un \SPDnet]{Un tour d'apprentissage fédéré. Chaque
+    site détient les covariances de ses sujets et n'échange avec le serveur que les
+    paramètres du réseau: des matrices $\Wlayer_\ilayer$ à colonnes orthonormées (en
+    bleu) et la couche de sortie, sans contrainte (en gris). L'agrégation des premières est
+    l'objet de cette section.}
+  \label{fig:spdnet-federe}
+\end{figure}
+
+Formellement, le client $\iclient\in\clientset=\intrange{1}{\Nclient}$ dispose du jeu
+$\dataclient^{(\iclient)}$ et du coût $\riskloc_\iclient$, défini comme en
+\cref{eq:spdnet-risque} sur ses seules données. On cherche
 \begin{equation}
-  \argmin_{\netparam}\ \frac{1}{\Nclient}\sum_{\iclient=1}^{\Nclient}\riskloc_\iclient(\netparam),
+  \argmin_{\netparam}\ \frac{1}{\Nclient}\sum_{\iclient=1}^{\Nclient}\riskloc_\iclient(\netparam).
   \label{eq:spdnet-federe-risque}
 \end{equation}
-approché en $\Nround$ tours de communication. À chaque tour $\iround$, un
-sous-ensemble $\selected_\iround\subset\clientset$ de $\Nselected$ clients est
-tiré uniformément, chaque client sélectionné part de $\netparam_\iround$,
-effectue $\Nepoch_\iclient$ époques locales et renvoie
-$\netparam_\iround^{(\iclient)}$. Les paramètres euclidiens s'agrègent par
-moyenne \sidecite[0cm]{mcmahan2017communication}
+Au tour $\iround$, un ensemble $\selected_\iround$ de $\Nselected$ clients est tiré au
+hasard, chacun part de $\netparam_\iround$, effectue $\Nepoch$ époques locales et
+renvoie $\netparam_\iround^{(\iclient)}$. Dans l'algorithme de référence, le serveur
+prend la moyenne arithmétique de ces paramètres, ce qui convient à la couche de sortie:
 \begin{equation}
-  \MSoftmax_{\iround+1}=\frac{1}{|\selected_\iround|}\sum_{\iclient\in\selected_\iround}\MSoftmax_\iround^{(\iclient)},
+  \MSoftmax_{\iround+1}=\frac{1}{\Nselected}\sum_{\iclient\in\selected_\iround}\MSoftmax_\iround^{(\iclient)},
   \qquad
-  \Vsoftmax_{\iround+1}=\frac{1}{|\selected_\iround|}\sum_{\iclient\in\selected_\iround}\Vsoftmax_\iround^{(\iclient)},
+  \Vsoftmax_{\iround+1}=\frac{1}{\Nselected}\sum_{\iclient\in\selected_\iround}\Vsoftmax_\iround^{(\iclient)}.
   \label{eq:spdnet-federe-euclidien}
 \end{equation}
-mais cette formule n'a pas de sens pour les poids $\Wlayer_{\ilayer,\iround}^{(\iclient)}$.
 
-\subsection{L'obstacle: aucune moyenne de Fréchet accessible}
-\label{sec:spdnet-federe-obstacle}
+Conserver les données sur place ne rend pas le procédé confidentiel pour autant. Des
+paramètres appris sur quelques patients gardent une trace de leurs données, et l'on connaît
+des attaques qui l'exploitent. Les parades usuelles ajoutent un bruit calibré aux
+paramètres transmis, ce qu'il reste à définir correctement pour des matrices à colonnes
+orthonormées. Nous n'avons pas traité cette question, qui prolonge directement ce travail.
 
-\begin{property}[{Inaccessibilité de la moyenne de Fréchet sur Stiefel}]
-\label{prop:spdnet-federe-obstacle}
-  La moyenne arithmétique de points de $\Stiefel{\Nvar}{k}$ n'appartient pas à
-  $\Stiefel{\Nvar}{k}$ en général. La moyenne de Fréchet
-  (\cref{def:context-riemann-frechet}) y est bien définie puisque la variété est
-  compacte, mais son calcul par flot de Karcher requiert le logarithme
-  riemannien et la distance géodésique, dont aucun n'admet de forme close sur
-  $\Stiefel{\Nvar}{k}$: chacun demande lui-même une procédure itérative
-  \sidecite[-0.5cm]{edelman1998geometry,bouchard2025beyond}. Son coût est donc
-  prohibitif à chaque tour et pour chaque couche.
-\end{property}
-
-\begin{remark}[{Deux obstacles de nature différente}]
-\label{rem:spdnet-deux-obstacles}
-  Sur le cône (\cref{sec:spdnet-batchnorm}), la moyenne de Fréchet est
-  calculable par un point fixe dont chaque itération coûte des
-  décompositions spectrales (\cref{eq:spdnet-geometrique-iteration}). La
-  difficulté tient à son coût, et elle a été levée en adoptant une autre
-  géométrie. Sur la variété de Stiefel, ce sont le logarithme et la distance
-  riemanniens qui n'ont pas de forme close, et l'on ne dispose pas d'une
-  géométrie de rechange dont la moyenne serait explicite. On approche alors
-  les opérateurs eux-mêmes, par une rétraction et un relèvement
-  (\cref{def:spdnet-lift}).
-\end{remark}
-
-L'état des lieux signalait déjà que l'exponentielle riemannienne de la variété
-de Stiefel est coûteuse et que l'on y emploie des
-rétractions\sideref{sec:context-riemann-orthogonal}{Matrices orthogonales et
-variété de Stiefel}; le pas \cref{eq:spdnet-descente} des clients en utilise
-une.
-
-\subsection{Agréger par projection, ou par relèvement}
+\subsection{Moyenner des matrices à colonnes orthonormées}
 \label{sec:spdnet-federe-agregation}
 
-\begin{definition}[{Agrégation par projection (\layername{projavg})}]
-\label{def:spdnet-projavg}
-  L'agrégation par projection remplace la moyenne de Fréchet par la projection
-  de la moyenne arithmétique sur la variété:
-  \begin{equation}
-    \Wlayer_{\ilayer,\iround+1}
-    =
-    \polarf\!\left(\frac{1}{|\selected_\iround|}\sum_{\iclient\in\selected_\iround}\Wlayer_{\ilayer,\iround}^{(\iclient)}\right),
-    \label{eq:spdnet-projavg}
-  \end{equation}
-  où $\polarf(\cdot)$ désigne le facteur orthogonal de la décomposition polaire,
-  c'est-à-dire le point de $\Stiefel{\dlayer{\ilayer-1}}{\dlayer{\ilayer}}$ le
-  plus proche au sens de la norme de Frobenius
-  \sidecite[-0.5cm]{bouchard2025beyond}.
-\end{definition}
+La moyenne arithmétique de matrices à colonnes orthonormées n'a plus en général des
+colonnes orthonormées, et la recette de \cref{eq:spdnet-federe-euclidien} ne s'applique
+pas aux $\Wlayer_\ilayer$. On pense alors à la moyenne de Fréchet, comme dans le cône. Sur
+la variété de Stiefel, elle est cependant hors de portée: le logarithme et la distance
+géodésique n'y ont pas de forme close \cite{edelman1998geometry}, et chacun demande son
+propre algorithme itératif \sidecite[-1cm]{bouchard2025beyond}. Le calcul serait à
+refaire pour chaque couche et à chaque tour. Depuis les travaux de Li et Ma \sidecite[0cm]{li2022federated}, des méthodes
+fédérées existent pour des variétés générales \cite{zhang2024nonconvex,huang2024riemannian},
+mais elles imposent le plus souvent un optimiseur particulier à chaque client. Nous avons
+cherché des agrégations aussi simples que la moyenne arithmétique, et qui laissent les
+clients libres de leur optimiseur.
 
-\begin{definition}[{Relèvement et rétraction polaire}]
-\label{def:spdnet-lift}
-  La rétraction polaire et le relèvement associé sur
-  $\Stiefel{\Nvar}{k}$ sont
-  \begin{equation}
-    \Retr_{\Wlayer}(\tvec)
-    =
-    \polarf(\Wlayer+\tvec),
-    \qquad
-    \Lift_{\Wlayer}(\bar{\Wlayer})
-    =
-    \projman_{\Wlayer}(\bar{\Wlayer}-\Wlayer),
-    \label{eq:spdnet-lift}
-  \end{equation}
-  avec $\projman$ la projection sur l'espace tangent
-  \cref{eq:context-riemann-projstiefel}. Elles jouent respectivement le rôle de
-  l'exponentielle et du logarithme riemanniens
-  \cref{eq:context-riemann-explogspd}, dont elles sont des approximations au
-  premier ordre.
-\end{definition}
+La première, \layername{projavg}, calcule la moyenne arithmétique puis revient sur la
+variété par le point le plus proche (\cref{fig:spdnet-projavg}):
+\begin{equation}
+  \Wlayer_{\iround+1}
+  =
+  \polarf\!\left(\bar{\Wlayer}_\iround\right),
+  \qquad
+  \bar{\Wlayer}_\iround
+  =
+  \frac{1}{\Nselected}\sum_{\iclient\in\selected_\iround}\Wlayer_{\iround}^{(\iclient)},
+  \label{eq:spdnet-projavg}
+\end{equation}
+où l'on a omis l'indice de couche, et où $\polarf$ est le facteur orthogonal de la
+décomposition polaire. Elle a une justification géométrique simple. Sur la variété de
+Stiefel, minimiser
+$\sum_\iclient\left\|\Wlayer-\Wlayer_\iround^{(\iclient)}\right\|_F^2$ revient à maximiser
+$\trace{\Wlayer^\T\bar{\Wlayer}_\iround}$, dont $\polarf(\bar{\Wlayer}_\iround)$ est la
+solution. L'agrégation \cref{eq:spdnet-projavg} est donc exactement la moyenne de Fréchet,
+à condition de mesurer les distances en ligne droite dans l'espace ambiant plutôt que le
+long de la variété. Comme pour la normalisation, un changement de distance donne une forme
+close.
 
-\begin{definition}[{Agrégation par relèvement et rétraction (\layername{rlavg})}]
-\label{def:spdnet-rlavg}
-  Partant de la réécriture de la moyenne euclidienne
-  $\bar{\Wlayer}=\exp_{\Wlayer}\!\left(\frac{1}{\Nselected}\sum_\iclient\log_{\Wlayer}(\Wlayer^{(\iclient)})\right)$,
-  et en y substituant les approximations de \cref{def:spdnet-lift}, l'agrégation
-  s'écrit
-  \begin{equation}
-    \Wlayer_{\ilayer,\iround+1}
-    =
-    \Retr_{\Wlayer_{\ilayer,\iround}}\!\left(
-      \frac{1}{|\selected_\iround|}\sum_{\iclient\in\selected_\iround}
-      \Lift_{\Wlayer_{\ilayer,\iround}}\!\left(\Wlayer_{\ilayer,\iround}^{(\iclient)}\right)
-    \right).
-    \label{eq:spdnet-rlavg}
-  \end{equation}
-\end{definition}
-
-Les \cref{fig:spdnet-projavg,fig:spdnet-rlavg} illustrent les deux agrégations.
-
-\begin{figure}[htbp]
+\begin{figure}[htb]
   \begin{center}
     \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/agregation_projavg.tex}}
   \end{center}
-  \caption[Agrégation par projection]{\layername{projavg}: la moyenne
-    arithmétique des poids locaux quitte la variété, et l'on y revient par le
-    facteur orthogonal de la décomposition polaire. Le point obtenu est le
-    point de la variété le plus proche de la moyenne arithmétique au sens de
-    la norme de Frobenius, et l'itérée globale précédente n'intervient pas.
-    L'écart entre la moyenne et la variété est exagéré pour la lecture.
-  }
+  \caption[Agrégation par projection]{\layername{projavg}: la moyenne arithmétique des
+    poids locaux quitte la variété, et l'on y revient par le point le plus proche. Écart à
+    la variété exagéré pour la lecture.}
   \label{fig:spdnet-projavg}
 \end{figure}
 
-\begin{figure}[htbp]
+La seconde, \layername{rlavg}, suit la construction du point fixe
+\cref{eq:spdnet-geometrique-iteration}: envoyer les points dans l'espace tangent, y prendre
+la moyenne, revenir (\cref{fig:spdnet-rlavg}). On y remplace le logarithme et
+l'exponentielle, inaccessibles, par des approximations au premier ordre, un relèvement et
+une rétraction:
+\begin{equation}
+  \Wlayer_{\iround+1}
+  =
+  \Retr_{\Wlayer_{\iround}}\!\left(
+    \frac{1}{\Nselected}\sum_{\iclient\in\selected_\iround}
+    \Lift_{\Wlayer_{\iround}}\!\left(\Wlayer_{\iround}^{(\iclient)}\right)
+  \right),
+  \quad
+  \left\{
+  \begin{array}{l}
+    \Retr_{\Wlayer}(\tvec)=\polarf(\Wlayer+\tvec),\\[4pt]
+    \Lift_{\Wlayer}(\mat{V})=\projman_{\Wlayer}(\mat{V}-\Wlayer),
+  \end{array}
+  \right.
+  \label{eq:spdnet-rlavg}
+\end{equation}
+avec la projection $\projman_{\Wlayer}$ de \cref{eq:spdnet-descente}. Le point de
+référence est le modèle global précédent, que tous les clients avaient reçu.
+
+\begin{figure}[htb]
   \begin{center}
     \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/agregation_rlavg.tex}}
   \end{center}
-  \caption[Agrégation par relèvement et rétraction]{\layername{rlavg}: les poids
-    locaux sont relevés dans l'espace tangent en l'itérée globale précédente
-    (en bleu), où la moyenne a un sens, puis ramenés sur la variété par rétraction. À la
-    différence de la \cref{fig:spdnet-projavg}, l'itérée précédente sert de
-    point de référence, et le serveur doit la conserver.
-  }
+  \caption[Agrégation par relèvement et rétraction]{\layername{rlavg}: les poids locaux
+    sont relevés dans l'espace tangent au modèle global précédent (en bleu), où l'on prend
+    leur moyenne, puis celle-ci est ramenée sur la variété.}
   \label{fig:spdnet-rlavg}
 \end{figure}
 
-\begin{algorithm}[htb]
-  \caption{\layername{fedspdnet}}
-  \label{algo:spdnet-fedspdnet}
-  \begin{algorithmic}[1]
-    \Require nombre de tours $\Nround$, clients par tour $\Nselected$, époques locales $\{\Nepoch_\iclient\}$
-    \State Initialiser $\netparam_0=(\Wlayer_{1,0},\dots,\Wlayer_{\Nlayer,0},\MSoftmax_0,\Vsoftmax_0)$
-    \For{$\iround=0,\dots,\Nround-1$}
-      \State Tirer $\selected_\iround\subset\clientset$ avec $|\selected_\iround|=\Nselected$
-      \For{\textbf{chaque} client $\iclient\in\selected_\iround$ \textbf{en parallèle}}
-        \State Initialiser le modèle local avec $\netparam_\iround$
-        \State Entraîner $\Nepoch_\iclient$ époques, obtenir $\netparam_\iround^{(\iclient)}$
-      \EndFor
-      \State Agréger $\MSoftmax_{\iround+1},\Vsoftmax_{\iround+1}$ par \cref{eq:spdnet-federe-euclidien}
-      \For{$\ilayer=1,\dots,\Nlayer$}
-        \State Agréger $\Wlayer_{\ilayer,\iround+1}$ par \cref{eq:spdnet-projavg} ou \cref{eq:spdnet-rlavg}
-      \EndFor
-    \EndFor
-    \Ensure $\netparam_{\Nround}$
-  \end{algorithmic}
-\end{algorithm}
+Ces deux constructions donnent en pratique le même résultat. Supposons que les poids
+locaux se soient peu éloignés du modèle global $\Wlayer$, avec des écarts
+$\mat{D}_\iclient=\Wlayer^{(\iclient)}-\Wlayer$ d'ordre $\epsilon$. Comme
+$\Wlayer^{(\iclient)}$ et $\Wlayer$ ont tous deux des colonnes orthonormées,
+$\Wlayer^\T\mat{D}_\iclient+\mat{D}_\iclient^\T\Wlayer=-\mat{D}_\iclient^\T\mat{D}_\iclient$:
+la composante de $\mat{D}_\iclient$ normale à la variété, que \layername{projavg} garde et
+que \layername{rlavg} retire, est d'ordre $\epsilon^2$ seulement. La projection polaire
+l'efface ensuite en grande partie. Les deux méthodes ont le même coût, dominé par la moyenne
+elle-même et par une décomposition de taille $\dlayer{\ilayer}$. Nous recommandons
+\layername{projavg}, plus simple, et qui ne demande pas de conserver le modèle précédent.
 
-\subsection{Équivalence des deux schémas}
-\label{sec:spdnet-federe-equivalence}
-
-\begin{proposition}[{Équivalence des deux agrégations}]
-\label{prop:spdnet-federe-equivalence}
-  Les agrégations \cref{eq:spdnet-projavg} et \cref{eq:spdnet-rlavg} ont la même
-  complexité par tour,
-  $\bigO(\Nselected\,\dlayer{\ilayer-1}\dlayer{\ilayer}+\dlayer{\ilayer-1}\dlayer{\ilayer}^2)$.
-  Lorsque les poids locaux restent proches de l'itérée globale, c'est-à-dire
-  $\Wlayer^{(\iclient)}_{\ilayer,\iround}=\Wlayer_{\ilayer,\iround}+\bigO(\epsilon)$
-  uniformément en $\iclient$, elles coïncident à l'ordre $\bigO(\epsilon^2)$ près.
-\end{proposition}
-
-La seconde partie de la \cref{prop:spdnet-federe-equivalence} se vérifie
-directement. Notons $\Wlayer$ l'itérée globale, $\bar{\Wlayer}$ la moyenne
-arithmétique des poids locaux et $\mat{D}_\iclient=\Wlayer^{(\iclient)}-\Wlayer$
-le déplacement du client $\iclient$. Le relèvement étant linéaire en son
-argument, la moyenne des relevés vaut
-$\projman_{\Wlayer}(\bar{\Wlayer}-\Wlayer)$, et l'on a:
-\begin{equation*}
-  \layername{rlavg}:\ \polarf\!\left(\Wlayer+\projman_{\Wlayer}(\bar{\Wlayer}-\Wlayer)\right),
-  \qquad
-  \layername{projavg}:\ \polarf\!\left(\Wlayer+(\bar{\Wlayer}-\Wlayer)\right).
-\end{equation*}
-Les deux arguments diffèrent de la composante de $\bar{\Wlayer}-\Wlayer$
-normale à la variété, qui vaut
-$\Wlayer\,\symop(\Wlayer^\T(\bar{\Wlayer}-\Wlayer))$. Or chaque
-$\Wlayer^{(\iclient)}$ appartient à la variété, d'où
-$\Wlayer^\T\mat{D}_\iclient+\mat{D}_\iclient^\T\Wlayer=-\mat{D}_\iclient^\T\mat{D}_\iclient=\bigO(\epsilon^2)$:
-la composante normale de chaque déplacement, et donc celle de leur moyenne,
-est d'ordre deux. La décomposition polaire étant régulière au voisinage de la
-variété, les deux agrégats diffèrent de $\bigO(\epsilon^2)$. La méthode
-recommandée est \layername{projavg}, dont les constantes sont plus faibles et qui
-ne demande pas de conserver l'itérée globale précédente. Les courbes de la
-\cref{sec:spdnet-federe-resultats} confirment que les deux méthodes suivent
-des trajectoires superposées.
-
-\subsection{Classification \textsc{eeg} multi-sites}
+\subsection{Décoder l'imagerie motrice sur plusieurs sites}
 \label{sec:spdnet-federe-resultats}
 
-La méthode est évaluée sur deux jeux de données publics d'imagerie
-motrice issus de la base MOABB \sidecite{chevallier2024largest}. Le jeu
-Weibo2014 comprend 10 sujets, 60 électrodes et 7 classes, avec environ 80
-essais par classe; le jeu PhysionetMI comprend 106 sujets, 64 électrodes et 4
-classes, avec environ 23 essais par classe. Chaque essai est filtré entre 8 et
-32~Hz et résumé par sa covariance empirique, et le réseau \SPDnet{} ne
-comporte qu'un bloc \BiRe{}. La référence euclidienne est le réseau
-convolutif EEGnet \sidecite{lawhern2018eegnet}, qui opère sur les signaux
-bruts et que l'on fédère par l'algorithme de référence. La fédération est
-simulée en attribuant deux sujets à chaque client, à l'image de petits sites
-cliniques, ce qui donne 5 clients pour Weibo2014 et 53 pour PhysionetMI.
-L'apprentissage compte 150 tours de deux époques locales, soit le même
-budget de 300 époques que l'apprentissage centralisé, avec une participation
-de tous les clients à chaque tour ou de la moitié d'entre eux. Les résultats
-sont moyennés sur dix initialisations.
+On évalue ces méthodes sur deux jeux publics d'imagerie motrice de la collection
+\textsc{moabb} \sidecite{chevallier2024largest}, où il s'agit de reconnaître le mouvement
+que le sujet imagine. Weibo2014 comprend $10$ sujets, $60$ électrodes et $7$ classes, avec
+environ $80$ essais par classe et par sujet. PhysionetMI, dont provient l'essai de la
+\cref{fig:spdnet-eeg}, comprend $106$ sujets, $64$ électrodes et $4$ classes, avec environ
+$23$ essais par classe et par sujet. Chaque essai est filtré entre $8$ et $32$~Hz et résumé par sa
+covariance, et le réseau \SPDnet{} ne comporte qu'un bloc \BiRe{}. On le compare à EEGNet
+\sidecite{lawhern2018eegnet}, réseau convolutif compact qui opère sur les signaux et que
+l'on fédère par la moyenne arithmétique.
 
-La \cref{fig:spdnet-fed-convergence} montre l'évolution du score F1 au fil des
-tours. Les courbes de \layername{projavg} et de \layername{rlavg} se
-superposent sur les deux jeux de données et pour les deux taux de
-participation, ce qui confirme la \cref{prop:spdnet-federe-equivalence}. Le
-réseau \SPDnet{} fédéré atteint son plateau en moins de tours que EEGnet
-fédéré, dont les courbes continuent de croître lentement ou oscillent, avec
-une dispersion plus faible entre initialisations.
+Pour imiter de petits centres cliniques, on attribue deux sujets à chaque client, soit $5$
+clients pour Weibo2014 et $53$ pour PhysionetMI. L'apprentissage compte $150$ tours de deux
+époques locales, autant que les $300$ époques de l'apprentissage centralisé qui sert de
+référence. À chaque tour, tous les clients participent, ou seulement la moitié d'entre eux.
+Les résultats sont moyennés sur dix initialisations.
 
-\begin{figure}[htbp]
+\begin{figure}[htb]
   \centering
   \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/federe-convergence.tex}}
-  \caption[Apprentissage fédéré: convergence]{Score F1 de test en fonction du
-    tour de communication, avec participation de tous les clients (en haut) ou
-    de la moitié d'entre eux (en bas). Trait noir: EEGnet fédéré. Trait rouge:
-    \SPDnet{} avec \layername{projavg}; cercles: avec \layername{rlavg}, un
-    point sur cinq. Bandes: un écart type sur dix initialisations, pour EEGnet
-    et \layername{projavg}. Valeurs de \cite{EUSIPCO26b}.}
+  \caption[Apprentissage fédéré: convergence]{Score F1 de test au fil des tours, avec
+    tous les clients (en haut) ou la moitié d'entre eux (en bas). Trait noir: EEGNet
+    fédéré. Trait rouge: \SPDnet{} avec \layername{projavg}; cercles: avec
+    \layername{rlavg}, un point sur cinq. Bandes: un écart type sur dix initialisations,
+    pour EEGNet et \layername{projavg}. Valeurs de \cite{EUSIPCO26b}.}
   \label{fig:spdnet-fed-convergence}
 \end{figure}
 
-\begin{table}[htbp]
+Les courbes de \layername{projavg} et de \layername{rlavg} se superposent
+(\cref{fig:spdnet-fed-convergence}), comme l'analyse précédente le laissait attendre. Le
+réseau \SPDnet{} progresse plus vite qu'EEGNet au cours des premières dizaines de tours, et
+sa dispersion entre initialisations est plus faible. Cette rapidité compte ici, car chaque
+tour a un coût de communication.
+
+\begin{table}[htb]
   \centering
   \footnotesize
   \begin{tabular}{@{}llcc@{}}
     \toprule
-    & & EEGnet (fédéré) & \SPDnet{} (fédéré) \\
+    & & EEGNet & \SPDnet{} \\
     \midrule
     Weibo2014 & paramètres & $5\,303$ & $4\,715$ \\
               & centralisé & $50{,}7\pm1{,}5$ & $\mathbf{51{,}7}\pm0{,}8$ \\
-              & tous les clients & $39{,}9\pm2{,}4$ & $\mathbf{43{,}3}\pm1{,}0$ \\
-              & moitié des clients & $36{,}4\pm4{,}1$ & $\mathbf{41{,}2}\pm0{,}8$ \\
+              & fédéré, tous les clients & $39{,}9\pm2{,}4$ & $\mathbf{43{,}3}\pm1{,}0$ \\
+              & fédéré, moitié des clients & $36{,}4\pm4{,}1$ & $\mathbf{41{,}2}\pm0{,}8$ \\
     \midrule
     PhysionetMI & paramètres & $3\,284$ & $2\,452$ \\
               & centralisé & $\mathbf{50{,}8}\pm0{,}7$ & $43{,}1\pm0{,}5$ \\
-              & tous les clients & $38{,}3\pm1{,}8$ & $\mathbf{39{,}5}\pm0{,}6$ \\
-              & moitié des clients & $38{,}0\pm2{,}7$ & $\mathbf{39{,}5}\pm0{,}9$ \\
+              & fédéré, tous les clients & $38{,}3\pm1{,}8$ & $\mathbf{39{,}5}\pm0{,}6$ \\
+              & fédéré, moitié des clients & $38{,}0\pm2{,}7$ & $\mathbf{39{,}5}\pm0{,}9$ \\
     \bottomrule
   \end{tabular}
-  \caption[Apprentissage fédéré: scores finaux]{Score F1 de test final (\%),
-    moyenne et écart type sur dix initialisations, en apprentissage
-    centralisé et fédéré, et nombre de paramètres de chaque modèle. Valeurs
+  \caption[Apprentissage fédéré: scores finaux]{Score F1 de test final (\%), moyenne et
+    écart type sur dix initialisations, et nombre de paramètres de chaque modèle. Valeurs
     reprises de \cite{EUSIPCO26b}, tableau~1.}
   \label{tab:spdnet-fed-resultats}
 \end{table}
 
-Le \cref{tab:spdnet-fed-resultats} donne les scores finaux. En apprentissage
-centralisé, \SPDnet{} devance légèrement EEGnet sur Weibo2014, mais il est
-nettement battu sur PhysionetMI, de près de 8 points. Sous fédération, il
-conserve une plus grande part de sa performance centralisée sur les deux jeux:
-sa perte est de 8,4 points sur Weibo2014 et de 3,6 points sur PhysionetMI,
-contre 10,8 et 12,5 points pour EEGnet. Il est aussi moins sensible à la
-participation partielle, avec moins de paramètres à communiquer à chaque tour.
-Une explication possible est que la contrainte de Stiefel restreint l'espace
-des paramètres et limite la dérive des modèles locaux d'un client à l'autre,
-mais elle n'est pas démontrée. Enfin, garder les données chez les
-clients ne garantit pas leur confidentialité, puisque les poids communiqués
-peuvent être attaqués, et la confidentialité différentielle sur une variété
-reste à construire.
+Ne pas partager les données a un prix pour les deux modèles, mais il est moins élevé pour
+\SPDnet{} (\cref{tab:spdnet-fed-resultats}). Sur Weibo2014, il perd $8{,}4$ points quand
+EEGNet en perd $10{,}8$. Sur PhysionetMI, EEGNet est nettement meilleur lorsque toutes les
+données sont réunies, et cet avantage disparaît une fois l'apprentissage fédéré. On peut
+penser que la contrainte d'orthonormalité limite l'écart entre des modèles entraînés
+séparément, puisqu'elle borne les poids, mais nous ne l'avons pas démontré.
 
 
 \FloatBarrier
-\section{Bilan: trois substitutions, un même arbitrage}
+\section{Bilan}
 \label{sec:spdnet-bilan}
 
-Ce chapitre a présenté trois travaux. Le premier, issu de la thèse de Douba
-Jafuno co-encadrée avec Guillaume Ginolhac et Nickolas Stelzenmuller, a
-construit un modèle de classification d'objets enfouis qui forme une matrice
-de covariance à partir des caractéristiques d'un réseau convolutif et la
-classe par un réseau \SPDnet{}, l'ensemble étant appris de bout en bout. Le
-deuxième, mené avec Matthieu Gallet, collègue maître de conférences, ainsi
-qu'avec Florent Bouchard et Guillaume Ginolhac, a dérivé la rétropropagation
-de la normalisation par batch sur le cône et proposé quatre moyennes en forme
-close pour remplacer la moyenne géométrique. Le troisième, issu du stage de
-master~2 de Thibault Pautrel co-encadré avec Florent Bouchard et Guillaume
-Ginolhac, a proposé deux méthodes d'agrégation qui permettent l'apprentissage
-fédéré d'un réseau \SPDnet{} quel que soit l'optimiseur des clients. Les
-articles sont reproduits \papersloc{} p.~\paperpage{JSTARS25},
-\paperpage{SP27}, \paperpage{EUSIPCO26a} et \paperpage{EUSIPCO26b}. Ils ne
-couvrent pas tout le travail mené: le premier a été précédé de deux versions
-préliminaires \cite{GRETSI23b,IGARSS24}, et la version conférence du deuxième
-\cite{EUSIPCO26a} introduit une moyenne paramétrée et apprise, que je
-n'ai pas détaillée.
+Ce chapitre a suivi une covariance à travers un réseau, depuis les signaux qui la forment
+jusqu'aux poids qui la transforment. Dans la thèse de Douba Jafuno, les canaux eux-mêmes
+sont appris, ce qui rend la classification d'objets enfouis moins sensible au manque de
+données, aux erreurs d'étiquetage et à la plupart des changements de terrain. Le travail
+repris par Matthieu Gallet a rendu explicite la rétropropagation de la normalisation par
+batch, et montré que des moyennes en forme close peuvent y remplacer la moyenne
+géométrique. Celui de Thibault Pautrel permet à plusieurs sites d'entraîner ensemble un
+même réseau, quel que soit leur optimiseur. Les articles sont reproduits \papersloc{}
+p.~\paperpage{JSTARS25}, \paperpage{SP27}, \paperpage{EUSIPCO26a} et
+\paperpage{EUSIPCO26b}.
 
-\begin{table}[htbp]
-  \centering
-  \caption{Les trois substitutions du chapitre. Dans chaque cas, l'objet
-    géométriquement correct est une moyenne de Fréchet inaccessible, et la
-    contribution consiste à choisir l'approximation puis à en dériver le
-    gradient.}
-  \label{tab:spdnet-bilan}
-  \footnotesize
-  \begin{tabular}{@{}p{1.7cm}p{2.35cm}p{2.35cm}p{2.35cm}p{2.35cm}@{}}
-    \toprule
-    & Opération standard & Contrepartie géométrique & Obstacle & Réponse retenue \\
-    \midrule
-    \cref{sec:spdnet-covpool}
-      & caractéristique du premier ordre
-      & covariance apprise sur $\SPD{\Nfilter}$
-      & régime dimensionnel, conditionnement
-      & réduction \BiMap{} et seuil \ReEig, gradient explicite \\
-    \cref{sec:spdnet-batchnorm}
-      & moyenne empirique du batch
-      & moyenne de Fréchet sur $\SPD{\Nvar}$
-      & pas de forme close pour la métrique affine invariante
-      & changer de géométrie: moyennes en forme close \\
-    \cref{sec:spdnet-federe}
-      & moyenne des poids
-      & moyenne de Fréchet sur $\Stiefel{}{}$
-      & ni logarithme ni distance en forme close
-      & approcher les opérateurs: rétraction et relèvement \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+Ces travaux rencontrent tous la question du coût. L'absence de forme close n'est pas en
+elle-même un obstacle: au \cref{ch:learning}, on calculait sans difficulté des moyennes de
+Fréchet par un algorithme itératif, parce qu'il en fallait une par classe. Dans un réseau,
+la même moyenne est demandée à chaque couche et à chaque batch, puis dérivée, et ce qui
+était un détail d'implémentation détermine si la méthode est utilisable. Il faut alors
+choisir entre une géométrie bien fondée et une géométrie que l'on sait calculer.
+Les résultats sont plutôt rassurants sur ce point. Pour la normalisation, la
+moyenne \textsc{gah} conserve les invariances de la moyenne géométrique et ses
+performances, avec deux fois moins de mémoire. Pour l'agrégation des poids, la projection
+de la moyenne arithmétique est indiscernable d'une construction plus fidèle à la variété.
+Même la moyenne la plus simple laisse néanmoins à la charge du réseau les décompositions
+spectrales de \ReEig{}, de \LogEig{} et de la normalisation, en $\Nvar^3$, qui limitent
+encore la taille des matrices que l'on peut traiter.
 
-Le \cref{tab:spdnet-bilan} met les trois sections en regard. Dans les trois
-cas, une opération usuelle de l'apprentissage profond repose sur une moyenne,
-et la difficulté augmente d'une section à l'autre. Pour la donnée d'entrée,
-la moyenne reste euclidienne mais elle est calculée sur peu d'échantillons,
-et les couches \BiMap{} et \ReEig{} en compensent le mauvais conditionnement.
-À l'intérieur du réseau, la moyenne de Fréchet est calculable mais trop
-coûteuse, et le travail adopte une autre géométrie, dont la moyenne est en
-forme close. Pour les poids, les opérateurs de la géométrie de Stiefel ne
-sont pas disponibles, et on les approche par une rétraction et un
-relèvement. Les trois travaux partagent aussi l'algorithme d'apprentissage,
-une descente de gradient riemannienne sur des variétés de Stiefel, de la même
-famille que les algorithmes des \cref{ch:robust-detection,ch:learning}; seul
-le calcul du gradient change, puisqu'il passe par la rétropropagation.
+Les comparaisons invitent aussi à la prudence sur ce que l'on attend de la théorie. Au
+\cref{ch:robust-detection}, le choix d'un modèle dictait le détecteur. Ici, chaque moyenne
+possède une interprétation, distance de Fisher, loi de Wishart ou divergence symétrisée,
+mais aucune de ces interprétations ne prédit laquelle sera la meilleure sur un jeu de
+données. Les représentations internes d'un réseau sont façonnées par l'apprentissage, et
+rien n'oblige leur loi à ressembler à celles que l'on sait écrire.
 
-Le choix d'une moyenne correspond à celui d'un modèle statistique pour les
-représentations (\cref{prop:spdnet-moyennes-frechet}), et ce choix se mesure:
-sur HyperLeaf, le score passe de 36 à 59 points de F1 selon la moyenne. Le
-banc d'essai ne montre pas, en revanche, que les moyennes associées aux
-modèles de Wishart et de Wishart inverse l'emportent sur la moyenne
-géométrique, contrairement à ce que nous avancions dans \cite{SP27}.
-Dans l'article sur la normalisation, ce choix est surtout présenté comme
-un compromis entre coût et performance, et la lecture statistique
-proposée ici le rattache aux chapitres précédents. Le modèle qui fournissait les détecteurs
-au \cref{ch:robust-detection} et la correction au \cref{ch:learning}
-intervient ici à travers la moyenne utilisée dans le réseau.
-
-Le second enseignement est numérique. En simple précision, la
-différentiation automatique produit des gradients non définis sur HDM05, alors
-que les formules dérivées à la main restent utilisables, et elle retient
-jusqu'à 3,5 fois plus de mémoire. Ces formules reposent sur des équations de Sylvester, dont
-le dénominateur est une somme de valeurs propres, alors que la
-différentiation d'une décomposition spectrale fait apparaître leurs
-différences (voir la remarque sur les équations de Sylvester de la
-\cref{sec:spdnet-backprop}).
-
-La \cref{sec:spdnet-covpool} est la seule du chapitre qui évalue la
-robustesse d'un modèle du second ordre à des données rares, à des étiquettes
-erronées et à des changements de conditions d'acquisition. Les résultats y
-sont favorables aux modèles du second ordre, mais ils portent sur une seule
-base de données industrielle, que je n'ai pas pu rejouer pour ce mémoire.
-
-Ces travaux se poursuivent. Thibault Pautrel prolonge l'apprentissage fédéré
-comme post-doctorant jusqu'en 2027, et je contribue à la bibliothèque
-SPD Learn \cite{PREP26}, qui rassemble des couches pour les réseaux opérant
-sur des matrices définies positives. Plusieurs questions
-restent ouvertes. La normalisation de la dispersion
-autour de la moyenne a été laissée de côté, et son extension aux moyennes en
-forme close reste à faire. L'hypothèse selon laquelle la contrainte de Stiefel limite la dérive
-des clients en apprentissage fédéré n'est pas démontrée, et la
-confidentialité différentielle sur une variété reste à construire. Enfin, un
-mécanisme d'attention calcule une moyenne pondérée de représentations. Sur le
-cône, cette moyenne est une moyenne de Karcher pondérée, et la question de
-son coût se pose dans les mêmes termes que dans ce chapitre. Ce dernier point
-est repris au \cref{ch:perspectives}
+Plusieurs questions restent ouvertes. La confidentialité de l'apprentissage fédéré
+demande de savoir ajouter du bruit sur une variété de Stiefel sans en sortir. Pour le
+géoradar, l'échec devant un changement de fréquence suggère de combiner l'apprentissage des
+canaux avec un recentrage propre à chaque condition d'acquisition, comme on le fait en
+\textsc{eeg} pour chaque session, ce que nous n'avons pas essayé. Enfin, un
+mécanisme d'attention calcule une moyenne pondérée de représentations. Sur le cône, c'est
+une moyenne de Fréchet pondérée, et la question de son coût se pose dans les mêmes
+termes. Elle est reprise au \cref{ch:perspectives}
 (\cref{sec:perspectives-transformers}).
+
+\section{Complément: dériver le point fixe}
+\label{sec:spdnet-batchnorm-gradmoyennes}
+
+On donne ici la rétropropagation de la moyenne géométrique, annoncée dans la
+\cref{sec:spdnet-batchnorm-geometrique}. On note
+$\dirderiv h(\mat{X})[\mat{Z}]$ la dérivée d'une fonction de matrice $h$ en $\mat{X}$ dans
+la direction $\mat{Z}$, calculée par \cref{eq:spdnet-gradevd} avec $\mat{E}=\mat{Z}$.
+
+\begin{proposition}[{Rétropropagation de la moyenne géométrique \cite{SP27}}]
+\label{prop:spdnet-grad-geo}
+  Soit $\Fmean=\Fmean_{\Niterm}$ la sortie du point fixe
+  \cref{eq:spdnet-geometrique-iteration}. Notons
+  $\mat{\Gamma}_{\iobs,\iiter}=\Fmean_\iiter^{-1/2}\MCov_\iobs\Fmean_\iiter^{-1/2}$,
+  $\mat{E}_{\iiter+1}$ l'erreur sur l'itérée $\Fmean_{\iiter+1}$, et
+  \begin{equation}
+    \mat{L}_{\iobs,\iiter}
+    =
+    \dirderiv\logm(\mat{\Gamma}_{\iobs,\iiter})\!\left[
+    \dirderiv\expm\!\left(\tfrac{1}{\Nobs}\textstyle\sum_{j}\logm\mat{\Gamma}_{j,\iiter}\right)
+    \left[\Fmean_\iiter^{1/2}\,\mat{E}_{\iiter+1}\,\Fmean_\iiter^{1/2}\right]\right].
+    \label{eq:spdnet-grad-geo-E}
+  \end{equation}
+  Les erreurs des entrées accumulent les contributions de toutes les itérations,
+  \begin{equation}
+    \err{\loss}{\MCov_\iobs}
+    =
+    \frac{1}{\Nobs}\sum_{\iiter=0}^{\Niterm-1}
+    \Fmean_\iiter^{-1/2}\,\mat{L}_{\iobs,\iiter}\,\Fmean_\iiter^{-1/2},
+    \label{eq:spdnet-grad-geo}
+  \end{equation}
+  et l'erreur passe d'une itérée à la précédente par
+  $\mat{E}_\iiter=\mat{M}_\iiter-\inv{\Fmean_\iiter}\mat{N}_\iiter\inv{\Fmean_\iiter}$,
+  où $\mat{M}_\iiter$ et $\mat{N}_\iiter$ sont les solutions symétriques de
+  \begin{align}
+    \mat{M}_\iiter\Fmean_\iiter^{1/2}+\Fmean_\iiter^{1/2}\mat{M}_\iiter
+    &=
+    \Fmean_\iiter^{-1/2}\Fmean_{\iiter+1}\mat{E}_{\iiter+1}
+    +
+    \mat{E}_{\iiter+1}\Fmean_{\iiter+1}\Fmean_\iiter^{-1/2},
+    \label{eq:spdnet-grad-geo-M}\\
+    \mat{N}_\iiter\Fmean_\iiter^{-1/2}+\Fmean_\iiter^{-1/2}\mat{N}_\iiter
+    &=
+    \frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}
+    \left(
+      \MCov_\iobs\Fmean_\iiter^{-1/2}\mat{L}_{\iobs,\iiter}
+      +
+      \mat{L}_{\iobs,\iiter}\Fmean_\iiter^{-1/2}\MCov_\iobs
+    \right).
+    \label{eq:spdnet-grad-geo-N}
+  \end{align}
+\end{proposition}
+
+Le premier terme de $\mat{E}_\iiter$ vient des facteurs $\Fmean_\iiter^{1/2}$ extérieurs à
+l'exponentielle, le second des blanchiments intérieurs au logarithme. Chaque itération du
+point fixe demande ainsi deux équations de Sylvester au retour, et toutes les divisions se
+font par des sommes de valeurs propres.
 
 % Articles reproduits : deplaces dans FrontBackmatter/Articles.tex (partie IV,
 % volume II). Ici, une note de fin de chapitre dit ou les trouver.

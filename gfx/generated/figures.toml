@@ -302,6 +302,20 @@ run_date  = "2026-08-25"
 seed      = "42"
 embed_npy = false
 
+[figures.architecture-spdnet]
+exp       = "spdnet_architecture"
+sha       = "3ca106e"
+run_date  = "2026-12-18"
+seed      = "deterministic"
+embed_npy = false
+
+[figures.probleme-spdnet]
+exp       = "spdnet_architecture"
+sha       = "3ca106e"
+run_date  = "2026-12-18"
+seed      = "deterministic"
+embed_npy = false
+
 [figures.cout-bn]
 exp       = "spdnet_batchnorm_cost"
 sha       = "959b9b7"
@@ -314,6 +328,13 @@ exp       = "spdnet_benchmark"
 sha       = "26672d7"
 run_date  = "2026-11-25"
 seed      = "5 graines"
+embed_npy = false
+
+[figures.eeg-covariance]
+exp       = "spdnet_eeg_covariance"
+sha       = "3ca106e"
+run_date  = "2026-12-18"
+seed      = "deterministic"
 embed_npy = false
 
 [figures.gpr-decalage]

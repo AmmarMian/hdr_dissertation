@@ -17,7 +17,7 @@
   \addplot[only marks, mark=o, mark size=1.7pt, mark repeat=5, mark phase=3, mark options={draw=ctdefinition, fill=white, line width=.6pt}]
     table[x=tour, y=rlavg_moy]{\fcdir/#1.dat};}
 \begin{tikzpicture}
-  \relax% a doubler pour forcer la regeneration (macros definies plus haut)
+  \relax% a doubler pour forcer la regeneration. (macros definies plus haut)
 \begin{groupplot}[courbes, group style={group size=2 by 2, horizontal sep=.55cm, vertical sep=.5cm,
       xticklabels at=edge bottom, yticklabels at=edge left, xlabels at=edge bottom},
     width=6.9cm, height=4.6cm, xmin=0, xmax=152, ymin=5, ymax=47, xtick={0,50,100,150}, ytick={10,20,30,40},
@@ -26,7 +26,7 @@
   \nextgroupplot[title={Weibo2014, 5 clients}, ylabel={F1 de test (\%)}]
     \fcpanel{weibo_100}
     \node[c etiq, text=ctdefinition, anchor=south east] at (axis cs:92,43.3) {\SPDnet{}};
-    \node[c etiq, text=plencre, anchor=north west] at (axis cs:84,33.8) {EEGnet};
+    \node[c etiq, text=plencre, anchor=north west] at (axis cs:84,33.8) {EEGNet};
   \nextgroupplot[title={PhysionetMI, 53 clients}]
     \fcpanel{physionet_100}
     \node[c etiq, rotate=-90, anchor=south, text=plencre] at (rel axis cs:1.02,.5) {tous les clients};
