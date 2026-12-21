@@ -14,7 +14,7 @@
 Les chapitres de contribution reposent pour une large part sur des expériences
 numériques: des simulations de Monte Carlo, qui mesurent une probabilité de
 détection ou une erreur d'estimation, et des traitements de données réelles,
-d'images RSO, de signaux SONAR ou d'images hyperspectrales. Pour ce mémoire, j'ai
+d'images \ac{rso}, de signaux SONAR ou d'images hyperspectrales. Pour ce mémoire, j'ai
 choisi de ne reprendre aucune figure des articles et de rejouer l'ensemble de ces
 expériences avec un code écrit à cette occasion.
 
@@ -23,7 +23,7 @@ changements en ligne de la \cref{sec:detection-online-change-detection} en donne
 exemple, détaillé en \cref{subsec:detection-online-implementation}. Le code diffusé
 avec \cite{SP24} initialisait l'estimée récursive à l'identité. Sur les simulations
 de l'article, tirées à l'échelle unité, ce choix est sans conséquence; sur les deux
-scènes UAVSAR munies d'une vérité terrain, il ramène l'AUC du détecteur en ligne à
+scènes \ac{uavsar} munies d'une vérité terrain, il ramène l'\ac{auc} du détecteur en ligne à
 $0{,}62$ et $0{,}63$, contre $0{,}949$ et $0{,}985$ en partant du point fixe de la
 première date. La lente convergence publiée décrivait donc en partie
 l'implémentation. J'en retiens qu'une expérience numérique ne valide que les
@@ -44,7 +44,7 @@ L'ensemble est regroupé dans un dépôt\footnote{\url{https://github.com/AmmarM
 documenté par un site\footnote{\url{https://ammarmian.fr/simulations_hdr/}.}, tous
 deux rédigés en anglais pour servir au-delà de ce mémoire. Le dépôt contient une
 bibliothèque, \texttt{hdrlib}, consacrée aux matrices de covariance (estimation,
-géométrie riemannienne sur le cône SPD, corrections issues des matrices
+géométrie riemannienne sur le cône des matrices \acp{spd}, corrections issues des matrices
 aléatoires, détection), et une quarantaine d'expériences rangées en quatre
 dossiers: illustrations de l'état des lieux (\ifhdrvolI volume~II\else \cref{pt:context}\fi), détection
 (\cref{ch:robust-detection}), apprentissage (\cref{ch:learning}) et apprentissage
@@ -194,7 +194,7 @@ de l'inversion de matrices complexes, que PyTorch n'offre pas encore sur les puc
 Apple et que l'on remplace par la résolution d'un système linéaire.
 
 Le matériel reste toutefois visible, en premier lieu dans la précision numérique. Les cartes graphiques Apple n'ont pas de nombres flottants
-sur 64 bits, de sorte que les données RSO y sont traitées en simple précision
+sur 64 bits, de sorte que les données \ac{rso} y sont traitées en simple précision
 complexe (voir plus loin ce que cela change aux résultats). Les calculs que la simple précision fausse, comme les corrections
 issues des matrices aléatoires du \cref{ch:learning}, refusent de s'exécuter en
 simple précision. JAX, enfin, effectue par défaut les produits
@@ -207,7 +207,7 @@ La mémoire de la carte graphique demande un dernier mécanisme, que le standard
 ne prévoit pas. Un détecteur à fenêtre glissante manipule, pour une image de
 $H\times W$ pixels et une fenêtre de $k\times k$ pixels, $(H-k+1)(W-k+1)$
 fenêtres par date, soit un ou deux ordres de grandeur de plus que l'image
-elle-même, et une scène RSO ne tient sur aucune carte graphique sous cette forme.
+elle-même, et une scène \ac{rso} ne tient sur aucune carte graphique sous cette forme.
 L'image est donc traitée par tuiles, dimensionnées d'après la mémoire libre du
 périphérique. Les tuiles sont découpées dans la grille des positions de fenêtre,
 de sorte que chaque fenêtre de l'image appartient à exactement une tuile et que
@@ -288,7 +288,7 @@ simulations\footnote{\url{https://github.com/AmmarMian/simulations_hdr/tree/main
 Les données SONAR réelles et les données de radar à
 pénétration de sol n'ont pas pu être rendues publiques: les expériences
 correspondantes sont documentées sur le site, mais ne peuvent pas être rejouées à
-partir du dépôt. Les autres données réelles sont publiques et téléchargées par le dépôt lui-même: les images hyperspectrales, d'une trentaine de mégaoctets, à la première utilisation, et les cinq scènes UAVSAR\footnote{Avec l'aimable
+partir du dépôt. Les autres données réelles sont publiques et téléchargées par le dépôt lui-même: les images hyperspectrales, d'une trentaine de mégaoctets, à la première utilisation, et les cinq scènes \ac{uavsar}\footnote{Avec l'aimable
 autorisation de la NASA/JPL-Caltech.}, déposées sur Zenodo, par un script qui les met ensuite au format attendu.
 
 Le code \LaTeX{} de ce mémoire est lui aussi versionné et disponible à l'adresse

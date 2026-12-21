@@ -1,7 +1,7 @@
 \chapter{Distribution de probabilités à paramètre de covariance}
 \label{ch:context-distributions}
 
-\ctinitial{C}{onsidérons maintenant} un apriori supplémentaire sur les variables aléatoires: la connaissance de la d.d.p $\p{\Variable}$ qui régit leur comportement et essayons de préciser la notion de covariance comme un paramètre de la distribution puis étudions l'estimation de celle-ci à l'aide de la connaissance supplémentaire que l'on introduit. On verra alors que la scm donnée en \cref{eq:context-estimation-covariance}, obtenue jusqu'ici sans aucun modèle, réapparait naturellement comme l'estimateur au sens du mle sous hypothèse gaussienne. Mais on verra également que ce résultat est fragile: dès que l'on s'écarte de ce modèle, notamment vers des distributions à queues lourdes, il faut lui substituer toute une famille d'estimateurs dits robustes. Ces résultats sont d'abord établis dans le cas réel, puis repris dans le cas complexe, où les objets d'ordre deux mis en place en \cref{sec:context-definition-complex} suffisent à en organiser la transposition.
+\ctinitial{C}{onsidérons maintenant} un apriori supplémentaire sur les variables aléatoires: la connaissance de la \ac{ddp} $\p{\Variable}$ qui régit leur comportement et essayons de préciser la notion de covariance comme un paramètre de la distribution puis étudions l'estimation de celle-ci à l'aide de la connaissance supplémentaire que l'on introduit. On verra alors que la \ac{scm} donnée en \cref{eq:context-estimation-covariance}, obtenue jusqu'ici sans aucun modèle, réapparait naturellement comme l'\ac{mle} sous hypothèse gaussienne. Mais on verra également que ce résultat est fragile: dès que l'on s'écarte de ce modèle, notamment vers des distributions à queues lourdes, il faut lui substituer toute une famille d'estimateurs dits robustes. Ces résultats sont d'abord établis dans le cas réel, puis repris dans le cas complexe, où les objets d'ordre deux mis en place en \cref{sec:context-definition-complex} suffisent à en organiser la transposition.
 
 \section{Le cas réel}
 \label{sec:context-distributions-reel}
@@ -9,36 +9,36 @@
 \subsection{Distribution gaussienne}
 \label{subsec:context-distributions-gaussian}
 
-La première distribution que l'on considère, de par sa simplicité et son omniprésence, est la gaussienne dont la d.d.p est donnée par:
+La première distribution que l'on considère, de par sa simplicité et son omniprésence, est la gaussienne dont la \ac{ddp} est donnée par:
 \begin{equation}
   \ddp{\Variable}(\x; \param) = (2\pi)^{-\Nvar/2}\Det(\MCov_\Variable)^{-1/2}\exp\left\{ -\frac{1}{2}\quadratic{(\x-\Vmoy_\Variable)}{\MCov_\Variable} \right\},
   \label{eq:context-definition-gaussian}
 \end{equation}
 
-où $\param = (\Vmoy_\Variable, \MCov_\Variable)$ sont les paramètres de la distribution. On notera que la matrice de covariance doit être définie positive pour que la d.d.p soit bien définie\footnote{Ce sera par ailleurs le cas pour toutes les distributions que l'on considérera par la suite. On notera $\SPD{\Nvar}$ l'ensemble des matrices symmétriques définies positives de taille $\Nvar\times\Nvar$, dont la structure de cône a été évoquée en \cref{fig:context-figure-spdcone}.}.
+où $\param = (\Vmoy_\Variable, \MCov_\Variable)$ sont les paramètres de la distribution. On notera que la matrice de covariance doit être définie positive pour que la \ac{ddp} soit bien définie\footnote{Ce sera par ailleurs le cas pour toutes les distributions que l'on considérera par la suite. On notera $\SPD{\Nvar}$ l'ensemble des matrices symmétriques définies positives de taille $\Nvar\times\Nvar$, dont la structure de cône a été évoquée en \cref{fig:context-figure-spdcone}.}.
 
 \begin{definition}[{Vecteur aléatoire gaussien}]
-  On dit qu'une variable aléatoire $\Variable\in\R^\Nvar$ suit une distribution gaussienne multivariée de moyenne $\Vmoy_\Variable$ et de matrice de covariance $\MCov_\Variable$, et on note $\Variable\sim\gaussian(\Vmoy_\Variable, \MCov_\Variable)$ si sa d.d.p est donnée par \cref{eq:context-definition-gaussian}.
+  On dit qu'une variable aléatoire $\Variable\in\R^\Nvar$ suit une distribution gaussienne multivariée de moyenne $\Vmoy_\Variable$ et de matrice de covariance $\MCov_\Variable$, et on note $\Variable\sim\gaussian(\Vmoy_\Variable, \MCov_\Variable)$ si sa \ac{ddp} est donnée par \cref{eq:context-definition-gaussian}.
 \end{definition}
 
 \begin{figure}[htbp]
   \centering
   \input{gfx/tikZ/contexte/isodensites.tex}
   \provGaussisocontoursQR[.5cm]
-  \caption[Isodensités gaussiennes]{Isodensités de la d.d.p gaussienne \cref{eq:context-definition-gaussian} contenant $50$, $90$ et $99\,\%$ de la masse, pour $\Nvar=2$. À gauche, $\MCov_\Variable=\Id{2}$ et les isodensités sont des cercles. Au milieu, les variables sont corrélées et les isodensités sont des ellipses, d'axes donnés par les vecteurs propres de $\MCov_\Variable$ et de longueurs proportionnelles aux racines de ses valeurs propres. À droite, une matrice mal conditionnée au sens de l'\cref{eq:context-estimation-conditionspd}. \provGaussisocontours}
+  \caption[Isodensités gaussiennes]{Isodensités de la \acs*{ddp} gaussienne \cref{eq:context-definition-gaussian} contenant $50$, $90$ et $99\,\%$ de la masse, pour $\Nvar=2$. À gauche, $\MCov_\Variable=\Id{2}$ et les isodensités sont des cercles. Au milieu, les variables sont corrélées et les isodensités sont des ellipses, d'axes donnés par les vecteurs propres de $\MCov_\Variable$ et de longueurs proportionnelles aux racines de ses valeurs propres. À droite, une matrice mal conditionnée au sens de l'\cref{eq:context-estimation-conditionspd}. \provGaussisocontours}
   \label{fig:context-distributions-gaussisocontours}
 \end{figure}
 
-On remarque que la forme quadratique $\quadratic{(\x-\Vmoy_\Variable)}{\MCov_\Variable}$ est la seule dépendance de la d.d.p en $\x$: les surfaces d'égale densité sont donc les ellipsoïdes (visualisés en \cref{fig:context-distributions-gaussisocontours}) définis par cette forme quadratique, dont la géométrie est entièrement portée par $\MCov_\Variable$ en vertu de la \cref{prop:context-definition-diagonalisation}. Cette observation, anodine à ce stade, est en fait le point de départ de la généralisation qui sera faite en \cref{subsec:context-distributions-elliptical}. \\
+On remarque que la forme quadratique $\quadratic{(\x-\Vmoy_\Variable)}{\MCov_\Variable}$ est la seule dépendance de la \ac{ddp} en $\x$: les surfaces d'égale densité sont donc les ellipsoïdes (visualisés en \cref{fig:context-distributions-gaussisocontours}) définis par cette forme quadratique, dont la géométrie est entièrement portée par $\MCov_\Variable$ en vertu de la \cref{prop:context-definition-diagonalisation}. Cette observation, anodine à ce stade, est en fait le point de départ de la généralisation qui sera faite en \cref{subsec:context-distributions-elliptical}. \\
 
 
-Une fois ce modèle posé, l'estimation des paramètres peut être menée au sens du maximum de vraisemblance (mle\footnote{Pour \emph{Maximum likelihood Estimation} en anglais}) :
+Une fois ce modèle posé, l'estimation des paramètres peut être menée au sens du maximum de vraisemblance :
 \begin{equation}
   \hat{\param} = \arg \max_\param \likelihood_{\Variable}(\x_1,\dots,\x_\Nobs),
 \end{equation}
-où $\likelihood_\Variable$ est la log-vraisemblance des données étant donnée la d.d.p de $\Variable$ (gaussien dans ce cas) Résoudre ce problème d'optimisation donne un statut nouveau aux estimateurs empiriques de la \cref{sec:context-covariance-estimation}:
+où $\likelihood_\Variable$ est la log-vraisemblance des données étant donnée la \ac{ddp} de $\Variable$ (gaussien dans ce cas) Résoudre ce problème d'optimisation donne un statut nouveau aux estimateurs empiriques de la \cref{sec:context-covariance-estimation}:
 
-\begin{proposition}[{mle sous modèle gaussien}]
+\begin{proposition}[{\acs*{mle} sous modèle gaussien}]
 \label{prop:context-distributions-mlegaussian}
   \'Etant donné un ensemble d'observations i.i.d $\X$ de la variable $\Variable\sim\gaussian(\Vmoy_\Variable,\MCov_\Variable)$, les estimateurs au sens du maximum de vraisemblance des paramètres $\param=(\Vmoy_\Variable,\MCov_\Variable)$ sont:
   \begin{equation}
@@ -51,10 +51,10 @@ où $\likelihood_\Variable$ est la log-vraisemblance des données étant donnée
 
 
 \begin{remark}
-  On retrouve ainsi, au facteur $\Nobs/(\Nobs-1)$ près, la scm donnée en \cref{eq:context-estimation-covariance}: l'estimateur du maximum de vraisemblance est donc légèrement biaisé, mais reste consistant. Autrement dit, l'estimateur que l'on avait construit sans aucun apriori sur la distribution est \emph{optimal} au sens du mle dès lors que les données sont effectivement gaussiennes.
+  On retrouve ainsi, au facteur $\Nobs/(\Nobs-1)$ près, la \ac{scm} donnée en \cref{eq:context-estimation-covariance}: l'estimateur du maximum de vraisemblance est donc légèrement biaisé, mais reste consistant. Autrement dit, l'estimateur que l'on avait construit sans aucun apriori sur la distribution est \emph{optimal} au sens du \ac{mle} dès lors que les données sont effectivement gaussiennes.
 \end{remark}
 
-Ce cadre permet en outre de caractériser la qualité de l'estimation, et non plus seulement de l'observer comme on l'avait fait en \cref{fig:context-estimation-errorscm}. En effet, sous hypothèse gaussienne, la loi de l'estimateur lui-même est connue exactement, ce qui est une situation rare et confortable dont on ne disposera plus dès la \cref{subsec:context-distributions-elliptical}. Introduisons pour cela la distribution qui régit la scm :
+Ce cadre permet en outre de caractériser la qualité de l'estimation, et non plus seulement de l'observer comme on l'avait fait en \cref{fig:context-estimation-errorscm}. En effet, sous hypothèse gaussienne, la loi de l'estimateur lui-même est connue exactement, ce qui est une situation rare et confortable dont on ne disposera plus dès la \cref{subsec:context-distributions-elliptical}. Introduisons pour cela la distribution qui régit la \ac{scm} :
 
 \begin{definition}[{Distribution de Wishart}]
 \label{def:context-distributions-wishart}
@@ -63,7 +63,7 @@ Ce cadre permet en outre de caractériser la qualité de l'estimation, et non pl
     \Smat = \sum_{\iobs=1}^{\Nobs}\vector{z}_\iobs\vector{z}_\iobs^\T
     \label{eq:context-distributions-wishartdef}
   \end{equation}
-  suit une \textbf{distribution de Wishart} à $\Nobs$ degrés de liberté et de matrice d'échelle $\MCov$, et on note $\Smat\sim\wishart(\Nobs,\MCov)$. Sa d.d.p, définie sur le cône $\SPD{\Nvar}$, est donnée par :
+  suit une \textbf{distribution de Wishart} à $\Nobs$ degrés de liberté et de matrice d'échelle $\MCov$, et on note $\Smat\sim\wishart(\Nobs,\MCov)$. Sa \ac{ddp}, définie sur le cône $\SPD{\Nvar}$, est donnée par :
 \begin{equation}
   \ddp{\Smat}(\mat{S}; \Nobs, \MCov)
   =
@@ -79,7 +79,7 @@ où $\Gamma_\Nvar$ est la fonction gamma multivariée, $\Gamma_\Nvar(a) = \pi^{\
 \end{definition}
 
 \begin{remark}
-  On notera que cette d.d.p est définie \emph{sur} le cône $\SPD{\Nvar}$ et non sur $\R^\Nvar$ : la mesure sous-jacente n'est donc pas celle de Lebesgue sur $\R^{\Nvar\times\Nvar}$ mais celle induite sur les matrices symmétriques, dont les $\Nvar(\Nvar+1)/2$ coefficients libres sont les véritables variables d'intégration.
+  On notera que cette \ac{ddp} est définie \emph{sur} le cône $\SPD{\Nvar}$ et non sur $\R^\Nvar$ : la mesure sous-jacente n'est donc pas celle de Lebesgue sur $\R^{\Nvar\times\Nvar}$ mais celle induite sur les matrices symmétriques, dont les $\Nvar(\Nvar+1)/2$ coefficients libres sont les véritables variables d'intégration.
 \end{remark}
 
 Le résultat central, dû à \sidecite[-1cm]{anderson1958introduction}, précise alors complètement le comportement des deux estimateurs :
@@ -105,7 +105,7 @@ Le résultat central, dû à \sidecite[-1cm]{anderson1958introduction}, précise
 
 Cette loi ne fait pas que confirmer le biais : elle donne accès aux moments d'ordre deux, et donc à une expression exacte de l'erreur que l'on n'avait su qu'estimer par simulation.
 
-\begin{proposition}[{Erreur quadratique de la scm}]
+\begin{proposition}[{Erreur quadratique de la \acs*{scm}}]
 \label{prop:context-distributions-msescm}
   Pour l'estimateur non-biaisé $\hat{\MCov}_\Variable = \Smat/(\Nobs-1)$, on a la covariance des coefficients
   \begin{equation}
@@ -206,19 +206,19 @@ Cette caractérisation permet en outre de revenir sur une question laissée ouve
   \end{equation}
 \end{proposition}
 
-L'\cref{eq:context-distributions-alphaoptimal} est la formalisation exacte du compromis biais-variance de la \cref{fig:context-estimation-lwfbiasvar}: au numérateur la variance de l'estimateur empirique, que la contraction fait décroitre, et au dénominateur cette même variance augmentée de la distance entre la vraie covariance et la cible, qui est précisément le biais que la contraction introduit. Les deux cas limites se lisent directement. Si $\MCov_\Variable$ est proportionnelle à l'identité, la cible est exacte, le biais est nul et $\coefledoitwolf^\opt=1$: il faut contracter totalement. À l'inverse, à $\Nvar$ fixé et $\Nobs\to\infty$, le numérateur décroit en $1/\Nobs$ tandis que le biais reste constant, et $\coefledoitwolf^\opt\to 0$: on retrouve la scm, ce qui est cohérent avec son optimalité au sens du mle. Entre les deux, le terme $\|\MCov_\Variable\|_\frob^2 - (\trace{\MCov_\Variable})^2/\Nvar$ mesure l'écart de la vraie covariance à une identité mise à l'échelle, i.e, sa \emph{sphéricité}: plus la structure de corrélation à estimer est marquée, moins il est rentable de la sacrifier au profit d'une cible isotrope.
+L'\cref{eq:context-distributions-alphaoptimal} est la formalisation exacte du compromis biais-variance de la \cref{fig:context-estimation-lwfbiasvar}: au numérateur la variance de l'estimateur empirique, que la contraction fait décroitre, et au dénominateur cette même variance augmentée de la distance entre la vraie covariance et la cible, qui est précisément le biais que la contraction introduit. Les deux cas limites se lisent directement. Si $\MCov_\Variable$ est proportionnelle à l'identité, la cible est exacte, le biais est nul et $\coefledoitwolf^\opt=1$: il faut contracter totalement. À l'inverse, à $\Nvar$ fixé et $\Nobs\to\infty$, le numérateur décroit en $1/\Nobs$ tandis que le biais reste constant, et $\coefledoitwolf^\opt\to 0$: on retrouve la \ac{scm}, ce qui est cohérent avec son optimalité au sens du \ac{mle}. Entre les deux, le terme $\|\MCov_\Variable\|_\frob^2 - (\trace{\MCov_\Variable})^2/\Nvar$ mesure l'écart de la vraie covariance à une identité mise à l'échelle, i.e, sa \emph{sphéricité}: plus la structure de corrélation à estimer est marquée, moins il est rentable de la sacrifier au profit d'une cible isotrope.
 
-Il reste évidemment que $\coefledoitwolf^\opt$ dépend de la matrice $\MCov_\Variable$ que l'on cherche justement à estimer: il s'agit d'un coefficient \emph{oracle}. Tout l'apport de \sidecite[-1cm]{LedoitWolf2004} est de montrer qu'en remplaçant $\|\MCov_\Variable\|_\frob^2$ et $\trace{\MCov_\Variable}$ par des estimateurs consistants construits sur les données, on obtient un coefficient $\hat{\coefledoitwolf}$ calculable dont l'estimateur associé demeure asymptotiquement optimal, et cela sans même requérir l'hypothèse gaussienne. Lorsque celle-ci est en revanche pleinement assumée, on peut aller plus loin en résolvant de manière itérative le problème dans lequel les moments inconnus sont eux-mêmes remplacés par leur expression gaussienne, ce qui conduit à l'estimateur oas \sidecite[-1cm]{chen2010shrinkage}, sensiblement meilleur que \cref{eq:context-ledoit-wolf} dans le régime des très faibles $\Nobs$. \\
+Il reste évidemment que $\coefledoitwolf^\opt$ dépend de la matrice $\MCov_\Variable$ que l'on cherche justement à estimer: il s'agit d'un coefficient \emph{oracle}. Tout l'apport de \sidecite[-1cm]{LedoitWolf2004} est de montrer qu'en remplaçant $\|\MCov_\Variable\|_\frob^2$ et $\trace{\MCov_\Variable}$ par des estimateurs consistants construits sur les données, on obtient un coefficient $\hat{\coefledoitwolf}$ calculable dont l'estimateur associé demeure asymptotiquement optimal, et cela sans même requérir l'hypothèse gaussienne. Lorsque celle-ci est en revanche pleinement assumée, on peut aller plus loin en résolvant de manière itérative le problème dans lequel les moments inconnus sont eux-mêmes remplacés par leur expression gaussienne, ce qui conduit au \ac{oas} \sidecite[-1cm]{chen2010shrinkage}, sensiblement meilleur que \cref{eq:context-ledoit-wolf} dans le régime des très faibles $\Nobs$. \\
 
-Ce degré de précision est cependant un luxe propre au modèle gaussien : il repose entièrement sur le fait que la loi exacte de l'estimateur est connue. Dès que l'on s'écartera de ce modèle, on perdra à la fois cette loi exacte et l'optimalité de la scm, et il faudra reconstruire l'estimation sur d'autres bases. \\
+Ce degré de précision est cependant un luxe propre au modèle gaussien : il repose entièrement sur le fait que la loi exacte de l'estimateur est connue. Dès que l'on s'écartera de ce modèle, on perdra à la fois cette loi exacte et l'optimalité de la \ac{scm}, et il faudra reconstruire l'estimation sur d'autres bases. \\
 
 
 \subsection{Distributions elliptiques}
 \label{subsec:context-distributions-elliptical}
 
-Le modèle gaussien tire sa popularité d'un argument de nature asymptotique: lorsque la quantité mesurée résulte de la somme d'un grand nombre de contributions élémentaires indépendantes, le théorème central limite rend le modèle gaussien légitime. Cet argument s'effondre néanmoins dès que le nombre de contributions diminue, ou que quelques unes d'entre elles dominent les autres. On observe alors empiriquement des distributions à queues plus lourdes, dites impulsives, ainsi qu'une hétérogénéité de la puissance d'une observation à l'autre\footnote{C'est typiquement le cas des données radar à haute résolution, où le nombre de diffuseurs par cellule de résolution devient faible: on renvoie pour cela à \sidecite{greco2007statistical} ainsi qu'au \cref{ch:robust-detection} où ce point sera repris sur données réelles.}. Or, la scm est particulièrement sensible à ce type de comportement: une seule observation de forte amplitude suffit à déplacer arbitrairement l'estimation, puisque celle-ci est une moyenne de matrices de rang 1 pondérées par le carré de la norme des observations. \\
+Le modèle gaussien tire sa popularité d'un argument de nature asymptotique: lorsque la quantité mesurée résulte de la somme d'un grand nombre de contributions élémentaires indépendantes, le théorème central limite rend le modèle gaussien légitime. Cet argument s'effondre néanmoins dès que le nombre de contributions diminue, ou que quelques unes d'entre elles dominent les autres. On observe alors empiriquement des distributions à queues plus lourdes, dites impulsives, ainsi qu'une hétérogénéité de la puissance d'une observation à l'autre\footnote{C'est typiquement le cas des données radar à haute résolution, où le nombre de diffuseurs par cellule de résolution devient faible: on renvoie pour cela à \sidecite{greco2007statistical} ainsi qu'au \cref{ch:robust-detection} où ce point sera repris sur données réelles.}. Or, la \ac{scm} est particulièrement sensible à ce type de comportement: une seule observation de forte amplitude suffit à déplacer arbitrairement l'estimation, puisque celle-ci est une moyenne de matrices de rang 1 pondérées par le carré de la norme des observations. \\
 
-Plutôt que de substituer au modèle gaussien une distribution particulière, il est plus fécond de conserver la seule propriété qui importe ici, à savoir que la d.d.p ne dépend de $\x$ qu'au travers de la forme quadratique portée par une matrice de dispersion, et de relâcher complètement la décroissance exponentielle. On obtient alors la famille des distributions elliptiques \sidecite[-7cm]{kelker1970distribution}, \sidecite[-4,5cm]{cambanis1981theory}, dont un survol très complet dans un contexte de traitement du signal est donné dans \sidecite[-2cm]{6263313}.
+Plutôt que de substituer au modèle gaussien une distribution particulière, il est plus fécond de conserver la seule propriété qui importe ici, à savoir que la \ac{ddp} ne dépend de $\x$ qu'au travers de la forme quadratique portée par une matrice de dispersion, et de relâcher complètement la décroissance exponentielle. On obtient alors la famille des distributions elliptiques \sidecite[-7cm]{kelker1970distribution}, \sidecite[-4,5cm]{cambanis1981theory}, dont un survol très complet dans un contexte de traitement du signal est donné dans \sidecite[-2cm]{6263313}.
 
 \begin{definition}[{Distribution elliptique}]
 \label{def:context-distributions-elliptical}
@@ -232,7 +232,7 @@ Plutôt que de substituer au modèle gaussien une distribution particulière, il
     \infty,
     \label{eq:context-distributions-momentfini}
   \end{equation}
-  et une matrice $\MScatter\in\SPD{\Nvar}$ appelée \textbf{matrice de dispersion} (\textit{scatter matrix}). On dit que $\Variable$ suit une distribution elliptique de paramètres $\param=(\Vmoy_\Variable,\MScatter,\densgen)$, et on note $\Variable\sim\elliptical(\Vmoy_\Variable,\MScatter,\densgen)$, si sa d.d.p est donnée par:
+  et une matrice $\MScatter\in\SPD{\Nvar}$ appelée \textbf{matrice de dispersion} (\textit{scatter matrix}). On dit que $\Variable$ suit une distribution elliptique de paramètres $\param=(\Vmoy_\Variable,\MScatter,\densgen)$, et on note $\Variable\sim\elliptical(\Vmoy_\Variable,\MScatter,\densgen)$, si sa \ac{ddp} est donnée par:
 \begin{equation}
   \ddp{\Variable}(\x; \param)
   =
@@ -243,7 +243,7 @@ Plutôt que de substituer au modèle gaussien une distribution particulière, il
   \right),
   \label{eq:context-distributions-ellipticalpdf}
 \end{equation}
-  où $\densgenconst{\Nvar}$ est la constante assurant que la d.d.p intègre à $1$:
+  où $\densgenconst{\Nvar}$ est la constante assurant que la \ac{ddp} intègre à $1$:
 \begin{equation}
   \densgenconst{\Nvar}
   \eqdef
@@ -309,7 +309,7 @@ Une autre façon, plus constructive, d'aborder ces distributions consiste à les
     \Vmoy_\Variable + \modvar\,\MScatter^{1/2}\vector{u},
     \label{eq:context-distributions-stochastic}
   \end{equation}
-  où $\modvar\eqdef\sqrt{\quadvar}$ est une variable aléatoire réelle positive appelée \textbf{variable modulaire}, indépendante du vecteur $\vector{u}$ uniformément distribué sur la sphère unité, $\vector{u}\sim\uniform(\sphere{\Nvar-1})$. La d.d.p de $\quadvar$ est donnée par:
+  où $\modvar\eqdef\sqrt{\quadvar}$ est une variable aléatoire réelle positive appelée \textbf{variable modulaire}, indépendante du vecteur $\vector{u}$ uniformément distribué sur la sphère unité, $\vector{u}\sim\uniform(\sphere{\Nvar-1})$. La \ac{ddp} de $\quadvar$ est donnée par:
   \begin{equation}
     \p{\quadvar}(q) = \inv{\densgenmoment{\Nvar}}\,q^{\Nvar/2-1}\densgen(q).
     \label{eq:context-distributions-modularpdf}
@@ -440,7 +440,7 @@ Une fois le modèle elliptique posé, reprenons le problème d'estimation de la 
 
 En annulant la dérivée de la log-vraisemblance associée à l'\cref{eq:context-distributions-ellipticalpdf} par rapport à $\MScatter$, on obtient non pas une expression explicite comme dans le cas gaussien, mais une équation implicite:
 
-\begin{proposition}[{\'Equation du mle sous modèle elliptique}]
+\begin{proposition}[{\'Equation du \acs*{mle} sous modèle elliptique}]
 \label{prop:context-robust-mlelliptical}
   \'Etant donné un ensemble d'observations i.i.d $\X$ de la variable $\Variable\sim\elliptical(\vector{0},\MScatter,\densgen)$, l'estimateur au sens du maximum de vraisemblance de $\MScatter$ vérifie l'équation de point fixe:
 \begin{equation}
@@ -456,11 +456,11 @@ En annulant la dérivée de la log-vraisemblance associée à l'\cref{eq:context
 \end{proposition}
 
 \begin{remark}
-  On vérifie immédiatement que le cas gaussien $\densgen(t)=\exp(-t/2)$ donne $\weight(t)=1$ et donc $\hat{\MScatter}=\hat{\MCov}_\Variable^{\mathrm{ML}}$: on retombe sur la scm de l'\cref{eq:context-distributions-mlegaussian}. Pour la distribution $t$ de Student en revanche, on obtient
+  On vérifie immédiatement que le cas gaussien $\densgen(t)=\exp(-t/2)$ donne $\weight(t)=1$ et donc $\hat{\MScatter}=\hat{\MCov}_\Variable^{\mathrm{ML}}$: on retombe sur la \ac{scm} de l'\cref{eq:context-distributions-mlegaussian}. Pour la distribution $t$ de Student en revanche, on obtient
   $$
   \weight(t) = \frac{\Nvar+\dof}{\dof+t},
   $$
-  qui est une fonction \emph{décroissante}. C'est là tout le mécanisme: la scm pondère toutes les observations de la même façon, tandis que l'estimateur du maximum de vraisemblance sous un modèle à queues lourdes attribue un poids d'autant plus faible que l'observation est éloignée, au sens de la distance de Mahalanobis induite par $\hat{\MScatter}$ elle-même.
+  qui est une fonction \emph{décroissante}. C'est là tout le mécanisme: la \ac{scm} pondère toutes les observations de la même façon, tandis que l'estimateur du maximum de vraisemblance sous un modèle à queues lourdes attribue un poids d'autant plus faible que l'observation est éloignée, au sens de la distance de Mahalanobis induite par $\hat{\MScatter}$ elle-même.
 \end{remark}
 
 Cette lecture suggère naturellement de s'affranchir du générateur de densité et de considérer la fonction de poids comme un objet à part entière que l'on choisit, ce qui est la définition même d'un M-estimateur \sidecite[-3cm]{Maronna76,huber1964robust}:
@@ -494,7 +494,7 @@ Rien ne garantit à priori qu'une telle équation admette une solution, ni qu'el
 \end{proposition}
 
 \begin{remark}
-  La condition $a>\Nvar$ est à rapprocher du régime dimensionnel discuté en \cref{sec:context-covariance-regularized-estimation}: comme pour la scm, il faut suffisamment d'observations relativement à la dimension pour que le problème soit bien posé. On verra par ailleurs en \cref{sec:context-riemann-optimization} que ces conditions d'unicité s'expliquent élégamment par la notion de convexité géodésique sur le cône $\SPD{\Nvar}$ \sidecite[0cm]{6298979,Ollila2014}: la fonction de coût, qui n'est pas convexe au sens euclidien, l'est le long des géodésiques de la métrique affine invariante.
+  La condition $a>\Nvar$ est à rapprocher du régime dimensionnel discuté en \cref{sec:context-covariance-regularized-estimation}: comme pour la \ac{scm}, il faut suffisamment d'observations relativement à la dimension pour que le problème soit bien posé. On verra par ailleurs en \cref{sec:context-riemann-optimization} que ces conditions d'unicité s'expliquent élégamment par la notion de convexité géodésique sur le cône $\SPD{\Nvar}$ \sidecite[0cm]{6298979,Ollila2014}: la fonction de coût, qui n'est pas convexe au sens euclidien, l'est le long des géodésiques de la métrique affine invariante.
 \end{remark}
 
 Un cas particulier mérite une attention spécifique, à la fois parce qu'il échappe aux conditions précédentes et parce qu'il est celui que j'emploierai le plus:
@@ -518,29 +518,29 @@ Un cas particulier mérite une attention spécifique, à la fois parce qu'il éc
 
 \begin{property}[{Caractère distribution-free}]
 \label{prop:context-robust-distributionfree}
-  La distribution de $\Tyler$ ne dépend pas du générateur de densité $\densgen$ des observations. Il s'agit donc du mle de la matrice de forme sous le modèle de gaussienne-composée déterministe \cref{eq:context-distributions-detcompoundgaussian}, quelles que soient les valeurs des textures $\{\texture_\iobs\}$.
+  La distribution de $\Tyler$ ne dépend pas du générateur de densité $\densgen$ des observations. Il s'agit donc du \ac{mle} de la matrice de forme sous le modèle de gaussienne-composée déterministe \cref{eq:context-distributions-detcompoundgaussian}, quelles que soient les valeurs des textures $\{\texture_\iobs\}$.
 \end{property}
 
 \begin{remark}
-  C'est cette propriété qui donne à l'estimateur de Tyler son statut particulier et qui définit la notion de robustesse que je retiendrai dans cette dissertation: une méthode sera dite \textbf{robuste} lorsque ses propriétés statistiques ne dépendent pas du générateur de densité \sidecite[0cm]{maronna2006robust,zoubir_koivunen_ollila_muma_2018}. En effet, \cref{eq:context-robust-tyler} ne fait intervenir les observations que par leur direction $\x_\iobs/\norm{\x_\iobs}_2$, l'amplitude étant exactement annulée par le dénominateur. Or, d'après la représentation stochastique \cref{eq:context-distributions-stochastic}, c'est précisément l'amplitude qui porte toute la dépendance en $\densgen$\footnote{On peut formaliser cela en remarquant que le vecteur normalisé $\x_\iobs/\norm{\x_\iobs}_2$ suit une distribution elliptique angulaire, dont la d.d.p sur la sphère $\sphere{\Nvar-1}$ ne fait plus apparaître que la matrice de forme.}.
+  C'est cette propriété qui donne à l'estimateur de Tyler son statut particulier et qui définit la notion de robustesse que je retiendrai dans cette dissertation: une méthode sera dite \textbf{robuste} lorsque ses propriétés statistiques ne dépendent pas du générateur de densité \sidecite[0cm]{maronna2006robust,zoubir_koivunen_ollila_muma_2018}. En effet, \cref{eq:context-robust-tyler} ne fait intervenir les observations que par leur direction $\x_\iobs/\norm{\x_\iobs}_2$, l'amplitude étant exactement annulée par le dénominateur. Or, d'après la représentation stochastique \cref{eq:context-distributions-stochastic}, c'est précisément l'amplitude qui porte toute la dépendance en $\densgen$\footnote{On peut formaliser cela en remarquant que le vecteur normalisé $\x_\iobs/\norm{\x_\iobs}_2$ suit une distribution elliptique angulaire, dont la \ac{ddp} sur la sphère $\sphere{\Nvar-1}$ ne fait plus apparaître que la matrice de forme.}.
 \end{remark}
 
-Plutôt que de raisonner sur des courbes d'erreur, il est éclairant de regarder une \emph{unique} estimation dans le plan. On simule pour cela $\Nobs=50$ observations centrées de matrice de forme $\MShape$ connue, pour $\Nvar=2$ et selon les quatre modèles introduits en \cref{subsec:context-distributions-elliptical}, et on représente en \cref{fig:context-robust-scmvstyler} les ellipses de concentration des trois estimateurs: la scm, le M-estimateur du maximum de vraisemblance du modèle considéré, et l'estimateur de Tyler.
+Plutôt que de raisonner sur des courbes d'erreur, il est éclairant de regarder une \emph{unique} estimation dans le plan. On simule pour cela $\Nobs=50$ observations centrées de matrice de forme $\MShape$ connue, pour $\Nvar=2$ et selon les quatre modèles introduits en \cref{subsec:context-distributions-elliptical}, et on représente en \cref{fig:context-robust-scmvstyler} les ellipses de concentration des trois estimateurs: la \ac{scm}, le M-estimateur du maximum de vraisemblance du modèle considéré, et l'estimateur de Tyler.
 
 \begin{figure}[htbp]
   \centering
   \input{gfx/tikZ/contexte/scm-tyler.tex}
   \provScmvstylerQR[.5cm]
-  \caption[SCM, MLE et Tyler sur une réalisation]{Ellipses de concentration estimées à partir d'une unique réalisation de $\Nobs=50$ observations, pour $\Nvar=2$ et une même matrice de forme $\MShape$, sous les quatre modèles de la \cref{subsec:context-distributions-elliptical}. Les matrices sont normalisées par la trace, seule la forme étant comparable. Dans le panneau gaussien, le \textsc{mle} est exactement la \textsc{scm}. \provScmvstyler}
+  \caption[\acs*{scm}, \acs*{mle} et Tyler sur une réalisation]{Ellipses de concentration estimées à partir d'une unique réalisation de $\Nobs=50$ observations, pour $\Nvar=2$ et une même matrice de forme $\MShape$, sous les quatre modèles de la \cref{subsec:context-distributions-elliptical}. Les matrices sont normalisées par la trace, seule la forme étant comparable. Dans le panneau gaussien, le \acs*{mle} est exactement la \acs*{scm}. \provScmvstyler}
   \label{fig:context-robust-scmvstyler}
 \end{figure}
 
 
-Le panneau gaussien sert de témoin: le mle y coïncide exactement avec la scm, puisque $\weight(t)=1$, et les deux ellipses se superposent. Dès que l'on passe aux modèles à queues lourdes en revanche, quelques observations de forte amplitude suffisent à faire basculer l'ellipse de la scm, tandis que celles du mle et de Tyler restent proches de la vérité. On mesure au passage le prix de la robustesse: dans le cas gaussien, Tyler est légèrement moins bon que la scm, puisqu'il renonce délibérément à l'information portée par l'amplitude\footnote{Sur un grand nombre de tirages, l'erreur médiane de Tyler est par ailleurs rigoureusement la même sous les quatre modèles, ce qui est la traduction numérique directe de la \cref{prop:context-robust-distributionfree}, là où celle de la scm varie du simple au double.}.
+Le panneau gaussien sert de témoin: le \ac{mle} y coïncide exactement avec la \ac{scm}, puisque $\weight(t)=1$, et les deux ellipses se superposent. Dès que l'on passe aux modèles à queues lourdes en revanche, quelques observations de forte amplitude suffisent à faire basculer l'ellipse de la \ac{scm}, tandis que celles du \ac{mle} et de Tyler restent proches de la vérité. On mesure au passage le prix de la robustesse: dans le cas gaussien, Tyler est légèrement moins bon que la \ac{scm}, puisqu'il renonce délibérément à l'information portée par l'amplitude\footnote{Sur un grand nombre de tirages, l'erreur médiane de Tyler est par ailleurs rigoureusement la même sous les quatre modèles, ce qui est la traduction numérique directe de la \cref{prop:context-robust-distributionfree}, là où celle de la \ac{scm} varie du simple au double.}.
 
 
 
-Quant à la question du calcul effectif de ces estimateurs, contrairement à la scm, aucun d'entre eux ne possède de forme explicite: on procède par les itérations de point fixe \cref{eq:context-robust-iterations}, initialisées en général à la matrice identité ou à la scm elle-même. La convergence est en pratique très rapide et l'itération préserve le caractère spd à chaque étape. \\
+Quant à la question du calcul effectif de ces estimateurs, contrairement à la \ac{scm}, aucun d'entre eux ne possède de forme explicite: on procède par les itérations de point fixe \cref{eq:context-robust-iterations}, initialisées en général à la matrice identité ou à la \ac{scm} elle-même. La convergence est en pratique très rapide et l'itération préserve la nature \ac{spd} à chaque étape. \\
 
 
 Il reste à répondre à la question laissée en suspens en \cref{subsec:context-distributions-gaussian}: on y avait souligné que la connaissance exacte de la loi de l'estimateur était un luxe propre au modèle gaussien. Cela demeure vrai, aucun de ces estimateurs n'ayant de loi connue à $\Nobs$ fini, mais le comportement \emph{asymptotique}, lui, est complètement caractérisé.
@@ -566,7 +566,7 @@ Il reste à répondre à la question laissée en suspens en \cref{subsec:context
 \end{proposition}
 
 \begin{remark}
-  Le point remarquable n'est pas tant la gaussianité que la \emph{structure} de la covariance limite: elle est celle obtenue sous modèle gaussien en \cref{eq:context-distributions-covscm}, aux deux scalaires $\sigma_1$ et $\sigma_2$ près. Toute la dépendance au générateur de densité $\densgen$ et au choix de la fonction de poids $\weight$ se concentre dans ces deux nombres. On vérifie d'ailleurs que le choix gaussien $\weight(t)=1$ donne $\scorefun(t)=t$, $\beta=1$ et $\E\{\scorefun^2(\quadvar)\}=\E\{\quadvar^2\}=\Nvar(\Nvar+2)$, d'où $\sigma_1=1$ et $\sigma_2=0$: on retombe sur la scm. En particulier, la lecture en $\Nvar^2/\Nobs$ de l'\cref{eq:context-distributions-msescm} reste valable pour tout M-estimateur, seule la constante multiplicative changeant.
+  Le point remarquable n'est pas tant la gaussianité que la \emph{structure} de la covariance limite: elle est celle obtenue sous modèle gaussien en \cref{eq:context-distributions-covscm}, aux deux scalaires $\sigma_1$ et $\sigma_2$ près. Toute la dépendance au générateur de densité $\densgen$ et au choix de la fonction de poids $\weight$ se concentre dans ces deux nombres. On vérifie d'ailleurs que le choix gaussien $\weight(t)=1$ donne $\scorefun(t)=t$, $\beta=1$ et $\E\{\scorefun^2(\quadvar)\}=\E\{\quadvar^2\}=\Nvar(\Nvar+2)$, d'où $\sigma_1=1$ et $\sigma_2=0$: on retombe sur la \ac{scm}. En particulier, la lecture en $\Nvar^2/\Nobs$ de l'\cref{eq:context-distributions-msescm} reste valable pour tout M-estimateur, seule la constante multiplicative changeant.
 \end{remark}
 
 La normalisation $\E\{\scorefun(\quadvar)\}=\Nvar$ n'est pas anodine: sans elle, $\Mestim$ converge non pas vers $\MScatter$ mais vers $\sigma\MScatter$, où $\sigma$ est solution de $\E\{\scorefun(\quadvar/\sigma)\}=\Nvar$. Autrement dit, un M-estimateur estime toujours consistamment la matrice de \emph{forme} au sens de la \cref{def:context-distributions-scaleshape}, mais l'échelle n'est restituée qu'au prix d'un facteur correctif qui, lui, dépend de $\densgen$. C'est la version asymptotique de ce que l'on a déjà constaté sur l'estimateur de Tyler, pour lequel cette indétermination est totale. \\
@@ -578,9 +578,9 @@ Appliquée précisément à ce dernier, la proposition prend une forme particuli
   \qquad
   \sigma_2 = -\frac{2(\Nvar+2)}{\Nvar^{2}},
 \end{equation}
-qui ne dépendent, conformément à la \cref{prop:context-robust-distributionfree}, ni de $\densgen$ ni d'aucun paramètre de nuisance. La comparaison avec le cas gaussien $\sigma_1=1$ fournit alors la mesure exacte du prix de la robustesse que la \cref{fig:context-robust-scmvstyler} ne montrait que qualitativement: l'efficacité relative asymptotique de Tyler par rapport à la scm, lorsque les données sont effectivement gaussiennes, vaut $\Nvar/(\Nvar+2)$. Ce prix est d'autant plus faible que la dimension est grande et devient négligeable dès quelques dizaines de variables, alors que la dégradation subie par la scm sous un modèle à queues lourdes, elle, n'est pas bornée. \sidecite[-6cm]{Tyler1987} montre par ailleurs que cet estimateur est \emph{minimax} au sein de la famille elliptique, au sens où il minimise la variance asymptotique maximale. Il n'est pas pour autant efficace au sens semiparamétrique, c'est-à-dire qu'il n'atteint pas la borne de Cramér-Rao associée au modèle où $\densgen$ est traité comme un paramètre de nuisance infini-dimensionnel; y parvenir demande de recourir à des estimateurs de rang \sidecite[-5cm]{HallinOja2006,Fortunati2020}, que je n'utiliserai pas dans cette dissertation.
+qui ne dépendent, conformément à la \cref{prop:context-robust-distributionfree}, ni de $\densgen$ ni d'aucun paramètre de nuisance. La comparaison avec le cas gaussien $\sigma_1=1$ fournit alors la mesure exacte du prix de la robustesse que la \cref{fig:context-robust-scmvstyler} ne montrait que qualitativement: l'efficacité relative asymptotique de Tyler par rapport à la \ac{scm}, lorsque les données sont effectivement gaussiennes, vaut $\Nvar/(\Nvar+2)$. Ce prix est d'autant plus faible que la dimension est grande et devient négligeable dès quelques dizaines de variables, alors que la dégradation subie par la \ac{scm} sous un modèle à queues lourdes, elle, n'est pas bornée. \sidecite[-6cm]{Tyler1987} montre par ailleurs que cet estimateur est \emph{minimax} au sein de la famille elliptique, au sens où il minimise la variance asymptotique maximale. Il n'est pas pour autant efficace au sens semiparamétrique, c'est-à-dire qu'il n'atteint pas la borne de Cramér-Rao associée au modèle où $\densgen$ est traité comme un paramètre de nuisance infini-dimensionnel; y parvenir demande de recourir à des estimateurs de rang \sidecite[-5cm]{HallinOja2006,Fortunati2020}, que je n'utiliserai pas dans cette dissertation.
 
-Ces résultats sont asymptotiques en $\Nobs$ à dimension fixée, ce qui, au vu des difficultés soulevées en \cref{sec:context-covariance-regularized-estimation}, n'est pas toujours le régime pertinent. Une seconde ligne de travaux se place précisément dans le régime où $\Nobs$ et $\Nvar$ tendent conjointement vers l'infini à rapport $\Nvar/\Nobs$ constant: on y montre que $\norm{\Mestim - \hat{\Smat}_\Nobs}\to 0$ presque sûrement en norme spectrale, où $\hat{\Smat}_\Nobs$ est une scm dont les observations sont pondérées par des coefficients \emph{déterministes} \sidecite[-1cm]{couillet2015RMT}. Le M-estimateur, objet implicite défini par un point fixe, admet donc en grande dimension un équivalent explicite dont on sait décrire la distribution spectrale limite. \\
+Ces résultats sont asymptotiques en $\Nobs$ à dimension fixée, ce qui, au vu des difficultés soulevées en \cref{sec:context-covariance-regularized-estimation}, n'est pas toujours le régime pertinent. Une seconde ligne de travaux se place précisément dans le régime où $\Nobs$ et $\Nvar$ tendent conjointement vers l'infini à rapport $\Nvar/\Nobs$ constant: on y montre que $\norm{\Mestim - \hat{\Smat}_\Nobs}\to 0$ presque sûrement en norme spectrale, où $\hat{\Smat}_\Nobs$ est une \ac{scm} dont les observations sont pondérées par des coefficients \emph{déterministes} \sidecite[-1cm]{couillet2015RMT}. Le M-estimateur, objet implicite défini par un point fixe, admet donc en grande dimension un équivalent explicite dont on sait décrire la distribution spectrale limite. \\
 
 Signalons enfin que les difficultés dimensionnelles rencontrées en \cref{sec:context-covariance-regularized-estimation} ne disparaissent évidemment pas ici: la \cref{prop:context-robust-existence} exige $\Nobs>\Nvar$, et l'estimateur de Tyler est même indéfini dès que $\Nobs\leq\Nvar$. Les mêmes remèdes s'appliquent alors, en contractant l'itération vers une matrice cible à la manière de l'\cref{eq:context-ledoit-wolf}, ce qui donne les M-estimateurs régularisés \sidecite[-1cm]{chen2011robust,pascal2014generalized,Ollila2014}. Je ferai appel à ces variantes dès lors que l'estimation devra être menée sur des fenêtres de petite taille.
 
@@ -591,11 +591,11 @@ Les objets d'ordre deux du cas complexe --- forme réelle, couple covariance--ps
 
 \subsection{La distribution gaussienne complexe}
 
-Un vecteur complexe est dit gaussien lorsque ses parties réelle et imaginaire sont conjointement gaussiennes. Sa d.d.p est donc entièrement déterminée par la gaussienne réelle en dimension $2\Nvar$, et il ne reste qu'à la réécrire en fonction de $\MCov_\Variable$ et $\MPCov_\Variable$.
+Un vecteur complexe est dit gaussien lorsque ses parties réelle et imaginaire sont conjointement gaussiennes. Sa \ac{ddp} est donc entièrement déterminée par la gaussienne réelle en dimension $2\Nvar$, et il ne reste qu'à la réécrire en fonction de $\MCov_\Variable$ et $\MPCov_\Variable$.
 
-\begin{proposition}[{d.d.p gaussienne complexe générale}]
+\begin{proposition}[{\acs*{ddp} gaussienne complexe générale}]
 \label{prop:context-complex-gaussianpdf}
-  Soit $\Variable\in\C^\Nvar$ un vecteur gaussien complexe centré, de covariance $\MCov_\Variable\in\HPD{\Nvar}$ et de pseudo-covariance $\MPCov_\Variable$, et soient $\MWl=\MPCov_\Variable^\herm\inv{\MCov_\Variable}$ et $\MErr$ définies comme en \cref{eq:context-complex-picinbono}. Sa d.d.p, vue comme densité sur $\R^{2\Nvar}$, s'écrit
+  Soit $\Variable\in\C^\Nvar$ un vecteur gaussien complexe centré, de covariance $\MCov_\Variable\in\HPD{\Nvar}$ et de pseudo-covariance $\MPCov_\Variable$, et soient $\MWl=\MPCov_\Variable^\herm\inv{\MCov_\Variable}$ et $\MErr$ définies comme en \cref{eq:context-complex-picinbono}. Sa \ac{ddp}, vue comme densité sur $\R^{2\Nvar}$, s'écrit
 \begin{equation}
   \ddp{\Variable}(\vector{z})
   =
@@ -610,14 +610,14 @@ Un vecteur complexe est dit gaussien lorsque ses parties réelle et imaginaire s
 \end{proposition}
 
 \begin{remark}
-  On peut mettre \cref{eq:context-complex-gaussiangeneral} sous une forme plus parlante en appliquant le lemme d'inversion matricielle à $\conj{\inv{\MErr}} = \inv{\MCov_\Variable} + \inv{\MCov_\Variable}\MPCov_\Variable\inv{\MErr}\MPCov_\Variable^\herm\inv{\MCov_\Variable}$: la d.d.p se factorise alors en le produit de la d.d.p du cas circulaire, donnée ci-dessous, et d'un facteur correctif ne dépendant que du couple $(\MWl,\MErr)$, dont le déterminant se réduit à $\Det(\inv{\MCov_\Variable}\MErr) = \Det(\Id{\Nvar}-\MWl^\herm\MWl^\T)$. Toute la non-circularité est ainsi concentrée dans ce facteur, qui vaut $1$ lorsque $\MPCov_\Variable=\mat{0}$.
+  On peut mettre \cref{eq:context-complex-gaussiangeneral} sous une forme plus parlante en appliquant le lemme d'inversion matricielle à $\conj{\inv{\MErr}} = \inv{\MCov_\Variable} + \inv{\MCov_\Variable}\MPCov_\Variable\inv{\MErr}\MPCov_\Variable^\herm\inv{\MCov_\Variable}$: la \ac{ddp} se factorise alors en le produit de la \ac{ddp} du cas circulaire, donnée ci-dessous, et d'un facteur correctif ne dépendant que du couple $(\MWl,\MErr)$, dont le déterminant se réduit à $\Det(\inv{\MCov_\Variable}\MErr) = \Det(\Id{\Nvar}-\MWl^\herm\MWl^\T)$. Toute la non-circularité est ainsi concentrée dans ce facteur, qui vaut $1$ lorsque $\MPCov_\Variable=\mat{0}$.
 \end{remark}
 
 Dans le cas circulaire, on a alors :
 
 \begin{definition}[{Vecteur aléatoire gaussien complexe circulaire}]
 \label{def:context-complex-cgaussian}
-  On dit que $\Variable\in\C^\Nvar$ suit une distribution gaussienne complexe circulaire de moyenne $\Vmoy_\Variable$ et de covariance $\MCov_\Variable\in\HPD{\Nvar}$, et on note $\Variable\sim\cgaussian(\Vmoy_\Variable,\MCov_\Variable)$, si sa d.d.p est
+  On dit que $\Variable\in\C^\Nvar$ suit une distribution gaussienne complexe circulaire de moyenne $\Vmoy_\Variable$ et de covariance $\MCov_\Variable\in\HPD{\Nvar}$, et on note $\Variable\sim\cgaussian(\Vmoy_\Variable,\MCov_\Variable)$, si sa \ac{ddp} est
 \begin{equation}
   \ddp{\Variable}(\vector{z};\param)
   =
@@ -661,7 +661,7 @@ On retrouve à partir de celle-ci, la loi de la forme quadratique :
 
 L'estimation se transpose alors sans surprise, à ceci près que les lois exactes changent de constantes :
 
-\begin{proposition}[{mle et loi de la scm sous modèle gaussien complexe}]
+\begin{proposition}[{\acs*{mle} et loi de la \acs*{scm} sous modèle gaussien complexe}]
 \label{prop:context-complex-mle}
   \'Etant donné un ensemble d'observations i.i.d $\X$ de $\Variable\sim\cgaussian(\Vmoy_\Variable,\MCov_\Variable)$, les estimateurs au sens du maximum de vraisemblance sont
   \begin{equation}
@@ -674,7 +674,7 @@ L'estimation se transpose alors sans surprise, à ceci près que les lois exacte
     \left(\vector{z}_\iobs-\hat{\Vmoy}_\Variable^{\mathrm{ML}}\right)^\herm.
     \label{eq:context-complex-mle}
   \end{equation}
-  De plus, pour $\Nobs>\Nvar$, la matrice $\Smat=\Nobs\hat{\MCov}_\Variable^{\mathrm{ML}}$ suit une \textbf{distribution de Wishart complexe} à $\Nobs-1$ degrés de liberté \sidecite[1.2cm]{Goodman1963}, notée $\Smat\sim\cwishart(\Nobs-1,\MCov_\Variable)$, de d.d.p sur le cône $\HPD{\Nvar}$
+  De plus, pour $\Nobs>\Nvar$, la matrice $\Smat=\Nobs\hat{\MCov}_\Variable^{\mathrm{ML}}$ suit une \textbf{distribution de Wishart complexe} à $\Nobs-1$ degrés de liberté \sidecite[1.2cm]{Goodman1963}, notée $\Smat\sim\cwishart(\Nobs-1,\MCov_\Variable)$, de \ac{ddp} sur le cône $\HPD{\Nvar}$
   \begin{equation}
     \ddp{\Smat}(\mat{S};\Nobs,\MCov)
     =
@@ -693,7 +693,7 @@ L'estimation se transpose alors sans surprise, à ceci près que les lois exacte
 
 Et on peut retrouver les résutlats sur l'eqm :
 
-\begin{proposition}[{Erreur quadratique de la scm complexe}]
+\begin{proposition}[{Erreur quadratique de la \acs*{scm} complexe}]
 \label{prop:context-complex-msescm}
   Pour l'estimateur non-biaisé $\hat{\MCov}_\Variable = \Smat/(\Nobs-1)$, on a
   \begin{equation}
@@ -732,7 +732,7 @@ Le passage aux distributions elliptiques complexes (ces\footnote{Pour \emph{Comp
     \int_{\R^+} t^{\Nvar-1}\densgen(t)\diff t < \infty,
     \label{eq:context-complex-momentfini}
   \end{equation}
-  et $\MScatter\in\HPD{\Nvar}$. On dit que $\Variable$ suit une distribution elliptique complexe de paramètres $\param=(\Vmoy_\Variable,\MScatter,\densgen)$, et on note $\Variable\sim\celliptical(\Vmoy_\Variable,\MScatter,\densgen)$, si sa d.d.p est
+  et $\MScatter\in\HPD{\Nvar}$. On dit que $\Variable$ suit une distribution elliptique complexe de paramètres $\param=(\Vmoy_\Variable,\MScatter,\densgen)$, et on note $\Variable\sim\celliptical(\Vmoy_\Variable,\MScatter,\densgen)$, si sa \ac{ddp} est
   \begin{equation}
     \ddp{\Variable}(\vector{z};\param)
     =
@@ -772,7 +772,7 @@ Le passage aux distributions elliptiques complexes (ces\footnote{Pour \emph{Comp
   \end{equation}
 \end{property}
 
-  Le lien entre dispersion et covariance est donc formellement \emph{identique} à celui de la \cref{prop:context-distributions-scattercov}, seule la définition du moment $\densgenmomentC{\cdot}$ ayant changé; la \cref{def:context-distributions-scaleshape} de la paramétrisation échelle-forme et tout ce qui en découle s'appliquent inchangées, sur $\HPD{\Nvar}$ plutôt que sur $\SPD{\Nvar}$. On notera en revanche le troisième point de \cref{eq:context-complex-scattercov}: une distribution elliptique complexe au sens de la \cref{def:context-complex-ces} est automatiquement circulaire, puisque sa d.d.p ne dépend de $\vector{z}$ qu'au travers d'une forme quadratique hermitienne. La famille ces telle qu'elle est usuellement définie \cite{6263313} est donc, par construction, une famille de lois circulaires\footnote{Il existe des extensions non circulaires, construites sur le vecteur augmenté $[\vector{z}^\T,\vector{z}^\herm]^\T$, que je n'emploierai pas.}.
+  Le lien entre dispersion et covariance est donc formellement \emph{identique} à celui de la \cref{prop:context-distributions-scattercov}, seule la définition du moment $\densgenmomentC{\cdot}$ ayant changé; la \cref{def:context-distributions-scaleshape} de la paramétrisation échelle-forme et tout ce qui en découle s'appliquent inchangées, sur $\HPD{\Nvar}$ plutôt que sur $\SPD{\Nvar}$. On notera en revanche le troisième point de \cref{eq:context-complex-scattercov}: une distribution elliptique complexe au sens de la \cref{def:context-complex-ces} est automatiquement circulaire, puisque sa \ac{ddp} ne dépend de $\vector{z}$ qu'au travers d'une forme quadratique hermitienne. La famille ces telle qu'elle est usuellement définie \cite{6263313} est donc, par construction, une famille de lois circulaires\footnote{Il existe des extensions non circulaires, construites sur le vecteur augmenté $[\vector{z}^\T,\vector{z}^\herm]^\T$, que je n'emploierai pas.}.
 
   La sous-famille des gaussiennes composées se définit de même par $\Variable \overset{d}{=} \Vmoy_\Variable + \sqrt{\texture}\,\Variablebis$ avec $\Variablebis\sim\cgaussian(\vector{0},\MShape)$ et $\texture$ une texture réelle positive indépendante, ce que l'on notera $\Variable\sim\ccompoundgaussian(\Vmoy_\Variable,\MShape,\p{\texture})$. Les modèles de la \cref{subsec:context-distributions-elliptical} — $t$ de Student, K, gaussienne généralisée — en admettent tous une version complexe, obtenue en assignant à la texture la même loi et en substituant le speckle complexe au speckle réel. Le modèle de gaussienne composée déterministe \cref{eq:context-distributions-detcompoundgaussian} se transpose de la même manière. Comme c'est sous cette forme qu'il est employé dans tout le \cref{ch:robust-detection}, je l'énonce explicitement.
 
@@ -816,9 +816,9 @@ La log-vraisemblance du modèle s'écrit, à une constante près,
 
 Reprenons enfin l'estimation robuste. En annulant, au sens du calcul différentiel complexe précisé plus bas, la dérivée de la log-vraisemblance associée à \cref{eq:context-complex-cespdf}, on obtient là encore une équation de point fixe.
 
-\begin{proposition}[{\'Equation du mle sous modèle ces}]
+\begin{proposition}[{\'Equation du \acs*{mle} sous modèle ces}]
 \label{prop:context-complex-mlefixedpoint}
-  \'Etant donné des observations i.i.d $\X$ de $\Variable\sim\celliptical(\vector{0},\MScatter,\densgen)$, le mle de $\MScatter$ vérifie
+  \'Etant donné des observations i.i.d $\X$ de $\Variable\sim\celliptical(\vector{0},\MScatter,\densgen)$, le \ac{mle} de $\MScatter$ vérifie
   \begin{equation}
     \hat{\MScatter}
     =
@@ -832,7 +832,7 @@ Reprenons enfin l'estimation robuste. En annulant, au sens du calcul différenti
 \end{proposition}
 
 \begin{remark}
-  Le facteur $2$ de la fonction de poids de l'\cref{eq:context-robust-fixedpoint} a disparu: c'est la contrepartie exacte de la disparition du $1/2$ dans l'exposant de la d.d.p gaussienne, et confondre les deux conventions est l'erreur la plus fréquente lors du passage au complexe. On vérifie la cohérence sur le cas gaussien: $\densgen(t)=\exp(-t)$ donne $\weight(t)=1$, donc la scm de \cref{eq:context-complex-mle}. Pour le $t$ de Student complexe à $\dof$ degrés de liberté, de générateur $\densgen(t)=(1+2t/\dof)^{-(2\Nvar+\dof)/2}$, on obtient
+  Le facteur $2$ de la fonction de poids de l'\cref{eq:context-robust-fixedpoint} a disparu: c'est la contrepartie exacte de la disparition du $1/2$ dans l'exposant de la \ac{ddp} gaussienne, et confondre les deux conventions est l'erreur la plus fréquente lors du passage au complexe. On vérifie la cohérence sur le cas gaussien: $\densgen(t)=\exp(-t)$ donne $\weight(t)=1$, donc la \ac{scm} de \cref{eq:context-complex-mle}. Pour le $t$ de Student complexe à $\dof$ degrés de liberté, de générateur $\densgen(t)=(1+2t/\dof)^{-(2\Nvar+\dof)/2}$, on obtient
   $$
   \weight(t) = \frac{2\Nvar+\dof}{\dof+2t},
   $$
@@ -869,7 +869,7 @@ Et on a toujours l'idée suivante de vraie :
 
 \begin{property}[{Caractère distribution-free}]
 \label{prop:context-complex-tylerdf}
-  L'estimateur \cref{eq:context-complex-tyler} est le mle de la matrice de forme sous le modèle de gaussienne composée déterministe complexe, quelles que soient les textures. C'est également le mle de la matrice de forme de la distribution \textbf{angulaire centrale gaussienne complexe}, notée $\vector{u}\sim\cangular(\MShape)$, de d.d.p sur la sphère $\csphere{\Nvar-1}$
+  L'estimateur \cref{eq:context-complex-tyler} est le \ac{mle} de la matrice de forme sous le modèle de gaussienne composée déterministe complexe, quelles que soient les textures. C'est également le \ac{mle} de la matrice de forme de la distribution \textbf{angulaire centrale gaussienne complexe}, notée $\vector{u}\sim\cangular(\MShape)$, de \ac{ddp} sur la sphère $\csphere{\Nvar-1}$
   \begin{equation}
     \ddp{\vector{u}}(\vector{u};\MShape)
     =
@@ -881,7 +881,7 @@ Et on a toujours l'idée suivante de vraie :
 \end{property}
 
 \begin{remark}
-  La \cref{eq:context-complex-acg} donne un contenu très concret à la notion de robustesse retenue en \cref{prop:context-robust-distributionfree}: le vecteur normalisé perd toute mémoire du générateur de densité, et Tyler n'est rien d'autre que le mle de la loi qu'il suit alors. On notera que cette d.d.p, quoique de la forme \cref{eq:context-complex-cespdf}, n'est pas celle d'une distribution ces: elle est définie par rapport à la mesure uniforme sur $\csphere{\Nvar-1}$ et non par rapport à la mesure de Lebesgue sur $\C^\Nvar$.
+  La \cref{eq:context-complex-acg} donne un contenu très concret à la notion de robustesse retenue en \cref{prop:context-robust-distributionfree}: le vecteur normalisé perd toute mémoire du générateur de densité, et Tyler n'est rien d'autre que le \ac{mle} de la loi qu'il suit alors. On notera que cette \ac{ddp}, quoique de la forme \cref{eq:context-complex-cespdf}, n'est pas celle d'une distribution ces: elle est définie par rapport à la mesure uniforme sur $\csphere{\Nvar-1}$ et non par rapport à la mesure de Lebesgue sur $\C^\Nvar$.
 \end{remark}
 
 Quant au comportement asymptotique, la \cref{prop:context-robust-asymptotic} se transpose avec la même structure — une combinaison de $(\Id{\Nvar^2}+\Kmat)(\MScatter\otimes\conj{\MScatter})$ et de $\vecop(\MScatter)\vecop(\MScatter)^\herm$ — au prix d'une subtilité: le vecteur limite étant complexe, sa loi n'est pleinement caractérisée que par la donnée de sa covariance \emph{et} de sa pseudo-covariance, conformément à la \cref{def:context-complex-pseudocov}. Le point important est le suivant: pour la matrice de forme issue de l'estimateur de Tyler complexe, le scalaire correspondant à celui de \cref{eq:context-robust-tylerasymptotic} vaut
@@ -889,7 +889,7 @@ Quant au comportement asymptotique, la \cref{prop:context-robust-asymptotic} se 
   \sigma_1 = \frac{\Nvar+1}{\Nvar},
   \label{eq:context-complex-tylerasymptotic}
 \end{equation}
-au lieu de $(\Nvar+2)/\Nvar$ dans le cas réel. L'efficacité relative asymptotique de Tyler par rapport à la scm, lorsque les données sont effectivement gaussiennes complexes, vaut donc $\Nvar/(\Nvar+1)$: elle est de $66,7\%$ à $\Nvar=2$, de $90\%$ à $\Nvar=9$, et tend vers $1$ avec la dimension. Le prix de la robustesse est ainsi \emph{plus faible} dans le cas complexe que dans le cas réel, ce qui n'est que la traduction asymptotique de ce que l'on a déjà constaté sur l'erreur quadratique: à dimension égale, une observation complexe est deux fois plus informative.
+au lieu de $(\Nvar+2)/\Nvar$ dans le cas réel. L'efficacité relative asymptotique de Tyler par rapport à la \ac{scm}, lorsque les données sont effectivement gaussiennes complexes, vaut donc $\Nvar/(\Nvar+1)$: elle est de $66,7\%$ à $\Nvar=2$, de $90\%$ à $\Nvar=9$, et tend vers $1$ avec la dimension. Le prix de la robustesse est ainsi \emph{plus faible} dans le cas complexe que dans le cas réel, ce qui n'est que la traduction asymptotique de ce que l'on a déjà constaté sur l'erreur quadratique: à dimension égale, une observation complexe est deux fois plus informative.
 
 \subsection{Dérivation: le calcul de Wirtinger}
 
@@ -936,7 +936,7 @@ Le \cref{tab:context-complex-summary} rassemble les correspondances établies ic
     Forme quadratique & $\chisquared_\Nvar$ & $\tfrac12\chisquared_{2\Nvar}$ \\
     Moment de $\densgen$ & $\int t^{\Nvar/2-1}\densgen(t)\diff t$ & $\int t^{\Nvar-1}\densgen(t)\diff t$ \\
     Fonction de poids & $-2\densgen'(t)/\densgen(t)$ & $-\densgen'(t)/\densgen(t)$ \\
-    eqm de la scm & $\frac{\|\MCov\|_\frob^2+(\trace{\MCov})^2}{\Nobs-1}$ & $\frac{(\trace{\MCov})^2}{\Nobs-1}$ \\[1.2ex]
+    eqm de la \acs*{scm} & $\frac{\|\MCov\|_\frob^2+(\trace{\MCov})^2}{\Nobs-1}$ & $\frac{(\trace{\MCov})^2}{\Nobs-1}$ \\[1.2ex]
     Efficacité de Tyler & $\Nvar/(\Nvar+2)$ & $\Nvar/(\Nvar+1)$ \\
     \bottomrule
   \end{tabular}
@@ -960,7 +960,7 @@ Le \cref{tab:context-distributions-bilan} rassemble les modèles rencontrés dan
     Modèle & Estimateur du mv & Ce qu'il faut retenir \\
     \midrule
     Gaussien \cref{eq:context-definition-gaussian}
-      & scm \cref{eq:context-distributions-mlegaussian}
+      & \acs*{scm} \cref{eq:context-distributions-mlegaussian}
       & loi de Wishart, eqm en forme close, optimal si le modèle est juste \\
     Elliptique \cref{eq:context-distributions-ellipticalpdf}
       & point fixe \cref{eq:context-robust-fixedpoint}, poids $-2\densgen'/\densgen$

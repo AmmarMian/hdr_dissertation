@@ -130,8 +130,10 @@
 \usepackage{graphicx} %
 \usepackage{scrhack} % fix warnings when using KOMA with listings package
 \usepackage{xspace} % to get the spacing after macros right
-\PassOptionsToPackage{printonlyused,smaller}{acronym}
-  \usepackage{acronym} % nice macros for handling all acronyms in the thesis
+% Paquet acronym retire : il entrait en conflit avec acro (\ac, \acresetall),
+% charge dans dissertation.tex ; les sigles sont dans FrontBackmatter/Sigles.tex.
+%\PassOptionsToPackage{printonlyused,smaller}{acronym}
+%\usepackage{acronym}
   %\renewcommand{\bflabel}[1]{{#1}\hfill} % fix the list of acronyms --> no longer working
   %\renewcommand*{\acsfont}[1]{\textsc{#1}}
   %\renewcommand*{\aclabelfont}[1]{\acsfont{#1}}
@@ -1093,17 +1095,63 @@
 
 \newcommand{\cvpub}[1]{\item[#1]\cvfullcite{#1}}
 
-% Bibliographie finale : chaque publication personnelle (mot-cle ownpub) porte
-% en marge sa cle mnemonique, composee comme l'etiquette de la liste du CV et
-% comme \cvcite, pour qu'un renvoi [jstars25] se retrouve d'un coup d'oeil.
-% Seule la bibliographie est concernee : \AtEveryBibitem n'agit pas sur les
-% \fullcite/\cvfullcite des chapitres.
-\AtEveryBibitem{%
-  \ifkeyword{ownpub}
-    {\marginnote{\footnotesize\color{cvmarginal}\ctmarginragged
-       \spacedlowsmallcaps{\thefield{entrykey}}}}
-    {}}
+% (cle mnemonique des publications personnelles en marge : retiree le
+% 2026-12-21, la bibliographie passe sur deux colonnes)
 
+\makeatother
+
+% ********************************************************************
+% Bibliographie : chaque entree s'ouvre sur son appel de citation, tel
+% qu'il apparait dans le texte, (Tuzel, Porikli et Meer, 2006), puis la
+% reference complete en retrait, un cran plus petit. On retrouve ainsi une
+% citation d'un coup d'oeil en parcourant la colonne des appels.
+% ********************************************************************
+\makeatletter
+\newcommand*{\hdr@biblabelfont}{\small\color{ink}}
+\newcommand*{\hdr@bibbodyfont}{\small\color{ink}}
+% appel : noms limites comme dans les citations (maxcitenames = 3), annee et
+% lettre de desambiguisation (2021a)
+\newbibmacro*{hdr:biblabel}{%
+  \begingroup
+  \defcounter{maxnames}{3}\defcounter{minnames}{1}%
+  \hdr@biblabelfont
+  \mkbibparens{%
+    \ifnameundef{labelname}
+      {\printfield[citetitle]{labeltitle}}
+      {\printnames{labelname}}%
+    \setunit{\addcomma\space}% comme dans le texte : (Amari, 1998)
+    \printlabeldateextra}%
+  \endgroup}
+% Deux colonnes : l'appel a gauche, la reference a droite. L'appel est compose
+% dans une boite posee en debut d'entree ; la reference est un paragraphe en
+% retrait (\hangindent). En fin d'entree, si l'appel compte plus de lignes que
+% la reference (\prevgraf), on ajoute le blanc qui manque.
+\newlength{\hdr@biblabelwidth}\setlength{\hdr@biblabelwidth}{34mm}
+\newlength{\hdr@bibgap}\setlength{\hdr@bibgap}{4mm}
+\newsavebox{\hdr@biblabelbox}
+\newcount\hdr@biblabellines
+\defbibenvironment{bibliography}
+  {\setlength{\parindent}{0pt}\raggedright}
+  {\hdr@bibend}
+  {\hdr@bibitem}
+% \par ne peut pas figurer dans les arguments de \defbibenvironment
+\newcommand*{\hdr@bibend}{\par}
+\newcommand*{\hdr@bibitem}{%
+  \par\addvspace{0.5\baselineskip}%
+  \hdr@bibbodyfont
+  \sbox{\hdr@biblabelbox}{\parbox[t]{\hdr@biblabelwidth}{\raggedright
+    \leavevmode\usebibmacro{hdr:biblabel}}}%
+  \hdr@biblabellines=\numexpr\dimexpr\dp\hdr@biblabelbox+0.5\baselineskip\relax
+    /\baselineskip+1\relax
+  \hangindent=\dimexpr\hdr@biblabelwidth+\hdr@bibgap\relax\hangafter=0
+  \noindent\llap{\rlap{\raisebox{0pt}[\ht\hdr@biblabelbox][0pt]{\usebox{\hdr@biblabelbox}}}%
+    \hspace*{\dimexpr\hdr@biblabelwidth+\hdr@bibgap\relax}}\ignorespaces}
+\newcommand*{\hdr@bibpad}{%
+  \par
+  \ifnum\hdr@biblabellines>\prevgraf
+    \vspace*{\dimexpr\numexpr\hdr@biblabellines-\prevgraf\relax\baselineskip\relax}%
+  \fi}
+\renewbibmacro*{finentry}{\finentry\ifbibliography{\hdr@bibpad}{}}
 \makeatother
 
 % ********************************************************************

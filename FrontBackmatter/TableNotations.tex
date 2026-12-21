@@ -109,8 +109,8 @@ lorsqu'elles diffèrent.
 \notatable{
   $\hypothesis_0$, $\hypothesis_1$ & hypothèses nulle et alternative \\
   $\DetectorStat \detect$ & règle de décision au seuil $\DetectorTreshold$ \\
-  $\statGLRT$, $\statRao$ & statistiques du \detname{glrt} et du test de Rao \\
-  $\statWald$, $\statANMF$ & statistiques du test de Wald et de l'\detname{anmf} \\
+  $\statGLRT$, $\statRao$ & statistiques du \acs{trvg} et du test de Rao \\
+  $\statWald$, $\statANMF$ & statistiques du test de Wald et de l'\acs{anmf} \\
   $\pfa$, $\pdet$, $\snr$ & probabilités de fausse alarme, de détection, rapport signal à bruit \\
   $\paramtest$, $\paramnuis$ & paramètres testés et paramètres de nuisance \\
   $\z$, $\speckle$ & bruit observé, composante speckle gaussienne \\
@@ -125,13 +125,13 @@ lorsqu'elles diffèrent.
   $\dimleft$, $\dimright$ & dimensions des deux opérandes, $\Nvar=\dimleft\dimright$ \\
   $\obsmat$ & remise en matrice d'une observation vectorisée \\
   $\Ntime$, $\itime$ & nombre d'instants et indice temporel \\
-  $\HH$, $\HV$, $\VH$, $\VV$ & canaux de polarisation en imagerie RSO \\
+  $\HH$, $\HV$, $\VH$, $\VV$ & canaux de polarisation en imagerie \acs{rso} \\
 }
 
 \subsection*{Apprentissage sur les covariances}
 \notatable{
   $\Nmat$, $\imat$ & nombre de covariances de la collection, indice associé \\
-  $\SCM$ & covariance empirique (scm) \\
+  $\SCM$ & covariance empirique (\acs{scm}) \\
   $\cratio$ & rapport de concentration $\Nvar/\Nobs$ \\
   $\MPdens$, $\eig_\pm$ & densité de Mar\v{c}enko-Pastur et bornes de son support \\
   $\eigvec$, $\Eigmat$ & vecteur et matrice diagonale des valeurs propres \\
@@ -146,3 +146,17 @@ lorsqu'elles diffèrent.
   $\PSDrank{\Nvar}{\Nrank}$ & matrices semi-définies positives de rang $\Nrank$ \\
   $\Factorman{\Nvar}{\Nrank}$ & matrices « rang faible plus diagonale » \\
 }
+
+\section*{Liste des sigles}
+\label{sec:commentlire-sigles}
+
+Chaque sigle est développé à son premier emploi dans chaque chapitre, pour que
+les chapitres se lisent séparément; la liste ne retient que les sigles employés
+dans ce volume.
+
+% Sigles qui ne servent qu'en notation (indices et exposants des formules).
+\acuse{trvg,anmf,scm,rsb,kl,le,gah}
+
+\begingroup\small\renewcommand{\arraystretch}{1.15}
+\printacronyms
+\endgroup

@@ -1,0 +1,111 @@
+%*******************************************************
+% Sigles du memoire, communs aux deux volumes (paquet acro, version 3).
+%
+% Regles d'emploi :
+% - dans la prose, \ac{cle} : developpe au premier emploi de chaque chapitre
+%   (\acresetall a chaque \chapter, voir dissertation.tex), court ensuite ;
+%   \acp{cle} pour un pluriel (le sigle ne prend pas de s) ;
+% - dans un titre, une legende ou un argument mobile, \acs{cle} (forme courte
+%   seule, ne compte pas comme premier emploi) ;
+% - en mode math, garder les macros de Notations.tex (\detname, \SCM, \snr...) :
+%   ce sont des notations, pas des sigles ;
+% - la liste (\printacronyms, a la fin de TableNotations.tex) ne retient que
+%   les sigles employes dans le volume compile.
+% Convention typographique : sigle en petites capitales a partir de minuscules
+% (\scshape), developpe anglais en italique entre parentheses.
+%*******************************************************
+
+% --- Capteurs et donnees ---------------------------------------------------
+\DeclareAcronym{rso}{short=rso, long={radar à synthèse d'ouverture},
+  foreign={synthetic aperture radar}}
+\DeclareAcronym{polinsar}{short=polinsar,
+  long={interférométrie radar polarimétrique},
+  foreign={polarimetric interferometric synthetic aperture radar}}
+\DeclareAcronym{uavsar}{short=uavsar,
+  long={radar à synthèse d'ouverture aéroporté de la \textsc{nasa}},
+  foreign={uninhabited aerial vehicle synthetic aperture radar}}
+\DeclareAcronym{gpr}{short=gpr, long={géoradar},
+  foreign={ground-penetrating radar}}
+\DeclareAcronym{eeg}{short=eeg, long={électroencéphalographie}}
+\DeclareAcronym{gnss}{short=gnss, long={système de positionnement par satellites},
+  long-plural-form={systèmes de positionnement par satellites},
+  foreign={global navigation satellite system}}
+\DeclareAcronym{mimo}{short=mimo, long={à entrées et sorties multiples},
+  foreign={multiple-input multiple-output}}
+
+% --- Detection ---------------------------------------------------------------
+\DeclareAcronym{trvg}{short=trvg, long={test du rapport de vraisemblance généralisé},
+  long-plural-form={tests du rapport de vraisemblance généralisé},
+  foreign={generalized likelihood ratio test, \textsc{glrt}}}
+\DeclareAcronym{cfar}{short=cfar, long={à taux de fausse alarme constant},
+  foreign={constant false alarm rate}}
+\DeclareAcronym{nmf}{short=nmf, long={filtre adapté normalisé},
+  long-plural-form={filtres adaptés normalisés},
+  foreign={normalized matched filter}}
+\DeclareAcronym{anmf}{short=anmf, long={filtre adapté normalisé adaptatif},
+  long-plural-form={filtres adaptés normalisés adaptatifs},
+  foreign={adaptive normalized matched filter}}
+\DeclareAcronym{msg}{short=msg, long={mélange d'échelles de gaussiennes},
+  long-plural-form={mélanges d'échelles de gaussiennes},
+  foreign={mixture of scaled Gaussians}}
+\DeclareAcronym{rsb}{short=rsb, long={rapport signal à bruit},
+  long-plural-form={rapports signal à bruit},
+  foreign={signal-to-noise ratio}}
+\DeclareAcronym{roc}{short=roc, long={caractéristique de fonctionnement du récepteur},
+  foreign={receiver operating characteristic}}
+\DeclareAcronym{auc}{short=auc, long={aire sous la courbe \textsc{roc}},
+  foreign={area under the curve}}
+
+% --- Estimation et statistique -----------------------------------------------
+\DeclareAcronym{scm}{short=scm, long={matrice de covariance empirique},
+  long-plural-form={matrices de covariance empiriques},
+  foreign={sample covariance matrix}}
+\DeclareAcronym{mle}{short=mle, long={estimateur du maximum de vraisemblance},
+  long-plural-form={estimateurs du maximum de vraisemblance},
+  foreign={maximum likelihood estimator}}
+\DeclareAcronym{ddp}{short=d.d.p., long={densité de probabilité},
+  long-plural-form={densités de probabilité}}
+\DeclareAcronym{lw}{short=lw, long={estimateur de Ledoit-Wolf}}
+\DeclareAcronym{oas}{short=oas, long={rétrécissement approchant l'oracle},
+  foreign={oracle approximating shrinkage}}
+\DeclareAcronym{rmt}{short=rmt, long={théorie des matrices aléatoires},
+  foreign={random matrix theory}}
+\DeclareAcronym{acp}{short=acp, long={analyse en composantes principales},
+  long-plural-form={analyses en composantes principales}}
+\DeclareAcronym{kl}{short=kl, long={divergence de Kullback-Leibler}}
+
+% --- Geometrie ---------------------------------------------------------------
+\DeclareAcronym{spd}{short=spd, long={symétrique définie positive},
+  long-plural-form={symétriques définies positives},
+  foreign={symmetric positive definite}}
+\DeclareAcronym{hpd}{short=hpd, long={hermitienne définie positive},
+  long-plural-form={hermitiennes définies positives},
+  foreign={Hermitian positive definite}}
+\DeclareAcronym{le}{short=le, long={log-euclidienne}}
+\DeclareAcronym{gah}{short=gah, long={géométrique-arithmétique-harmonique}}
+
+% --- Calcul et apprentissage ---------------------------------------------------
+\DeclareAcronym{ia}{short=ia, long={intelligence artificielle}}
+\DeclareAcronym{gpu}{short=gpu, long={processeur graphique},
+  long-plural-form={processeurs graphiques},
+  foreign={graphics processing unit}}
+\DeclareAcronym{cpu}{short=cpu, long={processeur central},
+  long-plural-form={processeurs centraux},
+  foreign={central processing unit}}
+
+% --- Institutions et cadre (curriculum vitae surtout) -------------------------
+\DeclareAcronym{cnrs}{short=cnrs, long={Centre national de la recherche scientifique}}
+\DeclareAcronym{anr}{short=anr, long={Agence nationale de la recherche}}
+\DeclareAcronym{cnu}{short=cnu, long={Conseil national des universités}}
+\DeclareAcronym{cifre}{short=cifre,
+  long={convention industrielle de formation par la recherche},
+  long-plural-form={conventions industrielles de formation par la recherche}}
+\DeclareAcronym{usmb}{short=usmb, long={Université Savoie Mont Blanc}}
+\DeclareAcronym{listic}{short=listic,
+  long={Laboratoire d'informatique, systèmes, traitement de l'information et de la connaissance}}
+\DeclareAcronym{gipsa}{short=gipsa,
+  long={Grenoble Images Parole Signal Automatique}}
+\DeclareAcronym{sondra}{short=sondra,
+  long={laboratoire franco-singapourien de recherche en radar, à CentraleSupélec}}
+\DeclareAcronym{gdr}{short=gdr, long={groupement de recherche},
+  long-plural-form={groupements de recherche}}

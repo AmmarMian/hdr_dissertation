@@ -1,5 +1,5 @@
 %*******************************************************
-% Resume / Abstract
+% Resume / Abstract (redige le 2026-12-16)
 %*******************************************************
 \pdfbookmark[1]{Résumé}{Resume}
 \begingroup
@@ -10,56 +10,88 @@
 % carte de tranche : les parties a leur place, sur la premiere page de droite
 \ctedgemap{curriculum vitæ\enspace i, contributions\enspace ii}
 
-\wip{Résumé (français)}{Environ 250 mots: la covariance comme fil unique; les deux forces (robustesse, géométrie) et leur dépendance; les trois capteurs nommément (croix de Mills, sonar frontal multi-pings, séries RSO); la géométrie comme contrainte d'architecture; la thèse (choisir une moyenne, c'est choisir un modèle); l'appareil de reproductibilité; une phrase sur les perspectives; mots-clés.}
+\enlargethispage{\baselineskip}%
+Ce manuscrit présente une synthèse des travaux de recherche menés avec mes
+collègues et étudiants depuis ma thèse, du traitement statistique du signal à l'apprentissage profond, pour des
+données issues de capteurs radar et sonar. L'amélioration de la résolution de ces
+capteurs engendre une augmentation de la dimension et de l'hétérogénéité des
+données, pour lesquelles l'hypothèse gaussienne, traditionnellement considérée,
+n'est plus valide. Dans ce contexte, la matrice de covariance, utilisée de longue
+date en détection, reste un descripteur pertinent, que l'on retrouve aujourd'hui
+jusque dans les réseaux de neurones profonds. Elle constitue le fil conducteur de
+ce manuscrit.
 
-% ============================ TODO texte (~250 mots) ===============================
-% Le contenu classicthesis d'origine (« Short summary of the contents in English,
-% a great guide by Kent Beck... ») a ete retire: il etait encore en place et
-% partait a l'impression.
-%
-% Huit elements a faire tenir en 250 mots, dans cet ordre:
-%
-%  1. LA MATRICE DE COVARIANCE comme fil unique du dossier: le seul objet que
-%     les trois chapitres de contribution estiment, contraignent ou apprennent.
-%
-%  2. LES DEUX FORCES qui s'exercent sur elle, et le fait qu'elles ne sont pas
-%     independantes: robustesse (donnees non gaussiennes, heterogenes, a
-%     queues lourdes) et geometrie (cone SPD, invariance affine).
-%
-%  3. LES TROIS CAPTEURS, NOMMEMENT --- sonar a croix de Mills, sonar frontal
-%     multi-pings, series temporelles d'images RSO. Des instruments concrets se
-%     lisent bien mieux que « applications radar et sonar ».
-%
-%  4. LE SECOND AXE: la geometrie comme contrainte d'architecture en
-%     apprentissage profond (la donnee, le batch, les poids).
-%
-%  5. L'AFFIRMATION METHODOLOGIQUE, a plat: choisir une moyenne, c'est choisir
-%     une geometrie, donc un modele statistique.
-%
-%  6. L'APPAREIL DE REPRODUCTIBILITE: chaque figure de simulation porte son
-%     commit, sa graine et ses parametres, et se rejoue. Aucun memoire
-%     comparable ne peut l'annoncer: c'est un element differenciant.
-%
-%  7. UNE PHRASE sur ce que les perspectives ouvrent (attention sur le cone SPD,
-%     phase geometrique).
-%
-%  8. MOTS-CLES en fin de resume si l'ecole doctorale les demande.
-% ====================================================================================
+En premier lieu, la matrice de covariance est le paramètre d'un modèle
+statistique. Des tests robustes, fondés sur des distributions non gaussiennes et
+des covariances structurées, sont développés pour la détection de cibles en sonar
+et pour la détection de changements en ligne dans les séries temporelles d'images
+RSO. Dans un second temps, elle devient la donnée d'un problème d'apprentissage.
+On considère alors l'apprentissage de graphes sous un modèle elliptique de rang
+faible, ainsi que l'estimation de la moyenne de Fréchet lorsque le nombre
+d'observations est proche de la dimension. Enfin, elle devient la représentation
+sur laquelle opère un réseau de neurones profond, qui la transforme de couche en
+couche, en la gardant symétrique définie positive, jusqu'à la décision. Les
+opérations usuelles de l'apprentissage profond ne respectent pas cette structure.
+On s'intéresse donc à leur adaptation, pour la classification d'objets enfouis par
+géoradar, la normalisation par batch et l'apprentissage fédéré.
 
-\vfill
+Au fil de ces travaux, le modèle statistique laisse progressivement place à
+l'apprentissage, tandis que la structure des matrices de covariance, prise en
+compte par la géométrie riemannienne, continue de guider la construction des
+méthodes. Les perspectives s'appuient sur ce constat dans deux directions. À court
+terme, il s'agit de poursuivre l'adaptation des architectures profondes, avec les
+transformers et des géométries moins coûteuses. À plus long terme, on souhaite
+revenir à la physique du signal, à travers l'étude de la phase géométrique en
+interférométrie radar.
 
+
+\medskip
+\noindent\textit{Mots-clés:} matrice de covariance, estimation robuste, détection,
+géométrie riemannienne, géométrie de l'information, apprentissage profond, sonar,
+radar à synthèse d'ouverture.
+
+% \newpage : \clearpage est neutralise dans ce groupe
+\newpage
+% cesures anglaises seulement : le preambule ne charge pas l'option english
+\begin{hyphenrules}{english}\shorthandoff{;:!?}
 \chapter*{Abstract}
 
-\wip{Abstract (English)}{Same eight elements, not a word-for-word translation: an HDR abstract in English is more direct than in French, and the thesis sentence gains from being drier still.}
+This manuscript presents a synthesis of the research conducted with my colleagues and
+students since my PhD,
+from statistical signal processing to deep learning, on data acquired by radar and
+sonar sensors. The improvement in the resolution of these sensors comes with an
+increased dimension and heterogeneity of the data, for which the standard Gaussian
+assumption is no longer valid. In this context, the covariance matrix, which has
+long been used in detection, remains a relevant descriptor, and is now found in
+deep neural networks as well. It is the common thread of this manuscript.
 
-% ============================ TODO texte (~250 mots) ===============================
-% Version anglaise du bloc ci-dessus. NE PAS traduire mot a mot: l'anglais d'un
-% resume d'hdr est plus direct que le francais, et la phrase 5 gagne a etre
-% plus seche encore.
-% ====================================================================================
+First, the covariance matrix is the parameter of a statistical model. Robust tests,
+based on non-Gaussian distributions and structured covariance matrices, are
+developed for target detection in sonar and for online change detection in SAR
+image time series. Then, it becomes the input data of a learning problem. We
+consider graph learning under a low-rank elliptical model, as well as the
+estimation of the Fréchet mean when the number of observations is close to the
+dimension. Finally, it becomes the representation on which a deep neural network
+operates, transforming it from layer to layer while keeping it symmetric positive
+definite, until the decision. The usual operations of deep learning do not preserve
+this structure. We therefore consider their adaptation, in order to build the
+covariance matrix inside the network, to normalize the representations of a batch
+or to aggregate models in federated learning, with the classification of buried
+objects by ground penetrating radar as one of the applications.
 
-\vfill
+Throughout these works, the statistical model gradually gives way to learning,
+while the structure of covariance matrices, accounted for by Riemannian geometry,
+still guides the design of the methods. The perspectives build on this observation
+in two directions. In the short term, the adaptation of deep architectures is
+pursued, with transformers and less expensive geometries. In the longer term, the
+aim is to return to the physics of the signal, through the study of the geometric
+phase in radar interferometry.
+
+
+\medskip
+\noindent\textit{Keywords:} covariance matrix, robust estimation, detection,
+Riemannian geometry, information geometry, deep learning, sonar, synthetic
+aperture radar.
+\end{hyphenrules}
 
 \endgroup
-
-\vfill

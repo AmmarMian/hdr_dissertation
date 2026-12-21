@@ -4,9 +4,9 @@
 \section{Introduction}
 \label{sec:learning-introduction}
 
-\ctinitial{D}{eux travaux} menés en collaboration sont présentés ici. À la
-différence de ceux des \cref{ch:robust-detection,ch:spdnet}, aucun des deux
-n'est issu d'un encadrement. Ils ont en commun de quitter le terrain
+\ctinitial{C}{e} chapitre présente deux travaux, qui à la
+différence de ceux des \cref{ch:robust-detection,ch:spdnet}, ne sont pas
+issus d'un encadrement. Ils ont en commun de quitter le terrain
 de la décision pour celui de l'apprentissage: la matrice de covariance n'y est
 plus le paramètre d'un test, elle devient la donnée à partir de laquelle on
 cherche à construire un graphe ou une partition.
@@ -14,14 +14,14 @@ cherche à construire un graphe ou une partition.
 Le premier travail porte sur l'apprentissage de graphes de dépendances
 conditionnelles sous un modèle factoriel de rang faible. Il a été mené avec
 Alexandre Hippert-Ferrer, alors post-doctorant et aujourd'hui maître de
-conférences à l'Université Gustave Eiffel, Florent Bouchard (CR CNRS, L2S),
+conférences à l'Université Gustave Eiffel, Florent Bouchard (CR \acs{cnrs}, L2S),
 Titouan Vayer (Inria, ENS de Lyon) et Arnaud Breloy, alors maître de
 conférences à l'Université Paris-Nanterre et aujourd'hui professeur au CNAM.
 J'y ai participé à l'implémentation du code et des algorithmes d'optimisation,
 ainsi qu'à la définition des simulations. Le second travail propose une
-moyenne de Fréchet corrigée par la théorie des matrices aléatoires, avec
+moyenne de Fréchet corrigée par la \ac{rmt}, avec
 Florent Bouchard, Malik Tiomoko (alors au centre de recherche Huawei de
-Paris), Guillaume Ginolhac (LISTIC) et Frédéric Pascal (L2S). J'y ai choisi
+Paris), Guillaume Ginolhac (\acs{listic}) et Frédéric Pascal (L2S). J'y ai choisi
 les expériences et les jeux de données réels, et participé à
 l'implémentation, dont la partie optimisation est pour l'essentiel l'œuvre de
 Florent Bouchard. C'est aussi la seule publication de ce dossier parue à
@@ -41,7 +41,7 @@ modèle spécifié jusqu'au bout: le test du rapport de vraisemblance
 généralisé, le test de Rao ou celui de Wald y sont des dérivations. Le modèle
 y remplissait deux fonctions. Il fournissait la statistique de décision, et il
 fournissait aussi de quoi juger cette décision, à travers la loi sous
-$\hypothesis_0$, le seuil associé à une $\pfa$ visée et la propriété cfar.
+$\hypothesis_0$, le seuil associé à une $\pfa$ visée et la propriété \ac{cfar}.
 
 Dans ce chapitre, la seconde de ces fonctions disparaît. Ce que l'on cherche
 est un objet que le modèle ne sait pas évaluer: un graphe que l'on souhaite
@@ -73,21 +73,16 @@ partitionnement (\cref{subsec:learning-reprise}). Cette reprise confirme en
 revanche l'intérêt de la loi $t$ pour les graphes, et celui de la correction pour
 l'erreur d'estimation de la moyenne.
 
-Au \cref{ch:spdnet}, aucune vraisemblance n'intervient plus: les paramètres y
-sont appris à partir d'étiquettes. Les données d'entrée restent cependant des
-covariances empiriques, et l'on y retrouvera la moyenne de Fréchet et le biais
-étudiés ici.
-
 Comme pour le chapitre précédent, je ne reprends pas le détail des deux
 articles, reproduits \papersloc{} p.~\paperpage{ECML23} et \paperpage{ICML24}. Je pose
 les modèles, énonce les résultats et renvoie aux articles pour les
 démonstrations, les variantes et le détail des campagnes numériques. Le
 chapitre peut se lire sans revenir à l'état des lieux du volume~II, et les
 objets nécessaires sont rappelés sur place. Quatre d'entre eux sont mobilisés: la
-covariance empirique lorsque $\Nobs$ n'est plus grand devant
+\ac{scm} lorsque $\Nobs$ n'est plus grand devant
 $\Nvar$\sideref{sec:context-covariance-regularized-estimation}{Estimation
 régularisée}, point de départ des deux sections; les distributions
-elliptiques et la $M$-estimation, sur lesquelles repose la modélisation de la
+elliptiques\sideref[1cm]{def:context-distributions-elliptical}{Distributions elliptiques} et la $M$-estimation, sur lesquelles repose la modélisation de la
 \cref{sec:learning-graphes}; l'ensemble $\SPD{\Nvar}$ des matrices définies positives, muni de la métrique affine
 invariante et la moyenne de Fréchet qui en découle, objet même de la
 \cref{sec:learning-frechet}; enfin l'optimisation riemannienne, qui est le
@@ -279,7 +274,7 @@ erreur sur $\densgen$. Cette famille a l'avantage de ne laisser qu'un
 paramètre, $\dof$, qui règle l'épaisseur des queues et redonne la gaussienne
 lorsque $\dof\to\infty$. On peut alors le choisir par la vraisemblance de
 données non vues, comme je le fais en \cref{subsec:learning-graphe-validation}, où
-les données \textsc{gnss} désignent justement $\dof=5$.
+les données de \ac{gnss} désignent justement $\dof=5$.
 
 La seconde objection tient à l'absence de structure. Lorsque $\Nobs\simeq\Nvar$
 ou $\Nobs<\Nvar$, la covariance empirique qui alimente
@@ -441,14 +436,14 @@ où $f=\loss+\regparam\,\penfun$, le pas $\alpha_\iiter>0$ est obtenu par
 recherche linéaire et $\beta_\iiter$ par la règle de Hestenes et Stiefel
 \sidecite{hestenes1952methods}. La direction précédente appartient à l'espace
 tangent en $\MCov_{\iiter-1}$, et doit être transportée avant d'être ajoutée
-au gradient courant. On utilise pour cela le transport parallèle
+au gradient courant. On utilise pour cela le transport parallèle\sideref[0.6cm]{def:context-riemann-transportvecteurs}{Transport de vecteurs}
 \begin{equation}
   \transport_{\MCov\to\MCov'}(\tvec)=\mat{E}\tvec\mat{E}^\T,
   \qquad
   \mat{E}=(\MCov'\inv{\MCov})^{1/2},
   \label{eq:learning-transport-spd}
 \end{equation}
-et la rétraction du second ordre, qui garantit que les itérées restent
+et la rétraction\sideref[0.8cm]{def:context-riemann-retraction}{Rétraction} du second ordre, qui garantit que les itérées restent
 définies positives:
 \begin{equation}
   \Retr_{\MCov}(\tvec)=\MCov+\tvec+\tfrac{1}{2}\tvec\inv{\MCov}\tvec.
@@ -546,8 +541,8 @@ La \cref{fig:learning-quotient} résume cette construction.
 \subsection{Ce que la structure apporte}
 \label{subsec:learning-graphe-resultats}
 
-L'article valide d'abord les méthodes sur données simulées, par des courbes
-\textsc{roc} de détection d'arêtes pour plusieurs modèles de graphes
+L'article valide d'abord les méthodes sur données simulées, par des courbes de
+\ac{roc} de détection d'arêtes pour plusieurs modèles de graphes
 aléatoires\footnote{Erd\H{o}s-Rényi, Barabási-Albert, Watts-Strogatz et
 graphes géométriques aléatoires; ces résultats figurent dans le matériel
 supplémentaire de l'article.}. Les méthodes proposées s'y comparent
@@ -618,7 +613,7 @@ proches de celle de \algname{glasso} ($0{,}56$).
 Le second jeu de données est plus parlant, parce que la structure qu'il
 révèle peut être confrontée à une connaissance physique. Il s'agit des
 déplacements verticaux journaliers enregistrés par $\Nvar=22$ récepteurs
-\textsc{gnss} de l'observatoire volcanologique du Piton de la Fournaise, à La
+\ac{gnss} de l'observatoire volcanologique du Piton de la Fournaise, à La
 Réunion, de janvier 2014 à mars 2017, soit $\Nobs=1106$ observations. Sur
 cette période, les éruptions du volcan ont provoqué des mouvements parfois
 brusques, de sorte que les séries présentent des sauts que le modèle gaussien
@@ -638,9 +633,9 @@ entre le flanc ouest du cratère et les récepteurs du littoral.
 \begin{figure}[htb]
   \centering
   \includegraphics[width=\linewidth]{gfx/chapter-learning/ecml23/gnss.png}
-  \caption[Graphes appris sur le réseau \textsc{gnss} du Piton de la
+  \caption[Graphes appris sur le réseau \acs*{gnss} du Piton de la
     Fournaise]{Graphes appris sur les déplacements verticaux du réseau
-    \textsc{gnss} du Piton de la Fournaise, avec leur modularité
+    \acs*{gnss} du Piton de la Fournaise, avec leur modularité
     $\modularity$. Le nombre de composantes imposé à \algname{stgl} est fixé
     à $3$, le rang des modèles factoriels à $4$, et le nombre de degrés de
     liberté de la loi $t$ à $\dof=5$. L'étoile rouge du panneau (a) indique
@@ -665,7 +660,7 @@ montre qu'ils correspondent à des points où l'optimisation s'est arrêtée
 avant d'atteindre le minimum de \cref{eq:learning-probleme-gfm}.
 
 La modularité mesure la séparabilité d'un graphe, sans indiquer si les
-groupes obtenus ont un sens. Sur les données \textsc{gnss}, la pertinence de
+groupes obtenus ont un sens. Sur les données \ac{gnss}, la pertinence de
 la séparation ouest-est s'apprécie par la connaissance des éruptions de 2015,
 extérieure au modèle, comme annoncé en introduction.
 
@@ -677,7 +672,7 @@ refaire les figures précédentes, j'ai relancé le code publié, à la
 version qui a produit l'article\footnote{Dépôt
 \texttt{ahippert/graphfactormodel}, commit \texttt{c9489d3}, avec la version
 de \texttt{pymanopt} qu'il embarque, sous Python~3.10.}, sur les jeux
-\texttt{animals} et \textsc{gnss}, avec les réglages des scripts de
+\texttt{animals} et \ac{gnss}, avec les réglages des scripts de
 l'article. J'y ai trouvé deux
 erreurs\footnote{Je les ai trouvées avec Claude Code (Anthropic, modèle
 Opus~5.5, \url{https://code.claude.com/docs}), qui a relu le code publié et son historique, refait les calculs et
@@ -902,7 +897,7 @@ seuil, et leur minimum n'a plus aucune arête. Dans ces sept cas, le plus petit
 coût trouvé par la continuation est égal, à $10^{-4}$ près, au coût en la
 matrice $\Diagpart$ de la proposition. La huitième, \algname{ggm} sur \texttt{animals}, est
 la seule dont le minimum garde des arêtes. Le seuil ne dépend que des données et
-de la loi. Sur \textsc{gnss}, il est plus bas pour la loi $t$ que pour la
+de la loi. Sur \ac{gnss}, il est plus bas pour la loi $t$ que pour la
 gaussienne, parce que la pondération réduit toutes les covariances, et non parce
 que les stations seraient moins corrélées.
 
@@ -921,7 +916,7 @@ que les stations seraient moins corrélées.
                      & \algname{ggfm} & $3{,}5$   & $0{,}11$ & $1000$ & $56$  & $0$  & $0{,}79$ & $0{,}80$ \\
                      & \algname{egfm} & $10$      & $0{,}11$ & $1000$ & $67$  & $0$  & $0{,}80$ & $0{,}79$ \\
     \addlinespace
-    \textsc{gnss}    & \algname{ggm}  & $1$       & $0{,}49$ & $966$  & $48$  & $0$  & $0{,}51$ & $0{,}67$ \\
+    \acs*{gnss}    & \algname{ggm}  & $1$       & $0{,}49$ & $966$  & $48$  & $0$  & $0{,}51$ & $0{,}67$ \\
                      & \algname{egm}  & $0{,}56$  & $0{,}39$ & $1015$ & $65$  & $0$  & $0{,}59$ & $0{,}74$ \\
                      & \algname{ggfm} & $0{,}5$   & $0{,}49$ & $371$  & $51$  & $0$  & $0{,}61$ & $0{,}61$ \\
                      & \algname{egfm} & $1{,}5$   & $0{,}39$ & $1000$ & $45$  & $0$  & $0{,}60$ & $0{,}61$ \\
@@ -938,24 +933,24 @@ que les stations seraient moins corrélées.
     graphe obtenu au point d'arrêt, extrait comme dans les scripts publiés
     (seuil sur $\abs{\Precision_{\ivar\ivarbis}}$ de $10^{-2}$ pour les modèles
     factoriels; pour \algname{ggm} et \algname{egm}, de $10^{-1}$ sur
-    \texttt{animals} et de $2{,}5\times10^{-2}$ sur \textsc{gnss}). \provConvergenceEcml}
+    \texttt{animals} et de $2{,}5\times10^{-2}$ sur \acs*{gnss}). \provConvergenceEcml}
   \label{tab:learning-rejeu-ecml23}
 \end{table}
 \footnotetext{Les scripts de trois configurations enchaînent plusieurs valeurs
 de $\regparam$, chacune partant du résultat de la précédente. Pour \algname{egm}
 sur \texttt{animals}, $\regparam=0$, $0{,}1$ puis $0{,}2$ demandent $40$, $1000$
-et $2$ itérations. Sur \textsc{gnss}, $\regparam=0$ demande $18$ itérations pour
+et $2$ itérations. Sur \ac{gnss}, $\regparam=0$ demande $18$ itérations pour
 \algname{ggm} et $30$ pour \algname{egm}, avant $948$ et $985$ à la valeur
 publiée.}
 
 Les graphes obtenus avec les réglages de l'article ne sont donc pas ceux qui
 minimisent le coût. Ils correspondent à la matrice obtenue au moment où
 l'optimiseur s'est arrêté. Pour les modèles factoriels, le rejeu retrouve la
-modularité publiée à $0{,}01$ près, et sur \textsc{gnss} le graphe
+modularité publiée à $0{,}01$ près, et sur \ac{gnss} le graphe
 d'\algname{egfm} se partage bien en trois groupes, à l'ouest, à l'est et aux
 basses altitudes. Pour \algname{ggm} et \algname{egm}, en revanche, la modularité
 du rejeu s'écarte de la valeur publiée, jusqu'à $0{,}16$ sur
-\textsc{gnss}\footnote{Sur \texttt{animals}, une version antérieure du script de
+\ac{gnss}\footnote{Sur \texttt{animals}, une version antérieure du script de
 \algname{ggm} commençait par une étape à $\regparam=0$ avant $0{,}075$. En la
 rétablissant, on retrouve la modularité publiée, $0{,}54$. Je n'ai pas trouvé
 d'explication pour les trois autres écarts. Les listes d'arêtes de l'article
@@ -990,7 +985,7 @@ choisi?
 
 \subsubsection{Noter un modèle sur des jours qu'il n'a pas vus}
 
-Prenons le réseau \textsc{gnss}. Chaque jour $\iobs$ donne un vecteur
+Prenons le réseau \ac{gnss}. Chaque jour $\iobs$ donne un vecteur
 $\x_\iobs\in\R^{\Nvar}$, qui contient les déplacements des $\Nvar$ stations,
 et l'on suppose que tous les jours suivent une même loi, centrée, de matrice
 $\MCov$. Estimer $\MCov$ ne donne pas seulement un graphe. On obtient une loi
@@ -1034,7 +1029,7 @@ les deux erreurs possibles sur $\regparam$. Trop petit, il laisse le modèle
 retenir les coïncidences des jours d'apprentissage. Trop grand, il efface des
 dépendances réelles.
 
-La note juge la loi apprise, et l'on ne dispose sur \textsc{gnss} d'aucun
+La note juge la loi apprise, et l'on ne dispose sur \ac{gnss} d'aucun
 graphe de référence qui permettrait de vérifier les arêtes une à une. On la
 complète donc par deux mesures: la stabilité du graphe lorsque l'on change les
 jours d'apprentissage, et, sur données simulées, la proportion des vraies
@@ -1054,7 +1049,7 @@ Ce critère ne garantit pas de retrouver les bonnes arêtes. Pour un problème
 voisin, où l'on régresse chaque variable sur les autres avec une pénalité
 $\ell_1$, \sidecite{meinshausen2006high} montrent que la pénalité la
 meilleure en prédiction laisse des arêtes en trop, et qu'il faut en prendre une
-plus grande pour retrouver le graphe. Les graphes \textsc{gnss} tracés plus loin ne
+plus grande pour retrouver le graphe. Les graphes \ac{gnss} tracés plus loin ne
 gardent que les $2\Nvar$ corrélations partielles les plus fortes, mais ce nombre est une
 convention, que le protocole ne choisit pas. D'autres critères visent
 directement le graphe. Certains retiennent les arêtes qui se maintiennent
@@ -1182,7 +1177,7 @@ retenait le plus grand rang de la grille.}.
 Le protocole suppose que chaque observation est une nouvelle mesure du même
 phénomène. Les trois jeux de données ne s'y prêtent pas de la même façon.
 
-Sur \textsc{gnss}, une observation est un jour. L'altitude d'une station change
+Sur \ac{gnss}, une observation est un jour. L'altitude d'une station change
 peu d'un jour à l'autre, avec une autocorrélation de $0{,}997$, et deux jours
 voisins ne sont donc pas deux mesures distinctes. On travaille par conséquent
 sur l'incrément journalier $\x_\iobs-\x_{\iobs-1}$. Il garde une
@@ -1214,8 +1209,8 @@ donnera qu'une description.
   \centering
   \input{gfx/tikZ/learning/protocole-ecml23-gnss.tex}
   \provProtocoleEcmlQR
-  \caption[Protocole de sélection: données \textsc{gnss}]{Les quatre méthodes
-    sur les incréments journaliers \textsc{gnss} ($\Nvar=20$), aux
+  \caption[Protocole de sélection: données \acs*{gnss}]{Les quatre méthodes
+    sur les incréments journaliers \acs*{gnss} ($\Nvar=20$), aux
     hyperparamètres choisis par \cref{eq:learning-selection}. $\circ$,
     $\square$: modèles gaussiens; $\bullet$, $\blacksquare$: loi $t$; ronds
     noirs: sans contrainte de rang; carrés rouges: modèles factoriels. À
@@ -1228,7 +1223,7 @@ donnera qu'une description.
   \label{fig:learning-protocole-gnss}
 \end{figure}
 
-Sur \textsc{gnss}, la loi $t$ est choisie avec $\hat\dof=5$ dans les cinq
+Sur \ac{gnss}, la loi $t$ est choisie avec $\hat\dof=5$ dans les cinq
 examens, et elle porte la note moyenne de $-25{,}0\pm1{,}8$ à
 $-18{,}2\pm1{,}5$ par jour (\cref{fig:learning-protocole-gnss}). Les cinq
 blocs ne sont pas équivalents, car les déplacements brusques n'y sont pas aussi
@@ -1258,8 +1253,8 @@ loi $t$, mais il subsiste sur les jours calmes.
     $\hat\regparam_b$, \algname{egm} & $0{,}0026$ & $0{,}0026$ & $0{,}0026$ & $0{,}0026$ & $0{,}0026$ \\
     \bottomrule
   \end{tabular}
-  \caption[Protocole examen par examen sur \textsc{gnss}]{Les cinq examens sur
-    les incréments \textsc{gnss}, d'environ $211$ jours chacun. Écart de note:
+  \caption[Protocole examen par examen sur \acs*{gnss}]{Les cinq examens sur
+    les incréments \acs*{gnss}, d'environ $211$ jours chacun. Écart de note:
     $L_b$ d'\algname{egm} moins $L_b$ de \algname{ggm}
     \cref{eq:learning-note-examen}, par jour. $\hat\regparam_b$: valeur retenue
     par \cref{eq:learning-selection}. \provProtocoleEcml}
@@ -1277,7 +1272,7 @@ contre $0{,}76\pm0{,}07$ pour \algname{egm} et $0{,}54\pm0{,}10$ pour
 \algname{ggfm}. L'écart entre \algname{egfm} et \algname{egm} reste
 toutefois dans la dispersion entre examens.
 
-Sur \textsc{gnss}, on ne peut pas savoir si ce gain en vraisemblance
+Sur \ac{gnss}, on ne peut pas savoir si ce gain en vraisemblance
 s'accompagne d'un meilleur graphe, puisque le vrai graphe est inconnu. On
 reprend donc les simulations du matériel supplémentaire de l'article, avec une
 matrice de précision $\Precision=\mat{L}+0{,}1\,\mat{I}$, où $\mat{L}$ est le
@@ -1303,7 +1298,7 @@ avec un gradient supérieur à $10^{-3}$, alors que tous ceux des modèles sans
 contrainte de rang convergent. Ces écarts mêlent donc l'effet du modèle et celui
 de l'optimisation.
 
-Sur \textsc{gnss}, le protocole garde une limite. Il suppose une seule
+Sur \ac{gnss}, le protocole garde une limite. Il suppose une seule
 structure de dépendance sur les trois années, alors qu'une éruption peut modifier les liens entre les
 stations. La loi $t$ donne moins de poids aux jours agités, mais elle ne
 décrit pas un tel changement, et le graphe obtenu est une moyenne sur la
@@ -1329,8 +1324,8 @@ propre à la contrainte factorielle.
   \centering
   \makebox[\textwidth][c]{\input{gfx/tikZ/learning/graphes-valides.tex}}
   \provGraphesValidesQR
-  \caption[Graphes \textsc{gnss} aux hyperparamètres validés]{Graphes appris
-    sur les incréments journaliers du réseau \textsc{gnss}, aux
+  \caption[Graphes \acs*{gnss} aux hyperparamètres validés]{Graphes appris
+    sur les incréments journaliers du réseau \acs*{gnss}, aux
     hyperparamètres choisis par \cref{eq:learning-selection}. Trait épais:
     arête retenue dans les cinq examens; trait fin: dans trois ou
     quatre. Couleurs: communautés du graphe tracé, en blanc une station
@@ -1377,7 +1372,7 @@ modèles factoriels, mais ils venaient de l'arrêt précoce.
 Une fois $\regparam$ choisi par les données et le minimum atteint, la
 vraisemblance elliptique garde donc son intérêt, sur données réelles comme
 simulées. La contrainte factorielle, elle, n'apporte rien à la
-vraisemblance sur \textsc{gnss}, et sur données simulées son effet ne peut
+vraisemblance sur \ac{gnss}, et sur données simulées son effet ne peut
 pas être séparé de la difficulté à l'optimiser.
 Les graphes très lisibles de l'article, groupés par le rang, tenaient pour
 une bonne part à un arrêt précoce de l'optimisation, qui agit comme une
@@ -1421,7 +1416,7 @@ corrigée par la théorie des matrices aléatoires, avec l'adaptation à cette
 moyenne des algorithmes de classification au plus proche centroïde et des
 $K$-moyennes. L'article contient aussi une variante de l'estimateur de
 covariance de \cite{tiomoko2019covariance}, dont le résultat est mitigé. J'ai
-choisi les expériences et les jeux de données réels, \textsc{eeg} et
+choisi les expériences et les jeux de données réels, d'\ac{eeg} et
 hyperspectraux, et participé à
 l'implémentation\footnote{\url{https://github.com/AmmarMian/icml-rmt-2024}.}.
 Les algorithmes d'optimisation ont été écrits pour l'essentiel par Florent
@@ -1554,7 +1549,7 @@ données.
   $25$ à $121$ pixels, pour $5$ à $24$ bandes conservées après réduction de
   dimension. Le rapport $\Nvar/\Nobs$ n'y est pas négligeable, et le traiter
   comme s'il l'était revient à ignorer la principale difficulté du problème.
-  Les données \textsc{eeg} considérées dans \cite{ICML24} offrent au contraire
+  Les données \ac{eeg} considérées dans \cite{ICML24} offrent au contraire
   un contre-exemple utile: les essais y sont assez longs pour que le régime
   classique s'applique, et l'on verra que la correction n'y apporte presque
   rien.
@@ -1942,8 +1937,8 @@ $0{,}1$, recentrées pour que leur somme soit nulle.}. On simule enfin, pour
 chaque $\imat$, $\Nobs$ observations gaussiennes de covariance $\MCov_\imat$.
 La moyenne corrigée est comparée aux moyennes de Fréchet usuelles calculées
 sur plusieurs estimateurs de covariance: la covariance empirique, les
-rétrécissements linéaires de Ledoit-Wolf \cite{LedoitWolf2004} et
-\algname{oas}, et le rétrécissement non linéaire de
+rétrécissements linéaires que sont l'\ac{lw} \cite{LedoitWolf2004} et
+le \ac{oas}, et le rétrécissement non linéaire de
 \cite{ledoit2020analytical}.
 
 \begin{figure}[!t]
@@ -1953,10 +1948,10 @@ rétrécissements linéaires de Ledoit-Wolf \cite{LedoitWolf2004} et
   \caption[Erreur d'estimation de la moyenne de Fréchet]{Distance
     \cref{eq:learning-distance-normalisee} entre la moyenne de Fréchet
     estimée et la vraie, en dimension $\Nvar=64$, moyenne sur $100$ tirages,
-    la vraie moyenne ayant un conditionnement de $100$. Moyennes de Fréchet des covariances empiriques (\textsc{scm}),
-    rétrécies linéairement (\textsc{lw}, \textsc{oas}) et rétrécies non
+    la vraie moyenne ayant un conditionnement de $100$. Moyennes de Fréchet des covariances empiriques (\acs*{scm}),
+    rétrécies linéairement (\acs*{lw}, \acs*{oas}) et rétrécies non
     linéairement (\textsc{lw-nl}), et moyenne corrigée
-    \cref{eq:learning-frechet-rmt} (\textsc{rmt}). Bandes: quantiles à
+    \cref{eq:learning-frechet-rmt} (\acs*{rmt}). Bandes: quantiles à
     $2{,}5$ et $97{,}5\,\%$. À gauche, l'erreur en fonction du nombre
     d'échantillons $\Nobs$ par covariance, à $\Nmat=10$ matrices; à droite,
     en fonction du nombre de matrices $\Nmat$, à $\Nobs=128$ échantillons.
@@ -2018,7 +2013,7 @@ de la partition produite. Nous avons donc confronté la méthode à deux applica
 choisies pour se placer de part et d'autre du régime de la
 \cref{def:learning-regime-rmt}.
 
-La première est la classification d'essais \textsc{eeg} d'imagerie motrice,
+La première est la classification d'essais \ac{eeg} d'imagerie motrice,
 sur quatre jeux de données publics accessibles par la plateforme
 \textsc{moabb}, avec le classifieur au plus proche centroïde de la
 \cref{def:learning-centroide}. Les essais y sont assez longs pour que
@@ -2048,7 +2043,7 @@ puisqu'il y en a une par pixel.
   \small
   \begin{tabular}{@{}llcccccc@{}}
     \toprule
-    & & \multicolumn{2}{c}{scm} & \multicolumn{2}{c}{Ledoit-Wolf} & \multicolumn{2}{c}{corrigée} \\
+    & & \multicolumn{2}{c}{\acs*{scm}} & \multicolumn{2}{c}{Ledoit-Wolf} & \multicolumn{2}{c}{corrigée} \\
     \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
     $\Nvar$ & $\Nobs$ & préc. & mIoU & préc. & mIoU & préc. & mIoU \\
     \midrule
@@ -2148,7 +2143,7 @@ L'écart publié sur \texttt{Salinas} tient donc au centrage, qui ne touchait qu
   \centering
   \input{gfx/tikZ/learning/protocole-rmt.tex}
   \provProtocoleQR
-  \caption[Protocole de validation sur \texttt{Indian Pines} et \texttt{Salinas}]{Précision globale selon la chaîne de traitement et le centrage des fenêtres, moyenne et écart type sur dix graines. \textsc{lw}: Ledoit-Wolf; \textsc{lw-nl}: rétrécissement non linéaire; \textsc{scm}: covariance empirique; \textsc{rmt}: moyenne corrigée. Dans les chaînes publiées, \textsc{lw} et \textsc{scm} utilisent des fenêtres centrées et \textsc{rmt} des fenêtres non centrées. Tirets: valeurs de \cite{ICML24} pour \textsc{scm} (vert) et \textsc{rmt} (rouge). \provProtocole}
+  \caption[Protocole de validation sur \texttt{Indian Pines} et \texttt{Salinas}]{Précision globale selon la chaîne de traitement et le centrage des fenêtres, moyenne et écart type sur dix graines. \acs*{lw}: Ledoit-Wolf; \textsc{lw-nl}: rétrécissement non linéaire; \acs*{scm}: covariance empirique; \acs*{rmt}: moyenne corrigée. Dans les chaînes publiées, \acs*{lw} et \acs*{scm} utilisent des fenêtres centrées et \acs*{rmt} des fenêtres non centrées. Tirets: valeurs de \cite{ICML24} pour \acs*{scm} (vert) et \acs*{rmt} (rouge). \provProtocole}
   \label{fig:learning-protocole}
 \end{figure}
 
@@ -2176,7 +2171,7 @@ La \cref{fig:learning-cartes-whuhi} montre les partitions des trois scènes pour
   \label{fig:learning-cartes-whuhi}
 \end{figure}
 
-Ce constat ne touche pas les résultats sur données simulées de la \cref{fig:learning-mse}, où toutes les méthodes reçoivent les mêmes covariances et où la vérité est connue. Il ne devrait pas non plus toucher la classification \textsc{eeg}: la même asymétrie existait dans le code, mais les signaux y sont filtrés en bande avant le calcul des covariances, si bien que la moyenne de chaque essai est presque nulle et que $\SCM_{\mathrm{c}}\simeq\SCM$. Il change en revanche la lecture du \cref{tab:learning-hyperspectral}: à $\cratio=0{,}2$ et à chaîne égale, la correction n'apporte pas de gain significatif sur une partition réelle.
+Ce constat ne touche pas les résultats sur données simulées de la \cref{fig:learning-mse}, où toutes les méthodes reçoivent les mêmes covariances et où la vérité est connue. Il ne devrait pas non plus toucher la classification \ac{eeg}: la même asymétrie existait dans le code, mais les signaux y sont filtrés en bande avant le calcul des covariances, si bien que la moyenne de chaque essai est presque nulle et que $\SCM_{\mathrm{c}}\simeq\SCM$. Il change en revanche la lecture du \cref{tab:learning-hyperspectral}: à $\cratio=0{,}2$ et à chaîne égale, la correction n'apporte pas de gain significatif sur une partition réelle.
 
 \begin{remark}[{Comparer des méthodes à code égal}]
 \label{rem:learning-lecons}
@@ -2222,7 +2217,7 @@ confirmé et ce qu'elle a corrigé.
       & $\Factorman{\Nvar}{\Nrank}$, rang faible plus diagonale
       & $\SPD{\Nvar}$ \\
     Confirmé
-      & gain de la loi $t$ sur la gaussienne, sur \textsc{gnss} et sur données
+      & gain de la loi $t$ sur la gaussienne, sur \acs*{gnss} et sur données
         simulées à queues lourdes
       & gain sur l'erreur quadratique, qui augmente avec $\Nmat$ et avec
         $\Nvar/\Nobs$ \\
@@ -2241,7 +2236,7 @@ confirmé et ce qu'elle a corrigé.
 Pour les graphes, la reprise a permis d'évaluer séparément la loi elliptique et
 la contrainte factorielle. Le choix du générateur $\densgen$ relève de la
 modélisation, et nous l'avions fait a priori en fixant une loi $t$ à $\dof=5$
-degrés de liberté. La validation croisée sur les données \textsc{gnss} retient
+degrés de liberté. La validation croisée sur les données \ac{gnss} retient
 la même valeur dans les cinq examens, et la loi $t$ y gagne $6{,}8$ en
 log-vraisemblance de test par jour sur la gaussienne. Sur données simulées,
 elle coûte au plus $0{,}05$ de F1 lorsque les données sont gaussiennes. Je

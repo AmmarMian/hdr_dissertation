@@ -40,13 +40,23 @@
     \foreach \x/\a/\b in {62/6/1.4,102/14/2.5,152/24/4,212/14/2.5,252/6/1.4}
       \draw[r] (\x,180) ellipse ({\a} and {\b});
   \end{tikzpicture}}
+% Volume II : la carte de l'Empire a l'echelle de l'Empire, dechiree (Borges,
+% 1946) ; trace par gfx/tikZ/title/gen_borges.py, memes epaisseurs que Flatland.
+\newcommand{\cartedelempire}[1]{%
+  \begin{tikzpicture}[x=#1mm,y=-#1mm,line cap=round,line join=round]
+    \tikzset{k/.style={draw=flink,line width=1.2*#1mm},m/.style={draw=black!60,line width=.8*#1mm},
+             h/.style={draw=flhair,line width=.8*#1mm},r/.style={draw=ctaccent,line width=1.6*#1mm}}
+    \input{gfx/tikZ/title/borges}
+  \end{tikzpicture}}
+\newif\iftpborges \ifnum\HDRVOLUME=2 \tpborgestrue\fi
+\iftpborges\nocite{SuarezMiranda1658}\fi % auteur imaginaire, entree de bibliographie reelle
 % Placement (reglable) : unite du dessin, ancre et position de la figure,
 % ligne de base du titre et de l'auteur (mm depuis le haut de la page).
 \providecommand{\tpUnit}{0.38}\providecommand{\tpFigAnchor}{north east}
-\providecommand{\tpFigX}{166}\providecommand{\tpFigY}{157}
+\providecommand{\tpFigX}{166}\iftpborges\providecommand{\tpFigY}{174}\else\providecommand{\tpFigY}{157}\fi
 \providecommand{\tpCapAnchor}{north east}\providecommand{\tpCapX}{162}\providecommand{\tpCapY}{229}
 \providecommand{\tpT}{82}\providecommand{\tpA}{142}
-\newsavebox{\vdgbox}\sbox{\vdgbox}{\flatland{\tpUnit}}
+\newsavebox{\vdgbox}\sbox{\vdgbox}{\iftpborges\cartedelempire{\tpUnit}\else\flatland{\tpUnit}\fi}
 \begin{titlepage}
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,
@@ -78,7 +88,7 @@
   % --- illustration
   \node[anchor=\tpFigAnchor] at ($(O)+(\tpFigX,\tpFigY)$) {\usebox{\vdgbox}};
   \node[anchor=\tpCapAnchor,text=black!45] at ($(O)+(\tpCapX,\tpCapY)$)
-    {\scriptsize\itshape d'après E.\,A. Abbott, \textup{Flatland}, 1884};
+    {\scriptsize\itshape \iftpborges d'après Suárez Miranda, \textup{Viajes de varones prudentes}, 1658, cité par J.\,L. Borges\else d'après E.\,A. Abbott, \textup{Flatland}, 1884\fi};
   % --- auteur
   \node[anchor=base west] at ($(O)+(\L,\tpA)$)
     {\cttitlefont\fontsize{24}{24}\selectfont Ammar Mian};

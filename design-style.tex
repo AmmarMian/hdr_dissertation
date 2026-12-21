@@ -254,6 +254,9 @@
 \newcommand{\ctchapterhook}{%
   \global\ct@papersfalse
   \ifnum\value{chapter}=\ct@prevchap\gdef\ct@mode{3}\else\gdef\ct@mode{2}\fi
+  % apres \appendix le compteur retombe a 0 (bibliographie) : sans ce test elle
+  % comptait comme chapitre 0 et remettait a zero le compte de la partie
+  \ifnum\value{chapter}<1 \gdef\ct@mode{3}\fi
   \xdef\ct@prevchap{\the\value{chapter}}}
 \newcommand{\ctpartmodehook}[1]{\gdef\ct@mode{1}\gdef\ct@prevchap{0}#1}
 % ecrits dans l'aux a l'expedition d'une page de chapitre numerote
@@ -273,14 +276,16 @@
 
 % ---------------------------------------------------------------------
 % 9. Lisere de tranche: 2,5 mm visibles, 3 mm de fond perdu, couleur de la
-%    partie. Chapitre: un segment a son rang dans la tranche; page de
-%    partie: un segment couvrant tous ses chapitres. Le nombre de chapitres
+%    partie. Chapitre: un trait court qui descend, de la premiere a la
+%    derniere page, dans la zone de son rang: sur la tranche, une oblique par
+%    chapitre. Page de partie: un segment couvrant tous ses chapitres. Le nombre de chapitres
 %    de chaque partie vient de l'aux (\ctpartcount); le rang d'un chapitre
 %    est la somme des chapitres des parties precedentes plus son numero.
 % ---------------------------------------------------------------------
 \newlength{\ctthumbtop}\setlength{\ctthumbtop}{34mm}
 \newlength{\ctthumbh}\setlength{\ctthumbh}{20mm}
 \newlength{\ctthumbw}\setlength{\ctthumbw}{2.5mm}
+\newlength{\ctthumbmark}\setlength{\ctthumbmark}{4mm}% hauteur du trait
 \newcount\ct@pp \newcount\ct@pbase \newcount\ct@pcnt
 \newcommand{\ct@pcountof}[1]{\@ifundefined{ct@pcount@#1}{0}{\csname ct@pcount@#1\endcsname}}
 \newcommand{\ctthumbdraw}{%
@@ -305,6 +310,15 @@
       \pgfmathsetlengthmacro{\hh}{\ct@pcnt*\ctthumbh-2mm}
     \fi
     \pgfmathsetlengthmacro{\yt}{-\ctthumbtop-\ct@idx*\ctthumbh-1mm}
+    \ifnum\ct@mode=2 % avancement dans le chapitre, entre 0 et 1
+      \def\ct@t{0}%
+      \@ifundefined{ct@first@\the\value{part}-\the\value{chapter}}{}{%
+        \edef\ct@f{\csname ct@first@\the\value{part}-\the\value{chapter}\endcsname}%
+        \edef\ct@l{\csname ct@last@\the\value{part}-\the\value{chapter}\endcsname}%
+        \pgfmathsetmacro{\ct@t}{max(0,min(1,(\value{page}-\ct@f)/max(1,\ct@l-\ct@f)))}}%
+      \pgfmathsetlengthmacro{\yt}{\yt-\ct@t*(\hh-\ctthumbmark)}
+      \pgfmathsetlengthmacro{\hh}{\ctthumbmark}
+    \fi
     \fill[\ct@col] (\xe-\ct@side*\ctthumbw,\yt) rectangle (\xe+\ct@side*3mm,\yt-\hh);
   \end{tikzpicture}}%
   \fi
@@ -332,13 +346,26 @@
   \end{tikzpicture}\endgroup}
 
 % ---------------------------------------------------------------------
-% 10. Tour de progression: une brique par page de droite du chapitre
-%     (pages blanches exclues), la page courante en rouge, inclinee.
-%     Posee sur la ligne de pied, dans la colonne de marge exterieure.
+% 10. Tours de progression: une tour par chapitre du volume, cote a cote,
+%     une brique par page de droite (pages blanches exclues). Celle du
+%     chapitre en cours se construit, page courante en rouge, inclinee; celles
+%     deja lues restent, estompees; celles a venir ne sont pas montrees.
+%     Posees sur la ligne de pied, dans la colonne de marge exterieure
+%     (30 mm; 5 tours au plus, soit 28 mm a 0,6 pt par unite).
 % ---------------------------------------------------------------------
 \def\ct@twrows{3,2,3,2,3,2,3,2,2,2,1,2,1,1,1,1,1,1,1,1}
 \newcount\ct@k \newcount\ct@r \newcount\ct@bricks \newcount\ct@cur
-\newcommand{\ct@tower}[2]{% #1 page dans le chapitre, #2 nombre de pages
+\newcount\ct@tw \newcount\ct@tc \newcount\ct@tp
+\newcommand{\ct@twpitch}{27}% pas entre deux tours, en unites (largeur 22.4)
+% nombre de pages de droite du chapitre #1 (cle partie-chapitre), ouverture
+% exclue, dans \ct@n (0 si inconnu: aux perime)
+\newcommand{\ct@rectos}[1]{\def\ct@n{0}%
+  \@ifundefined{ct@first@#1}{}{%
+    \edef\ct@f{\csname ct@first@#1\endcsname}\edef\ct@l{\csname ct@last@#1\endcsname}%
+    \pgfmathtruncatemacro\ct@n{floor((\ct@l+1)/2)-floor(\ct@f/2)-mod(\ct@f,2)}}}
+% #1 briques posees (page dans le chapitre), #2 nombre de pages,
+% #3 style des briques posees, #4 style de la derniere posee
+\newcommand{\ct@tower}[4]{%
   \ct@bricks=\ifnum#2>36 36\else#2\fi\relax
   \pgfmathtruncatemacro\ct@c{ceil(#1*\ct@bricks/#2)}\ct@cur=\ct@c\relax
   \ct@k=0 \ct@r=0
@@ -352,36 +379,65 @@
         \ifnum\ct@k>\ct@cur\else
           \pgfmathsetmacro\ct@x{\ct@xo+(\ct@cc-1)*7.7}%
           \ifnum\ct@k=\ct@cur\relax
-            \fill[ctaccent,rounded corners=.25pt,rotate around={7:(\ct@x+3.5,\ct@y+1.7)}]
-              (\ct@x,\ct@y+1.2) rectangle ++(7,3.4);
-          \else\fill[black!35,rounded corners=.25pt](\ct@x,\ct@y) rectangle ++(7,3.4);\fi
+            \path[#4] (\ct@x,\ct@y) rectangle ++(7,3.4);
+          \else\path[#3](\ct@x,\ct@y) rectangle ++(7,3.4);\fi
         \fi}%
       \global\advance\ct@r 1
     \fi}%
 }
+\tikzset{
+  ct tw now/.style={fill=black!50},
+  ct tw page/.style={fill=ctaccent,rotate around={7:(\ct@x+3.5,\ct@y+1.7)},shift={(0,1.2)}},
+  ct tw last/.style={fill=ctaccent},
+  ct tw past/.style={fill=black!17}}
 \newcommand{\ct@towerdraw}{%
-  \ifct@papers\else\ifnum\ct@mode=2
-  \edef\ct@key{\the\value{part}-\the\value{chapter}}%
-  \@ifundefined{ct@first@\ct@key}{}{%
+  \ifct@papers\else\ifnum\ct@mode=2 \ifodd\value{page}% pages de droite seulement
     \begingroup
-    \edef\ct@f{\csname ct@first@\ct@key\endcsname}%
-    \edef\ct@l{\csname ct@last@\ct@key\endcsname}%
-    \pgfmathtruncatemacro\ct@i{floor((\value{page}+1)/2)-floor(\ct@f/2)-mod(\ct@f,2)}%
-    \pgfmathtruncatemacro\ct@n{floor((\ct@l+1)/2)-floor(\ct@f/2)-mod(\ct@f,2)}%
-    \ifodd\value{page}\else\def\ct@i{0}\fi % pages de droite seulement
-    \ifnum\ct@n<1 \def\ct@i{0}\fi % aux perime (compilation par chapitre)
+    \edef\ct@key{\the\value{part}-\the\value{chapter}}%
+    \ct@rectos{\ct@key}%
+    \def\ct@i{0}%
+    \ifnum\ct@n>0
+      \pgfmathtruncatemacro\ct@i{floor((\value{page}+1)/2)-floor(\ct@f/2)-mod(\ct@f,2)}\fi
+    \ifnum\ct@i>\ct@n \let\ct@i\ct@n\fi % aux en retard d'une passe
     \ifnum\ct@i>0 % pas sur la page d'ouverture
-    \AtPageUpperLeft{\begin{tikzpicture}[overlay,x=0.8pt,y=0.8pt]
+    \AtPageUpperLeft{\begin{tikzpicture}[overlay,x=0.6pt,y=0.6pt]
       \pgfmathsetlengthmacro\ct@by{-(1in+\voffset+\topmargin+\headheight+\headsep+\textheight+\footskip)}%
       \pgfmathsetlengthmacro\ct@bx{1in+\hoffset+\oddsidemargin+\textwidth+\marginparsep}%
       \begin{scope}[shift={(\ct@bx,\ct@by)}]
-        \draw[black!35,line width=.3pt] (-1,-.6)--(23.4,-.6);
-        \ct@tower{\ct@i}{\ct@n}
+        \ct@tw=0 \ct@tp=1
+        \loop % parties du volume
+          \ct@tc=1
+          {\loop\ifnum\ct@tc>\ct@pcountof{\the\ct@tp}\relax\else
+            \ct@rectos{\the\ct@tp-\the\ct@tc}%
+            \edef\ct@this{\the\ct@tp-\the\ct@tc}%
+            % tours a venir : ni briques ni sol
+            \ifnum\ct@tp>\value{part}\def\ct@n{0}\fi
+            \ifnum\ct@tp=\value{part}\ifnum\ct@tc>\value{chapter}\def\ct@n{0}\fi\fi
+            \ifnum\ct@n>0
+              \begin{scope}[xshift=\the\ct@tw*\ct@twpitch*0.6pt]
+                \draw[black!35,line width=.3pt] (-1,-.6)--(23.4,-.6);
+                \ifx\ct@this\ct@key
+                  % derniere page du dernier chapitre du volume I (Perspectives):
+                  % la derniere brique est enfin posee droite
+                  \def\ct@twlast{ct tw page}%
+                  \ifnum\ct@i=\ct@n\relax \ifnum\ct@tp=2 \ifnum\ct@tc=\ct@pcountof{2}\relax
+                    \def\ct@twlast{ct tw last}\fi\fi\fi
+                  \ct@tower{\ct@i}{\ct@n}{ct tw now}{\ct@twlast}%
+                \else
+                  \ct@tower{\ct@n}{\ct@n}{ct tw past}{ct tw past}%
+                \fi
+              \end{scope}
+              \global\advance\ct@tw 1
+            \fi
+            \advance\ct@tc 1
+          \repeat}%
+          \advance\ct@tp 1
+        \ifnum\ct@tp<5 \repeat
       \end{scope}
     \end{tikzpicture}}%
     \fi
-    \endgroup}%
-  \fi\fi}
+    \endgroup
+  \fi\fi\fi}
 % la section « Articles reproduits » coupe la tour jusqu'au chapitre suivant
 \patchcmd{\joinedpapers}{\phantomsection}{\global\ct@paperstrue\phantomsection}{}{\PackageWarning{design-style}{joinedpapers non patche}}
 % Dessins a l'expedition (tour, lisere, enregistrement dans l'aux) :

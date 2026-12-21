@@ -27,58 +27,56 @@ gagner le traitement du signal comme il a gagné presque tout le reste.
   \label{fig:perspectives-pente}
 \end{figure}
 
-Pour continuer, deux directions se présentent (\cref{fig:perspectives-pente}). La première consiste à
-descendre encore la pente. On peut le faire de deux façons: en construisant
-des modèles plus gros, ce qui, pour des données sur le cône, revient à
-définir des mécanismes d'attention et des transformers opérant sur des
-matrices définies positives; ou en construisant des modèles plus rapides, à
-l'aide de géométries moins coûteuses que celle du cône, notamment pour les
-matrices de rang faible qu'appellent les données hyperspectrales. La
-\cref{sec:perspectives-fuite} décrit ces deux pistes, sur lesquelles je
-travaille déjà avec Florent Bouchard et Matthieu Verlynde. Elle se termine sur
-une difficulté que je ne sais pas résoudre: ce que l'on gagne en efficacité
-d'un côté, on le dépense presque toujours de l'autre, en entraînant des
-modèles plus gros ou plus nombreux. Cet effet rebond me concerne
-directement, puisque mes deux pistes à court terme en forment les deux
-termes.
+Pour continuer, deux directions se présentent (\cref{fig:perspectives-pente}).
+La première consiste à descendre encore la pente. On peut le faire en
+construisant des modèles plus gros, ce qui, pour des données sur le cône, revient
+à définir des transformers opérant sur des matrices définies positives. On peut
+aussi construire des modèles plus rapides, avec des algorithmes de calcul de
+moyenne moins coûteux, puis avec d'autres géométries que celle du cône.
+La \cref{sec:perspectives-fuite} décrit
+ces travaux, déjà engagés avec Florent Bouchard, Hugo Brehier et Matthieu
+Verlynde. Elle se termine sur une difficulté que je ne sais pas résoudre: ce que
+l'on gagne en efficacité d'un côté, on le dépense presque toujours de l'autre,
+en entraînant des modèles plus gros ou plus nombreux.
 
 La seconde direction consiste à remonter la pente, c'est-à-dire à revenir vers
 la physique du signal et vers des questions dont l'horizon est plus lointain.
-La \cref{sec:perspectives-phase} part de l'interférométrie radar, où la phase
-accumulée le long d'une boucle d'acquisitions n'est pas toujours nulle,
-contrairement à ce que prédisent les modèles usuels. Lue dans le cadre de la
-géométrie différentielle, cette phase est une phase géométrique, au sens de
-Berry et Pancharatnam \sidecite{Berry1984,Pancharatnam1956}, c'est-à-dire une
-mesure de la courbure de l'espace dans lequel évoluent les états du signal.
-Son étude demande à la fois un modèle physique, une géométrie et un cadre
-statistique pour l'estimer en présence de bruit. Je préfère cette direction
-pour le long terme, et j'y ai le plus de pistes.
+Elle est née de rencontres entre le \acs{listic} et le \textsc{gipsa}-lab, où
+Nicolas Le Bihan et Pierre-Olivier Amblard travaillent sur la phase géométrique,
+au sens de Berry et Pancharatnam \sidecite{Berry1984,Pancharatnam1956}. La
+\cref{sec:perspectives-phase} cherche cette phase en interférométrie radar, où
+la phase accumulée le long d'une boucle d'acquisitions n'est pas toujours nulle,
+contrairement à ce que prédisent les modèles usuels. Son étude demande à la fois
+un modèle physique, une géométrie et un cadre statistique pour l'estimer en
+présence de bruit. Je préfère cette direction pour le long terme, et j'y ai le
+plus de pistes.
 
 Les deux sections n'ont donc pas le même statut. La première prolonge
 directement les \cref{ch:learning,ch:spdnet} et referme ainsi la période que
 j'ai consacrée à l'apprentissage. La seconde ouvre un programme de recherche
 pour les années qui viennent, en collaboration avec Nicolas Le Bihan et
 Pierre-Olivier Amblard au \textsc{gipsa}-lab, où je suis accueilli en
-délégation \textsc{cnrs} depuis septembre 2026. Les moyens et le calendrier
+délégation \acs{cnrs} depuis septembre 2026. Les moyens et le calendrier
 de l'ensemble sont rassemblés dans la \cref{sec:perspectives-moyens}.
 
 % ======================================================================
 \section{La fuite en avant}
 \label{sec:perspectives-fuite}
 
+Les deux pistes de cette section poursuivent le travail du \cref{ch:spdnet}, qui
+consiste à adapter l'apprentissage profond à des représentations définies
+positives. La première change d'architecture, et la seconde cherche à réduire le
+coût des opérations sur lesquelles ces architectures reposent.
+
 \subsection{Plus gros: l'attention sur le cône}
 \label{sec:perspectives-transformers}
 
-Les réseaux du \cref{ch:spdnet} enchaînent des couches qui transforment une
-matrice de covariance en une autre: changement de dimension par une matrice de
-Stiefel, rectification des valeurs propres, normalisation par batch. Chaque
-couche traite une représentation à la fois. Lorsque les données se présentent
-comme une suite de matrices, par exemple une série temporelle d'images
-\textsc{rso} dont chaque date est résumée par une covariance locale, ou un
-signal \textsc{eeg} découpé en fenêtres, rien dans ces architectures ne permet
-de mettre les matrices en relation les unes avec les autres. Dans
-l'apprentissage profond euclidien, ce rôle est tenu par le mécanisme
-d'attention \sidecite{Vaswani2017}. Pour une suite de représentations
+Les réseaux du \cref{ch:spdnet} traitent une matrice de covariance à la fois. Or
+les données se présentent souvent comme une suite de matrices: une série
+temporelle d'images \ac{rso} dont chaque date est résumée par une covariance
+locale, ou un signal d'\ac{eeg} découpé en fenêtres. Dans l'apprentissage
+profond euclidien, c'est le mécanisme d'attention \sidecite{Vaswani2017} qui met
+en relation les éléments d'une telle suite. Pour des représentations
 $\{\vector{h}_j\}_{j=1}^{T}$, la sortie associée à la position $i$ s'écrit:
 \begin{equation}
   \vector{h}'_i = \sum_{j=1}^{T} \alpha_{ij}\, \mat{W}_V \vector{h}_j,
@@ -89,100 +87,101 @@ $\{\vector{h}_j\}_{j=1}^{T}$, la sortie associée à la position $i$ s'écrit:
   \label{eq:perspectives-attention}
 \end{equation}
 où $\mat{W}_Q$, $\mat{W}_K$ et $\mat{W}_V$ sont des matrices apprises et $d$ la
-dimension des requêtes.
-
-On remarquera que $\vector{h}'_i$ est une moyenne pondérée, ce qui ramène la
-question à celle que les \cref{ch:learning,ch:spdnet} ont déjà rencontrée: il
-s'agit de définir, sur le cône, un score de similarité et une moyenne.
+dimension des requêtes. Un transformer comporte, autour de cette attention, une
+formation des jetons, un encodage de position, des connexions résiduelles, des
+normalisations et des couches denses. Chacune de ces briques est construite avec
+des sommes et des produits scalaires, et aucune ne se transporte directement sur
+$\SPD{\Nvar}$.
 
 Le post-doctorat de Hugo Brehier, mené avec Florent Bouchard et Sylvain
-Chevallier entre octobre 2024 et décembre 2025, a porté sur la construction
-d'un transformer complet dont les jetons sont des matrices
-$\MCov_i\in\SPD{\Nvar}$, $i\in\{1,\dots,T\}$. Chaque brique de l'architecture
-euclidienne y reçoit une contrepartie qui préserve la positivité:
-\begin{itemize}
-  \item le plongement des jetons est une couche \BiMap{}, partagée par toutes
-    les positions, et l'encodage de position ajoute à chaque jeton une matrice
-    semi-définie positive apprise, paramétrée par un facteur de Cholesky ou
-    par un vecteur, $\MCov_i \leftarrow \MCov_i + \vector{p}_i\vector{p}_i^\T$;
-  \item les requêtes, clés et valeurs sont obtenues par trois couches
-    \BiMap{}, $\mat{Q}_i = \mat{W}_Q^\T\MCov_i\mat{W}_Q$, et de même pour
-    $\mat{K}_i$ et $\mat{V}_i$;
-  \item la normalisation de couche ramène chaque jeton à un déterminant
-    unité, ou à une matrice de corrélation, puis lui rend une échelle apprise;
-  \item la couche dense est une composition de couches \BiMap{} et \ReEig{},
-    et les connexions résiduelles sont des sommes, qui restent dans le cône;
-  \item la séquence est résumée par une moyenne log-euclidienne de ses jetons,
-    ou par un jeton de classe appris.
-\end{itemize}
-L'attention elle-même repose sur la métrique
+Chevallier entre octobre 2024 et décembre 2025, a porté sur la construction d'un
+transformer complet dont les jetons sont des matrices $\MCov_i\in\SPD{\Nvar}$,
+$i\in\{1,\dots,T\}$. Les requêtes, les clés et les valeurs y sont obtenues par
+trois couches \BiMap{}, $\mat{Q}_i = \mat{W}_Q^\T\MCov_i\mat{W}_Q$, et de même
+pour $\mat{K}_i$ et $\mat{V}_i$. L'attention repose sur la métrique
 log-euclidienne\sideref{def:context-riemann-logeuclidienne}{Métrique
-log-euclidienne}. Le score compare les logarithmes des requêtes et des clés,
+log-euclidienne}, pour laquelle le score et la moyenne pondérée ont une forme
+close:
 \begin{equation}
   s_{ij} = \frac{\langle \logm\mat{Q}_i, \logm\mat{K}_j\rangle}{\sqrt{d}},
-  \label{eq:perspectives-score-angle}
-\end{equation}
-ce qui revient à mesurer l'angle entre les deux matrices vues depuis
-l'identité, et la somme pondérée devient une moyenne de Fréchet
-pondérée\sideref[0.3cm]{def:context-riemann-frechet}{Moyenne de Fréchet} pour
-cette métrique, qui a une forme close:
-\begin{equation}
+  \qquad
   \MCov'_i = \expm\Big(\sum_{j=1}^{T}\alpha_{ij}\logm\mat{V}_j\Big).
   \label{eq:perspectives-attention-le}
 \end{equation}
-Sur des suites de matrices de Wishart de dimension $28$, réparties en trois
-classes selon la forme de leur matrice d'échelle, le score
-\cref{eq:perspectives-score-angle} atteint entre $97$ et $99$~\% de bonnes
-classifications selon les variantes, alors qu'un score fondé sur la distance
-log-euclidienne entre $\mat{Q}_i$ et $\mat{K}_j$, proposé dans la littérature
-pour l'attention sur le cône, plafonne à $63$~\%. Les premiers essais sur des
-signaux \textsc{eeg} de sommeil (base \textsc{mass}) donnent $78$~\% de
-bonnes classifications sur cinq stades. Ces résultats restent préliminaires
-et n'ont pas encore été publiés.
-% A VERIFIER (Ammar): chiffres repris des notes de travail de H. Brehier
-% (tableaux Wishart 1 et 2, MASS) ; references de la litterature (attention
-% log-euclidienne : Pan et al. 2022 « MAtt », Qin et al. 2024) a ajouter.
+Cette forme close avait déjà été employée pour l'attention sur des covariances
+d'\ac{eeg} \sidecite[-0.4cm]{pan2022matt}, puis dans des transformers qui
+conservent la structure définie positive tout au long des couches
+\sidecite[0.6cm]{seraphim2024structure}. Le travail mené avec Hugo Brehier s'inscrit dans cette
+lignée.
+Les premiers essais, sur des matrices simulées et sur des signaux \ac{eeg} de
+sommeil, montrent que cette architecture s'entraîne et que le choix du score a un
+effet important sur la classification. Ces résultats restent préliminaires et
+n'ont pas encore été publiés.
+% Resultats chiffres retires a la demande d'Ammar (2026-12-16).
 
-Tout, dans cette architecture, est log-euclidien, ce qui la rend calculable
-en forme close mais lui retire l'invariance par congruence qui motivait la
-couche \SPDnet{}, et le score \cref{eq:perspectives-score-angle} dépend en
-outre du choix de l'identité comme point de référence. La version affine
-invariante de \cref{eq:perspectives-attention-le} demande $T$ moyennes de
-Karcher pondérées par couche, calculées chacune par un algorithme de point
-fixe dont chaque itération coûte des décompositions spectrales en
-$\mathcal{O}(\Nvar^3)$. On retrouve le problème de coût de la normalisation
-par batch du \cref{ch:spdnet}, aggravé par le nombre de positions. La suite de
-ce travail se ramène donc à deux objectifs:
+Ce premier modèle laisse plusieurs questions ouvertes, que l'on peut rattacher aux
+briques de l'architecture:
 \begin{itemize}
-  \item établir si une attention fondée sur la moyenne de Karcher pondérée, et
-    sur un score qui ne dépend pas d'un point de référence, apporte un gain
-    mesurable sur la version log-euclidienne, à nombre de paramètres égal, sur
-    des données \textsc{eeg} et des séries temporelles d'images \textsc{rso};
-  \item disposer pour cette moyenne d'une approximation en forme close et de
-    son gradient explicite, comme pour la normalisation par batch, avec un coût
-    du même ordre que celui de la variante log-euclidienne.
+  \item \emph{les jetons.} Découper un signal en $T$ fenêtres laisse peu
+    d'échantillons pour estimer chaque covariance, et une séquence plus longue est
+    donc faite de jetons plus bruités. On retrouve le régime des
+    \cref{ch:robust-detection,ch:learning}. Les estimateurs robustes ou structurés
+    et les corrections issues des matrices aléatoires pourraient y être utilisés
+    à l'entrée du réseau, ou leur incertitude transmise à l'attention;
+  \item \emph{l'attention.} Le score et la moyenne de
+    \cref{eq:perspectives-attention-le} dépendent de la métrique. La métrique
+    log-euclidienne n'est pas invariante par congruence, et son score prend
+    l'identité comme point de référence. Une version affine invariante\sideref{def:context-riemann-metriquenaturelle}{Métrique affine-invariante} demande $T$
+    moyennes pondérées par couche, sans forme close;
+  \item \emph{les connexions résiduelles et l'encodage de position.} La somme de
+    deux matrices définies positives reste dans le cône, mais elle ne peut
+    qu'augmenter les valeurs propres, et l'effet s'accumule avec la profondeur. Il
+    reste à définir une connexion résiduelle qui permette d'empiler des couches, par
+    exemple en suivant une géodésique, et un encodage de position qui ne masque pas
+    la covariance du jeton;
+  \item \emph{l'apprentissage.} Les poids des couches \BiMap{} sont contraints à la
+    variété de Stiefel, et la rétropropagation traverse des décompositions
+    spectrales dont la différentiation automatique devient instable lorsque des
+    valeurs propres sont proches (\cref{sec:spdnet-backprop}). Ces difficultés, déjà présentes pour des
+    réseaux de quelques couches, limitent la profondeur que l'on peut atteindre.
 \end{itemize}
-Si l'attention de Karcher s'avère trop coûteuse à l'échelle, la comparaison
-gardera son intérêt, puisqu'elle mesurera ce que coûte l'invariance par
-congruence dans une architecture de ce type.
 
-\subsection{Plus rapide: des géométries alternatives}
+Une question plus générale se pose avant celles-ci: l'apport de la géométrie dans
+un modèle de cette taille. Un transformer euclidien appliqué aux logarithmes des
+matrices est bien plus simple à mettre en œuvre, et il peut apprendre en partie ce
+que l'on impose ici par construction, à condition de disposer d'assez de données.
+L'objectif est donc d'établir dans quels régimes la structure reste utile, en
+fonction du nombre de séquences annotées, de la longueur de la séquence et du
+bruit d'estimation des jetons, à nombre de paramètres égal. Les signaux
+\ac{eeg} et les séries temporelles d'images \ac{rso}, où les annotations
+sont rares, se prêtent à cette comparaison. On s'attend à ce que la géométrie y
+apporte davantage que dans les domaines où les grands modèles ont été développés.
+
+\subsection{Plus rapide: des moyennes en forme close aux géométries alternatives}
 \label{sec:perspectives-rangfaible}
 
-La seconde façon de descendre la pente consiste à aller plus vite. Le cône
-$\SPD{\Nvar}$ est commode, mais toutes ses opérations passent par des
-décompositions spectrales de matrices $\Nvar\times\Nvar$. Pour les données
+La seconde piste part du travail sur la normalisation par batch. En
+\cref{sec:spdnet-batchnorm-moyennes}, on a remplacé la moyenne
+géométrique\sideref{def:context-riemann-frechet}{Moyenne de Fréchet}, dont
+l'algorithme est itératif, par des moyennes en forme close munies de leur gradient.
+Ces moyennes se prêtent aussi au cas pondéré, dont l'attention a besoin. Pour la
+moyenne géométrique des moyennes arithmétique et harmonique, par exemple, il suffit
+de pondérer les deux moyennes dont elle est issue. L'invariance par congruence est
+conservée, et le coût ne dépend pas d'un nombre d'itérations. Il reste à
+caractériser l'écart à la moyenne géométrique pondérée, en particulier lorsque les
+poids sont concentrés sur quelques matrices.
+
+Ces algorithmes réduisent le nombre de décompositions spectrales, mais chacune
+porte toujours sur une matrice $\Nvar\times\Nvar$. Pour les données
 hyperspectrales, où $\Nvar$ est le nombre de bandes et dépasse couramment la
 centaine, ce coût devient prohibitif dès que l'on manipule un grand nombre de
 matrices, comme dans le partitionnement de la
-\cref{subsec:learning-hyperspectral}. Il est en outre en partie inutile. Le
-modèle de mélange linéaire suppose en effet que chaque pixel est une
-combinaison d'un petit nombre de spectres purs, de sorte que la covariance
-des données est, au bruit près, de rang $\Nrank\ll\Nvar$.
-
-Cette remarque conduit à remplacer le cône par une variété de matrices
-semi-définies positives de rang fixé. Une telle matrice s'écrit
-$\MCov = \mat{U}\mat{\Lambda}\mat{U}^\T$, avec
+\cref{subsec:learning-hyperspectral}. Il est alors nécessaire de changer de
+géométrie. Le modèle de mélange linéaire suppose en effet que chaque pixel est
+une combinaison d'un petit nombre de spectres purs, de sorte que la covariance
+des données est, au bruit près, de rang $\Nrank\ll\Nvar$. On peut donc remplacer
+le cône par une variété de matrices semi-définies positives de rang fixé. Une
+telle matrice s'écrit $\MCov = \mat{U}\mat{\Lambda}\mat{U}^\T$, avec
 $\mat{U}\in\Stiefel{\Nvar}{\Nrank}$ et $\mat{\Lambda}\in\SPD{\Nrank}$, et la
 géométrie quotient associée\sideref[-1cm]{sec:context-riemann-quotient}{Variétés quotients et rang faible} \cite{bonnabel2009riemannian} sépare la
 partie « sous-espace », qui vit sur une variété de
@@ -195,7 +194,7 @@ même idée, et sa version elliptique a été traitée dans
 
 Le travail en cours avec Matthieu Verlynde et Florent Bouchard porte sur la
 définition et le calcul de moyennes sur ces variétés, avec pour premier objet
-le partitionnement d'images hyperspectrales. Deux questions le structurent:
+le partitionnement d'images hyperspectrales. On s'intéresse à deux questions:
 \begin{itemize}
   \item parmi les moyennes que l'on peut définir sur les matrices de rang fixé,
     lesquelles admettent une forme close ou un algorithme dont le coût par
@@ -224,8 +223,8 @@ sur les architectures, est réinvesti dans des modèles plus gros, entraînés s
 plus de données, et plus souvent.
 
 Les deux sections qui précèdent n'y échappent pas. La
-\cref{sec:perspectives-rangfaible} rend une moyenne sur le cône dix ou cent fois
-moins chère, et la \cref{sec:perspectives-transformers} propose d'en calculer
+\cref{sec:perspectives-rangfaible} rend une moyenne sur le cône beaucoup moins
+chère, et la \cref{sec:perspectives-transformers} propose d'en calculer
 $T$ par couche, dans un réseau qui en compte plusieurs. Mes deux pistes à
 court terme forment ainsi, à elles deux, une petite démonstration du paradoxe
 de Jevons, et je laisse au lecteur le soin de décider laquelle des deux est la
@@ -242,7 +241,7 @@ puisqu'elle fixe la taille de modèle que les données justifient.
 
 Je mènerai ces deux pistes à leur terme, parce qu'elles prolongent des
 travaux engagés, que les personnes et les outils sont en place, avec le
-post-doctorat de Thibault Pautrel jusqu'en 2027 et la bibliothèque SPD Learn
+post-doctorat de Thibault Pautrel jusqu'en 2027 et la bibliothèque \textsc{spd} Learn
 \cite{PREP26}, et parce qu'elles referment des questions laissées ouvertes
 aux \cref{ch:learning,ch:spdnet}. Elles m'intéressent toutefois moins pour la
 suite, d'abord en raison de l'artillerie qu'elles demandent, en calcul comme
@@ -255,10 +254,48 @@ production du code qui les accompagne.
 \section{Le recul vers la physique du signal}
 \label{sec:perspectives-phase}
 
-\subsection{Une première boucle: la phase de fermeture}
+\subsection{L'origine du projet}
+\label{sec:perspectives-origine}
+
+Cette direction vient d'une rencontre. Lors d'échanges entre le \acs{listic}
+et le \textsc{gipsa}-lab, j'ai découvert les travaux de Nicolas Le Bihan et de
+Pierre-Olivier Amblard sur la phase géométrique. Lorsqu'un système physique
+parcourt une boucle dans l'espace de ses états, il peut revenir à son point de
+départ avec une phase supplémentaire, qui ne dépend que de la forme de la boucle.
+Pancharatnam l'a décrite pour la lumière polarisée \cite{Pancharatnam1956} et
+Berry en mécanique quantique \cite{Berry1984}. Nicolas Le Bihan et ses
+collaborateurs l'ont observée sur des ondes élastiques \sidecite{Boulanger2012}
+et ont décrit sa distribution pour des ondes polarisées en milieu aléatoire
+\sidecite[0.6cm]{Boulanger2013}. Avec Julien Flamant et Pierre-Olivier Amblard,
+il l'a ensuite étudiée pour les signaux bivariés \sidecite[2.4cm]{LeBihan2024}.
+
+Je souhaitais travailler avec eux, et j'ai donc cherché où cette phase pouvait
+apparaître dans des données que je connaissais. L'article de De Zan et al.
+\sidecite[2.6cm]{DeZan2015} fait ce lien pour l'imagerie radar. Les auteurs y
+montrent que la phase accumulée sur une boucle de trois interférogrammes n'est
+pas toujours nulle, et la rapprochent de l'invariant de Bargmann, dont
+l'argument est une phase géométrique. J'en ai tiré deux constats, qui
+correspondent aux deux sections suivantes:
+\begin{itemize}
+  \item du côté de la décision, la loi de cette phase en l'absence d'effet
+    physique est peu étudiée, et il existe peu de tests pour affirmer qu'elle est
+    non nulle;
+  \item du côté de la géométrie, l'interprétation n'a pas été poursuivie
+    au-delà du cas d'un seul canal. Je n'ai pas trouvé de travaux sur la phase
+    géométrique en interférométrie polarimétrique, où l'état d'un pixel est
+    pourtant un vecteur de polarisation, comme dans les travaux
+    du \textsc{gipsa}-lab.
+\end{itemize}
+
+Ce projet prolonge aussi les chapitres précédents. Les matrices de covariance des
+\cref{ch:learning,ch:spdnet} sont réelles, et l'information de phase en est
+absente. La phase de fermeture se lit au contraire dans une matrice de covariance
+complexe, calculée entre les dates d'acquisition.
+
+\subsection{Décider si une phase de fermeture est nulle}
 \label{sec:perspectives-fermeture}
 
-Considérons trois images \textsc{rso} complexes d'une même scène, acquises aux
+Considérons trois images \ac{rso} complexes d'une même scène, acquises aux
 dates $t_1$, $t_2$ et $t_3$ et recalées. Sur une cellule de $\Nobs$ pixels
 voisins, supposés homogènes, on forme les cohérences empiriques
 \begin{equation}
@@ -267,137 +304,192 @@ voisins, supposés homogènes, on forme les cohérences empiriques
   {\sqrt{\sum_{\iobs=1}^{\Nobs}|x_{a\iobs}|^2\sum_{\iobs=1}^{\Nobs}|x_{b\iobs}|^2}},
   \qquad a,b\in\{1,2,3\},
 \end{equation}
-qui sont les coefficients hors diagonale de la matrice de covariance empirique
-normalisée des trois dates\sideref{sec:context-definition-complex}{Cas
-complexe}. La phase de fermeture de la cellule est définie comme suit:
+qui sont les coefficients de la matrice de covariance empirique normalisée des
+trois dates\sideref{sec:context-definition-complex}{Cas complexe}. La phase de
+fermeture de la cellule est définie comme suit:
 \begin{equation}
   \hat{\Phi} = \arg\left(\hat{\gamma}_{12}\,\hat{\gamma}_{23}\,\hat{\gamma}_{31}\right).
   \label{eq:perspectives-fermeture}
 \end{equation}
-Pour un seul pixel, $\hat{\Phi}$ est identiquement nulle, puisque les phases
-des trois interférogrammes se compensent exactement. Pour une cellule de
-plusieurs pixels, les modèles interférométriques usuels, où la phase de chaque
-date est commune à toute la cellule, prédisent encore une fermeture nulle en
-moyenne. De Zan et al. \sidecite{DeZan2015} ont montré que ce n'est plus le cas dès que la
-cellule contient au moins deux mécanismes de diffusion qui évoluent
-différemment au cours du temps. L'humidité du sol en est l'exemple le plus
-étudié, et les biais qu'elle introduit dans la mesure des déformations ne
-sont pas négligeables \sidecite{Ansari2021}.
+Si l'on note $\vector{u}_a$ le vecteur normalisé des $\Nobs$ pixels de la date
+$a$, chaque cohérence est un produit hermitien entre deux de ces vecteurs, et
+$\hat{\gamma}_{12}\hat{\gamma}_{23}\hat{\gamma}_{31}$ est leur invariant de
+Bargmann \sidecite{Bargmann1964}. Il ne change pas lorsque l'on multiplie une
+image par une phase commune à toute la cellule, comme celle d'un déplacement ou
+de l'atmosphère. Les modèles interférométriques usuels, qui ne comportent que des
+phases de ce type, prédisent donc une fermeture nulle en moyenne. Pour
+qu'elle ne le soit plus, il faut que la cellule contienne au moins deux
+mécanismes de diffusion qui évoluent différemment au cours du temps
+\cite{DeZan2015}. L'humidité du sol en
+est l'exemple le plus étudié, et les biais observés dans la mesure des
+déformations ne sont pas négligeables \sidecite[-2.7cm]{Ansari2021}.
 
-On peut lire \cref{eq:perspectives-fermeture} autrement. À une normalisation
-près, $\hat{\gamma}_{ab}$ est le produit hermitien entre les vecteurs
-$\vector{u}_a = (x_{a1},\dots,x_{a\Nobs})$ normalisés, qui représentent chaque
-date. Le produit $\hat{\gamma}_{12}\hat{\gamma}_{23}\hat{\gamma}_{31}$ est
-donc un invariant de Bargmann: il ne change pas lorsque l'on multiplie chaque
-$\vector{u}_a$ par une phase arbitraire, et son argument est la phase
-géométrique de Pancharatnam du triangle formé par les trois états
-\sidecite{Pancharatnam1956}. La phase de fermeture mesure la courbure de
-l'espace des états parcouru par le signal d'une date à l'autre. Cette lecture,
-classique en optique, ne semble pas avoir été faite en interférométrie radar.
+En pratique, $\hat{\Phi}$ est estimée sur un nombre fini de pixels et n'est
+jamais exactement nulle. Zwieback et al. \sidecite[-1.6cm]{Zwieback2016} ont proposé un
+test de Wald, fondé sur la covariance asymptotique des cohérences, qui suppose
+connu le nombre de vues indépendantes. Or les pixels d'une image \ac{rso}
+sont corrélés, et ce nombre est inférieur au nombre de pixels. Avec Robin Dussaud
+et Nicolas Le Bihan, on a cherché à se passer de cette connaissance.
 
-Le premier travail de cette direction porte sur la décision. Pour savoir si
-une zone de $M$ cellules présente une fermeture non nulle, on modélise les
-fermetures $\hat{\Phi}_\ell$, $\ell\in\{1,\dots,M\}$, par des lois de von
-Mises de moyenne commune $\mu$ et de concentration $c\,\kappa_\ell$. La
-précision $\kappa_\ell$ se calcule à partir des trois cohérences de la
-cellule et du nombre de pixels, par la formule au premier ordre de De Zan, et
-$c>0$ est un facteur d'échelle inconnu, commun à la zone, qui absorbe la
-corrélation entre pixels voisins et l'écart au nombre nominal de vues. Le test
-du rapport de vraisemblance généralisé de $\mu=0$ contre $\mu\neq0$, avec $c$
-inconnu sous les deux hypothèses, ne dépend que des précisions relatives des
-cellules, et son seuil s'obtient par une loi de Fisher $F(1,M-1)$, quelle que
-soit la valeur de $c$. On retrouve ici la démarche du \cref{ch:robust-detection}:
-un paramètre d'échelle inconnu, éliminé par invariance. Sur des données \textsc{uavsar} et
-Sentinel-1, la précision calculée avec le nombre nominal de vues est trop
-optimiste d'un facteur deux à dix, et un test qui l'utilise telle quelle
-détecte une fermeture dans une large part de zones où rien ne change. Ce
-travail, mené avec Robin Dussaud et Nicolas Le Bihan à partir du stage de
-master~2 de Robin Dussaud, a été plus rapide que la rédaction de ce
-mémoire\footnote{Il figure parmi les perspectives par fidélité à la
-chronologie: au moment où je l'ai inscrit dans le plan de ce chapitre,
-c'était une piste. J'ai mis suffisamment de temps à rédiger le reste pour que
-l'article soit écrit entre-temps \cite{PREP26c}.}.
-% A VERIFIER (Ammar): le CV ecrit « Robin Duss », l'article « Robin Dussaud ».
-% A VERIFIER: chiffres (facteur 2 a 10) repris des notes du 2026-10-22, a
-% aligner sur la version soumise.
+Pour cela, on considère une zone de $M$ cellules qui partagent la même fermeture
+$\mu$, et on modélise leurs phases de fermeture par des lois de von Mises
+indépendantes:
+\begin{equation}
+  \hat{\Phi}_\ell \sim \mathrm{VM}\left(\mu,\, c\,\kappa_\ell\right),
+  \qquad \ell\in\{1,\dots,M\},
+  \label{eq:perspectives-vonmises}
+\end{equation}
+où $c>0$ est une échelle inconnue, commune à la zone. La précision $\kappa_\ell$
+est l'inverse de la variance au premier ordre donnée dans \cite{DeZan2015},
+évaluée avec les modules $\gamma_{ab}$ des trois cohérences de la cellule:
+\begin{equation}
+  \frac{1}{\kappa_\ell} = \frac{1}{2\Nobs}\left[3
+  + \frac{1}{\gamma_{12}^2} + \frac{1}{\gamma_{23}^2} + \frac{1}{\gamma_{31}^2}
+  - 2\,\frac{\gamma_{12}^2+\gamma_{23}^2+\gamma_{31}^2}
+  {\gamma_{12}\,\gamma_{23}\,\gamma_{31}}\right].
+  \label{eq:perspectives-precision}
+\end{equation}
+Les $\kappa_\ell$ fixent les précisions relatives des cellules, et $c$ absorbe la
+corrélation entre pixels voisins. On teste alors $\hypothesis_0:\mu=0$ contre
+$\hypothesis_1:\mu\neq0$, avec $c$ inconnu sous les deux hypothèses. En notant
+\begin{equation}
+  r = \sum_{\ell=1}^{M}\kappa_\ell\, e^{j\hat{\Phi}_\ell},
+  \qquad
+  g(c) = \sum_{\ell=1}^{M}\log I_0\left(c\,\kappa_\ell\right),
+  \qquad
+  g^\star(x) = \sup_{c\geq0}\,\left[c\,x - g(c)\right],
+\end{equation}
+où $I_0$ est la fonction de Bessel modifiée d'ordre zéro, le test du rapport de
+vraisemblance généralisé s'écrit:
+\begin{equation}
+  \Lambda = 2\left[g^\star\left(|r|\right)
+  - g^\star\left(\max(\operatorname{Re} r,\,0)\right)\right] \detect.
+  \label{eq:perspectives-glrt}
+\end{equation}
+On remarquera que $\Lambda$ ne change pas lorsque tous les $\kappa_\ell$ sont
+multipliés par une même constante. La statistique ne dépend donc pas du nombre de
+vues, à condition qu'il soit le même pour toutes les cellules de la zone. Aux
+fortes concentrations, $\Lambda$ devient une fonction croissante du carré d'une
+statistique de Student pondérée, et le seuil s'obtient pour toute valeur de $c$ à
+partir du quantile d'une loi de Fisher:
+\begin{equation}
+  \DetectorTreshold = M\log\left(1+\frac{F^{-1}_{1,M-1}(1-\pfa)}{M-1}\right).
+  \label{eq:perspectives-seuil}
+\end{equation}
+On retrouve la démarche du \cref{ch:robust-detection}, où un paramètre d'échelle
+inconnu est éliminé par invariance. Sur des données \ac{uavsar} et
+Sentinel-1, la précision calculée avec le nombre nominal de vues s'est révélée
+trop optimiste, et un test qui l'utilise telle quelle détecte une fermeture dans
+des zones où aucun changement n'est visible.
+
+Ce travail est issu du stage de master~2 de Robin Dussaud, et il a été plus
+rapide que la rédaction de ce mémoire\footnote{Il figure parmi les perspectives
+par fidélité à la chronologie: au moment où je l'ai inscrit dans le plan de ce
+chapitre, c'était une piste. J'ai mis suffisamment de temps à rédiger le reste
+pour que l'article soit écrit entre-temps \cite{PREP26c}.}. Plusieurs questions
+restent ouvertes. Les cellules d'une zone sont supposées partager la même
+fermeture, ce qui ne tient plus lorsque la zone est hétérogène. Le test traite
+chaque triplet séparément, alors que les triplets d'une longue série partagent
+des dates et sont donc corrélés. Enfin, il indique qu'une fermeture est présente
+sans en donner la cause.
 
 \subsection{La phase géométrique en interférométrie polarimétrique}
 \label{sec:perspectives-polinsar}
 
-En interférométrie polarimétrique (\textsc{polinsar}), chaque pixel n'est plus
-un nombre complexe mais un vecteur $\x(t)\in\C^{d}$, avec $d=3$ ou $d=4$
-canaux polarimétriques \sidecite{Cloude1998}. L'état de polarisation d'un
-pixel n'est défini qu'à une phase globale près, puisque $\x(t)$ et
-$\x(t)\,e^{j\alpha}$ décrivent le même mécanisme de diffusion. L'espace des
-états est donc l'espace projectif complexe, c'est-à-dire une variété de
-Grassmann complexe de droites, et la dynamique temporelle d'un pixel y décrit
-une trajectoire. Lorsque cette trajectoire forme une boucle, la phase
-accumulée se décompose en une partie dynamique, qui dépend de la vitesse à
-laquelle la boucle est parcourue, et une partie géométrique, qui ne dépend que
-de la forme de la boucle \sidecite{Berry1984}. Pour $d=2$, l'espace des états
-est la sphère de Poincaré, et la phase géométrique d'une boucle vaut, au
-signe près, la moitié de l'angle solide qu'elle enferme.
+En \ac{polinsar}, chaque pixel est un
+vecteur $\x(t)\in\C^{d}$, avec $d=3$ ou $d=4$ canaux polarimétriques
+\sidecite{Cloude1998}. Son état de polarisation n'est défini qu'à une phase
+globale près, puisque $\x(t)$ et $\x(t)\,e^{j\alpha}$ décrivent le même mécanisme
+de diffusion. L'espace des états est donc l'espace projectif complexe,
+c'est-à-dire une variété de Grassmann complexe de droites, et l'évolution
+temporelle d'un pixel y décrit une trajectoire. Lorsque celle-ci forme une
+boucle, la phase accumulée se décompose en une partie dynamique et une partie
+géométrique. Pour $d=2$, l'espace des états est la sphère de Poincaré, et la
+phase géométrique vaut, au signe près, la moitié de l'angle solide enfermé par la
+boucle.
 
-Ce cadre a été développé pour les signaux bivariés, en l'absence de bruit
-\sidecite{LeBihan2024}, et la phase géométrique a été observée
-expérimentalement pour des ondes élastiques \cite{Boulanger2012}. Sa
-présence en \textsc{polinsar} n'a pas été étudiée, alors que la phase de
-fermeture de la section précédente en est le cas scalaire et que la richesse
-de l'information polarimétrique laisse attendre un effet plus marqué. La
-thèse de Roman Wild, commencée en octobre 2026 avec Nicolas Le Bihan et
+Le passage au \ac{polinsar} complique le problème de trois manières. Le
+formalisme disponible pour les signaux bivariés \cite{LeBihan2024} suppose un
+signal observé sans bruit, alors que le chatoiement impose de travailler avec des
+matrices de covariance estimées. La dimension passe de deux à trois ou quatre, et
+la représentation sur la sphère n'est plus disponible. Enfin, la trajectoire
+n'est observée qu'à quelques dates, entre lesquelles la scène a aussi changé pour
+d'autres raisons, comme l'humidité ou la décorrélation temporelle.
+
+La thèse de Roman Wild, commencée en octobre 2026 avec Nicolas Le Bihan et
 Pierre-Olivier Amblard dans le cadre de la chaire \textsc{miai}, aborde la
-question par la phase d'un champ de vecteurs polarimétriques, indexé à la
-fois par la date et par la position dans l'image.
+question en considérant la phase d'un champ de vecteurs polarimétriques, indexé à
+la fois par la date et par la position dans l'image.
 % A PRECISER (Ammar): sujet exact de la these de R. Wild (phase d'un champ de
 % vecteurs) et ce qui la distingue du cas scalaire.
-Trois objectifs la structurent:
+Elle comporte trois objectifs:
 \begin{itemize}
   \item établir la présence ou l'absence d'une phase géométrique dans des
-    séries \textsc{polinsar} réelles, d'abord dans le cas bivarié puis dans le
+    séries \ac{polinsar} réelles, d'abord dans le cas bivarié puis dans le
     cas complet, en étendant le test de la \cref{sec:perspectives-fermeture};
   \item construire un estimateur de cette phase en présence de chatoiement,
-    à partir de la loi de Wishart complexe des matrices de cohérence et de la
+    à partir de la loi de Wishart\sideref{def:context-distributions-wishart}{Loi de Wishart} complexe des matrices de cohérence et de la
     géométrie riemannienne de l'espace des états;
   \item mesurer son effet sur les produits géophysiques qui utilisent la phase
     interférométrique, comme la hauteur de végétation, où une phase non
     modélisée se traduit directement par un biais.
 \end{itemize}
-Les données \textsc{uavsar} en bande~L, déjà utilisées pour le test de
+Les données \ac{uavsar} en bande~L, déjà utilisées pour le test de
 fermeture, permettent de faire varier le nombre de dates et de
 polarisations, et la mission \textsc{biomass} de l'\textsc{esa} en fournira
 d'autres.
 
-\subsection{Au-delà de l'interférométrie: modèles physiques et géométrie}
-\label{sec:perspectives-anr}
+L'intérêt de cette phase pour la télédétection n'est pas établi. Elle peut être
+trop faible pour être mesurée avec le bruit des données réelles, ou se confondre
+avec les effets de l'humidité et de la végétation. Il s'agit donc d'un projet à
+risque, et c'est aussi ce qui m'y intéresse: la question n'a pas encore de
+réponse, et je ne connaissais presque rien à la phase géométrique avant de la
+poser.
 
-La question dépasse l'imagerie radar. Dans de nombreux problèmes d'antennes,
-l'observable est une phase ou un état de polarisation accumulé le long d'un
-chemin, comme les phases de fermeture en radioastronomie
-interférométrique, où elles servent depuis longtemps à s'affranchir des
-erreurs d'étalonnage propres à chaque antenne, ou de la propagation d'ondes
-polarisées en milieu aléatoire. Les modèles physiques de ces phénomènes sont
-connus, et leur géométrie l'est souvent aussi. Ce qui manque est le passage à
-l'estimation: dans presque tous ces travaux, la phase géométrique est calculée
-sur des signaux non bruités, et son estimateur, sa variance et la borne qui
-la limite restent à établir.
-% TODO citer Jennison (1958) pour la phase de fermeture en radioastronomie et
-% Boulanger et al. (2013) pour les ondes polarisees en milieu aleatoire.
+\subsection{Géométrie et statistique des invariances physiques}
+\label{sec:perspectives-invariances}
 
-Je souhaite porter cette question à terme dans un projet \textsc{anr} de
-taille modeste, dont l'objectif serait de construire, pour une famille de
-problèmes d'antennes et d'astrophysique où la question n'a pas encore été
-posée, un cadre à la fois géométrique et statistique qui relie le modèle
-physique à sa représentation géométrique et permette d'estimer la phase
-géométrique à partir de données bruitées. Les outils de l'état des lieux s'y
-retrouvent presque tous: la géométrie des espaces de
-covariance\sideref{sec:context-riemann-notion}{Variétés et transport}, la
-non-circularité et la pseudo-covariance, qui portent l'information de phase
-que la covariance seule ne voit pas, et la borne de Cramér-Rao
-intrinsèque\sideref[0.4cm]{sec:context-geometry-icrb}{Borne intrinsèque}, qui
-fixe ce que l'on peut espérer d'un estimateur sur une variété. Cet objectif
-est le plus ambitieux du chapitre, et le plus incertain.
-% A PRECISER (Ammar): instrument (ANR JCJC, PRC ?), partenaires et
-% applications visees (radioastronomie, reseaux d'antennes, autres).
+À plus long terme, je souhaite poursuivre l'étude du couplage entre géométrie et
+statistique pour des problèmes où les invariances viennent de la physique de
+l'acquisition. Une mesure est souvent connue à une transformation près: la phase
+propre à chaque date en interférométrie, la puissance du fouillis en détection, ou
+le gain de chaque antenne en radioastronomie, où les phases de fermeture servent
+depuis longtemps à s'affranchir des erreurs d'étalonnage \sidecite{Jennison1958}.
+Éliminer ces transformations détermine l'espace dans lequel vivent les
+observations, qui est en général une variété. Y définir une loi permet ensuite de
+construire un estimateur, un test et une borne.
+
+Les travaux précédents en donnent deux premiers cas. Dans le test de la
+\cref{sec:perspectives-fermeture}, la phase de fermeture ne dépend plus des phases
+propres à chaque date, et la loi de von Mises lui associe un modèle d'échelle sur
+le cercle. L'échelle inconnue y joue le rôle qu'elle avait au
+\cref{ch:robust-detection} en environnement partiellement
+homogène\sideref{def:detection-heterogeneite}{Homogénéité partielle}. Une suite
+naturelle est de laisser cette échelle varier d'une cellule à l'autre, comme une
+texture, ce qui demande de combiner plusieurs triplets d'une même série. La thèse
+de Roman Wild aborde le second cas, où l'observation est un état de polarisation
+défini à une phase près.
+
+Il reste à comprendre, dans un cadre plus général, ce que l'on perd en éliminant
+ces transformations. Un test invariant garde le même taux de fausse alarme quelle
+que soit la transformation inconnue, mais il renonce à une partie de
+l'information, et cette perte se paie en puissance de détection. Je voudrais
+la quantifier, en m'appuyant sur la borne de Cramér-Rao
+intrinsèque\sideref{sec:context-geometry-icrb}{Borne intrinsèque} pour
+l'estimation, et sur la loi des statistiques de test pour la détection. Sur une
+variété, cette loi dépend de la dispersion des données et de la courbure de
+l'espace, et les seuils obtenus par analogie avec le cas euclidien ne sont plus
+garantis. Cette question se pose aussi pour des données qui sont elles-mêmes des
+matrices de covariance, comme dans les séries polarimétriques, et elle rejoint
+alors la détection de changements de la
+\cref{sec:detection-online-change-detection}.
+
+Ces méthodes n'auront d'intérêt en télédétection que si elles s'appliquent à des
+scènes entières. Les calculs portent sur un très grand nombre de petites matrices
+complexes, et une implémentation de bas niveau devrait permettre de les mener sur
+une machine ordinaire. J'attache aussi de l'importance à la manière dont ces objets
+sont programmés et dessinés. C'est une part du travail que j'ai longtemps tenue
+pour secondaire, et que je souhaite désormais assumer.
 
 % ======================================================================
 \section{Moyens et calendrier}
@@ -420,26 +512,31 @@ avec les personnes et le cadre de chacun.
     \midrule
     \multicolumn{4}{@{}l}{\textit{Recul vers la physique}} \\
     2026 & test de fermeture & R.~Dussaud, N.~Le Bihan & stage de M2 \\
-    2026--2027 & phase géométrique & N.~Le Bihan, P.-O.~Amblard & délégation \textsc{cnrs} \\
-    2026--2029 & phase en \textsc{polinsar} & R.~Wild, N.~Le Bihan, P.-O.~Amblard & thèse, chaire \textsc{miai} \\
-    à partir de 2027 & modèles physiques et géométrie & à constituer & projet \textsc{anr} \\
+    2026--2027 & phase géométrique & N.~Le Bihan, P.-O.~Amblard & délégation \acs*{cnrs} \\
+    2026--2029 & phase en \acs*{polinsar} & R.~Wild, N.~Le Bihan, P.-O.~Amblard & thèse, chaire \textsc{miai} \\
     \bottomrule
   \end{tabular}
-  \caption[Moyens et calendrier des perspectives]{Travaux en cours et prévus.
-    Les dates de la dernière ligne sont indicatives.}
+  \caption[Moyens et calendrier des perspectives]{Travaux en cours et prévus.}
   \label{tab:perspectives-moyens}
 \end{table}
-% A PRECISER (Ammar): annee de depot ANR ; duree de la delegation.
+% A PRECISER (Ammar): duree de la delegation.
 
 Les deux directions n'appellent pas les mêmes moyens. La fuite en avant
 demande du calcul, et les travaux en cours s'appuient sur les moyens existants
-du \textsc{listic} et de la bibliothèque SPD Learn. Le recul vers la physique
+du \acs{listic} et de la bibliothèque \textsc{spd} Learn. Le recul vers la physique
 demande surtout du temps et des collaborations: la délégation au
 \textsc{gipsa}-lab m'a donné le premier, et la proximité entre Annecy et
 Grenoble permet d'entretenir les secondes au-delà de l'année de délégation.
 Les données sont accessibles dans les deux cas: images hyperspectrales
-publiques pour le rang faible, séries \textsc{uavsar} et Sentinel-1 pour la
+publiques pour le rang faible, séries \ac{uavsar} et Sentinel-1 pour la
 phase.
+
+Je participe par ailleurs, avec Frédéric Pascal et Matthieu Jonckheere, à
+l'encadrement de la thèse de Wenli Shi sur les modèles de diffusion pour données
+discrètes, et deux autres thèses doivent suivre. Cette collaboration me tient au
+contact des modèles génératifs. Elle suit son propre programme, et je ne la
+développe pas ici.
+% A PRECISER (Ammar): sujets et dates des deux autres theses.
 
 % ======================================================================
 \section{Bilan}
@@ -455,14 +552,14 @@ s'affranchir. Le recul vers la physique du signal remonte la pente jusqu'à son
 point de départ, le traitement d'antenne, avec les outils géométriques acquis
 en chemin. Il part d'un résultat déjà obtenu sur la phase de fermeture, se
 poursuit par la thèse de Roman Wild sur le cas polarimétrique et vise, à plus
-long terme, un cadre d'estimation de la phase géométrique pour des problèmes
-physiques variés.
+long terme, un cadre géométrique et statistique pour des problèmes dont les
+invariances viennent de la physique.
 
 Chacune des deux directions comporte un risque et une solution de repli. Si
 l'attention fondée sur la moyenne de Karcher pondérée s'avère trop coûteuse,
 sa comparaison avec la variante log-euclidienne mesurera ce que coûte
 l'invariance par congruence. Si la phase géométrique est trop faible pour être
-détectée en \textsc{polinsar} avec le bruit des données réelles, le test de la
+détectée en \ac{polinsar} avec le bruit des données réelles, le test de la
 \cref{sec:perspectives-fermeture} et ses extensions fourniront une borne
 supérieure sur son amplitude, utile aux traitements qui la négligent
 aujourd'hui.

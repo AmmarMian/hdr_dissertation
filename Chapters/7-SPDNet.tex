@@ -1,4 +1,4 @@
-\chapter{Apprendre sans modèle: réseaux profonds sur la variété SPD}
+\chapter{Apprendre sans modèle: réseaux profonds sur la variété \acs*{spd}}
 \label{ch:spdnet}
 
 \section{Introduction}
@@ -17,19 +17,20 @@ J'ai abordé cette question par l'apprentissage supervisé classique, pendant mo
 post-doctorat à Aalto, en comparant avec Elias Raninen et Esa Ollila des
 classifieurs de covariances pour la détection de
 piétons \sidecite[-1.6cm]{EUSIPCO20}. J'avais découvert \SPDnet{} en 2019, et les
-travaux menés depuis mon arrivée au \textsc{listic} en sont partis. Le premier
-est l'aboutissement de la thèse \textsc{cifre} de Douba Jafuno, menée de 2022 à
+travaux menés depuis mon arrivée au \acs{listic} en sont partis. Le premier
+est l'aboutissement de la thèse en \ac{cifre} de Douba Jafuno, menée de 2022 à
 2025 avec l'entreprise Géolithe et soutenue le 4 novembre 2025, que j'ai
 co-encadrée à 45~\% avec Guillaume Ginolhac et Nickolas Stelzenmuller. Le
 deuxième a été commencé avec Florent Bouchard et Guillaume Ginolhac, puis repris
 et considérablement enrichi par mon collègue Matthieu Gallet, maître de
-conférences au \textsc{listic}. Le plus récent est issu du stage de master~2 de Thibault Pautrel
+conférences au \acs{listic}. Le plus récent est issu du stage de master~2 de Thibault Pautrel
 en 2025, co-encadré à 33~\% avec Florent Bouchard et Guillaume Ginolhac, et se
 poursuit dans son post-doctorat; j'y ai eu surtout un rôle de conseil.
 
 \begin{contributions}
-  Ce chapitre rend compte des travaux suivants, dont les versions publiées sont
-  reproduites dans le volume~II, à partir de la p.~\pageref{art:spdnet}:
+  Ce chapitre rend compte des travaux suivants. Ils sont reproduits dans le
+  volume~II, à partir de la p.~\pageref{art:spdnet}, à l'exception de la communication
+  \cite{IGARSS24}, dont \cite{JSTARS25} est la version étendue:
   \begin{itemize}
     \item \fullcite{JSTARS25};
     \item \fullcite{IGARSS24};
@@ -45,8 +46,7 @@ covariance de quelques attributs calculés en chaque
 pixel \sidecite[-1.2cm]{tuzel2006region}, et cette description, munie de la
 géométrie du cône, a servi à détecter des piétons \cite{tuzel2008pedestrian}. En
 télédétection, on classe des scènes à haute résolution à partir de la covariance
-des sorties d'un réseau convolutif \sidecite[0cm]{akodad2020ensemble}. L'électroencéphalographie
-(\textsc{eeg}) en est peut-être l'exemple le plus parlant
+des sorties d'un réseau convolutif \sidecite[0cm]{akodad2020ensemble}. L'\ac{eeg} en est peut-être l'exemple le plus parlant
 (\cref{fig:spdnet-eeg}). Une électrode mesure un mélange d'activités cérébrales,
 et son tracé, pris isolément, change d'un essai à l'autre. En revanche, les
 électrodes qui varient ensemble, et l'intensité avec laquelle elles le font,
@@ -59,7 +59,7 @@ distance adaptée, suffit à l'exploiter \sidecite[0.6cm]{barachant2012multiclas
     \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/eeg.tex}}
   \end{center}
   \provEegCovarianceQR
-  \caption[Un essai \textsc{eeg} et sa covariance]{Un essai d'imagerie motrice de
+  \caption[Un essai \acs*{eeg} et sa covariance]{Un essai d'imagerie motrice de
     la base PhysioNet \cite{goldberger2000physionet,schalk2004bci2000}, où le
     sujet imagine serrer le poing gauche: 19 électrodes, $\Nobs=640$ échantillons en
     $4$~s, filtrés entre $8$ et $32$~Hz. À gauche, les électrodes vues de dessus, le
@@ -207,7 +207,7 @@ matrices, et plus rien n'est supposé de la loi des observations elles-mêmes. L
 Le classifieur au plus proche centroïde est une première fonction
 $\netfun_{\netparam}$, dont les paramètres sont les moyennes de Fréchet des
 classes. Chacune est calculée sans regarder les autres, et tout le reste est fixé
-par la distance affine invariante. Le réseau \SPDnet{} conserve l'idée de travailler
+par la distance affine invariante\sideref{prop:context-riemann-distspd}{Distance affine-invariante}. Le réseau \SPDnet{} conserve l'idée de travailler
 dans le cône, mais il règle toute la chaîne pour diminuer
 \cref{eq:spdnet-risque}.
 
@@ -265,8 +265,7 @@ verra ce que cela implique pour les données que l'on présente au réseau.
 
 Réduire le nombre de canaux avant de comparer des covariances est une étape que l'on
 a déjà rencontrée: au \cref{ch:learning}, les $204$ bandes de \texttt{Salinas}
-étaient ramenées à quelques composantes par une analyse en composantes principales
-(\textsc{acp}). Rappelons ce qu'elle fait. Soit $\x\in\R^{\dlayer{0}}$ un pixel
+étaient ramenées à quelques composantes par une \ac{acp}. Rappelons ce qu'elle fait. Soit $\x\in\R^{\dlayer{0}}$ un pixel
 centré, de covariance $\MCov$. Une direction de l'espace des canaux est un vecteur
 unitaire $\vector{u}$, et projeter le pixel sur cette direction donne la combinaison
 de bandes $\vector{u}^\T\x$, dont la variance est $\vector{u}^\T\MCov\vector{u}$. Les
@@ -275,7 +274,7 @@ directions orthogonales qui maximisent tour à tour cette variance, et la valeur
 propre est la variance obtenue. Garder $\dlayer{1}$ directions revient à remplacer
 $\x$ par $\Wlayer^\T\x$, où les colonnes de
 $\Wlayer\in\Stiefel{\dlayer{0}}{\dlayer{1}}$ sont les directions choisies, et
-l'\textsc{acp} retient
+l'\ac{acp} retient
 \begin{equation}
   \Wlayer_{\textsc{acp}}
   \in
@@ -316,11 +315,11 @@ aux étiquettes quelles directions conserver.
   où $\Wlayer_\ilayer$ est apprise en minimisant \cref{eq:spdnet-risque}.
 \end{definition}
 
-On peut se représenter cette couche comme une \textsc{acp} qui aurait accès aux
+On peut se représenter cette couche comme une \ac{acp} qui aurait accès aux
 étiquettes. L'analogie aide l'intuition et ne va pas plus loin: aucune variance
 n'est maximisée, les colonnes de $\Wlayer_\ilayer$ ne sont pas ordonnées, et le
 choix dépend de tout ce que le réseau calcule ensuite. Apprendre une projection à
-partir d'étiquettes est d'ailleurs plus ancien que ces réseaux. En \textsc{eeg}, les
+partir d'étiquettes est d'ailleurs plus ancien que ces réseaux. En \ac{eeg}, les
 colonnes de $\Wlayer$ sont appelées filtres
 spatiaux \sidecite[-1.8cm]{blankertz2008optimizing}, et une telle réduction
 a été proposée pour des matrices définies positives quelconques, mais réglée avant le
@@ -390,7 +389,7 @@ qu'au premier étage. Ce ne sera plus le cas lorsque la normalisation de la
 \label{sec:spdnet-logistique}
 
 Après le dernier bloc, il reste à passer d'une matrice à $\Nclass$ probabilités. Un
-classifieur linéaire demande un espace vectoriel, que le logarithme de matrice
+classifieur linéaire demande un espace vectoriel, que le logarithme de matrice\sideref{prop:context-riemann-explogspd}{Exponentielle et logarithme du cône}
 fournit: il envoie le cône, de façon bijective, sur l'espace des matrices
 symétriques. La sortie du réseau est alors
 \begin{equation}
@@ -413,7 +412,7 @@ hors de la diagonale. Dans nos essais, elle donne de meilleurs résultats, et c'
 que nous avons retenue.
 
 Classer des covariances après les avoir projetées sur un espace tangent est une pratique
-courante en \textsc{eeg}, où cet espace est pris en la moyenne de Fréchet des
+courante en \ac{eeg}, où cet espace est pris en la moyenne de Fréchet des
 données \cite{barachant2012multiclass}. Deux des classifieurs que nous avons comparés pour
 la détection de piétons procèdent ainsi \cite{EUSIPCO20}. Dans \SPDnet{}, le point de référence est
 l'identité, fixé une fois pour toutes. Le seuil de \ReEig{} prend ici toute son
@@ -469,7 +468,7 @@ $\Wlayer_\ilayer$ par
   \label{eq:spdnet-descente}
 \end{equation}
 où $\lrate$ est le pas, $\projman_{\Wlayer}$ la projection sur l'espace tangent et
-$\Retr$ une rétraction. On peut aussi paramétrer $\Wlayer_\ilayer$ par une matrice
+$\Retr$ une rétraction\sideref{def:context-riemann-retraction}{Rétraction}. On peut aussi paramétrer $\Wlayer_\ilayer$ par une matrice
 sans contrainte, ce qui donne accès aux optimiseurs usuels comme
 Adam\footnote{Par exemple par un produit de réflexions de Householder, ou par une
 paramétrisation locale remise à jour au cours de l'apprentissage.}.
@@ -580,7 +579,7 @@ cinq cents paramètres perd moins de deux points de précision lorsque l'on n'ap
 que sur un dixième des données, alors qu'un réseau convolutif de dix mille
 paramètres en perd plus de vingt \cite{brooks2019riemannian}. La reconnaissance de
 gestes à partir du squelette de la main en est un autre
-exemple \sidecite[-1.5cm]{nguyen2019neural}. En \textsc{eeg}, ces réseaux ont
+exemple \sidecite[-1.5cm]{nguyen2019neural}. En \ac{eeg}, ces réseaux ont
 servi au transfert entre sessions et entre
 sujets \cite{kobler2022spd} et au décodage de l'imagerie
 motrice \sidecite[-0.2cm]{ju2022tensor,pan2022matt}.
@@ -615,7 +614,7 @@ attachent le réseau à une échelle et à un point du cône, alors que la dista
 invariante ne dépendait ni de l'une ni de l'autre: multiplier toutes les matrices par
 une constante change ici le résultat. Il suppose enfin que les $\Nmat$ exemples de
 \cref{eq:spdnet-risque} sont réunis sur une même machine, ce que le caractère personnel
-des signaux \textsc{eeg} n'autorise pas toujours.
+des signaux \ac{eeg} n'autorise pas toujours.
 
 \clearpage
 \section{Former la matrice: la covariance comme couche apprise}
@@ -640,7 +639,7 @@ public\footnote{\url{https://github.com/ammarmian/anotherspdnet}.}.
 \subsection{Voir sous la surface}
 \label{sec:spdnet-gpr}
 
-Un géoradar (\textsc{gpr}, pour \emph{ground-penetrating radar}) émet une impulsion
+Un \ac{gpr} émet une impulsion
 électromagnétique vers le sol et enregistre ce qui en revient au cours du temps. En le
 déplaçant le long d'un axe, on juxtapose ces enregistrements dans une image, le
 radargramme, dont l'abscisse est la position de l'antenne et l'ordonnée le temps de
@@ -847,7 +846,7 @@ le même nombre d'exemples à chaque hauteur, mais les sols et les fréquences n
     Total & & $396$ & $396$ & $396$ & $396$ & $1584$ \\
     \bottomrule
   \end{tabular}
-  \caption[Base de données \textsc{gpr}]{Nombre de vignettes de la base de Géolithe par
+  \caption[Base de données \acs*{gpr}]{Nombre de vignettes de la base de Géolithe par
     classe, selon le sol, la fréquence de l'antenne et sa hauteur. D'après
     \cite{JSTARS25}.}
   \label{tab:spdnet-gpr-donnees}
@@ -855,7 +854,7 @@ le même nombre d'exemples à chaque hauteur, mais les sols et les fréquences n
 
 On compare cinq modèles. Les deux premiers sont \layername{rcnet} et
 \layername{srcnet}. Le troisième, noté \textsc{s-cnn}, est un réseau convolutif peu
-profond conçu pour le \textsc{gpr} \sidecite{almaimani2018classifying}. Les deux
+profond conçu pour le \ac{gpr} \sidecite{almaimani2018classifying}. Les deux
 derniers sont le réseau ResNet-34 complet, entraîné depuis une initialisation aléatoire
 (\textsc{rrt}) ou pré-entraîné sur ImageNet puis ajusté (\textsc{rft}). Ils indiquent si
 le gain vient de la covariance, puisqu'ils partagent leurs premières couches avec nos
@@ -901,7 +900,7 @@ exemples manquent.
   \centering
   \input{gfx/tikZ/spdnet/gpr-donnees.tex}
   \provGprDonneesQR
-  \caption[Classification \textsc{gpr}: données rares et étiquettes
+  \caption[Classification \acs*{gpr}: données rares et étiquettes
     erronées]{Précision de test selon la fraction de la base utilisée pour
     l'apprentissage (à gauche) et selon le taux d'étiquettes erronées dans l'ensemble
     d'apprentissage (à droite), sur 100 tirages. Les courbes donnent la moyenne, les
@@ -931,7 +930,7 @@ et la profondeur atteinte, donc les motifs eux-mêmes.
   \centering
   \input{gfx/tikZ/spdnet/gpr-decalage.tex}
   \provGprDecalageQR
-  \caption[Classification \textsc{gpr}: changement des conditions
+  \caption[Classification \acs*{gpr}: changement des conditions
     d'acquisition]{Précision de test pour les quatre scénarios de la
     \cref{fig:spdnet-gpr-scenarios}, sur 100 tirages: (A) hauteur, (B) fréquence, (C)
     humidité du gravier, (D) humidité du sable. Boîte: quartiles; trait blanc:
@@ -963,9 +962,9 @@ par la normalisation par batch \sidecite[-1cm]{ioffe2015batch}, qui centre et r�
 activations sur chaque batch, puis laisse au réseau le soin de choisir leur nouvelle
 position. L'idée a été transposée à
 \SPDnet{} \sidecite[-0.2cm]{brooks2019riemannian} en remplaçant la moyenne arithmétique
-par la moyenne de Fréchet de la métrique affine invariante, ou moyenne géométrique.
+par la moyenne de Fréchet\sideref{def:context-riemann-frechet}{Moyenne de Fréchet} de la métrique affine invariante, ou moyenne géométrique.
 La couche obtenue améliore sensiblement l'apprentissage. Elle est aussi l'élément central
-d'un réseau pour l'\textsc{eeg}, où chaque session est recentrée par sa
+d'un réseau pour l'\ac{eeg}, où chaque session est recentrée par sa
 propre moyenne \sidecite[0.7cm]{kobler2022spd}.
 
 Nous avons commencé à travailler sur cette couche avec Florent Bouchard et Guillaume
@@ -1249,8 +1248,8 @@ La moyenne arithmétique est aussi l'estimateur du maximum de vraisemblance lors
 $\MCov_\imat$ suivent une même loi de
 Wishart\sideref{def:context-distributions-wishart}{Loi de Wishart}, et la moyenne
 harmonique lorsqu'elles suivent une loi de Wishart inverse. La première est attirée par
-les grandes valeurs propres, la seconde par les petites. La troisième, la moyenne
-géométrique des deux autres ou \textsc{gah}, équilibre ces
+les grandes valeurs propres, la seconde par les petites. La troisième, la moyenne \ac{gah},
+géométrique des deux autres, équilibre ces
 tendances \sidecite[0.2cm]{moakher2012divergence,congedo2015approximate}. C'est la seule
 moyenne en forme close de cette liste qui partage avec la moyenne géométrique les
 invariances par congruence et par inversion (\cref{tab:spdnet-moyennes}), ce qui en fait
@@ -1279,7 +1278,7 @@ sa remplaçante la plus fidèle.
       & $\KL(\Fmean\,\|\,\MCov_\imat)$
       & \checkmark & $\times$
       & $\bigO(\Nmat\Nvar^3)$ \\
-    \textsc{gah}
+    \acs*{gah}
       & $\KL$ symétrisée
       & \checkmark & \checkmark
       & $\bigO(\Nmat\Nvar^3)$ \\
@@ -1305,7 +1304,7 @@ harmonique,
 \end{equation}
 L'erreur se répartit également entre les matrices du batch dans le premier cas, alors que
 dans le second elle pèse davantage sur celles qui ont de petites valeurs propres. Le
-gradient de la moyenne \textsc{gah} est la somme de ces deux contributions, où
+gradient de la moyenne \ac{gah} est la somme de ces deux contributions, où
 $\err{\loss}{\meanari}$ et $\err{\loss}{\meanharm}$ sont obtenus par deux équations de
 Sylvester, et celui de la moyenne log-euclidienne applique deux fois
 \cref{eq:spdnet-gradevd}, pour l'exponentielle puis pour les logarithmes. Les formules
@@ -1319,7 +1318,7 @@ Le coût se mesure sur des données simulées. Autour d'une configuration de ré
 batch de $64$ matrices de taille $64$, une seule couche et cinq itérations du point fixe, on
 fait varier un paramètre à la fois et l'on relève la mémoire que le graphe de calcul retient
 en vue du retour. On compare les formules explicites à la différentiation automatique,
-pour les moyennes géométrique et \textsc{gah} (\cref{fig:spdnet-bn-cout}).
+pour les moyennes géométrique et \ac{gah} (\cref{fig:spdnet-bn-cout}).
 
 \begin{figure}[htb]
   \centering
@@ -1335,12 +1334,12 @@ pour les moyennes géométrique et \textsc{gah} (\cref{fig:spdnet-bn-cout}).
 \end{figure}
 
 À la configuration de référence, les formules explicites divisent la mémoire par $2{,}7$
-pour la moyenne géométrique et par $1{,}8$ pour la moyenne \textsc{gah}, et ces rapports
+pour la moyenne géométrique et par $1{,}8$ pour la moyenne \ac{gah}, et ces rapports
 varient peu avec la taille des matrices, celle du batch ou le nombre de couches. Le
 panneau d isole l'effet des itérations: la différentiation automatique retient $1{,}7$ fois
 plus de mémoire pour une seule, et $3{,}5$ fois plus pour vingt. Même avec un gradient
 explicite, la moyenne géométrique reste deux fois plus gourmande que la moyenne
-\textsc{gah}, et ce surcoût se paie à chaque couche et à chaque batch. En simple précision,
+\ac{gah}, et ce surcoût se paie à chaque couche et à chaque batch. En simple précision,
 j'ai aussi constaté que la différentiation automatique renvoie des gradients non définis
 sur des données réelles de capture de mouvement, alors que les formules explicites restent
 utilisables.
@@ -1394,7 +1393,7 @@ Normaliser aide sur trois jeux sur quatre (\cref{fig:spdnet-bn-banc}): la meille
 moyennes en forme close gagne environ $5$ points sur HDM05, $25$ sur HyperLeaf et $10$ sur
 GSOFF. Sur CI4R, aucune normalisation ne se distingue de la dispersion entre les graines.
 La moyenne géométrique n'est nulle part meilleure que la moyenne log-euclidienne au-delà de
-cette dispersion, et la moyenne \textsc{gah} reste à son niveau. On peut donc lui substituer une
+cette dispersion, et la moyenne \ac{gah} reste à son niveau. On peut donc lui substituer une
 moyenne en forme close sans perte visible. La moyenne arithmétique, la plus simple, est en
 revanche insuffisante sur HDM05 et sur HyperLeaf. Aucune moyenne ne l'emporte partout:
 \textsc{gbwbn} domine sur HDM05 et se trouve loin derrière sur HyperLeaf, où la moyenne
@@ -1412,7 +1411,7 @@ resserrent, car le réseau peut alors reconnaître la parcelle plutôt que la va
   Cette section reprend \fullcite{EUSIPCO26b}.
 \end{contributions}
 
-Les deux sections précédentes supposaient les données réunies. Avec l'\textsc{eeg},
+Les deux sections précédentes supposaient les données réunies. Avec l'\ac{eeg},
 l'application par laquelle on a ouvert ce chapitre, cette dernière hypothèse devient
 difficile à tenir. Un enregistrement cérébral est une donnée de santé: il renseigne sur
 l'état d'une personne, et peut permettre de la reconnaître. Les hôpitaux et les
@@ -1433,7 +1432,7 @@ L'apprentissage fédéré \sidecite[-0.4cm]{mcmahan2017communication} fait circu
 la place des données (\cref{fig:spdnet-federe}). Un serveur envoie les paramètres courants à
 des sites, appelés clients. Chacun poursuit l'apprentissage sur ses propres exemples et
 renvoie les paramètres obtenus, que le serveur combine en un nouveau modèle commun. Pour un
-\SPDnet{} appliqué à l'\textsc{eeg}, ni les signaux ni leurs covariances ne quittent le
+\SPDnet{} appliqué à l'\ac{eeg}, ni les signaux ni leurs covariances ne quittent le
 site où ils ont été enregistrés.
 
 \begin{figure}[t]
@@ -1656,7 +1655,7 @@ la même moyenne est demandée à chaque couche et à chaque batch, puis dériv�
 était un détail d'implémentation détermine si la méthode est utilisable. Il faut alors
 choisir entre une géométrie bien fondée et une géométrie que l'on sait calculer.
 Les résultats sont plutôt rassurants sur ce point. Pour la normalisation, la
-moyenne \textsc{gah} conserve les invariances de la moyenne géométrique et ses
+moyenne \ac{gah} conserve les invariances de la moyenne géométrique et ses
 performances, avec deux fois moins de mémoire. Pour l'agrégation des poids, la projection
 de la moyenne arithmétique est indiscernable d'une construction plus fidèle à la variété.
 Même la moyenne la plus simple laisse néanmoins à la charge du réseau les décompositions
@@ -1674,7 +1673,7 @@ Plusieurs questions restent ouvertes. La confidentialité de l'apprentissage fé
 demande de savoir ajouter du bruit sur une variété de Stiefel sans en sortir. Pour le
 géoradar, l'échec devant un changement de fréquence suggère de combiner l'apprentissage des
 canaux avec un recentrage propre à chaque condition d'acquisition, comme on le fait en
-\textsc{eeg} pour chaque session, ce que nous n'avons pas essayé. Enfin, un
+\ac{eeg} pour chaque session, ce que nous n'avons pas essayé. Enfin, un
 mécanisme d'attention calcule une moyenne pondérée de représentations. Sur le cône, c'est
 une moyenne de Fréchet pondérée, et la question de son coût se pose dans les mêmes
 termes. Elle est reprise au \cref{ch:perspectives}

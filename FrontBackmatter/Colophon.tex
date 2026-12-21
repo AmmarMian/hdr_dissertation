@@ -1,3 +1,8 @@
+%*******************************************************
+% Colophon (redige le 2026-12-16), commun aux deux volumes
+% La declaration d'usage d'outils generatifs doit rester d'accord avec
+% FrontBackmatter/Declaration.tex.
+%*******************************************************
 \pagestyle{empty}
 
 \hfill
@@ -7,72 +12,49 @@
 \pdfbookmark[0]{Colophon}{colophon}
 \section*{Colophon}
 
-\wip{Colophon: comment ce mémoire a été fabriqué}{Factuel. classicthesis (attribution conservée, sollicitation de carte postale retirée); fontes; TikZ pour les figures explicatives, PGFPlots pour les simulations; et surtout la chaîne de reproductibilité: qanat enregistre commit, graine et paramètres, l'export produit figure et provenance ensemble, la ligne grise est engendrée et ne peut pas se désynchroniser. Environ 15 lignes.}
+Ce mémoire a été composé avec pdf\LaTeX{}, à partir du style
+\texttt{classicthesis}\footnote{\url{https://www.ctan.org/pkg/classicthesis}.}
+d'André Miede et Ivo Pletikosić, inspiré de \textit{The Elements of Typographic
+Style} de Robert Bringhurst. La mise en page, les titres et les blocs ont été
+redessinés pour l'occasion. Le texte est en Baskervaldx et les titres en IM Fell
+English, fonte numérisée par Igino Marini. Les lettrines gothiques sont de Yannis
+Haralambous, et le code est en Bera Sans Mono. La bibliographie est gérée par
+\texttt{biblatex}.
 
-\wip{Colophon: déclaration d'usage d'outils génératifs}{NE PAS SOUS-DÉCLARER. Par ordre décroissant: code de simulation (expériences qanat, coûts et gradients riemanniens, minimiseurs, moyennes de Fréchet, tests, banc de non-régression MATLAB, corrections d'erreurs de signe et de conjugaison); structure et rédaction (squelettes de chapitre, figures TikZ, carte des dépendances, parties de l'état des lieux depuis mes notes et les sources citées); homogénéisation des notations; chaîne de compilation; relecture. Puis ce qui n'en relève pas: résultats, démonstrations, choix de ce qui figure ici, orientations, et responsabilité entière. À accorder avec la déclaration. Environ 12 lignes.}
+Les schémas sont dessinés en Ti\emph{k}Z et les courbes tracées avec PGFPlots. Les
+figures de simulation proviennent d'expériences lancées avec \texttt{qanat}, qui
+enregistre la version du code, la graine et les paramètres. La ligne grise qui les
+accompagne est engendrée à partir de cet enregistrement. Le chapitre « Expériences
+numériques et reproductibilité » du volume~I décrit cette chaîne, et le code est
+disponible à l'adresse \url{https://github.com/AmmarMian/simulations_hdr}.
+% Clin d'oeil : 1658 est la date du livre que Borges invente comme source de son
+% texte ; graine fixee dans gfx/tikZ/title/gen_borges.py.
+Les déchirures de la carte, en page de titre du volume~II, sont tirées au hasard
+avec la graine 1658.
 
-% ====================================================================================
-% Le colophon classicthesis d'origine a ete retire: il sollicitait l'envoi d'une
-% carte postale a Andre Miede et ne disait rien de ce document-ci. L'attribution
-% du style, elle, est conservee ci-dessous: elle est due.
-%
-% Ce colophon a desormais deux fonctions distinctes. Les separer nettement.
-% ====================================================================================
+\subsection*{Usage d'outils génératifs}
 
-% ============================ TODO texte (~15 lignes) ==============================
-% (1) COMMENT CE MEMOIRE A ETE FABRIQUE. Factuel, sans emphase.
-%
-%   - compose en \LaTeX{} avec le style classicthesis d'Andre Miede et Ivo
-%     Pletikosic, inspire de « The Elements of Typographic Style » de Robert
-%     Bringhurst. Garder l'url du depot; retirer la sollicitation de carte
-%     postale;
-%   - fontes employees (Palatino / URW Palladio pour le texte, les petites
-%     capitales espacees pour les titres) --- verifier dans
-%     classicthesis-config.tex avant d'affirmer;
-%   - figures explicatives dessinees en Ti\emph{k}Z; figures de simulation
-%     exportees en PGFPlots depuis matplotlib;
-%   - LA CHAINE DE REPRODUCTIBILITE, qui est le point qui merite d'etre
-%     detaille ici plutot qu'ailleurs: chaque figure de simulation est produite
-%     par une experience versionnee sous \texttt{qanat}, qui enregistre le
-%     commit, la graine et les parametres; l'export produit conjointement la
-%     figure et son fichier de provenance, traduit en macros \LaTeX{} appelees
-%     par la legende. La ligne grise sous chaque figure n'est donc pas recopiee
-%     a la main et ne peut pas se desynchroniser. Renvoyer au depot public;
-%   - bibliographie geree par biblatex/bibtex8.
-% ====================================================================================
-
-% ============================ TODO texte (~12 lignes) ==============================
-% (2) DECLARATION D'USAGE D'OUTILS GENERATIFS (Claude, Anthropic).
-%
-% NE PAS SOUS-DECLARER: une formulation qui minimise est pire qu'une absence de
-% mention, parce qu'elle invite le lecteur a faire l'inference lui-meme. La
-% liste ci-dessous correspond a l'usage reel; l'ajuster si elle depasse ce que
-% vous souhaitez declarer, mais en connaissance de cause.
-%
-%   USAGE REEL, par ordre d'importance decroissante:
-%     - CODE DE SIMULATION: redaction des experiences \texttt{qanat}, des
-%       algorithmes correspondants dans \texttt{hdrlib} (couts et gradients
-%       riemanniens, minimiseurs, moyennes de Frechet) et de leurs tests;
-%       detection et correction d'erreurs, dont plusieurs erreurs de signe et
-%       de conjugaison presentes dans du code deja publie; banc de
-%       non-regression contre l'implementation MATLAB de reference;
-%     - STRUCTURE ET REDACTION: mise en place des squelettes de chapitre
-%       (enonces, equations, algorithmes, blocs a rediger), figures Ti\emph{k}Z
-%       explicatives, carte des dependances, et redaction de certaines parties
-%       de l'etat des lieux a partir de mes propres notes et des sources citees;
-%     - HOMOGENEISATION DES NOTATIONS: conversion des equations de plusieurs
-%       articles vers la convention unique adoptee ici;
-%     - CHAINE DE COMPILATION: systeme de figures, provenance, externalisation;
-%     - RELECTURE.
-%
-%   CE QUI N'EN RELEVE PAS, et qu'il faut dire aussi clairement: les resultats,
-%   les demonstrations, le choix de ce qui figure dans ce memoire et de ce qui
-%   n'y figure pas, les orientations scientifiques, et la responsabilite
-%   entiere du contenu.
-%
-%   COHERENCE: cette declaration doit s'accorder avec
-%   \cref{ch:declaration} (FrontBackmatter/Declaration.tex) et avec ce que
-%   l'ecole doctorale exige. Verifier les deux avant de figer la formulation.
-% ====================================================================================
+Les travaux présentés dans les chapitres de contribution sont ceux des articles
+que j'ai écrits avec mes co-auteurs, et dont les principaux sont reproduits dans
+le volume~II. J'ai établi moi-même le plan du mémoire et fourni les éléments dont
+chaque chapitre est parti: articles, notes, codes et résultats. J'ai utilisé
+Claude, l'assistant d'Anthropic, pour le préparer:
+\begin{itemize}
+  \item pour le texte, il a rédigé, à partir de ces éléments et de mes indications,
+  des premières versions d'une grande partie des chapitres de
+  contribution, des perspectives et du chapitre sur les expériences numériques,
+  ainsi que du résumé, de ce colophon et de certaines parties de l'état des lieux.
+  Il a aussi servi à convertir les équations des articles vers des notations
+  communes et à relire l'ensemble;
+  \item pour le code, il a participé à la réécriture des algorithmes, des
+  expériences et de leurs tests, ainsi qu'à la recherche des erreurs que cette
+  reprise a mises au jour;
+  \item pour la forme, il a produit une grande partie des figures Ti\emph{k}Z, des
+  illustrations et de la maquette.
+\end{itemize}
+J'ai énormément retravaillé ce premier jet pour arriver à l'état actuel du mémoire.
+Le choix des travaux présentés, les orientations scientifiques et les conclusions
+sont les miens. Je suis pleinement l'auteur de ce mémoire et j'assume l'entière
+responsabilité de son contenu, y compris des erreurs qui y subsisteraient.
 
 \bigskip
