@@ -43,16 +43,16 @@ poursuit dans son post-doctorat; j'y ai eu surtout un rôle de conseil.
 Décrire un signal ou une image par une covariance est une idée ancienne en
 reconnaissance des formes. En vision, une région d'image se résume bien par la
 covariance de quelques attributs calculés en chaque
-pixel \sidecite[-1.2cm]{tuzel2006region}, et cette description, munie de la
+pixel \sidecite[-40.0pt]{tuzel2006region}, et cette description, munie de la
 géométrie du cône, a servi à détecter des piétons \cite{tuzel2008pedestrian}. En
 télédétection, on classe des scènes à haute résolution à partir de la covariance
-des sorties d'un réseau convolutif \sidecite[0cm]{akodad2020ensemble}. L'\ac{eeg} en est peut-être l'exemple le plus parlant
+des sorties d'un réseau convolutif \sidecite[-18.8pt]{akodad2020ensemble}. L'\ac{eeg} en est peut-être l'exemple le plus parlant
 (\cref{fig:spdnet-eeg}). Une électrode mesure un mélange d'activités cérébrales,
 et son tracé, pris isolément, change d'un essai à l'autre. En revanche, les
 électrodes qui varient ensemble, et l'intensité avec laquelle elles le font,
 dépendent de ce que fait le sujet. Cette information est dans la covariance des
 signaux, et un classifieur aussi simple que le plus proche centroïde, muni d'une
-distance adaptée, suffit à l'exploiter \sidecite[0.6cm]{barachant2012multiclass}.
+distance adaptée, suffit à l'exploiter \sidecite[-21.3pt]{barachant2012multiclass}.
 
 \begin{figure}[t]
   \begin{center}
@@ -714,10 +714,10 @@ caractéristiques est courante en apprentissage profond, où l'on parle de
 on greffe une tête propre à chaque tâche. Pour classer des scènes de
 télédétection, cette tête peut être une covariance suivie d'un classifieur, calculée
 d'abord avec les cartes d'une couche \cite{akodad2020ensemble}, puis avec celles de
-plusieurs \sidecite[-2cm]{akodad:hal-04263872}. Nous en avions
+plusieurs \sidecite[-67.4pt]{akodad:hal-04263872}. Nous en avions
 repris le principe avec Matthieu Gallet sur les premières données de Géolithe: les
 cartes d'un réseau pré-entraîné, leur covariance, puis les classifieurs riemanniens du
-\cref{ch:learning} \sidecite[-1.1cm]{gallet2022classification}. Les filtres restaient
+\cref{ch:learning} \sidecite[-32.5pt]{gallet2022classification}. Les filtres restaient
 cependant ceux d'un réseau entraîné sur des photographies, auxquelles un radargramme
 ressemble peu.
 
@@ -958,14 +958,14 @@ replacer.
 
 Les réseaux profonds ordinaires connaissent la même difficulté: la distribution des
 données se déplace d'une couche à l'autre, et au fil de l'apprentissage. Ils y répondent
-par la normalisation par batch \sidecite[-1cm]{ioffe2015batch}, qui centre et réduit les
+par la normalisation par batch \sidecite[-50.8pt]{ioffe2015batch}, qui centre et réduit les
 activations sur chaque batch, puis laisse au réseau le soin de choisir leur nouvelle
 position. L'idée a été transposée à
-\SPDnet{} \sidecite[-0.2cm]{brooks2019riemannian} en remplaçant la moyenne arithmétique
-par la moyenne de Fréchet\sideref{def:context-riemann-frechet}{Moyenne de Fréchet} de la métrique affine invariante, ou moyenne géométrique.
+\SPDnet{} \sidecite[-15.9pt]{brooks2019riemannian} en remplaçant la moyenne arithmétique
+par la moyenne de Fréchet\sideref[24.1pt]{def:context-riemann-frechet}{Moyenne de Fréchet} de la métrique affine invariante, ou moyenne géométrique.
 La couche obtenue améliore sensiblement l'apprentissage. Elle est aussi l'élément central
 d'un réseau pour l'\ac{eeg}, où chaque session est recentrée par sa
-propre moyenne \sidecite[0.7cm]{kobler2022spd}.
+propre moyenne \sidecite[28.3pt]{kobler2022spd}.
 
 Nous avons commencé à travailler sur cette couche avec Florent Bouchard et Guillaume
 Ginolhac, pour deux raisons. La moyenne géométrique est coûteuse, car elle est calculée à
@@ -1479,9 +1479,9 @@ colonnes orthonormées, et la recette de \cref{eq:spdnet-federe-euclidien} ne s'
 pas aux $\Wlayer_\ilayer$. On pense alors à la moyenne de Fréchet, comme dans le cône. Sur
 la variété de Stiefel, elle est cependant hors de portée: le logarithme et la distance
 géodésique n'y ont pas de forme close \cite{edelman1998geometry}, et chacun demande son
-propre algorithme itératif \sidecite[-1cm]{bouchard2025beyond}. Le calcul serait à
+propre algorithme itératif \sidecite[-31.7pt]{bouchard2025beyond}. Le calcul serait à
 refaire pour chaque couche et à chaque tour. Des méthodes fédérées ont été
-proposées pour des variétés générales \sidecite[0cm]{li2022federated}, et prolongées
+proposées pour des variétés générales \sidecite[3.2pt]{li2022federated}, et prolongées
 depuis \cite{zhang2024nonconvex,huang2024riemannian}, mais elles imposent le plus souvent un optimiseur particulier à chaque client. Nous avons
 cherché des agrégations aussi simples que la moyenne arithmétique, et qui laissent les
 clients libres de leur optimiseur.

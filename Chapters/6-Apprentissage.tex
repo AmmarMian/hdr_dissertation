@@ -80,14 +80,14 @@ démonstrations, les variantes et le détail des campagnes numériques. Le
 chapitre peut se lire sans revenir à l'état des lieux du volume~II, et les
 objets nécessaires sont rappelés sur place. Quatre d'entre eux sont mobilisés: la
 \ac{scm} lorsque $\Nobs$ n'est plus grand devant
-$\Nvar$\sideref{sec:context-covariance-regularized-estimation}{Estimation
+$\Nvar$\sideref[-52.0pt]{sec:context-covariance-regularized-estimation}{Estimation
 régularisée}, point de départ des deux sections; les distributions
-elliptiques\sideref[1cm]{def:context-distributions-elliptical}{Distributions elliptiques} et la $M$-estimation, sur lesquelles repose la modélisation de la
+elliptiques\sideref[-29.1pt]{def:context-distributions-elliptical}{Distributions elliptiques} et la $M$-estimation, sur lesquelles repose la modélisation de la
 \cref{sec:learning-graphes}; l'ensemble $\SPD{\Nvar}$ des matrices définies positives, muni de la métrique affine
 invariante et la moyenne de Fréchet qui en découle, objet même de la
 \cref{sec:learning-frechet}; enfin l'optimisation riemannienne, qui est le
 seul outil que les deux travaux partagent au niveau
-algorithmique\sideref[0.6cm]{sec:context-riemann-optimization}{Optimisation
+algorithmique\sideref[-29.9pt]{sec:context-riemann-optimization}{Optimisation
 riemannienne}. Deux notions sont en revanche introduites ici, au strict
 nécessaire, plutôt que dans l'état des lieux: les modèles graphiques gaussiens
 et la théorie des matrices aléatoires, que rien d'autre dans le mémoire ne
@@ -227,7 +227,7 @@ observations, supposées centrées, on calcule:
 et le graphe appris est le support de $\widehat{\Precision}$. La fonction
 $\penfun$ est une pénalité favorisant la parcimonie et $\regparam\in\R_+$ un
 paramètre de régularisation. Le choix $\penfun=\norm{\cdot}_1$ conduit à
-l'algorithme \algname{glasso} \sidecite[-1cm]{friedman2008sparse}, qui fait
+l'algorithme \algname{glasso} \sidecite[-31.5pt]{friedman2008sparse}, qui fait
 référence dans le domaine.
 
 \subsection{Deux insuffisances}
@@ -239,13 +239,13 @@ elles qui motivent le travail.
 La première tient à l'hypothèse gaussienne. La vraisemblance de
 \cref{eq:learning-glasso} est celle du modèle gaussien, fragile face aux
 distributions à queues
-lourdes\sideref[-1.9cm]{def:context-distributions-elliptical}{Distributions
+lourdes\sideref[-78.3pt]{def:context-distributions-elliptical}{Distributions
 elliptiques}. Or les données pour lesquelles on cherche un graphe ne sont en
 général pas gaussiennes, qu'il s'agisse de réponses catégorielles, souvent
-binaires \sidecite[-1.9cm]{banerjee2008model}, de rendements financiers, dont les queues
+binaires \sidecite[-65.6pt]{banerjee2008model}, de rendements financiers, dont les queues
 lourdes sont bien établies \sidecite{cont2001empirical}, ou de séries de
 déplacements géodésiques, sujettes à des sauts
-\sidecite[1.1cm]{montillet2015modeling}. Quelques observations atypiques suffisent
+\sidecite[39.9pt]{montillet2015modeling}. Quelques observations atypiques suffisent
 alors à déplacer des arêtes. Le remède est
 celui du \cref{ch:robust-detection}, où le fouillis était décrit par un
 mélange d'échelles gaussiennes (\cref{def:detection-msg}). Ce modèle est un
@@ -284,11 +284,11 @@ pas à compenser ce manque de données. Il faut réduire le nombre de paramètre
 sont engendrées par un modèle linéaire de faible dimension. C'est le principe
 de l'analyse factorielle, introduite en psychométrie pour expliquer les
 résultats de nombreux tests par quelques aptitudes
-communes \sidecite[-0.8cm]{spearman1904general}, puis formulée comme un problème de
-maximum de vraisemblance \sidecite{rubin1982em,robertson2007maximum}. On s'en
+communes \sidecite[-25.8pt]{spearman1904general}, puis formulée comme un problème de
+maximum de vraisemblance \sidecite[0.5pt]{rubin1982em,robertson2007maximum}. On s'en
 sert plus généralement pour réduire la dimension, et l'analyse en composantes
 principales probabiliste en est le cas où le bruit est isotrope
-\sidecite[2.7cm]{tipping1999probabilistic}.
+\sidecite[79.4pt]{tipping1999probabilistic}.
 
 \begin{definition}[{Modèle factoriel de rang faible}]
 \label{def:learning-facteur}
@@ -411,16 +411,16 @@ La contribution de \cite{ECML23} est de traiter
 $\Factorman{\Nvar}{\Nrank}$ est une sous-variété lisse de $\SPD{\Nvar}$. Le
 problème contraint devient alors un problème sans contrainte posé sur une
 variété, auquel les outils de l'optimisation
-riemannienne\sideref{sec:context-riemann-optimization}{Optimisation
+riemannienne\sideref[-17.0pt]{sec:context-riemann-optimization}{Optimisation
 riemannienne} s'appliquent sans approximation ni paramètre supplémentaire.
 
 Commençons par le cas où la contrainte de rang est relâchée, qui sert de
 brique de base. On munit $\SPD{\Nvar}$ de la métrique affine
-invariante\sideref[0cm]{def:context-riemann-metriquenaturelle}{Métrique
+invariante\sideref[-12.7pt]{def:context-riemann-metriquenaturelle}{Métrique
 affine invariante}
 $\metric{\tvec}{\tvecbis}{\MCov}=\trace{\inv{\MCov}\tvec\inv{\MCov}\tvecbis}$,
 et l'on emploie un gradient
-conjugué\sideref[1cm]{subsec:context-riemann-gradientconjugue}{Gradient conjugué riemannien}. À partir d'une itérée
+conjugué\sideref[25.9pt]{subsec:context-riemann-gradientconjugue}{Gradient conjugué riemannien}. À partir d'une itérée
 $\MCov_\iiter$ et de la direction précédente $\tvec_{\iiter-1}$, une itération
 s'écrit:
 \begin{equation}
@@ -434,16 +434,16 @@ s'écrit:
 \end{equation}
 où $f=\loss+\regparam\,\penfun$, le pas $\alpha_\iiter>0$ est obtenu par
 recherche linéaire et $\beta_\iiter$ par la règle de Hestenes et Stiefel
-\sidecite{hestenes1952methods}. La direction précédente appartient à l'espace
+\sidecite[4.1pt]{hestenes1952methods}. La direction précédente appartient à l'espace
 tangent en $\MCov_{\iiter-1}$, et doit être transportée avant d'être ajoutée
-au gradient courant. On utilise pour cela le transport parallèle\sideref[0.6cm]{def:context-riemann-transportvecteurs}{Transport de vecteurs}
+au gradient courant. On utilise pour cela le transport parallèle\sideref[30.5pt]{def:context-riemann-transportvecteurs}{Transport de vecteurs}
 \begin{equation}
   \transport_{\MCov\to\MCov'}(\tvec)=\mat{E}\tvec\mat{E}^\T,
   \qquad
   \mat{E}=(\MCov'\inv{\MCov})^{1/2},
   \label{eq:learning-transport-spd}
 \end{equation}
-et la rétraction\sideref[0.8cm]{def:context-riemann-retraction}{Rétraction} du second ordre, qui garantit que les itérées restent
+et la rétraction\sideref[25.4pt]{def:context-riemann-retraction}{Rétraction} du second ordre, qui garantit que les itérées restent
 définies positives:
 \begin{equation}
   \Retr_{\MCov}(\tvec)=\MCov+\tvec+\tfrac{1}{2}\tvec\inv{\MCov}\tvec.
@@ -451,7 +451,7 @@ définies positives:
 \end{equation}
 Le gradient riemannien s'obtient à partir du gradient euclidien par la
 relation $\Rgrad f(\MCov)=\MCov\,\symop(\nabla f(\MCov))\,\MCov$, ce qui
-donne le résultat suivant\sideref[-0.6cm]{prop:context-riemann-gradientspd}{Gradient
+donne le résultat suivant\sideref[-5.0pt]{prop:context-riemann-gradientspd}{Gradient
 riemannien sur $\SPD{\Nvar}$}.
 
 \begin{proposition}[{Gradient riemannien de la vraisemblance elliptique}]
@@ -473,7 +473,7 @@ riemannien sur $\SPD{\Nvar}$}.
 \end{proposition}
 
 On remarquera que la fonction $\weight$ de \cref{eq:learning-gradient-nll} est
-exactement celle de la $M$-estimation\sideref{subsec:context-robust-m-estimation}{$M$-estimation}:
+exactement celle de la $M$-estimation\sideref[-11.0pt]{subsec:context-robust-m-estimation}{$M$-estimation}:
 elle vaut $\weight(t)=1$ dans le cas gaussien et
 $\weight(t)=(\dof+\Nvar)/(\dof+t)$ pour la loi $t$ de Student. La robustesse
 provient donc de la même pondération des observations par leur distance de
@@ -482,14 +482,14 @@ Mahalanobis que celle de l'estimateur de Tyler utilisé au
 
 Pour le modèle factoriel, toute matrice de $\Factorman{\Nvar}{\Nrank}$
 s'écrit $\MCov=\mat{V}\mat{\Lambda}\mat{V}^\T+\Diagpart$ avec $\mat{V}$ sur la
-variété de Stiefel\sideref[-1cm]{def:context-riemann-stiefel}{Variété de Stiefel}, $\mat{\Lambda}\in\SPD{\Nrank}$ et
+variété de Stiefel\sideref[-34.0pt]{def:context-riemann-stiefel}{Variété de Stiefel}, $\mat{\Lambda}\in\SPD{\Nrank}$ et
 $\Diagpart\in\Diagpos{\Nvar}$. Cette paramétrisation n'est pas unique,
 puisque $(\mat{V}\mat{O},\mat{O}^\T\mat{\Lambda}\mat{O},\Diagpart)$ décrit la
 même matrice pour toute matrice orthogonale $\mat{O}$, et la géométrie
 adaptée est donc celle d'une variété
-quotient\sideref[-0.8cm]{sec:context-riemann-quotient}{Variétés quotients et rang faible}. L'article reprend celle des
+quotient\sideref[-17.8pt]{sec:context-riemann-quotient}{Variétés quotients et rang faible}. L'article reprend celle des
 matrices semi-définies positives de rang fixe
-\sidecite[-0.4cm]{bonnabel2009riemannian,bouchard2021lowrank}, combinée à la
+\sidecite[0.1pt]{bonnabel2009riemannian,bouchard2021lowrank}, combinée à la
 géométrie affine invariante des matrices diagonales définies positives.
 L'itération \cref{eq:learning-gradient-conjugue} garde la même forme sur le
 triplet $(\mat{V},\mat{\Lambda},\Diagpart)$. Si $\mat{G}$ désigne le gradient
@@ -1453,12 +1453,12 @@ $\SCM_\imat=\frac{1}{\Nobs}\X_\imat\X_\imat^\T$, et ce sont ces matrices que
 l'on souhaite regrouper. Supposons d'abord que des étiquettes soient
 disponibles pour une partie d'entre elles. La méthode la plus simple pour
 classer les autres, qui sert de référence sur les matrices
-de covariance \sidecite[-1.2cm]{barachant2011multiclass}, consiste à résumer chaque
+de covariance \sidecite[-34.8pt]{barachant2011multiclass}, consiste à résumer chaque
 classe par sa moyenne, puis à affecter une nouvelle matrice à la classe dont
 la moyenne est la plus proche. La distance est ici la distance affine
 invariante $\geodist$ rappelée en \cref{eq:learning-distance-normalisee}, et la
 moyenne est celle de Fréchet qui lui
-correspond\sideref[-0.5cm]{def:context-riemann-frechet}{Moyenne de Fréchet}.
+correspond\sideref[-13.6pt]{def:context-riemann-frechet}{Moyenne de Fréchet}.
 
 \begin{definition}[{Classification au plus proche centroïde}]
 \label{def:learning-centroide}
@@ -1505,7 +1505,7 @@ même ordre que $\Nobs$.
 
 La covariance empirique se dégrade lorsque $\Nvar$ approche $\Nobs$, ce que
 l'on mesure d'ordinaire par son
-conditionnement\sideref{sec:context-covariance-regularized-estimation}{Estimation
+conditionnement\sideref[-3.7pt]{sec:context-covariance-regularized-estimation}{Estimation
 régularisée}. Cette lecture indique que l'estimateur devient instable, sans dire de
 quelle manière.
 

@@ -216,7 +216,7 @@ Ce degré de précision est cependant un luxe propre au modèle gaussien : il re
 \subsection{Distributions elliptiques}
 \label{subsec:context-distributions-elliptical}
 
-Le modèle gaussien tire sa popularité d'un argument de nature asymptotique: lorsque la quantité mesurée résulte de la somme d'un grand nombre de contributions élémentaires indépendantes, le théorème central limite rend le modèle gaussien légitime. Cet argument s'effondre néanmoins dès que le nombre de contributions diminue, ou que quelques unes d'entre elles dominent les autres. On observe alors empiriquement des distributions à queues plus lourdes, dites impulsives, ainsi qu'une hétérogénéité de la puissance d'une observation à l'autre\footnote{C'est typiquement le cas des données radar à haute résolution, où le nombre de diffuseurs par cellule de résolution devient faible: on renvoie pour cela à \sidecite{greco2007statistical} ainsi qu'au \cref{ch:robust-detection} où ce point sera repris sur données réelles.}. Or, la \ac{scm} est particulièrement sensible à ce type de comportement: une seule observation de forte amplitude suffit à déplacer arbitrairement l'estimation, puisque celle-ci est une moyenne de matrices de rang 1 pondérées par le carré de la norme des observations. \\
+Le modèle gaussien tire sa popularité d'un argument de nature asymptotique: lorsque la quantité mesurée résulte de la somme d'un grand nombre de contributions élémentaires indépendantes, le théorème central limite rend le modèle gaussien légitime. Cet argument s'effondre néanmoins dès que le nombre de contributions diminue, ou que quelques unes d'entre elles dominent les autres. On observe alors empiriquement des distributions à queues plus lourdes, dites impulsives, ainsi qu'une hétérogénéité de la puissance d'une observation à l'autre\footnote{C'est typiquement le cas des données radar à haute résolution, où le nombre de diffuseurs par cellule de résolution devient faible: on renvoie pour cela à \sidecite[-8.2pt]{greco2007statistical} ainsi qu'au \cref{ch:robust-detection} où ce point sera repris sur données réelles.}. Or, la \ac{scm} est particulièrement sensible à ce type de comportement: une seule observation de forte amplitude suffit à déplacer arbitrairement l'estimation, puisque celle-ci est une moyenne de matrices de rang 1 pondérées par le carré de la norme des observations. \\
 
 Plutôt que de substituer au modèle gaussien une distribution particulière, il est plus fécond de conserver la seule propriété qui importe ici, à savoir que la \ac{ddp} ne dépend de $\x$ qu'au travers de la forme quadratique portée par une matrice de dispersion, et de relâcher complètement la décroissance exponentielle. On obtient alors la famille des distributions elliptiques \sidecite[-7cm]{kelker1970distribution}, \sidecite[-4,5cm]{cambanis1981theory}, dont un survol très complet dans un contexte de traitement du signal est donné dans \sidecite[-2cm]{6263313}.
 
@@ -494,7 +494,7 @@ Rien ne garantit à priori qu'une telle équation admette une solution, ni qu'el
 \end{proposition}
 
 \begin{remark}
-  La condition $a>\Nvar$ est à rapprocher du régime dimensionnel discuté en \cref{sec:context-covariance-regularized-estimation}: comme pour la \ac{scm}, il faut suffisamment d'observations relativement à la dimension pour que le problème soit bien posé. On verra par ailleurs en \cref{sec:context-riemann-optimization} que ces conditions d'unicité s'expliquent élégamment par la notion de convexité géodésique sur le cône $\SPD{\Nvar}$ \sidecite[0cm]{6298979,Ollila2014}: la fonction de coût, qui n'est pas convexe au sens euclidien, l'est le long des géodésiques de la métrique affine invariante.
+  La condition $a>\Nvar$ est à rapprocher du régime dimensionnel discuté en \cref{sec:context-covariance-regularized-estimation}: comme pour la \ac{scm}, il faut suffisamment d'observations relativement à la dimension pour que le problème soit bien posé. On verra par ailleurs en \cref{sec:context-riemann-optimization} que ces conditions d'unicité s'expliquent élégamment par la notion de convexité géodésique sur le cône $\SPD{\Nvar}$ \sidecite[-20.3pt]{6298979,Ollila2014}: la fonction de coût, qui n'est pas convexe au sens euclidien, l'est le long des géodésiques de la métrique affine invariante.
 \end{remark}
 
 Un cas particulier mérite une attention spécifique, à la fois parce qu'il échappe aux conditions précédentes et parce qu'il est celui que j'emploierai le plus:
@@ -721,7 +721,7 @@ Et on peut retrouver les résutlats sur l'eqm :
 
 \subsection{Distributions elliptiques complexes}
 
-Le passage aux distributions elliptiques complexes (ces\footnote{Pour \emph{Complex Elliptically Symmetric} en anglais.}) suit la même logique: on conserve la dépendance en la seule forme quadratique hermitienne, et l'on relâche le générateur\footnote{Pour un état des lieux détaillé, on peut se référer à \sidecite{6263313}}.
+Le passage aux distributions elliptiques complexes (ces\footnote{Pour \emph{Complex Elliptically Symmetric} en anglais.}) suit la même logique: on conserve la dépendance en la seule forme quadratique hermitienne, et l'on relâche le générateur\footnote{Pour un état des lieux détaillé, on peut se référer à \sidecite[-29.9pt]{6263313}}.
 
 \begin{definition}[{Distribution elliptique complexe}]
 \label{def:context-complex-ces}

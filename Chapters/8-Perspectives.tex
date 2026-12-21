@@ -109,14 +109,16 @@ close:
   \label{eq:perspectives-attention-le}
 \end{equation}
 Cette forme close avait déjà été employée pour l'attention sur des covariances
-d'\ac{eeg} \sidecite[-0.4cm]{pan2022matt}, puis dans des transformers qui
+d'\ac{eeg} \sidecite[-17.1pt]{pan2022matt}, puis dans des transformers qui
 conservent la structure définie positive tout au long des couches
-\sidecite[0.6cm]{seraphim2024structure}. Le travail mené avec Hugo Brehier s'inscrit dans cette
+\sidecite[22.8pt]{seraphim2024structure}. Le travail mené avec Hugo Brehier s'inscrit dans cette
 lignée.
 Les premiers essais, sur des matrices simulées et sur des signaux \ac{eeg} de
 sommeil, montrent que cette architecture s'entraîne et que le choix du score a un
 effet important sur la classification. Ces résultats restent préliminaires et
-n'ont pas encore été publiés.
+n'ont pas encore été publiés. Ce post-doctorat a surtout permis de débroussailler
+le terrain: il montre qu'un tel réseau peut s'entraîner, mais aucune des briques
+qui suivent n'est réglée, et l'essentiel reste à faire.
 % Resultats chiffres retires a la demande d'Ammar (2026-12-16).
 
 Ce premier modèle laisse plusieurs questions ouvertes, que l'on peut rattacher aux
@@ -183,9 +185,9 @@ des données est, au bruit près, de rang $\Nrank\ll\Nvar$. On peut donc remplac
 le cône par une variété de matrices semi-définies positives de rang fixé. Une
 telle matrice s'écrit $\MCov = \mat{U}\mat{\Lambda}\mat{U}^\T$, avec
 $\mat{U}\in\Stiefel{\Nvar}{\Nrank}$ et $\mat{\Lambda}\in\SPD{\Nrank}$, et la
-géométrie quotient associée\sideref[-1cm]{sec:context-riemann-quotient}{Variétés quotients et rang faible} \cite{bonnabel2009riemannian} sépare la
+géométrie quotient associée\sideref[-30.0pt]{sec:context-riemann-quotient}{Variétés quotients et rang faible} \cite{bonnabel2009riemannian} sépare la
 partie « sous-espace », qui vit sur une variété de
-Grassmann\sideref{def:context-riemann-stiefel}{Stiefel et Grassmann}, de la
+Grassmann\sideref[1.5pt]{def:context-riemann-stiefel}{Stiefel et Grassmann}, de la
 partie « amplitudes », qui vit sur un cône de petite dimension. Les opérations
 coûtent alors $\mathcal{O}(\Nvar\Nrank^2)$ au lieu de $\mathcal{O}(\Nvar^3)$.
 Le modèle « rang faible plus diagonale » du \cref{ch:learning} relève de la
@@ -264,14 +266,14 @@ parcourt une boucle dans l'espace de ses états, il peut revenir à son point de
 départ avec une phase supplémentaire, qui ne dépend que de la forme de la boucle.
 Pancharatnam l'a décrite pour la lumière polarisée \cite{Pancharatnam1956} et
 Berry en mécanique quantique \cite{Berry1984}. Nicolas Le Bihan et ses
-collaborateurs l'ont observée sur des ondes élastiques \sidecite{Boulanger2012}
+collaborateurs l'ont observée sur des ondes élastiques \sidecite[-11.6pt]{Boulanger2012}
 et ont décrit sa distribution pour des ondes polarisées en milieu aléatoire
-\sidecite[0.6cm]{Boulanger2013}. Avec Julien Flamant et Pierre-Olivier Amblard,
-il l'a ensuite étudiée pour les signaux bivariés \sidecite[2.4cm]{LeBihan2024}.
+\sidecite[14.7pt]{Boulanger2013}. Avec Julien Flamant et Pierre-Olivier Amblard,
+il l'a ensuite étudiée pour les signaux bivariés \sidecite[71.7pt]{LeBihan2024}.
 
 Je souhaitais travailler avec eux, et j'ai donc cherché où cette phase pouvait
 apparaître dans des données que je connaissais. L'article de De Zan et al.
-\sidecite[2.6cm]{DeZan2015} fait ce lien pour l'imagerie radar. Les auteurs y
+\sidecite[84.5pt]{DeZan2015} fait ce lien pour l'imagerie radar. Les auteurs y
 montrent que la phase accumulée sur une boucle de trois interférogrammes n'est
 pas toujours nulle, et la rapprochent de l'invariant de Bargmann, dont
 l'argument est une phase géométrique. J'en ai tiré deux constats, qui
@@ -322,10 +324,10 @@ qu'elle ne le soit plus, il faut que la cellule contienne au moins deux
 mécanismes de diffusion qui évoluent différemment au cours du temps
 \cite{DeZan2015}. L'humidité du sol en
 est l'exemple le plus étudié, et les biais observés dans la mesure des
-déformations ne sont pas négligeables \sidecite[-2.7cm]{Ansari2021}.
+déformations ne sont pas négligeables \sidecite[-14.6pt]{Ansari2021}.
 
 En pratique, $\hat{\Phi}$ est estimée sur un nombre fini de pixels et n'est
-jamais exactement nulle. Zwieback et al. \sidecite[-1.6cm]{Zwieback2016} ont proposé un
+jamais exactement nulle. Zwieback et al. \sidecite[27.4pt]{Zwieback2016} ont proposé un
 test de Wald, fondé sur la covariance asymptotique des cohérences, qui suppose
 connu le nombre de vues indépendantes. Or les pixels d'une image \ac{rso}
 sont corrélés, et ce nombre est inférieur au nombre de pixels. Avec Robin Dussaud
@@ -446,42 +448,66 @@ risque, et c'est aussi ce qui m'y intéresse: la question n'a pas encore de
 réponse, et je ne connaissais presque rien à la phase géométrique avant de la
 poser.
 
-\subsection{Géométrie et statistique des invariances physiques}
+\subsection{Des tests intrinsèques sur les variétés}
 \label{sec:perspectives-invariances}
 
-À plus long terme, je souhaite poursuivre l'étude du couplage entre géométrie et
-statistique pour des problèmes où les invariances viennent de la physique de
-l'acquisition. Une mesure est souvent connue à une transformation près: la phase
-propre à chaque date en interférométrie, la puissance du fouillis en détection, ou
-le gain de chaque antenne en radioastronomie, où les phases de fermeture servent
-depuis longtemps à s'affranchir des erreurs d'étalonnage \sidecite{Jennison1958}.
-Éliminer ces transformations détermine l'espace dans lequel vivent les
-observations, qui est en général une variété. Y définir une loi permet ensuite de
-construire un estimateur, un test et une borne.
+Les deux sections précédentes posent, chacune à sa manière, un problème de test
+dont le paramètre ou l'observation vit sur une variété: une phase sur le cercle,
+un état de polarisation défini à une phase près. Le \cref{ch:robust-detection}
+en posait déjà, sur le cône, chaque fois qu'il fallait décider avec une matrice de
+covariance inconnue. À plus long terme, je souhaite construire un cadre général
+pour ces tests, qui à ma connaissance n'existe pas encore sous une forme
+satisfaisante.
 
-Les travaux précédents en donnent deux premiers cas. Dans le test de la
-\cref{sec:perspectives-fermeture}, la phase de fermeture ne dépend plus des phases
-propres à chaque date, et la loi de von Mises lui associe un modèle d'échelle sur
-le cercle. L'échelle inconnue y joue le rôle qu'elle avait au
-\cref{ch:robust-detection} en environnement partiellement
-homogène\sideref{def:detection-heterogeneite}{Homogénéité partielle}. Une suite
-naturelle est de laisser cette échelle varier d'une cellule à l'autre, comme une
-texture, ce qui demande de combiner plusieurs triplets d'une même série. La thèse
-de Roman Wild aborde le second cas, où l'observation est un état de polarisation
-défini à une phase près.
+Le point de départ est un défaut des tests asymptotiques classiques. Les tests du
+rapport de vraisemblance, de Wald \cite{Wald_1943}, de Rao
+\cite{rao1948large} et du gradient \cite{terrell2002gradient} ont le même
+comportement asymptotique, mais les trois derniers comparent l'estimée et la
+valeur testée par une différence de coordonnées, qui n'a pas de sens
+géométrique. Leur valeur dépend alors de la paramétrisation, et pour un
+échantillon fini la décision elle-même peut en dépendre: un même échantillon peut
+conduire le test de Wald à accepter l'hypothèse nulle lorsque l'on paramètre une
+puissance par elle-même, et à la rejeter lorsque l'on la paramètre par son
+logarithme. Le phénomène est connu en économétrie depuis les années 1980
+\sidecite[-54.1pt]{gregory1985formulating,phillips1988formulation}, et des versions
+invariantes du test de Wald ont été proposées
+\sidecite[36.5pt]{larsen2003parametrization}, mais il ne semble pas exister de construction qui
+traite ensemble les tests classiques.
 
-Il reste à comprendre, dans un cadre plus général, ce que l'on perd en éliminant
-ces transformations. Un test invariant garde le même taux de fausse alarme quelle
-que soit la transformation inconnue, mais il renonce à une partie de
-l'information, et cette perte se paie en puissance de détection. Je voudrais
-la quantifier, en m'appuyant sur la borne de Cramér-Rao
-intrinsèque\sideref{sec:context-geometry-icrb}{Borne intrinsèque} pour
-l'estimation, et sur la loi des statistiques de test pour la détection. Sur une
-variété, cette loi dépend de la dispersion des données et de la courbure de
-l'espace, et les seuils obtenus par analogie avec le cas euclidien ne sont plus
-garantis. Cette question se pose aussi pour des données qui sont elles-mêmes des
-matrices de covariance, comme dans les séries polarimétriques, et elle rejoint
-alors la détection de changements de la
+Une piste consiste à garder le score et l'information de Fisher, qui sont déjà
+des objets géométriques, et à remplacer chaque différence de coordonnées par
+l'application logarithme d'une connexion affine. Les tests deviendraient
+invariants par construction, et le choix de la connexion, par exemple dans la
+famille des $\alpha$-connexions d'Amari \sidecite{amari2016information}, deviendrait un paramètre du test.
+Plusieurs difficultés se posent alors. Il faut d'abord savoir quelle connexion
+retenir: au premier ordre, tous ces tests se valent, et seule la théorie
+asymptotique d'ordre supérieur, que Kumon et Amari ont formulée dans ce cadre
+géométrique \sidecite[17.8pt]{kumon1983geometrical}, permet de les départager, au prix de calculs lourds. Il faut
+ensuite disposer de l'application logarithme. Elle est connue en forme close pour
+la métrique invariante par congruence du cône, mais pas pour la plupart des autres
+connexions, ni pour les hypothèses composites, qui demandent de projeter
+l'estimée sur une sous-variété. Les modèles de covariance de ce mémoire sont un
+terrain naturel pour éprouver ces idées, puisque leur information de Fisher est
+une métrique invariante par congruence: tests de covariance sous une loi
+elliptique, détecteur adaptatif en fouillis non gaussien du
+\cref{ch:robust-detection}, ou données elles-mêmes définies positives, décrites
+par la loi gaussienne riemannienne \sidecite[-24.7pt]{said2017riemannian}. Dans ce dernier cas, la courbure devrait
+intervenir dans la loi des statistiques sous l'hypothèse nulle, ce que les tests
+construits dans un espace tangent ou les analyses de variance de Fréchet sur des
+espaces métriques généraux \cite{dubey2019frechet} ne prennent pas en compte de
+la même façon, et rien ne garantit alors que des seuils obtenus par analogie avec
+le cas euclidien restent valides.
+
+Il reste à comprendre ce que l'on perd en imposant ces invariances. Un test
+invariant garde le même taux de fausse alarme quelle que soit la transformation
+inconnue, mais il renonce à une partie de l'information, et cette perte se paie en
+puissance de détection. Je voudrais la quantifier, en m'appuyant sur la borne de
+Cramér-Rao intrinsèque\sideref{sec:context-geometry-icrb}{Borne intrinsèque}
+\cite{smith2005covariance} pour l'estimation, et sur le développement au
+troisième ordre de la puissance pour la détection. D'autres questions suivent: des
+corrections de type Bartlett pour les statistiques intrinsèques, le traitement des
+hypothèses composites, et le passage au cas complexe, nécessaire pour les séries
+polarimétriques réelles, qui rejoint la détection de changements de la
 \cref{sec:detection-online-change-detection}.
 
 Ces méthodes n'auront d'intérêt en télédétection que si elles s'appliquent à des
@@ -490,6 +516,32 @@ complexes, et une implémentation de bas niveau devrait permettre de les mener s
 une machine ordinaire. J'attache aussi de l'importance à la manière dont ces objets
 sont programmés et dessinés. C'est une part du travail que j'ai longtemps tenue
 pour secondaire, et que je souhaite désormais assumer.
+
+
+\subsection{Géométrie, statistique et physique}
+\label{sec:perspectives-geostatphys}
+
+Au-delà de ces tests, l'horizon que je me donne est plus vague, et je le présente
+comme tel. Une mesure physique est souvent connue à une transformation près: la
+phase propre à chaque date en interférométrie, la puissance du fouillis en
+détection, ou le gain de chaque antenne en radioastronomie, où les phases de
+fermeture servent depuis longtemps à s'affranchir des erreurs d'étalonnage
+\sidecite{Jennison1958}. Éliminer ces transformations détermine l'espace dans
+lequel vivent les observations, qui est en général une variété, et c'est la
+physique de l'acquisition qui le fixe. Le test de la
+\cref{sec:perspectives-fermeture}, où la loi de von Mises associe à la phase de
+fermeture un modèle d'échelle sur le cercle, et la thèse de Roman Wild, où
+l'observation est un état de polarisation défini à une phase près, en sont deux
+premiers cas.
+
+Je voudrais aller vers une démarche qui parte du modèle physique pour arriver au
+test: identifier les transformations que l'acquisition laisse inconnues, en
+déduire la variété et sa géométrie, puis y appliquer la construction de la
+\cref{sec:perspectives-invariances}. La phase géométrique, qui relie déjà la physique des ondes à
+la géométrie des espaces d'états \sidecite{Berry1984,Bargmann1964}, en est le
+premier exemple, mais je ne sais pas encore jusqu'où la démarche se généralise,
+ni pour quels capteurs elle apportera davantage qu'une analyse au cas par cas.
+C'est un programme à risque, et c'est aussi ce qui le rend intéressant.
 
 % ======================================================================
 \section{Moyens et calendrier}
@@ -514,6 +566,7 @@ avec les personnes et le cadre de chacun.
     2026 & test de fermeture & R.~Dussaud, N.~Le Bihan & stage de M2 \\
     2026--2027 & phase géométrique & N.~Le Bihan, P.-O.~Amblard & délégation \acs*{cnrs} \\
     2026--2029 & phase en \acs*{polinsar} & R.~Wild, N.~Le Bihan, P.-O.~Amblard & thèse, chaire \textsc{miai} \\
+    2028--2032 & tests intrinsèques & A.~Mian (porteur), \textsc{gipsa}-lab & projet \acs*{anr} ou \textsc{miai} \\
     \bottomrule
   \end{tabular}
   \caption[Moyens et calendrier des perspectives]{Travaux en cours et prévus.}
@@ -530,6 +583,18 @@ Grenoble permet d'entretenir les secondes au-delà de l'année de délégation.
 Les données sont accessibles dans les deux cas: images hyperspectrales
 publiques pour le rang faible, séries \ac{uavsar} et Sentinel-1 pour la
 phase.
+
+Le programme des \cref{sec:perspectives-invariances,sec:perspectives-geostatphys}
+demande davantage: une thèse et un post-doctorat au moins, et du temps d'ingénieur
+pour l'implémentation. Je compte en être le porteur, et c'est pour moi une part de
+l'intérêt du projet. Le premier dépôt
+possible est l'appel générique 2028 de l'\acs{anr}, avec une pré-proposition à
+l'automne 2027. L'instrument mono-équipe de cet appel correspond à l'ampleur
+visée, plus modeste qu'un projet collaboratif, à condition de s'engager ensuite
+vers un projet européen, comme l'appel l'exige depuis 2027. Le cluster
+\textsc{miai}, qui finance déjà la thèse de Roman Wild, offre une autre voie. Le
+\textsc{gipsa}-lab y serait associé, et d'autres partenaires restent à identifier,
+en statistique mathématique et en géométrie de l'information.
 
 Je participe par ailleurs, avec Frédéric Pascal et Matthieu Jonckheere, à
 l'encadrement de la thèse de Wenli Shi sur les modèles de diffusion pour données
@@ -552,8 +617,9 @@ s'affranchir. Le recul vers la physique du signal remonte la pente jusqu'à son
 point de départ, le traitement d'antenne, avec les outils géométriques acquis
 en chemin. Il part d'un résultat déjà obtenu sur la phase de fermeture, se
 poursuit par la thèse de Roman Wild sur le cas polarimétrique et vise, à plus
-long terme, un cadre géométrique et statistique pour des problèmes dont les
-invariances viennent de la physique.
+long terme, une théorie des tests intrinsèques sur les variétés, puis une
+démarche qui relie géométrie, statistique et physique de l'acquisition, pour
+laquelle je compte porter un projet.
 
 Chacune des deux directions comporte un risque et une solution de repli. Si
 l'attention fondée sur la moyenne de Karcher pondérée s'avère trop coûteuse,

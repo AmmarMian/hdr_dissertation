@@ -103,7 +103,8 @@
 % \cleardoublepage\hdrinclude{FrontBackmatter/Dedication}
 \ifhdrvolI
 \cleardoublepage\hdrinclude{FrontBackmatter/Abstract}
-\cleardoublepage\hdrinclude{FrontBackmatter/Acknowledgments}
+% Remerciements : a rediger apres les rapports des rapporteurs.
+% \cleardoublepage\hdrinclude{FrontBackmatter/Acknowledgments}
 \else
 \cleardoublepage\hdrinclude{FrontBackmatter/VolumeII}
 \fi
@@ -269,7 +270,9 @@ g\'eom\'etrie diff\'erentielle \`a l'aide de la matrice d'information de Fisher.
 %*******************************************************
 \pdfbookmark[-1]{Back Matter}{back} % Dummy part bookmark for back matter
 \cleardoublepage\hdrinclude{FrontBackmatter/Bibliography}
-\ifhdrvolI\cleardoublepage\hdrinclude{FrontBackmatter/Declaration}\fi
+% Declaration : non exigee par l'ED SIE ni par le guide HDR de l'USMB
+% (verifie le 2026-12-21) ; l'usage des outils d'IA est decrit dans le colophon.
+% \ifhdrvolI\cleardoublepage\hdrinclude{FrontBackmatter/Declaration}\fi
 \cleardoublepage\hdrinclude{FrontBackmatter/Colophon}
 \clearpage\hdrinclude{FrontBackmatter/BackPage}
 

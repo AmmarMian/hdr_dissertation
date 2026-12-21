@@ -10,58 +10,52 @@
 \label{ch:conclusion}
 \markboth{Conclusion générale}{Conclusion générale}
 
-La matrice de covariance est d'abord un objet statistique. Elle se définit à
-partir des moments des données, sans qu'il soit nécessaire de leur supposer une
-loi, ce qui explique en partie qu'on la retrouve en détection radar comme en
-apprentissage de graphes ou dans les réseaux de neurones profonds. Les travaux
-réunis dans ce mémoire l'ont considérée sous trois statuts. Au
-\cref{ch:robust-detection}, elle était le paramètre d'un test, et le modèle
-statistique fournissait à la fois l'estimateur et le critère qui juge la
-décision. Au \cref{ch:learning}, elle était la donnée d'un problème
-d'apprentissage, et le modèle servait à contraindre un estimateur ou à en
-corriger le biais. Au \cref{ch:spdnet}, elle était une représentation qu'un
-réseau apprend à former et à transformer, et le modèle n'intervenait plus que
-dans quelques choix internes, comme celui d'une moyenne pour la normalisation.
+D'un chapitre à l'autre, ce que l'on pouvait attendre du modèle statistique a
+changé. En détection, il
+fournissait à la fois l'estimateur et le critère qui juge la décision, si bien
+qu'un modèle juste suffisait presque à garantir un bon détecteur. À mesure que les
+travaux se sont rapprochés de l'apprentissage, il a perdu ce pouvoir de
+prédiction: le résultat a d'abord été jugé par un critère qui lui était extérieur,
+puis, dans les réseaux, aucune des interprétations que l'on savait donner aux
+différentes moyennes ne permettait de dire laquelle conviendrait le mieux à un jeu
+de données. La structure, elle, n'a jamais cessé de servir. Qu'elle soit imposée
+par le modèle, choisie comme contrainte ou apprise par un réseau, c'est elle qui a
+permis de travailler avec le nombre d'observations réellement disponible.
 
-Dans ces trois cadres, on a tenu compte de la structure de la matrice, sa
-symétrie, sa positivité et ses invariances, au lieu de la traiter comme un
-vecteur de coefficients. En détection, cette structure était imposée par le
-modèle, sous la forme d'une texture par antenne ou d'un produit de Kronecker. En
-apprentissage, elle prenait la forme d'une contrainte de rang faible ou d'une
-correction issue de la théorie des matrices aléatoires. Dans les réseaux, elle
-était apprise, chaque couche envoyant une matrice définie positive sur une
-autre. C'est elle qui permet de travailler avec le nombre d'observations
-réellement disponible, souvent à peine supérieur à la dimension. La géométrie
-riemannienne du cône a servi de cadre commun à ces travaux: les distances, les
-moyennes et les gradients y gardent le même sens, que la matrice soit le
-paramètre d'un test ou la sortie d'une couche, et les mêmes outils ont pu passer
-d'un chapitre à l'autre.
+Les mêmes objets sont revenus sous des noms différents. Un
+estimateur de type Tyler sous contrainte traverse les travaux de détection, le
+biais dû au petit nombre d'échantillons se retrouve de la moyenne d'une classe à
+celle d'un batch, et la moyenne de Fréchet revient successivement pour représenter
+une classe, normaliser un batch, agréger les poids de plusieurs sites et, dans les
+perspectives, définir une attention. La géométrie riemannienne fournit à ces
+retours un langage commun, mais le choix de la géométrie n'a presque jamais été
+dicté par elle seule. Il a dépendu de plus en plus de ce que l'on savait calculer,
+et ce compromis, secondaire tant qu'il fallait une moyenne par classe, est devenu
+décisif lorsqu'il en a fallu une à chaque couche et à chaque itération.
 
-Pour ce mémoire, j'ai choisi de ne reprendre aucune figure des articles et de
-rejouer les expériences avec un code écrit pour l'occasion, dont chaque exécution
-est enregistrée. Cette reprise a fait apparaître des erreurs numériques et des
-choix d'implémentation qui modifiaient les conclusions, et que la lecture des
-articles ne permettait pas de voir. J'en retiens qu'une expérience ne valide que
-les configurations qu'on lui soumet, et que la manière de la mener (protocole,
-données mises de côté, intervalles, provenance des figures) fait partie du
-résultat. Les outils d'intelligence artificielle générative, ici Claude Code\footnote{\url{https://code.claude.com/docs}.}, ont
-été d'une aide considérable pour ce travail: reprendre un code ancien, le
-comparer au nouveau, relancer et confronter de nombreuses exécutions. C'est
-l'usage qui m'en paraît le plus légitime, puisqu'il sert à vérifier des
-résultats dont le contenu scientifique reste celui de nos articles. Pour la
-recherche comme pour l'encadrement, j'entends désormais me donner les moyens de
-rejouer mes expériences, et pas seulement de les publier. Le chapitre
-\hyperref[ch:simulations]{Expériences numériques et reproductibilité} décrit
-l'organisation mise en place à cet effet.
+La reprise des expériences pour ce mémoire a fait apparaître autre chose, qui
+tient moins aux méthodes qu'à la façon de les évaluer. Plusieurs conclusions publiées
+reposaient sur un détail de protocole, un critère d'arrêt, un prétraitement ou le
+choix d'un paramètre sur les données mêmes qui servaient à l'évaluation, que la
+lecture des articles ne permettait pas de voir et qu'il a fallu rejouer pour
+mesurer. La manière de mener une expérience fait partie de son résultat, et elle
+mérite le même soin que la méthode qu'elle évalue. Les outils
+d'intelligence artificielle générative, ici Claude
+Code\footnote{\url{https://code.claude.com/docs}.}, ont rendu cette vérification
+praticable: reprendre un code ancien, le comparer au nouveau, relancer et
+confronter un grand nombre d'exécutions. C'est sans doute leur usage le plus
+légitime, puisqu'il sert à contrôler des résultats dont le contenu scientifique
+reste celui de nos articles. Pour la recherche comme pour l'encadrement, j'entends
+désormais me donner les moyens de rejouer mes expériences, et pas seulement de les
+publier, avec l'organisation que décrit le chapitre
+\hyperref[ch:simulations]{Expériences numériques et reproductibilité}.
 
-Les perspectives du \cref{ch:perspectives} suivent deux directions. La première
-poursuit vers l'apprentissage, avec des mécanismes d'attention définis sur le
-cône et des géométries moins coûteuses à calculer, en tenant compte du fait que
-l'efficacité gagnée est souvent dépensée en modèles plus gros. La seconde revient
-vers le capteur et la physique de l'acquisition, avec l'étude de la phase
-géométrique en interférométrie radar, où les invariances physiques se traduisent
-déjà par des structures sur la covariance. La matrice de covariance reste
-l'objet central de ces deux directions. La seconde demande en outre de relier
-les modèles physiques de l'acquisition au cadre géométrique et statistique
-développé dans ce mémoire, ce que les travaux présentés ici n'ont pas encore
-fait.
+Ce chemin explique aussi la forme des perspectives. Les invariances qui rendaient
+un détecteur insensible aux paramètres inconnus, et l'impuissance de la théorie à
+départager les moyennes d'un réseau, posent au fond la même question, celle d'une
+inférence qui respecte la géométrie de l'espace où vivent les paramètres et les
+données. D'où les deux pistes du \cref{ch:perspectives}: des tests intrinsèques sur les
+variétés, puis un retour vers la physique de l'acquisition,
+qui fixe ces variétés plutôt qu'on ne les choisit. Relier ainsi les modèles
+physiques au cadre géométrique et statistique développé dans ce mémoire reste à
+faire, et les travaux présentés ici ne l'ont qu'esquissé.
