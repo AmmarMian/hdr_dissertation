@@ -1,6 +1,6 @@
 %*******************************************************
 % Experiences numeriques et reproductibilite
-% Chapitre non numerote, place apres « Comment lire ce memoire ».
+% Chapitre non numerote, en fin de chacun des deux volumes.
 % Reprend, en francais et pour le lecteur du memoire, les pages Infrastructure,
 % Backends et Getting started du site des simulations (simulations_hdr/docs).
 %*******************************************************
@@ -46,7 +46,7 @@ deux rédigés en anglais pour servir au-delà de ce mémoire. Le dépôt contie
 bibliothèque, \texttt{hdrlib}, consacrée aux matrices de covariance (estimation,
 géométrie riemannienne sur le cône SPD, corrections issues des matrices
 aléatoires, détection), et une quarantaine d'expériences rangées en quatre
-dossiers: illustrations de l'état des lieux (volume~II), détection
+dossiers: illustrations de l'état des lieux (\ifhdrvolI volume~II\else \cref{pt:context}\fi), détection
 (\cref{ch:robust-detection}), apprentissage (\cref{ch:learning}) et apprentissage
 profond (\cref{ch:spdnet}).
 
@@ -149,7 +149,7 @@ mémoire, la recette \texttt{just sync-figures} recopie les nouvelles figures sa
 jamais écraser une figure retouchée, et la recette \texttt{just figures} traduit
 chaque fichier de provenance en commandes \LaTeX{}, appelées par la légende de la
 figure et par le code QR placé dans sa marge. La ligne grise qui en résulte, décrite
-dans \hyperref[sec:commentlire-conventions]{Comment lire ce mémoire}, ne retient
+dans \hyperref[sec:commentlire-conventions]{Comment lire ce \ifhdrvolI mémoire\else volume\fi}, ne retient
 que les paramètres qui changent le résultat: la bibliothèque de calcul, le nombre
 de processus ou la taille des tuiles en sont exclus, puisqu'ils ne changent que
 la manière d'obtenir ce résultat. Chaque répertoire d'exécution contient enfin un

@@ -22,7 +22,7 @@
   \begin{scope}[yshift=3.1cm]
     \pltitle{a}{Passe avant}{13.1}{1.25}
     \nuage{1.0,0}{plencre}{S}
-    \node[pl label, anchor=north] at (1.0,-0.5) {$\{\MCov_\iobs\}_{\iobs=1}^{\Nobs}$};
+    \node[pl label, anchor=north] at (1.0,-0.5) {$\{\MCov_\imat\}_{\imat=1}^{\Nmat}$};
 
     % moyenne du batch : une seule matrice
     \draw[draw=plencre, line width=.4pt, fill=white] (4.06,-.34) rectangle ++(.64,.64);
@@ -33,11 +33,11 @@
 
     % normalisation : recentre en I
     \nuage{8.0,0}{plencre}{N}
-    \node[pl label, anchor=north] at (8.0,-0.5) {$\bnnorm_\iobs=\Fmean^{-1/2}\MCov_\iobs\Fmean^{-1/2}$};
+    \node[pl label, anchor=north] at (8.0,-0.5) {$\bnnorm_\imat=\Fmean^{-1/2}\MCov_\imat\Fmean^{-1/2}$};
 
     % biais : recentre en B
     \nuage{11.6,0}{plencre}{O}
-    \node[pl label, anchor=north] at (11.6,-0.5) {$\bnout_\iobs=\Covbias\,\bnnorm_\iobs\,\Covbias$};
+    \node[pl label, anchor=north] at (11.6,-0.5) {$\bnout_\imat=\Covbias\,\bnnorm_\imat\,\Covbias$};
 
     \draw[pl arrow, shorten <=0pt, shorten >=0pt] (1.7,0) -- (3.7,0);
     \draw[pl arrow, shorten <=0pt, shorten >=0pt] (5.1,0) -- (7.3,0);
@@ -55,8 +55,8 @@
 
     \foreach \x in {4.4, 8.0, 11.6}
       \fill[plencre] (\x,0) circle (1.4pt);
-    \node[pl label, anchor=north] at (11.6,-0.15) {$\err{\loss}{\bnout_\iobs}$};
-    \node[pl label, anchor=north] at (8.0,-0.15) {$\err{\loss_{\bnnorm}}{\MCov_\iobs}$};
+    \node[pl label, anchor=north] at (11.6,-0.15) {$\err{\loss}{\bnout_\imat}$};
+    \node[pl label, anchor=north] at (8.0,-0.15) {$\err{\loss_{\bnnorm}}{\MCov_\imat}$};
     \node[pl label, anchor=north, align=center] at (4.4,-0.15) {$\err{\loss_{\bnnorm}}{\Fmean}$\\équation de Sylvester};
 
     % gradient du biais, qui sort de la chaine
@@ -66,12 +66,12 @@
     % somme des deux termes a l'entree
     \draw[draw=plencre, line width=.45pt, fill=white] (1.0,0) circle (5pt);
     \draw[plencre, line width=.45pt] (0.9,0) -- (1.1,0) (1.0,-0.1) -- (1.0,0.1);
-    \node[pl label, anchor=north] at (1.0,-0.22) {$\err{\loss}{\MCov_\iobs}$};
+    \node[pl label, anchor=north] at (1.0,-0.22) {$\err{\loss}{\MCov_\imat}$};
 
     \draw[pl back] (11.45,0) -- (8.15,0);
     \draw[pl back] (7.85,0) -- (4.55,0);
     \draw[pl back] (4.25,0) -- (1.2,0);
-    \node[pl label, pl labelB, anchor=north] at (2.7,-0.06) {$\err{\loss_{\Fmean}}{\MCov_\iobs}$};
+    \node[pl label, pl labelB, anchor=north] at (2.7,-0.06) {$\err{\loss_{\Fmean}}{\MCov_\imat}$};
 
     % chemin direct au retour
     \draw[draw=ctdefinition, line width=.6pt, dash pattern=on 3pt off 2pt, -{Latex[length=4pt,width=2.6pt]}]

@@ -1,0 +1,148 @@
+%*******************************************************
+% Table des notations, commune aux deux volumes : lue par CommentLire.tex
+% (volume I) et CommentLireII.tex (volume II).
+%*******************************************************
+\section*{Table des notations}
+\label{sec:commentlire-notations}
+
+Les symboles sont rassemblés ici par domaine, dans l'ordre où les chapitres les
+introduisent. Sauf mention contraire, ils sont donnés dans le cas réel; le
+passage au cas complexe remplace la transposition $(\cdot)^\T$ par la
+transposition conjuguée $(\cdot)^\herm$, les matrices symétriques par les
+matrices hermitiennes, et l'accent tilde marque les grandeurs correspondantes
+lorsqu'elles diffèrent.
+
+\newcommand{\notatable}[1]{%
+  \begingroup
+  \small
+  \setlength{\LTpre}{0.2\baselineskip}\setlength{\LTpost}{1.0\baselineskip}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{longtable}{@{}p{0.24\textwidth}p{0.72\textwidth}@{}}
+  #1
+  \end{longtable}
+  \endgroup}
+
+\subsection*{Généralités et algèbre linéaire}
+\notatable{
+  $\R$, $\C$, $\N$ & corps des réels, des complexes, entiers naturels \\
+  $\Nvar$ & dimension des vecteurs observés (nombre de variables) \\
+  $\Nobs$ & nombre d'observations disponibles \\
+  $\Id{\Nvar}$ & matrice identité de taille $\Nvar$ \\
+  $(\cdot)^\T$, $(\cdot)^\herm$, $\conj{(\cdot)}$ & transposition, transposition conjuguée, conjugaison \\
+  $\inv{(\cdot)}$, $\Det(\cdot)$, $\trace{\cdot}$ & inverse, déterminant, trace \\
+  $\Realp(\cdot)$, $\Imagp(\cdot)$ & parties réelle et imaginaire \\
+  $\Diag(\cdot)$, $\Cond(\cdot)$ & matrice diagonale, conditionnement \\
+  $\norm{\cdot}$, $\norm{\cdot}_\frob$, $\abs{\cdot}$ & norme, norme de Frobenius, module \\
+  $\expm(\cdot)$, $\logm(\cdot)$ & exponentielle et logarithme de matrice \\
+  $\symop(\cdot)$, $\hermop(\cdot)$ & parties symétrique et hermitienne \\
+  $\vecop(\cdot)$, $\Kmat$ & vectorisation, matrice de commutation \\
+  $\otimes$, $\had$ & produits de Kronecker et de Hadamard \\
+  $\eig$, $\eigset$ & valeur propre, matrice des valeurs propres \\
+  $\Sym{\Nvar}$, $\Herm{\Nvar}$ & matrices symétriques réelles, hermitiennes \\
+  $\SPD{\Nvar}$, $\HPD{\Nvar}$ & matrices définies positives, réelles et hermitiennes \\
+  $\SPDdet{\Nvar}$, $\HPDdet{\Nvar}$ & les mêmes, de déterminant unité \\
+  $\Toep{\Nvar}$ & matrices de Toeplitz de taille $\Nvar$ \\
+  $\complexform{\cdot}$ & forme réelle d'une matrice complexe \\
+  $\eqdef$, $\bigO(\cdot)$ & égalité par définition, ordre de grandeur \\
+}
+
+\subsection*{Statistiques et probabilités}
+\notatable{
+  $\Universe$, $\event$ & univers, événement élémentaire \\
+  $\Variable$, $\x$ & vecteur aléatoire, réalisation observée \\
+  $\X$, $\Xset$ & données rassemblées en matrice, en ensemble \\
+  $\E\{\cdot\}$, $\Prob$ & espérance, probabilité \\
+  $\Vmoy$, $\MCov$ & moyenne et matrice de covariance \\
+  $\MPCov$ & matrice de pseudo-covariance (cas complexe) \\
+  $\Smat$ & matrice des moments d'ordre deux $\X\X^\T$ \\
+  $\ddp{\param}$, $\likelihood$ & densité de probabilité, log-vraisemblance \\
+  $\param$ & paramètre générique d'un modèle \\
+  $\score$, $\Fisher$ & vecteur score, matrice d'information de Fisher \\
+  $\gaussian$, $\cgaussian$ & loi gaussienne réelle, complexe circulaire \\
+  $\gcgaussian$ & loi gaussienne complexe non circulaire \\
+  $\elliptical$, $\celliptical$ & lois elliptiques, réelles et complexes \\
+  $\compoundgaussian$, $\ccompoundgaussian$ & lois gaussiennes composées \\
+  $\studentdist$, $\kdist$, $\gengaussian$ & lois de Student, $K$ et gaussienne généralisée \\
+  $\gammadist$, $\chisquared$, $\uniform$ & lois gamma, du khi-deux, uniforme \\
+  $\wishart$, $\cwishart$ & lois de Wishart, réelle et complexe \\
+  $\angular$, $\cangular$ & lois angulaires elliptiques \\
+}
+
+\subsection*{Distributions elliptiques et estimation robuste}
+\notatable{
+  $\densgen$ & générateur de densité \\
+  $\logderiv$ & dérivée logarithmique $\densgen'/\densgen$ \\
+  $\densgenmoment{k}$, $\densgenconst{\Nvar}$ & moments et constante de normalisation du générateur \\
+  $\modvar$, $\quadvar$ & variable modulaire, forme quadratique aléatoire \\
+  $\sphere{\Nvar-1}$, $\spherearea{\Nvar}$ & sphère unité et son aire \\
+  $\texture$, $\dof$ & texture, paramètre de forme (degrés de liberté) \\
+  $\MScatter$, $\MShape$ & matrice de dispersion, matrice de forme \\
+  $\Mestim$, $\Tyler$ & $M$-estimateur de dispersion, estimateur de Tyler \\
+  $\weight$, $\scorefun$ & fonction de poids, fonction $\scorefun(t)=t\,\weight(t)$ \\
+  $\coefledoitwolf$, $\targetledoitwolf$ & coefficient et cible d'un estimateur régularisé \\
+  $\iiter$, $\Niter$ & indice et nombre d'itérations d'un algorithme \\
+}
+
+\subsection*{Géométrie riemannienne}
+\notatable{
+  $\Manifold$, $\ambient$ & variété, espace ambiant euclidien \\
+  $\Tangent{\param}{\Manifold}$ & espace tangent à $\Manifold$ en $\param$ \\
+  $\tvec$, $\tvecbis$ & vecteurs tangents \\
+  $\metric{\tvec}{\tvecbis}{\param}$ & métrique riemannienne au point $\param$ \\
+  $\normriem{\tvec}{\param}$ & norme induite par la métrique \\
+  $\projman_\param$ & projection orthogonale sur l'espace tangent \\
+  $\connection$, $\transport$ & connexion de Levi-Civita, transport parallèle \\
+  $\geod$, $\geodist$ & géodésique, distance géodésique \\
+  $\geodmean$ & moyenne géodésique de deux points \\
+  $\Fmean$ & moyenne de Fréchet (de Karcher) \\
+  $\Retr$ & rétraction \\
+  $\Rgrad$, $\Rhess$, $\dirderiv$ & gradient et hessien riemanniens, dérivée directionnelle \\
+  $\Stiefel{\Nvar}{\Nrank}$, $\Grassmann{\Nvar}{\Nrank}$ & variétés de Stiefel et de Grassmann \\
+  $\Orthgroup{\Nvar}$, $\Unitgroup{\Nvar}$ & groupes orthogonal et unitaire \\
+  $\Rpos{\Nvar}$ & cône des vecteurs à entrées strictement positives \\
+  $\loss$, $\risk$, $(\cdot)^\opt$ & fonction de coût, risque, point optimal \\
+  $\KL$ & divergence de Kullback-Leibler \\
+  $\metriccoefa$, $\metriccoefb$ & coefficients de la métrique de Fisher elliptique \\
+}
+
+\subsection*{Détection et modèles de signal}
+\notatable{
+  $\hypothesis_0$, $\hypothesis_1$ & hypothèses nulle et alternative \\
+  $\DetectorStat \detect$ & règle de décision au seuil $\DetectorTreshold$ \\
+  $\statGLRT$, $\statRao$ & statistiques du \detname{glrt} et du test de Rao \\
+  $\statWald$, $\statANMF$ & statistiques du test de Wald et de l'\detname{anmf} \\
+  $\pfa$, $\pdet$, $\snr$ & probabilités de fausse alarme, de détection, rapport signal à bruit \\
+  $\paramtest$, $\paramnuis$ & paramètres testés et paramètres de nuisance \\
+  $\z$, $\speckle$ & bruit observé, composante speckle gaussienne \\
+  $\amplitude$, $\Vamplitude$ & amplitude complexe de la cible, vecteur des amplitudes \\
+  $\steering$, $\steerfull$ & vecteurs directionnels, par antenne et complet \\
+  $\Steermat$, $\Steerspace$, $\Nrank$ & matrice directionnelle, base du sous-espace signal, son rang \\
+  $\projspace{\Steerspace}$ & projecteur sur le sous-espace signal \\
+  $\Nsensor$, $\Narray$, $\Nping$ & nombres de capteurs, d'antennes et de pings \\
+  $\wavelength$, $\doa$ & longueur d'onde centrale, direction d'arrivée \\
+  $\powerscale$, $\escale$, $\Scalemat$ & facteur d'échelle, échelle effective, matrice des échelles \\
+  $\Kronleft \otimes \Kronright$ & structure de Kronecker de la dispersion \\
+  $\dimleft$, $\dimright$ & dimensions des deux opérandes, $\Nvar=\dimleft\dimright$ \\
+  $\obsmat$ & remise en matrice d'une observation vectorisée \\
+  $\Ntime$, $\itime$ & nombre d'instants et indice temporel \\
+  $\HH$, $\HV$, $\VH$, $\VV$ & canaux de polarisation en imagerie RSO \\
+}
+
+\subsection*{Apprentissage sur les covariances}
+\notatable{
+  $\Nmat$, $\imat$ & nombre de covariances de la collection, indice associé \\
+  $\SCM$ & covariance empirique (scm) \\
+  $\cratio$ & rapport de concentration $\Nvar/\Nobs$ \\
+  $\MPdens$, $\eig_\pm$ & densité de Mar\v{c}enko-Pastur et bornes de son support \\
+  $\eigvec$, $\Eigmat$ & vecteur et matrice diagonale des valeurs propres \\
+  $\distrmt$, $\Fmeanrmt$ & distance et moyenne de Fréchet corrigées par la théorie des matrices aléatoires \\
+  $\Diagpos{\Nvar}$ & matrices diagonales définies positives \\
+  $\Nclass$, $\iclass$, $\classlabel$ & nombre de classes, indice de classe, étiquette \\
+  $\Fmeanclass{\iclass}$ & moyenne de Fréchet de la classe $\iclass$ \\
+  $\graph=(\vertexset,\edgeset)$ & graphe appris, ses sommets et ses arêtes \\
+  $\Precision=\inv{\MCov}$ & matrice de précision \\
+  $\penfun$, $\penaltyelem$, $\regparam$ & pénalité, pénalité élément par élément, paramètre de régularisation \\
+  $\Lowrank$, $\Diagpart$, $\Factormat$ & c\oe ur de rang faible, partie diagonale, matrice des facteurs \\
+  $\PSDrank{\Nvar}{\Nrank}$ & matrices semi-définies positives de rang $\Nrank$ \\
+  $\Factorman{\Nvar}{\Nrank}$ & matrices « rang faible plus diagonale » \\
+}

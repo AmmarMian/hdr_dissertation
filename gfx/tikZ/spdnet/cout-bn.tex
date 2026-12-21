@@ -21,7 +21,7 @@
     xtick={8,32,128,512}, ymin=.02, ymax=1000]
   \pgfplotsinvokeforeach{gah_auto,gah_man,ai_auto,ai_man}{
     \addplot[k #1] table[x=x, y=#1]{\kdat{size}};}
-  \nextgroupplot[title={b. taille du batch}, xlabel={$\Nobs$},
+  \nextgroupplot[title={b. taille du batch}, xlabel={$\Nmat$},
     xtick={8,32,128,512}, ymin=.2, ymax=100]
   \pgfplotsinvokeforeach{gah_auto,gah_man,ai_auto,ai_man}{
     \addplot[k #1] table[x=x, y=#1]{\kdat{batch}};}

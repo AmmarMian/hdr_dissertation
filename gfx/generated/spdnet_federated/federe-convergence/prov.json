@@ -1,0 +1,21 @@
+{
+  "commands": [
+    {
+      "commit": "4ad137e9be96b4dfa4c7cfb3115325682950b6f1",
+      "cmd": "uv run python 4-deeplearning/fedspdnet_figures/extract.py <EUSIPCO26b sources>/convergence_figure.tex <out>"
+    }
+  ],
+  "hdr": {
+    "id": "federe-convergence",
+    "exp": "spdnet_federated",
+    "run_id": 92,
+    "commit_sha": "4ad137e9be96b4dfa4c7cfb3115325682950b6f1",
+    "sha_short": "4ad137e",
+    "run_date": "2026-12-15",
+    "run_month": "2026-12",
+    "registered_at": "2026-12-18T17:51:32Z",
+    "seed": "10 graines",
+    "embed_npy": false
+  },
+  "note": "Not a rerun: values read back from the figure of the FedSPDnet article (EUSIPCO 2026)."
+}

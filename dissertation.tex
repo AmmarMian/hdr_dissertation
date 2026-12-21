@@ -154,6 +154,11 @@ sa lecture pr\'ealable n'est donc pas n\'ecessaire.}
 
 % ---------------------------- volume II ----------------------------
 \ifhdrvolII
+%******************************************************************
+% Mode d'emploi du volume II (chapitre non numerote), pendant de CommentLire
+%*******************************************************
+\cleardoublepage\hdrinclude{FrontBackmatter/CommentLireII}
+
 % Compteur interne a 3 et 4 (couleurs, liserés), affiche I et II
 \setcounter{part}{2}
 \makeatletter
@@ -211,6 +216,12 @@ g\'eom\'etrie diff\'erentielle \`a l'aide de la matrice d'information de Fisher.
 % Part 4 - Articles reproduits, groupes par chapitre de contribution
 %*******************************************************
 \cleardoublepage\hdrinclude{FrontBackmatter/Articles}
+
+%******************************************************************
+% Experiences numeriques et reproductibilite, aussi en fin de volume II
+% (meme fichier que dans le volume I)
+%*******************************************************
+\cleardoublepage\hdrinclude{FrontBackmatter/Simulations}
 \fi % volume II
 
 

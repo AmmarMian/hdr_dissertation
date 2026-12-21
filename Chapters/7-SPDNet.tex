@@ -22,9 +22,8 @@ est l'aboutissement de la thèse \textsc{cifre} de Douba Jafuno, menée de 2022 
 2025 avec l'entreprise Géolithe et soutenue le 4 novembre 2025, que j'ai
 co-encadrée à 45~\% avec Guillaume Ginolhac et Nickolas Stelzenmuller. Le
 deuxième a été commencé avec Florent Bouchard et Guillaume Ginolhac, puis repris
-et considérablement enrichi par Matthieu Gallet, que j'avais encadré lors de son
-stage de master~2 en 2020 et qui est aujourd'hui maître de conférences au
-\textsc{listic}. Le plus récent est issu du stage de master~2 de Thibault Pautrel
+et considérablement enrichi par mon collègue Matthieu Gallet, maître de
+conférences au \textsc{listic}. Le plus récent est issu du stage de master~2 de Thibault Pautrel
 en 2025, co-encadré à 33~\% avec Florent Bouchard et Guillaume Ginolhac, et se
 poursuit dans son post-doctorat; j'y ai eu surtout un rôle de conseil.
 
@@ -41,14 +40,12 @@ poursuit dans son post-doctorat; j'y ai eu surtout un rôle de conseil.
 \end{contributions}
 
 Décrire un signal ou une image par une covariance est une idée ancienne en
-reconnaissance des formes. En vision, Tuzel et ses collègues résument une région
-par la covariance de quelques attributs calculés en chaque
-pixel \sidecite[-1.2cm]{tuzel2006region}, et détectent
-des piétons en tenant compte de la géométrie de ces
-matrices \cite{tuzel2008pedestrian}. En télédétection,
-Akodad, Bombrun et leurs collègues classent des scènes à haute résolution à partir
-de la covariance des sorties d'un réseau
-convolutif \sidecite[0cm]{akodad2020ensemble}. L'électroencéphalographie
+reconnaissance des formes. En vision, une région d'image se résume bien par la
+covariance de quelques attributs calculés en chaque
+pixel \sidecite[-1.2cm]{tuzel2006region}, et cette description, munie de la
+géométrie du cône, a servi à détecter des piétons \cite{tuzel2008pedestrian}. En
+télédétection, on classe des scènes à haute résolution à partir de la covariance
+des sorties d'un réseau convolutif \sidecite[0cm]{akodad2020ensemble}. L'électroencéphalographie
 (\textsc{eeg}) en est peut-être l'exemple le plus parlant
 (\cref{fig:spdnet-eeg}). Une électrode mesure un mélange d'activités cérébrales,
 et son tracé, pris isolément, change d'un essai à l'autre. En revanche, les
@@ -64,7 +61,7 @@ distance adaptée, suffit à l'exploiter \sidecite[0.6cm]{barachant2012multiclas
   \provEegCovarianceQR
   \caption[Un essai \textsc{eeg} et sa covariance]{Un essai d'imagerie motrice de
     la base PhysioNet \cite{goldberger2000physionet,schalk2004bci2000}, où le
-    sujet imagine serrer le poing gauche: 19 électrodes, $n=640$ échantillons en
+    sujet imagine serrer le poing gauche: 19 électrodes, $\Nobs=640$ échantillons en
     $4$~s, filtrés entre $8$ et $32$~Hz. À gauche, les électrodes vues de dessus, le
     nez en haut, reliées lorsque leur corrélation dépasse $0{,}55$ en valeur
     absolue: en rouge si elle est positive, en bleu si elle est négative, avec une
@@ -124,9 +121,8 @@ Au \cref{ch:learning}, les covariances de \texttt{Salinas} étaient partitionné
 sans étiquettes. La \cref{def:learning-tache-partition} demandait de regrouper les
 matrices semblables, l'algorithme voyait toute la scène, et la vérité terrain ne
 servait qu'à évaluer le résultat, après alignement des groupes sur les
-cultures\footnote{Comme dans \cite{SP27}, $\Nobs$ compte dans ce chapitre les
-matrices, et $n$ les échantillons qui servent à estimer chacune d'elles. Au
-\cref{ch:learning}, ces nombres étaient notés $\Nmat$ et $\Nobs$.}.
+cultures. On garde ses notations: $\Nmat$ est le nombre de matrices, et $\Nobs$ le
+nombre d'échantillons qui servent à estimer chacune d'elles.
 On change ici de situation: pour une partie des fenêtres, on connaît la culture, et
 l'on veut apprendre à la prédire sur les autres.
 
@@ -139,25 +135,33 @@ l'on veut apprendre à la prédire sur les autres.
   \begin{equation}
     \mathcal{D}_{\mathrm{app}}
     =
-    \{(\MCov_\iobs,\classlabel_\iobs)\}_{\iobs=1}^{\Nobs},
+    \{(\MCov_\imat,\classlabel_\imat)\}_{\imat=1}^{\Nmat},
     \qquad
     \mathcal{D}_{\mathrm{test}}
     =
-    \{(\MCov'_\iobs,\classlabel'_\iobs)\}_{\iobs=1}^{\Nobs'},
+    \{(\MCov'_\imat,\classlabel'_\imat)\}_{\imat=1}^{\Nmat'},
     \label{eq:spdnet-ensembles}
   \end{equation}
   disjoints et tirés indépendamment selon $\mathcal{P}$. On cherche une fonction
   $\netfun_{\netparam}$, qui associe à une matrice les probabilités des $\Nclass$
   classes. Ses paramètres $\netparam$ sont choisis à partir de
-  $\mathcal{D}_{\mathrm{app}}$ seul, et la qualité de la
-  prédiction
+  $\mathcal{D}_{\mathrm{app}}$ seul, et la prédiction est
   \begin{equation}
     \hat{\classlabel}(\MCov)
     =
-    \argmax_{\iclass\in\intrange{1}{\Nclass}}\,[\netfun_{\netparam}(\MCov)]_\iclass
+    \argmax_{\iclass\in\intrange{1}{\Nclass}}\,[\netfun_{\netparam}(\MCov)]_\iclass.
     \label{eq:spdnet-decision}
   \end{equation}
-  est mesurée sur $\mathcal{D}_{\mathrm{test}}$.
+  Sa qualité est mesurée par la proportion de bonnes réponses sur
+  $\mathcal{D}_{\mathrm{test}}$,
+  \begin{equation}
+    \frac{1}{\Nmat'}\sum_{\imat=1}^{\Nmat'}
+    \mathbb{1}_{\{\hat{\classlabel}(\MCov'_\imat)=\classlabel'_\imat\}},
+    \label{eq:spdnet-precision}
+  \end{equation}
+  ou précision, qui estime sans biais la probabilité
+  $\mathcal{P}(\hat{\classlabel}(\MCov)=\classlabel)$ de bien classer une nouvelle
+  matrice.
 \end{definition}
 
 La séparation entre les deux ensembles n'avait pas lieu d'être pour le
@@ -176,8 +180,8 @@ appelé entropie croisée:
 \begin{equation}
   \loss(\netparam)
   =
-  -\frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}
-  \log\left[\netfun_{\netparam}(\MCov_\iobs)\right]_{\classlabel_\iobs}.
+  -\frac{1}{\Nmat}\sum_{\imat=1}^{\Nmat}
+  \log\left[\netfun_{\netparam}(\MCov_\imat)\right]_{\classlabel_\imat}.
   \label{eq:spdnet-risque}
 \end{equation}
 Une vraisemblance demeure donc, mais elle porte sur les étiquettes sachant les
@@ -279,7 +283,14 @@ l'\textsc{acp} retient
   \trace{\Wlayer^\T\MCov\,\Wlayer},
   \label{eq:spdnet-acp}
 \end{equation}
-dont une solution est formée des $\dlayer{1}$ premiers vecteurs propres. La
+dont le maximum est la somme des $\dlayer{1}$ plus grandes valeurs propres, atteint par
+les vecteurs propres correspondants\footnote{En notant $\vector{u}_\ivar$ les vecteurs
+propres, $\trace{\Wlayer^\T\MCov\Wlayer}=\sum_\ivar\eig_\ivar c_\ivar$ avec
+$c_\ivar=\|\Wlayer^\T\vector{u}_\ivar\|^2\in[0,1]$ et
+$\sum_\ivar c_\ivar=\dlayer{1}$. La somme est maximale lorsque tout le poids est mis sur
+les $\dlayer{1}$ plus grandes valeurs propres.}. Ce critère fixe le sous-espace et non
+les colonnes, puisque toute autre base orthonormée du même sous-espace donne la même
+trace. La
 covariance des canaux réduits est $\Wlayer^\T\MCov\Wlayer$, comme on l'a écrit en
 \cref{eq:learning-vers-spdnet}. Le critère \cref{eq:spdnet-acp} ignore les
 étiquettes, et la variance n'est pas toujours ce qui distingue deux classes: dans
@@ -311,9 +322,9 @@ n'est maximisée, les colonnes de $\Wlayer_\ilayer$ ne sont pas ordonnées, et l
 choix dépend de tout ce que le réseau calcule ensuite. Apprendre une projection à
 partir d'étiquettes est d'ailleurs plus ancien que ces réseaux. En \textsc{eeg}, les
 colonnes de $\Wlayer$ sont appelées filtres
-spatiaux \sidecite[-1.8cm]{blankertz2008optimizing}, et Harandi et ses collègues ont
-proposé une telle réduction pour des matrices définies positives quelconques, réglée
-avant le classifieur \sidecite[-0.5cm]{harandi2014manifold}. Dans \SPDnet{}, les deux
+spatiaux \sidecite[-1.8cm]{blankertz2008optimizing}, et une telle réduction
+a été proposée pour des matrices définies positives quelconques, mais réglée avant le
+classifieur \sidecite[-0.5cm]{harandi2014manifold}. Dans \SPDnet{}, les deux
 sont appris ensemble.
 
 L'orthonormalité des colonnes peut sembler restrictive, puisque des colonnes
@@ -344,8 +355,8 @@ covariance, elle efface les corrélations négatives et peut faire perdre la dé
 positivité\footnote{Prenons quatre variables de variance $1$, dont les covariances
 valent $0{,}65$ entre $1$ et $2$, entre $2$ et $3$ et entre $3$ et $4$, $-0{,}65$
 entre $1$ et $4$, et $0$ sinon. La plus petite valeur propre de cette matrice est
-$0{,}08$. Si l'on remplace $-0{,}65$ par $0$, elle devient $-0{,}05$.}. Huang et Van
-Gool l'appliquent donc aux valeurs propres, avec un seuil strictement positif.
+$0{,}08$. Si l'on remplace $-0{,}65$ par $0$, elle devient $-0{,}05$.}. Dans
+\SPDnet{}, on l'applique donc aux valeurs propres, avec un seuil strictement positif.
 
 \begin{definition}[{Couche \ReEig{} \cite{huang2017riemannian}}]
 \label{def:spdnet-reeig}
@@ -359,7 +370,7 @@ Gool l'appliquent donc aux valeurs propres, avec un seuil strictement positif.
 \end{definition}
 
 Cette couche est aussi un garde-fou. Les covariances empiriques sont souvent mal
-conditionnées, en particulier lorsque $n$ est proche de
+conditionnées, en particulier lorsque $\Nobs$ est proche de
 $\dlayer{0}$\sideref[-0.6cm]{sec:context-covariance-regularized-estimation}{Estimation
 régularisée}, et en simple précision les arrondis suffisent à rendre négative une
 très petite valeur propre. \ReEig{} joue alors le rôle d'une assertion dans un
@@ -385,19 +396,26 @@ symétriques. La sortie du réseau est alors
 \begin{equation}
   \hat{\vector{y}}
   =
-  \softmax\!\left(\MSoftmax\,\vech(\logm\MCov_{\Nlayer})+\Vsoftmax\right),
+  \softmax\!\left(\MSoftmax\,\vecop(\logm\MCov_{\Nlayer})+\Vsoftmax\right),
   \qquad
   \left[\softmax(\vector{s})\right]_\iclass
   =
   \frac{e^{s_\iclass}}{\sum_{j=1}^{\Nclass}e^{s_j}},
   \label{eq:spdnet-logeig}
 \end{equation}
-où $\logm$ applique le logarithme aux valeurs propres et où $\vech$ range dans un
-vecteur la partie triangulaire inférieure. Pour classer des signaux \textsc{eeg},
-Barachant et ses collègues projetaient déjà les covariances sur un espace tangent, pris
-en la moyenne de Fréchet des données \cite{barachant2012multiclass}, et
-deux des classifieurs que nous avons comparés pour la détection de piétons
-procèdent ainsi \cite{EUSIPCO20}. Dans \SPDnet{}, le point de référence est
+où $\logm$ applique le logarithme aux valeurs propres et où $\vecop$ empile les colonnes
+d'une matrice. La matrice étant symétrique, on pourrait n'en garder que la partie
+triangulaire. Les deux écritures représentent les mêmes fonctions, mais elles ne
+s'entraînent pas de la même façon. La version complète donne à la couche linéaire presque
+deux fois plus de paramètres, et elle conserve le produit scalaire de Frobenius, donc la
+distance log-euclidienne, là où la partie triangulaire ne compte qu'une fois les termes
+hors de la diagonale. Dans nos essais, elle donne de meilleurs résultats, et c'est elle
+que nous avons retenue.
+
+Classer des covariances après les avoir projetées sur un espace tangent est une pratique
+courante en \textsc{eeg}, où cet espace est pris en la moyenne de Fréchet des
+données \cite{barachant2012multiclass}. Deux des classifieurs que nous avons comparés pour
+la détection de piétons procèdent ainsi \cite{EUSIPCO20}. Dans \SPDnet{}, le point de référence est
 l'identité, fixé une fois pour toutes. Le seuil de \ReEig{} prend ici toute son
 importance, car le logarithme n'est pas défini pour une valeur propre négative et
 tend vers $-\infty$ en zéro: les directions les moins bien estimées y pèseraient le
@@ -537,17 +555,15 @@ propres relevées, qui ne transmettent pas d'erreur, comme les composantes néga
 avec \textsc{relu}. Pour \LogEig{}, ils ne dépassent pas $1/\reeigeps$: le garde-fou
 protège aussi le chemin du retour.
 
-Ionescu et ses collègues avaient d'abord obtenu ce gradient en dérivant séparément
-les valeurs et les vecteurs propres \sidecite[-1.4cm]{ionescu2015matrix}. Les dérivées des vecteurs propres
+Ce gradient avait d'abord été obtenu en dérivant séparément les valeurs et les vecteurs
+propres \sidecite[-1.4cm]{ionescu2015matrix}. Les dérivées des vecteurs propres
 contiennent des termes en $1/(\eig_\ivar-\eig_\ivarbis)$, que rien ne borne lorsque
-deux valeurs propres se rapprochent, même si le résultat final est régulier. Engin et
-ses collègues ont proposé d'utiliser plutôt \cref{eq:spdnet-gradevd}, où ces
-différences n'apparaissent que dans des quotients bornés, en montrant que les deux
-calculs sont équivalents et que le second est plus
-stable \sidecite[-0.7cm]{engin2018deepkspd}. Brooks et ses collègues l'ont ensuite
-adoptée pour \SPDnet{} \cite{brooks2019riemannian}. Plus récemment,
-Darley et Bonnet ont réuni ces formules dans un même cadre, qu'ils étendent aux
-matrices diagonalisables \sidecite[0.6cm]{darley2026}. La différentiation
+deux valeurs propres se rapprochent, même si le résultat final est régulier. Dans
+\cref{eq:spdnet-gradevd}, ces différences n'apparaissent que dans des quotients bornés.
+Les deux calculs sont équivalents, mais le second est plus
+stable \sidecite[-0.7cm]{engin2018deepkspd}, et c'est lui que la première normalisation de
+\SPDnet{} a retenu \cite{brooks2019riemannian}. Un cadre commun à toutes ces formules, étendu
+aux matrices diagonalisables, vient d'être proposé \sidecite[0.6cm]{darley2026}. La différentiation
 automatique des bibliothèques usuelles suit la première voie. La bibliothèque
 \texttt{yetanotherspdnet}, que je développe avec mes collègues et qui sert de
 référence pour ce chapitre, suit la
@@ -556,10 +572,10 @@ seconde\footnote{\url{https://github.com/Yet-Another-Research-Organisation/yetan
 \subsection{Ce que ces réseaux ont apporté, et ce qu'ils supposent}
 \label{sec:spdnet-limites}
 
-Huang et Van Gool ont évalué \SPDnet{} sur la reconnaissance d'émotions, d'actions et
+\SPDnet{} a d'abord été évalué sur la reconnaissance d'émotions, d'actions et
 de visages en vidéo. L'architecture a trouvé ses meilleurs terrains là où les signaux
 sont multivariés et les exemples peu nombreux. Pour reconnaître des drones à leur
-signature micro-Doppler, Brooks et ses collègues montrent qu'un \SPDnet{} d'environ
+signature micro-Doppler, un \SPDnet{} d'environ
 cinq cents paramètres perd moins de deux points de précision lorsque l'on n'apprend
 que sur un dixième des données, alors qu'un réseau convolutif de dix mille
 paramètres en perd plus de vingt \cite{brooks2019riemannian}. La reconnaissance de
@@ -597,11 +613,11 @@ les canaux dont la covariance sera la description. Il suppose ensuite que les ma
 arrivent bien placées. Le seuil de \ReEig{} et le logarithme pris en l'identité
 attachent le réseau à une échelle et à un point du cône, alors que la distance affine
 invariante ne dépendait ni de l'une ni de l'autre: multiplier toutes les matrices par
-une constante change ici le résultat. Il suppose enfin que les $\Nobs$ exemples de
+une constante change ici le résultat. Il suppose enfin que les $\Nmat$ exemples de
 \cref{eq:spdnet-risque} sont réunis sur une même machine, ce que le caractère personnel
 des signaux \textsc{eeg} n'autorise pas toujours.
 
-\FloatBarrier
+\clearpage
 \section{Former la matrice: la covariance comme couche apprise}
 \label{sec:spdnet-covpool}
 
@@ -610,9 +626,12 @@ des signaux \textsc{eeg} n'autorise pas toujours.
   \fullcite{IGARSS24} et \fullcite{GRETSI23b}.
 \end{contributions}
 
-La première de ces hypothèses, l'existence des canaux, est mise en défaut par le
-géoradar. Géolithe, entreprise d'ingénierie géologique et géotechnique,
-souhaitait reconnaître la nature d'objets enfouis à partir d'images radar, avec
+Un réseau \SPDnet{} reçoit une covariance, et suppose donc que chaque observation
+comporte plusieurs canaux: des électrodes, des bandes spectrales. Une image de géoradar
+n'en a qu'un, l'amplitude de l'écho en chaque pixel. Cette section montre comment lui en
+fabriquer d'autres, et comment les apprendre en même temps que le classifieur. Le problème
+vient de Géolithe, entreprise d'ingénierie géologique et géotechnique, qui souhaitait
+reconnaître la nature d'objets enfouis à partir d'images radar, avec
 peu d'exemples étiquetés et des conditions de mesure qui changent d'un chantier à
 l'autre. J'ai proposé l'idée de départ de ce travail, et j'en ai accompagné de près
 l'implémentation et la rédaction. Le code des couches est
@@ -648,8 +667,8 @@ fréquence émise, de la hauteur de l'antenne et de la vitesse de l'onde, donc d
 nature du sol et de son humidité. Sur des mesures réelles
 (\cref{fig:spdnet-gpr-radargramme}), elle est de plus mêlée à du fouillis et à d'autres
 échos, et deux objets d'une même classe peuvent se ressembler très peu. On suppose dans
-la suite que les hyperboles ont été localisées, et l'on cherche à classer l'objet à
-partir d'une vignette découpée autour de chacune.
+la suite que les hyperboles ont été localisées, et l'on cherche à classer l'objet à partir d'une
+vignette découpée autour de chacune.
 
 \begin{figure}[t]
   \begin{center}
@@ -663,6 +682,23 @@ partir d'une vignette découpée autour de chacune.
   \label{fig:spdnet-gpr-radargramme}
 \end{figure}
 
+Pourquoi passer par une covariance pour classer ces vignettes? La première raison vient du
+radar. Au \cref{ch:robust-detection}, l'écho d'une cible se distinguait du fouillis par la
+façon dont les canaux varient ensemble, bien plus que par son amplitude, et cette
+modélisation a déjà servi à détecter des canalisations enfouies avec un
+géoradar \sidecite{hoarau2017robust}. On pouvait espérer qu'elle aide aussi à les
+reconnaître.
+
+La seconde raison tient aux invariances du problème. La nature de l'objet ne change pas
+lorsque l'hyperbole se décale dans la vignette, ni lorsque l'écho s'affaiblit parce que le
+sol est humide ou l'antenne plus haute. Une covariance calculée sur les pixels ignore leur
+ordre: si l'on décale l'image, elle ne change que par ce qui entre et sort au bord. Si toutes
+les amplitudes sont multipliées par un facteur $g$, la covariance l'est par $g^2$, et son
+logarithme devient $\logm\MCov+2\log(g)\,\Id{\Nvar}$. La variation de gain se réduit à une
+translation dans une seule direction, que la dernière couche de \SPDnet{} peut apprendre à
+négliger, tant que le seuil de \ReEig{} n'intervient pas. Un réseau convolutif ordinaire doit tirer ces propriétés des exemples, et
+c'est ce qui manque ici.
+
 \subsection{Emprunter ses canaux à un réseau convolutif}
 \label{sec:spdnet-covpool-couche}
 
@@ -671,19 +707,18 @@ fabrique des canaux en la faisant passer par les premières couches d'un réseau
 convolutif, dont chaque filtre répond à un motif, un bord ou une texture, par une carte
 de la taille de l'image. Deux motifs qui apparaissent aux mêmes endroits ont des cartes
 corrélées. La covariance entre cartes décrit donc quels motifs vont ensemble, sans
-retenir où ils se trouvent, ce qui est souhaitable pour des hyperboles dont
-l'ouverture et la position varient avec l'acquisition.
+retenir où ils se trouvent.
 
 Cette façon d'employer les premières couches d'un réseau comme extracteur de
 caractéristiques est courante en apprentissage profond, où l'on parle de
 \emph{backbone}: une base entraînée une fois sur un grand jeu de données, sur laquelle
-on greffe une tête propre à chaque tâche. Akodad, Bombrun et leurs collègues ont choisi
-pour tête une covariance suivie d'un classifieur, pour des scènes de télédétection,
+on greffe une tête propre à chaque tâche. Pour classer des scènes de
+télédétection, cette tête peut être une covariance suivie d'un classifieur, calculée
 d'abord avec les cartes d'une couche \cite{akodad2020ensemble}, puis avec celles de
-plusieurs \sidecite[-1.4cm]{akodad:hal-04263872}. Nous en avions
+plusieurs \sidecite[-2cm]{akodad:hal-04263872}. Nous en avions
 repris le principe avec Matthieu Gallet sur les premières données de Géolithe: les
 cartes d'un réseau pré-entraîné, leur covariance, puis les classifieurs riemanniens du
-\cref{ch:learning} \sidecite[-0.8cm]{gallet2022classification}. Les filtres restaient
+\cref{ch:learning} \sidecite[-1.1cm]{gallet2022classification}. Les filtres restaient
 cependant ceux d'un réseau entraîné sur des photographies, auxquelles un radargramme
 ressemble peu.
 
@@ -728,16 +763,16 @@ elle transmet aux cartes
   \label{eq:spdnet-covpool-grad}
 \end{equation}
 et la suite de la rétropropagation est celle d'un réseau convolutif ordinaire. Elle est
-empruntée au réseau \textsc{mpn-cov} de Li et ses
-collègues \sidecite[-1.8cm]{li2017second}, dont nous ne gardons que cette étape. Leur
-réseau calcule ensuite la racine carrée de $\CovPooled$, ce qui approche la géométrie
-log-euclidienne, puis traite le résultat comme un vecteur ordinaire. Ils écartent le
-logarithme parce que leurs covariances, estimées sur trop peu de pixels, sont
+empruntée au réseau \textsc{mpn-cov} \sidecite[0cm]{li2017second}, dont nous ne gardons
+que cette étape. Ce réseau calcule ensuite la racine carrée de $\CovPooled$, ce qui approche la géométrie
+log-euclidienne, puis traite le résultat comme un vecteur ordinaire. Le logarithme y est écarté parce que les covariances, estimées sur trop peu de pixels, sont
 singulières. Les couches \BiMap{} et \ReEig{} lèvent cette objection, car elles
 réduisent la matrice et relèvent ses petites valeurs propres avant que le logarithme
-n'intervienne. On peut donc rester dans le cône jusqu'au bout, comme l'ont fait Acharya
-et ses collègues pour la reconnaissance d'expressions
-faciales \sidecite[-0.9cm]{acharya2018covariance}. Notre travail étudie ce que cette
+n'intervienne. On peut donc rester dans le cône jusqu'au bout.
+
+Entraîner de bout en bout des convolutions, une covariance et les couches de \SPDnet{}
+n'est pas une idée nouvelle: cela avait été fait pour reconnaître des expressions
+faciales \sidecite[-0.4cm]{acharya2018covariance}. Notre travail étudie ce que cette
 construction apporte au géoradar, où les données sont rares et les conditions de mesure
 changeantes, et propose une seconde manière de former $\Tstack$.
 
@@ -862,7 +897,7 @@ modèles jusqu'aux plus grandes fractions. Décrire l'image par une covariance d
 d'apprendre seul à ignorer la position des motifs, ce qui compte surtout quand les
 exemples manquent.
 
-\begin{figure}[htb]
+\begin{figure}[t]
   \centering
   \input{gfx/tikZ/spdnet/gpr-donnees.tex}
   \provGprDonneesQR
@@ -926,17 +961,17 @@ Les réseaux profonds ordinaires connaissent la même difficulté: la distributi
 données se déplace d'une couche à l'autre, et au fil de l'apprentissage. Ils y répondent
 par la normalisation par batch \sidecite[-1cm]{ioffe2015batch}, qui centre et réduit les
 activations sur chaque batch, puis laisse au réseau le soin de choisir leur nouvelle
-position. Brooks et ses collègues ont transposé cette idée à
-\SPDnet{} \sidecite[-0.2cm]{brooks2019riemannian}, en remplaçant la moyenne arithmétique
+position. L'idée a été transposée à
+\SPDnet{} \sidecite[-0.2cm]{brooks2019riemannian} en remplaçant la moyenne arithmétique
 par la moyenne de Fréchet de la métrique affine invariante, ou moyenne géométrique.
-Leur couche améliore sensiblement l'apprentissage, et Kobler et ses collègues en ont fait
-l'élément central d'un réseau pour l'\textsc{eeg}, où chaque session est recentrée par sa
+La couche obtenue améliore sensiblement l'apprentissage. Elle est aussi l'élément central
+d'un réseau pour l'\textsc{eeg}, où chaque session est recentrée par sa
 propre moyenne \sidecite[0.7cm]{kobler2022spd}.
 
 Nous avons commencé à travailler sur cette couche avec Florent Bouchard et Guillaume
 Ginolhac, pour deux raisons. La moyenne géométrique est coûteuse, car elle est calculée à
 chaque batch par un algorithme itératif. Son gradient, lui, n'était pas explicité:
-Brooks comme Kobler s'en remettent, pour traverser la moyenne, à la différentiation
+ces deux articles s'en remettent, pour traverser la moyenne, à la différentiation
 automatique. Cette première version,
 soumise à \textsc{aaai}, n'a pas été acceptée. Matthieu Gallet l'a reprise pour en faire
 un article de journal, en y apportant une campagne d'expériences bien plus riche et un
@@ -955,17 +990,17 @@ covariances plutôt qu'à des observations.
 
 \begin{definition}[{Normalisation par batch sur $\SPD{\Nvar}$}]
 \label{def:spdnet-batchnorm}
-  Soit $\{\MCov_\iobs\}_{\iobs=1}^{\Nobs}$ un batch de $\SPD{\Nvar}$ et $\Fmean$ une
+  Soit $\{\MCov_\imat\}_{\imat=1}^{\Nmat}$ un batch de $\SPD{\Nvar}$ et $\Fmean$ une
   moyenne de ce batch. La couche le recentre autour de l'identité puis lui applique un
   biais appris $\Covbias\in\SPD{\Nvar}$:
   \begin{equation}
-    \bnnorm_\iobs
+    \bnnorm_\imat
     =
-    \Fmean^{-1/2}\,\MCov_\iobs\,\Fmean^{-1/2},
+    \Fmean^{-1/2}\,\MCov_\imat\,\Fmean^{-1/2},
     \qquad
-    \bnout_\iobs
+    \bnout_\imat
     =
-    \Covbias\,\bnnorm_\iobs\,\Covbias.
+    \Covbias\,\bnnorm_\imat\,\Covbias.
     \label{eq:spdnet-batchnorm}
   \end{equation}
 \end{definition}
@@ -1010,8 +1045,10 @@ pour la moyenne géométrique est le point de même abscisse sur la géodésique
 \subsection{Rétropropager à travers la normalisation}
 \label{sec:spdnet-batchnorm-backprop}
 
-Nous avons dérivé explicitement la rétropropagation de cette couche. Une matrice
-$\MCov_\iobs$ agit sur la sortie par deux chemins (\cref{fig:spdnet-batchnorm}): elle est
+Nous avons dérivé explicitement la rétropropagation de cette couche\footnote{Ces calculs
+doivent beaucoup à Florent Bouchard, dont la virtuosité en calcul matriciel avait déjà
+servi au \cref{ch:learning}.}. Une matrice
+$\MCov_\imat$ agit sur la sortie par deux chemins (\cref{fig:spdnet-batchnorm}): elle est
 normalisée, et elle participe à la moyenne qui normalise toutes les autres. Le gradient a
 donc deux termes.
 
@@ -1020,7 +1057,7 @@ donc deux termes.
     \input{gfx/tikZ/spdnet/batchnorm.tex}
   \end{center}
   \caption[Les deux chemins du gradient dans la normalisation]{Chaque entrée
-    $\MCov_\iobs$ agit sur la sortie $\bnout_\iobs$ directement, par la normalisation (en
+    $\MCov_\imat$ agit sur la sortie $\bnout_\imat$ directement, par la normalisation (en
     rouge), et indirectement, par la moyenne $\Fmean$ du batch, qui dépend de toutes les
     entrées. Le retour emprunte les deux chemins, d'où les deux termes de
     \cref{eq:spdnet-backprop-entree}.}
@@ -1029,30 +1066,30 @@ donc deux termes.
 
 \begin{proposition}[{Rétropropagation de la normalisation par batch}]
 \label{prop:spdnet-batchnorm-backprop}
-  Soit $\err{\loss}{\bnout_\iobs}$ les erreurs, symétriques, en sortie de la couche. Le
+  Soit $\err{\loss}{\bnout_\imat}$ les erreurs, symétriques, en sortie de la couche. Le
   gradient du biais est
   \begin{equation}
     \err{\loss}{\Covbias}
     =
-    \sum_{\iobs=1}^{\Nobs}
+    \sum_{\imat=1}^{\Nmat}
     \left(
-      \err{\loss}{\bnout_\iobs}\Covbias\,\bnnorm_\iobs
+      \err{\loss}{\bnout_\imat}\Covbias\,\bnnorm_\imat
       +
-      \bnnorm_\iobs\,\Covbias\err{\loss}{\bnout_\iobs}
+      \bnnorm_\imat\,\Covbias\err{\loss}{\bnout_\imat}
     \right),
     \label{eq:spdnet-backprop-biais}
   \end{equation}
   et celui des entrées
   \begin{equation}
-    \err{\loss}{\MCov_\iobs}
+    \err{\loss}{\MCov_\imat}
     =
-    \err{\loss_{\bnnorm}}{\MCov_\iobs}
+    \err{\loss_{\bnnorm}}{\MCov_\imat}
     +
-    \err{\loss_{\Fmean}}{\MCov_\iobs},
+    \err{\loss_{\Fmean}}{\MCov_\imat},
     \qquad
-    \err{\loss_{\bnnorm}}{\MCov_\iobs}
+    \err{\loss_{\bnnorm}}{\MCov_\imat}
     =
-    \Fmean^{-1/2}\Covbias\err{\loss}{\bnout_\iobs}\Covbias\Fmean^{-1/2}.
+    \Fmean^{-1/2}\Covbias\err{\loss}{\bnout_\imat}\Covbias\Fmean^{-1/2}.
     \label{eq:spdnet-backprop-entree}
   \end{equation}
   Le second terme s'obtient en rétropropageant à travers le calcul de la moyenne le
@@ -1063,11 +1100,11 @@ donc deux termes.
     +
     \Fmean^{1/2}\err{\loss_{\bnnorm}}{\Fmean}
     =
-    -\sum_{\iobs=1}^{\Nobs}
+    -\sum_{\imat=1}^{\Nmat}
     \left(
-      \err{\loss_{\bnnorm}}{\MCov_\iobs}\MCov_\iobs\Fmean^{-1/2}
+      \err{\loss_{\bnnorm}}{\MCov_\imat}\MCov_\imat\Fmean^{-1/2}
       +
-      \Fmean^{-1/2}\MCov_\iobs\err{\loss_{\bnnorm}}{\MCov_\iobs}
+      \Fmean^{-1/2}\MCov_\imat\err{\loss_{\bnnorm}}{\MCov_\imat}
     \right).
     \label{eq:spdnet-backprop-sylvester}
   \end{equation}
@@ -1078,7 +1115,7 @@ $\mat{S}\in\SPD{\Nvar}$, se résout dans la base propre de $\mat{S}$ en divisant
 coefficient de $\mat{R}$ par la somme $s_\ivar+s_\ivarbis$ des valeurs propres
 correspondantes. Cette somme est strictement positive, là où la dérivée des vecteurs
 propres faisait intervenir une différence. Tout est donc explicite et stable, à
-l'exception du passage du gradient de $\Fmean$ à ceux des $\MCov_\iobs$, qui dépend de la
+l'exception du passage du gradient de $\Fmean$ à ceux des $\MCov_\imat$, qui dépend de la
 moyenne choisie.
 
 \subsection{La moyenne géométrique et ses limites}
@@ -1093,8 +1130,8 @@ de point fixe \sidecite[-0.5cm]{jeuris2012survey}:
   \Fmean_{\iiter+1}
   =
   \Fmean_{\iiter}^{1/2}
-  \expm\!\left(\frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}
-    \logm\!\left(\Fmean_{\iiter}^{-1/2}\MCov_\iobs\Fmean_{\iiter}^{-1/2}\right)\right)
+  \expm\!\left(\frac{1}{\Nmat}\sum_{\imat=1}^{\Nmat}
+    \logm\!\left(\Fmean_{\iiter}^{-1/2}\MCov_\imat\Fmean_{\iiter}^{-1/2}\right)\right)
   \Fmean_{\iiter}^{1/2},
   \qquad \Fmean_0=\Id{\Nvar},
   \label{eq:spdnet-geometrique-iteration}
@@ -1103,13 +1140,64 @@ arrêté après un nombre fixé $\Niterm$ d'itérations.
 
 Au \cref{ch:learning}, on calculait une telle moyenne par classe. Ici, il en faut une par
 couche et par batch, c'est-à-dire des milliers au cours d'un entraînement, et chaque
-itération demande $\Nobs$ logarithmes de matrices. Il faut encore dériver le résultat. La
+itération demande $\Nmat$ logarithmes de matrices. Il faut encore dériver le résultat. La
 différentiation automatique conserve pour cela les intermédiaires de toutes les
 itérations, et différencie à chacune des décompositions spectrales, avec les termes
 $1/(\eig_\ivar-\eig_\ivarbis)$ de la \cref{sec:spdnet-apprentissage}. Nous avons obtenu un
-gradient explicite, qui remonte les itérations une à une sans ces termes. Son expression
-est plus longue que les précédentes, et elle est donnée à la fin du chapitre
-(\cref{prop:spdnet-grad-geo}). Il réduit la mémoire et stabilise le calcul, sans
+gradient explicite, qui remonte les itérations une à une sans ces termes. On note
+$\dirderiv h(\mat{X})[\mat{Z}]$ la dérivée d'une fonction de matrice $h$ en $\mat{X}$ dans
+la direction $\mat{Z}$, calculée par \cref{eq:spdnet-gradevd} avec $\mat{E}=\mat{Z}$.
+
+\begin{proposition}[{Rétropropagation de la moyenne géométrique \cite{SP27}}]
+\label{prop:spdnet-grad-geo}
+  Soit $\Fmean=\Fmean_{\Niterm}$ la sortie du point fixe
+  \cref{eq:spdnet-geometrique-iteration}. Notons
+  $\mat{\Gamma}_{\imat,\iiter}=\Fmean_\iiter^{-1/2}\MCov_\imat\Fmean_\iiter^{-1/2}$,
+  $\mat{E}_{\iiter+1}$ l'erreur sur l'itérée $\Fmean_{\iiter+1}$, et
+  \begin{equation}
+    \mat{L}_{\imat,\iiter}
+    =
+    \dirderiv\logm(\mat{\Gamma}_{\imat,\iiter})\!\left[
+    \dirderiv\expm\!\left(\tfrac{1}{\Nmat}\textstyle\sum_{j}\logm\mat{\Gamma}_{j,\iiter}\right)
+    \left[\Fmean_\iiter^{1/2}\,\mat{E}_{\iiter+1}\,\Fmean_\iiter^{1/2}\right]\right].
+    \label{eq:spdnet-grad-geo-E}
+  \end{equation}
+  Les erreurs des entrées accumulent les contributions de toutes les itérations,
+  \begin{equation}
+    \err{\loss}{\MCov_\imat}
+    =
+    \frac{1}{\Nmat}\sum_{\iiter=0}^{\Niterm-1}
+    \Fmean_\iiter^{-1/2}\,\mat{L}_{\imat,\iiter}\,\Fmean_\iiter^{-1/2},
+    \label{eq:spdnet-grad-geo}
+  \end{equation}
+  et l'erreur passe d'une itérée à la précédente par
+  $\mat{E}_\iiter=\mat{M}_\iiter-\inv{\Fmean_\iiter}\mat{N}_\iiter\inv{\Fmean_\iiter}$,
+  où $\mat{M}_\iiter$ et $\mat{N}_\iiter$ sont les solutions symétriques de
+  \begin{align}
+    \mat{M}_\iiter\Fmean_\iiter^{1/2}+\Fmean_\iiter^{1/2}\mat{M}_\iiter
+    &=
+    \Fmean_\iiter^{-1/2}\Fmean_{\iiter+1}\mat{E}_{\iiter+1}
+    +
+    \mat{E}_{\iiter+1}\Fmean_{\iiter+1}\Fmean_\iiter^{-1/2},
+    \label{eq:spdnet-grad-geo-M}\\
+    \mat{N}_\iiter\Fmean_\iiter^{-1/2}+\Fmean_\iiter^{-1/2}\mat{N}_\iiter
+    &=
+    \frac{1}{\Nmat}\sum_{\imat=1}^{\Nmat}
+    \left(
+      \MCov_\imat\Fmean_\iiter^{-1/2}\mat{L}_{\imat,\iiter}
+      +
+      \mat{L}_{\imat,\iiter}\Fmean_\iiter^{-1/2}\MCov_\imat
+    \right).
+    \label{eq:spdnet-grad-geo-N}
+  \end{align}
+\end{proposition}
+
+Le premier terme de $\mat{E}_\iiter$ vient des facteurs $\Fmean_\iiter^{1/2}$ extérieurs à
+l'exponentielle, le second des blanchiments intérieurs au logarithme. Chaque itération du
+point fixe demande ainsi deux équations de Sylvester au retour, et toutes les divisions se
+font par des sommes de valeurs propres.
+
+Ce gradient réduit la mémoire et stabilise le calcul, sans
 supprimer les itérations elles-mêmes. C'est ce qui nous a conduits à chercher d'autres
 moyennes.
 
@@ -1121,7 +1209,7 @@ un seul pas depuis l'identité, elle donne la moyenne log-euclidienne
 \begin{equation}
   \Fmean_{\meanlabel{LE}}
   =
-  \expm\left(\frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}\logm\MCov_\iobs\right),
+  \expm\left(\frac{1}{\Nmat}\sum_{\imat=1}^{\Nmat}\logm\MCov_\imat\right),
   \label{eq:spdnet-moyenne-le}
 \end{equation}
 qui est la moyenne de Fréchet de la géométrie dans laquelle la couche \LogEig{} classe
@@ -1142,15 +1230,15 @@ symétrique, et chacun de ses deux sens donne une moyenne familière.
   \begin{equation}
     \begin{array}{rcl}
       \meanari
-        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\iobs}\KL(\MCov_\iobs\,\|\,\Fmean)
-        \;=\; \frac{1}{\Nobs}\sum_{\iobs}\MCov_\iobs,
+        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\imat}\KL(\MCov_\imat\,\|\,\Fmean)
+        \;=\; \frac{1}{\Nmat}\sum_{\imat}\MCov_\imat,
         \\[10pt]
       \meanharm
-        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\iobs}\KL(\Fmean\,\|\,\MCov_\iobs)
-        \;=\; \left(\frac{1}{\Nobs}\sum_{\iobs}\inv{\MCov_\iobs}\right)^{-1},
+        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\imat}\KL(\Fmean\,\|\,\MCov_\imat)
+        \;=\; \left(\frac{1}{\Nmat}\sum_{\imat}\inv{\MCov_\imat}\right)^{-1},
         \\[10pt]
       \Fmean_{\meanlabel{GAH}}
-        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\iobs}\left[\KL(\Fmean\,\|\,\MCov_\iobs)+\KL(\MCov_\iobs\,\|\,\Fmean)\right]
+        &=& \displaystyle\argmin_{\Fmean\in\SPD{\Nvar}}\ \sum_{\imat}\left[\KL(\Fmean\,\|\,\MCov_\imat)+\KL(\MCov_\imat\,\|\,\Fmean)\right]
         \;=\; \meanari\,\geodmean_{1/2}\,\meanharm.
     \end{array}
     \label{eq:spdnet-moyennes-frechet}
@@ -1158,7 +1246,7 @@ symétrique, et chacun de ses deux sens donne une moyenne familière.
 \end{proposition}
 
 La moyenne arithmétique est aussi l'estimateur du maximum de vraisemblance lorsque les
-$\MCov_\iobs$ suivent une même loi de
+$\MCov_\imat$ suivent une même loi de
 Wishart\sideref{def:context-distributions-wishart}{Loi de Wishart}, et la moyenne
 harmonique lorsqu'elles suivent une loi de Wishart inverse. La première est attirée par
 les grandes valeurs propres, la seconde par les petites. La troisième, la moyenne
@@ -1178,27 +1266,27 @@ sa remplaçante la plus fidèle.
     Géométrique
       & affine invariante
       & \checkmark & \checkmark
-      & $\bigO(\Niterm\Nobs\Nvar^3)$ \\
+      & $\bigO(\Niterm\Nmat\Nvar^3)$ \\
     Log-euclidienne
       & log-euclidienne
       & $\times$ & \checkmark
-      & $\bigO(\Nobs\Nvar^3)$ \\
+      & $\bigO(\Nmat\Nvar^3)$ \\
     Arithmétique
-      & $\KL(\MCov_\iobs\,\|\,\Fmean)$
+      & $\KL(\MCov_\imat\,\|\,\Fmean)$
       & \checkmark & $\times$
-      & $\bigO(\Nobs\Nvar^2)$ \\
+      & $\bigO(\Nmat\Nvar^2)$ \\
     Harmonique
-      & $\KL(\Fmean\,\|\,\MCov_\iobs)$
+      & $\KL(\Fmean\,\|\,\MCov_\imat)$
       & \checkmark & $\times$
-      & $\bigO(\Nobs\Nvar^3)$ \\
+      & $\bigO(\Nmat\Nvar^3)$ \\
     \textsc{gah}
       & $\KL$ symétrisée
       & \checkmark & \checkmark
-      & $\bigO(\Nobs\Nvar^3)$ \\
+      & $\bigO(\Nmat\Nvar^3)$ \\
     \bottomrule
   \end{tabular}
   \caption[Moyennes de matrices définies positives]{Les moyennes considérées: quantité
-    minimisée, invariances, et coût pour un batch de $\Nobs$ matrices de taille $\Nvar$
+    minimisée, invariances, et coût pour un batch de $\Nmat$ matrices de taille $\Nvar$
     ($\Niterm$ est le nombre d'itérations du point fixe).}
   \label{tab:spdnet-moyennes}
 \end{table}
@@ -1206,13 +1294,13 @@ sa remplaçante la plus fidèle.
 Leurs gradients se dérivent en quelques lignes. Pour les moyennes arithmétique et
 harmonique,
 \begin{equation}
-  \err{\loss}{\MCov_\iobs}
+  \err{\loss}{\MCov_\imat}
   =
-  \frac{1}{\Nobs}\err{\loss}{\meanari}
+  \frac{1}{\Nmat}\err{\loss}{\meanari}
   \qquad\text{et}\qquad
-  \err{\loss}{\MCov_\iobs}
+  \err{\loss}{\MCov_\imat}
   =
-  \frac{1}{\Nobs}\,\inv{\MCov_\iobs}\,\meanharm\,\err{\loss}{\meanharm}\,\meanharm\,\inv{\MCov_\iobs}.
+  \frac{1}{\Nmat}\,\inv{\MCov_\imat}\,\meanharm\,\err{\loss}{\meanharm}\,\meanharm\,\inv{\MCov_\imat}.
   \label{eq:spdnet-grad-arith-harm}
 \end{equation}
 L'erreur se répartit également entre les matrices du batch dans le premier cas, alors que
@@ -1240,7 +1328,7 @@ pour les moyennes géométrique et \textsc{gah} (\cref{fig:spdnet-bn-cout}).
   \caption[Normalisation par batch: coût de la rétropropagation]{Mémoire retenue par le
     graphe de calcul pour la passe arrière d'une couche de normalisation, en échelles
     logarithmiques. Chaque panneau fait varier un paramètre autour du réglage
-    $\Nvar=64$, $\Nobs=64$, une couche et $\Niterm=5$. Le panneau d ne concerne que la
+    $\Nvar=64$, $\Nmat=64$, une couche et $\Niterm=5$. Le panneau d ne concerne que la
     moyenne géométrique, la seule qui soit itérative. Moyenne de cinq répétitions sur
     processeur graphique, en double précision. \provCoutBn}
   \label{fig:spdnet-bn-cout}
@@ -1393,9 +1481,9 @@ pas aux $\Wlayer_\ilayer$. On pense alors à la moyenne de Fréchet, comme dans 
 la variété de Stiefel, elle est cependant hors de portée: le logarithme et la distance
 géodésique n'y ont pas de forme close \cite{edelman1998geometry}, et chacun demande son
 propre algorithme itératif \sidecite[-1cm]{bouchard2025beyond}. Le calcul serait à
-refaire pour chaque couche et à chaque tour. Depuis les travaux de Li et Ma \sidecite[0cm]{li2022federated}, des méthodes
-fédérées existent pour des variétés générales \cite{zhang2024nonconvex,huang2024riemannian},
-mais elles imposent le plus souvent un optimiseur particulier à chaque client. Nous avons
+refaire pour chaque couche et à chaque tour. Des méthodes fédérées ont été
+proposées pour des variétés générales \sidecite[0cm]{li2022federated}, et prolongées
+depuis \cite{zhang2024nonconvex,huang2024riemannian}, mais elles imposent le plus souvent un optimiseur particulier à chaque client. Nous avons
 cherché des agrégations aussi simples que la moyenne arithmétique, et qui laissent les
 clients libres de leur optimiseur.
 
@@ -1498,11 +1586,13 @@ Les résultats sont moyennés sur dix initialisations.
 \begin{figure}[htb]
   \centering
   \makebox[\textwidth][c]{\input{gfx/tikZ/spdnet/federe-convergence.tex}}
+  \provFedereConvergenceQR
   \caption[Apprentissage fédéré: convergence]{Score F1 de test au fil des tours, avec
     tous les clients (en haut) ou la moitié d'entre eux (en bas). Trait noir: EEGNet
     fédéré. Trait rouge: \SPDnet{} avec \layername{projavg}; cercles: avec
     \layername{rlavg}, un point sur cinq. Bandes: un écart type sur dix initialisations,
-    pour EEGNet et \layername{projavg}. Valeurs de \cite{EUSIPCO26b}.}
+    pour EEGNet et \layername{projavg}. Valeurs de \cite{EUSIPCO26b}.
+    \provFedereConvergence}
   \label{fig:spdnet-fed-convergence}
 \end{figure}
 
@@ -1589,63 +1679,6 @@ mécanisme d'attention calcule une moyenne pondérée de représentations. Sur l
 une moyenne de Fréchet pondérée, et la question de son coût se pose dans les mêmes
 termes. Elle est reprise au \cref{ch:perspectives}
 (\cref{sec:perspectives-transformers}).
-
-\section{Complément: dériver le point fixe}
-\label{sec:spdnet-batchnorm-gradmoyennes}
-
-On donne ici la rétropropagation de la moyenne géométrique, annoncée dans la
-\cref{sec:spdnet-batchnorm-geometrique}. On note
-$\dirderiv h(\mat{X})[\mat{Z}]$ la dérivée d'une fonction de matrice $h$ en $\mat{X}$ dans
-la direction $\mat{Z}$, calculée par \cref{eq:spdnet-gradevd} avec $\mat{E}=\mat{Z}$.
-
-\begin{proposition}[{Rétropropagation de la moyenne géométrique \cite{SP27}}]
-\label{prop:spdnet-grad-geo}
-  Soit $\Fmean=\Fmean_{\Niterm}$ la sortie du point fixe
-  \cref{eq:spdnet-geometrique-iteration}. Notons
-  $\mat{\Gamma}_{\iobs,\iiter}=\Fmean_\iiter^{-1/2}\MCov_\iobs\Fmean_\iiter^{-1/2}$,
-  $\mat{E}_{\iiter+1}$ l'erreur sur l'itérée $\Fmean_{\iiter+1}$, et
-  \begin{equation}
-    \mat{L}_{\iobs,\iiter}
-    =
-    \dirderiv\logm(\mat{\Gamma}_{\iobs,\iiter})\!\left[
-    \dirderiv\expm\!\left(\tfrac{1}{\Nobs}\textstyle\sum_{j}\logm\mat{\Gamma}_{j,\iiter}\right)
-    \left[\Fmean_\iiter^{1/2}\,\mat{E}_{\iiter+1}\,\Fmean_\iiter^{1/2}\right]\right].
-    \label{eq:spdnet-grad-geo-E}
-  \end{equation}
-  Les erreurs des entrées accumulent les contributions de toutes les itérations,
-  \begin{equation}
-    \err{\loss}{\MCov_\iobs}
-    =
-    \frac{1}{\Nobs}\sum_{\iiter=0}^{\Niterm-1}
-    \Fmean_\iiter^{-1/2}\,\mat{L}_{\iobs,\iiter}\,\Fmean_\iiter^{-1/2},
-    \label{eq:spdnet-grad-geo}
-  \end{equation}
-  et l'erreur passe d'une itérée à la précédente par
-  $\mat{E}_\iiter=\mat{M}_\iiter-\inv{\Fmean_\iiter}\mat{N}_\iiter\inv{\Fmean_\iiter}$,
-  où $\mat{M}_\iiter$ et $\mat{N}_\iiter$ sont les solutions symétriques de
-  \begin{align}
-    \mat{M}_\iiter\Fmean_\iiter^{1/2}+\Fmean_\iiter^{1/2}\mat{M}_\iiter
-    &=
-    \Fmean_\iiter^{-1/2}\Fmean_{\iiter+1}\mat{E}_{\iiter+1}
-    +
-    \mat{E}_{\iiter+1}\Fmean_{\iiter+1}\Fmean_\iiter^{-1/2},
-    \label{eq:spdnet-grad-geo-M}\\
-    \mat{N}_\iiter\Fmean_\iiter^{-1/2}+\Fmean_\iiter^{-1/2}\mat{N}_\iiter
-    &=
-    \frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}
-    \left(
-      \MCov_\iobs\Fmean_\iiter^{-1/2}\mat{L}_{\iobs,\iiter}
-      +
-      \mat{L}_{\iobs,\iiter}\Fmean_\iiter^{-1/2}\MCov_\iobs
-    \right).
-    \label{eq:spdnet-grad-geo-N}
-  \end{align}
-\end{proposition}
-
-Le premier terme de $\mat{E}_\iiter$ vient des facteurs $\Fmean_\iiter^{1/2}$ extérieurs à
-l'exponentielle, le second des blanchiments intérieurs au logarithme. Chaque itération du
-point fixe demande ainsi deux équations de Sylvester au retour, et toutes les divisions se
-font par des sommes de valeurs propres.
 
 % Articles reproduits : deplaces dans FrontBackmatter/Articles.tex (partie IV,
 % volume II). Ici, une note de fin de chapitre dit ou les trouver.

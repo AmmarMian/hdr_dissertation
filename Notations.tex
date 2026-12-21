@@ -348,9 +348,9 @@
 % Convention : on reutilise sans les redefinir \MCov (matrice SPD circulant dans
 % le reseau), \SPD, \Stiefel, \Fmean, \projman, \Retr, \expm, \logm, \symop,
 % \geodmean, \dirderiv, \loss et \Nvar. Le batch est le cadre unificateur du
-% memoire : sa taille est \Nobs et son index \iobs, exactement comme la
+% memoire : sa taille est \Nmat et son index \imat, comme au ch. 2 et comme la
 % collection de \cref{def:context-riemann-frechet}. \Nbatch designe le nombre
-% de batchs vus pendant une epoque, a ne pas confondre avec \Nobs.
+% de batchs vus pendant une epoque, a ne pas confondre avec \Nmat.
 %----------------------------------------------------------------------------------------
 
 % Architecture : couches et dimensions
@@ -382,7 +382,7 @@
 \newcommand{\Nclass}{Z}                    % nombre de classes
 \newcommand{\iclass}{c}                    % index sur les classes
 \newcommand{\ibatch}{b}                    % index sur les batchs
-\newcommand{\Nbatch}{B}                    % nombre de batchs (taille du batch : \Nobs)
+\newcommand{\Nbatch}{B}                    % nombre de batchs (taille du batch : \Nmat)
 \newcommand{\lrate}{\eta}                  % pas d'apprentissage
 \newcommand{\momentum}{\gamma}             % momentum de la moyenne glissante
 % Erreur retropropagee : \err{\loss}{\MCov} imprime la derivee partielle.
@@ -402,7 +402,7 @@
 \newcommand{\tensorfeat}{\mathcal{T}}      % tenseur des sorties de filtres
 \newcommand{\centermat}{\bar{\mat{I}}}     % matrice de centrage
 \newcommand{\Nfilter}{\vdim}               % nombre de filtres retenus
-\newcommand{\Npix}{M}                      % nombre de pixels par carte de filtre
+\newcommand{\Npix}{\Nobs}                  % nombre de pixels par carte de filtre : les echantillons
 \newcommand{\CovPooled}{\mat{C}}           % covariance obtenue par covariance pooling
 
 % Apprentissage federe
@@ -412,7 +412,7 @@
 \newcommand{\dataclient}{\mathcal{D}}      % jeu de donnees local
 \newcommand{\iround}{t}                    % index sur les tours de communication
 \newcommand{\Nround}{T}                    % nombre de tours de communication
-\newcommand{\selected}{\mathcal{S}}        % clients selectionnes a un tour
+\newcommand{\selected}{\mathcal{A}}        % clients selectionnes a un tour
 \newcommand{\Nselected}{M}                 % nombre de clients selectionnes
 \newcommand{\Nepoch}{E}                    % nombre d'epoques locales
 \newcommand{\riskloc}{F}                   % risque empirique local

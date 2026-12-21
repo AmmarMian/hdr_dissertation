@@ -1,0 +1,164 @@
+%*******************************************************
+% Comment lire ce volume (volume II)
+% Pendant de CommentLire.tex (volume I), vu depuis l'etat des lieux. Memes
+% etiquettes ch:commentlire et sec:commentlire-* : chaque volume garde sa valeur
+% locale (voir « Renvois entre volumes » dans classicthesis-config.tex), si bien
+% que les fichiers communs (Simulations, TableNotations) renvoient a la bonne copie.
+%*******************************************************
+\pdfbookmark[1]{Comment lire ce volume}{CommentLire}
+\addcontentsline{toc}{chapter}{\tocEntry{Comment lire ce volume}}
+
+\chapter*{Comment lire ce volume}
+\label{ch:commentlire}
+\markboth{Comment lire ce volume}{Comment lire ce volume}
+
+Ce volume accompagne la synthèse de mes travaux, qui forme le volume~I. Il
+contient deux parties, qui ne se lisent pas de la même façon.
+
+La \cref{pt:context} est un état des lieux sur la matrice de covariance, en
+quatre chapitres: sa définition et son estimation, les lois de probabilité dont
+elle est le paramètre, la géométrie riemannienne du cône des matrices définies
+positives, et la géométrie de l'information qui relie les deux. Je l'ai écrite
+pour deux usages. Les chapitres de contribution du volume~I y renvoient en marge
+chaque fois qu'ils empruntent un outil, avec le numéro de page dans ce volume;
+on la consulte alors comme un ouvrage de référence, à l'endroit indiqué. Elle peut
+aussi se lire d'un bout à l'autre, comme une introduction au sujet, par exemple
+pour un étudiant qui commence une thèse. Chaque chapitre se termine par un bilan
+de quelques pages, qui dit ce qu'il a établi et ce que la suite lui demande.
+
+La \cref{pt:articles} reproduit les versions publiées des articles commentés dans
+le volume~I, regroupées par chapitre de contribution et dans l'ordre où chaque
+chapitre les mobilise. Les pages gardent la pagination de l'éditeur; la table des
+matières donne leur folio dans ce volume. Les erreurs relevées depuis la
+publication sont signalées en tête du groupe concerné.
+
+Ce chapitre donne ensuite la carte des dépendances entre les deux volumes,
+quelques parcours de lecture, les conventions communes au mémoire et la table des
+notations. Le chapitre « Expériences numériques et reproductibilité », en fin de
+volume, décrit comment les figures de simulation sont produites et comment les
+rejouer.
+
+\section*{Carte des dépendances}
+\label{sec:commentlire-carte}
+
+La \cref{fig:volII-carte} croise les sections de l'état des lieux, en lignes, et
+les chapitres de contribution du volume~I, en colonnes. Un point marque chaque
+emprunt; un cercle, une piste ouverte du \cref{ch:perspectives} qui s'appuie sur la
+section.
+
+Lue ligne par ligne, la carte dit à quoi sert chaque section. Quatre d'entre elles
+servent aux trois chapitres de contribution: l'estimation régularisée
+(\cref{sec:context-covariance-regularized-estimation}), le cône des matrices
+définies positives (\cref{sec:context-riemann-spd}), les moyennes sur le cône
+(\cref{sec:context-riemann-moyennes}) et l'optimisation riemannienne
+(\cref{sec:context-riemann-optimization}). Ce sont celles à lire en priorité.
+D'autres ne servent qu'à un chapitre: la borne de Cramér-Rao intrinsèque
+(\cref{sec:context-geometry-icrb}) n'intervient qu'au \cref{ch:robust-detection},
+pour juger l'estimateur récursif de la détection de changements.
+
+Lue colonne par colonne, elle dit ce qu'il faut savoir avant d'aborder un chapitre
+du volume~I. Chacun des trois emprunte aux quatre chapitres de l'état des lieux,
+mais pas aux mêmes sections. Le \cref{ch:learning} a besoin, en plus, des modèles
+graphiques gaussiens et de la théorie des matrices aléatoires, qui ne figurent pas
+ici: il les introduit lui-même, au strict nécessaire.
+
+Un point signale une dépendance réelle, pas un prérequis absolu. On peut toujours
+accepter un outil sur parole et revenir plus tard à sa construction.
+
+\begin{figure}[p]
+  \centering
+  \makebox[\textwidth][c]{\input{gfx/tikZ/lecture/carte.tex}}
+  \caption[Carte des dépendances du mémoire]{Carte des dépendances. En
+    lignes, les sections de l'état des lieux (\cref{pt:context}); en colonnes,
+    les chapitres de contribution du volume~I et les deux pistes de son
+    chapitre~4. Un point: la section est mobilisée par le chapitre; un
+    cercle: une piste ouverte s'appuie sur elle.}
+  \label{fig:volII-carte}
+\end{figure}
+
+\section*{Parcours de lecture}
+\label{sec:commentlire-parcours}
+
+La \cref{fig:volII-parcours} propose cinq entrées dans le mémoire, selon ce que
+l'on connaît déjà. Le chapitre « Comment lire ce mémoire » du volume~I les
+commente en détail; on n'en reprend ici que ce qui concerne ce volume.
+
+\begin{figure}[htb]
+  \centering
+  \makebox[\textwidth][c]{\input{gfx/tikZ/lecture/parcours.tex}}
+  \caption[Les parcours de lecture]{Les parcours de lecture.}
+  \label{fig:volII-parcours}
+\end{figure}
+
+\paragraph{Traitement du signal RADAR ou SONAR.} Les \cref{ch:context-definition}
+et~\ref{ch:context-distributions} sont probablement connus, et leurs bilans
+suffisent. Le vocabulaire nouveau tient dans le cône
+(\cref{sec:context-riemann-spd}) et les moyennes
+(\cref{sec:context-riemann-moyennes}); la métrique de Fisher
+(\cref{sec:context-geometry-fisher}) sert au moment des tests de Rao.
+
+\paragraph{Géométrie riemannienne et apprentissage sur variétés.} Le
+\cref{ch:context-riemann} est connu. Le cas réel du \cref{ch:context-distributions}
+(\cref{sec:context-distributions-reel}), avec les lois elliptiques et la
+M-estimation, porte toute la modélisation statistique du
+\cref{ch:robust-detection}. La loi de Wishart et les divergences
+(\cref{sec:context-geometry-divergences}) préparent le \cref{ch:spdnet}, où les
+moyennes du cône deviennent une famille indexée par un modèle statistique.
+
+\paragraph{Apprentissage statistique.} Le chemin le plus court passe par
+l'estimation régularisée (\cref{sec:context-covariance-regularized-estimation}),
+le cône, les moyennes et l'optimisation riemannienne
+(\cref{sec:context-riemann-optimization}).
+
+\paragraph{Lecture rapide.} Les bilans qui ferment les quatre chapitres donnent
+l'essentiel de l'état des lieux en quelques pages chacun.
+
+\paragraph{Lecture constructive.} Pour qui découvre le sujet, il vaut mieux lire
+ce volume avant les contributions du volume~I. Chaque chapitre de l'état des lieux
+naît d'une insuffisance du précédent, et les contributions n'ont plus qu'à
+assembler ce qui a été mis en place. C'est le parcours le plus long, et le seul où
+les renvois en marge n'obligent jamais à changer de volume.
+
+\section*{Conventions}
+\label{sec:commentlire-conventions}
+
+\paragraph{Numérotation.} Chaque volume numérote ses parties et ses chapitres à
+partir de~1, et les figures, les équations et les blocs numérotés en dérivent.
+L'état des lieux compte quatre chapitres, numérotés de 1 à~4, comme les chapitres
+de contribution du volume~I. Un renvoi vers l'autre volume porte la mention
+«~(vol.~I)~»: le \cref{ch:spdnet} est celui des réseaux profonds sur le cône, le
+\cref{ch:context-riemann} celui de la géométrie riemannienne. Dans la carte et les parcours, la
+couleur distingue les deux: rouge pour les contributions, bleu pour l'état des
+lieux.
+
+\paragraph{Notations.} Les vecteurs et les matrices sont en gras ($\x$,
+$\MCov$), les scalaires en italique, les ensembles et variétés en calligraphié
+($\Manifold$). L'état des lieux est écrit dans le \textbf{cas réel}, où les
+dimensions et les figures se lisent le plus facilement. Les
+\cref{ch:context-definition,ch:context-distributions,ch:context-riemann} consacrent
+une section au cas complexe, qui fait le lien avec les données traitées en RADAR,
+en SONAR et en RSO; le \cref{ch:context-geometry} traite les deux cas ensemble. La
+table qui clôt ce chapitre rassemble les symboles des deux volumes.
+
+\paragraph{Marges.} Les références bibliographiques apparaissent en marge, en
+regard de l'appel de citation, de sorte que l'on identifie un travail cité sans
+aller à la bibliographie. La bibliographie, en fin de volume, est commune aux deux
+volumes.
+
+\paragraph{Figures reproductibles.} Les figures de simulation portent en légende,
+en gris et en caractères à chasse fixe, la provenance de ce qui est tracé. La
+\cref{fig:context-riemann-moyennes} affiche ainsi:
+\begin{center}
+  \provMoyennes
+\end{center}
+soit le \texttt{sha} du commit du dépôt de simulations qui a produit la figure, la
+date et le numéro de l'exécution, la graine du générateur aléatoire, puis les
+paramètres de l'expérience. La mention \emph{(modifié)} après un \texttt{sha}
+signale que le code comportait, au moment du calcul, des modifications non
+enregistrées dans le dépôt. Le code QR placé en marge pointe vers la page de
+l'expérience\footnote{À l'adresse \url{https://ammarmian.fr/simulations_hdr/}.},
+avec le code, les commandes exactes et le plus souvent une version interactive de
+la figure. Les schémas et les illustrations de définitions sont dessinés
+directement en Ti\emph{k}Z et ne portent pas de ligne de provenance.
+
+\input{FrontBackmatter/TableNotations}

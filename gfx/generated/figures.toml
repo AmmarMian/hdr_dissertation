@@ -337,6 +337,13 @@ run_date  = "2026-12-18"
 seed      = "deterministic"
 embed_npy = false
 
+[figures.federe-convergence]
+exp       = "spdnet_federated"
+sha       = "4ad137e"
+run_date  = "2026-12-15"
+seed      = "10 graines"
+embed_npy = false
+
 [figures.gpr-decalage]
 exp       = "spdnet_jstars"
 sha       = "db8ed85"

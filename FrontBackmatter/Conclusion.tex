@@ -10,78 +10,58 @@
 \label{ch:conclusion}
 \markboth{Conclusion générale}{Conclusion générale}
 
-% ====================================================================================
-% Longueur visee: 3 pages. Celle de Chatelain en fait 2.
-%
-% A ECRIRE EN MEME TEMPS QUE \cref{ch:introduction}, d'une seule traite: le role
-% de la conclusion est de refermer ce que l'introduction a ouvert. Ecrites a
-% quelques semaines d'intervalle, elles se repetent au lieu de se repondre.
-%
-% CE QUE CE CHAPITRE N'EST PAS: un resume chapitre par chapitre. Les bilans de
-% \cref{ch:robust-detection} et \cref{ch:spdnet} ont deja fait ce travail, et le
-% refaire ici est la facon la plus sure de perdre le lecteur a la derniere page.
-% ====================================================================================
+La matrice de covariance est d'abord un objet statistique. Elle se définit à
+partir des moments des données, sans qu'il soit nécessaire de leur supposer une
+loi, ce qui explique en partie qu'on la retrouve en détection radar comme en
+apprentissage de graphes ou dans les réseaux de neurones profonds. Les travaux
+réunis dans ce mémoire l'ont considérée sous trois statuts. Au
+\cref{ch:robust-detection}, elle était le paramètre d'un test, et le modèle
+statistique fournissait à la fois l'estimateur et le critère qui juge la
+décision. Au \cref{ch:learning}, elle était la donnée d'un problème
+d'apprentissage, et le modèle servait à contraindre un estimateur ou à en
+corriger le biais. Au \cref{ch:spdnet}, elle était une représentation qu'un
+réseau apprend à former et à transformer, et le modèle n'intervenait plus que
+dans quelques choix internes, comme celui d'une moyenne pour la normalisation.
 
-% ============ TODO texte (~1 page) --- CE QUE LES CHAPITRES ETABLISSENT ENSEMBLE ===
-% Ce que les trois chapitres de contribution etablissent CONJOINTEMENT, et
-% qu'aucun n'etablit seul.
-%
-% Piste: dans les trois cas, la contrainte --- statistique au
-% \cref{ch:robust-detection}, geometrique au \cref{ch:spdnet} --- n'est pas un
-% raffinement de performance mais ce qui rend le probleme faisable au nombre
-% d'observations reellement disponible. C'est la meme phrase que le bilan du
-% \cref{ch:robust-detection}, mais elevee d'un cran: elle vaut aussi quand la
-% contrainte est apprise et non imposee.
-% ====================================================================================
+Dans ces trois cadres, on a tenu compte de la structure de la matrice, sa
+symétrie, sa positivité et ses invariances, au lieu de la traiter comme un
+vecteur de coefficients. En détection, cette structure était imposée par le
+modèle, sous la forme d'une texture par antenne ou d'un produit de Kronecker. En
+apprentissage, elle prenait la forme d'une contrainte de rang faible ou d'une
+correction issue de la théorie des matrices aléatoires. Dans les réseaux, elle
+était apprise, chaque couche envoyant une matrice définie positive sur une
+autre. C'est elle qui permet de travailler avec le nombre d'observations
+réellement disponible, souvent à peine supérieur à la dimension. La géométrie
+riemannienne du cône a servi de cadre commun à ces travaux: les distances, les
+moyennes et les gradients y gardent le même sens, que la matrice soit le
+paramètre d'un test ou la sortie d'une couche, et les mêmes outils ont pu passer
+d'un chapitre à l'autre.
 
-% ============ TODO texte (~0,5 page) --- LA THESE QUE L'ON DEFENDRAIT ==============
-% L'unique affirmation methodologique que l'on defendrait a la soutenance:
-% choisir une moyenne, c'est choisir une geometrie, donc un modele statistique.
-%
-% La reformuler autrement qu'en \cref{ch:introduction} et qu'en
-% \cref{prop:spdnet-moyennes-frechet} --- ici, ce n'est plus une annonce ni une
-% proposition, c'est un bilan: on a vu ce que cela coute et ce que cela achete.
-% ====================================================================================
+Pour ce mémoire, j'ai choisi de ne reprendre aucune figure des articles et de
+rejouer les expériences avec un code écrit pour l'occasion, dont chaque exécution
+est enregistrée. Cette reprise a fait apparaître des erreurs numériques et des
+choix d'implémentation qui modifiaient les conclusions, et que la lecture des
+articles ne permettait pas de voir. J'en retiens qu'une expérience ne valide que
+les configurations qu'on lui soumet, et que la manière de la mener (protocole,
+données mises de côté, intervalles, provenance des figures) fait partie du
+résultat. Les outils d'intelligence artificielle générative, ici Claude Code\footnote{\url{https://code.claude.com/docs}.}, ont
+été d'une aide considérable pour ce travail: reprendre un code ancien, le
+comparer au nouveau, relancer et confronter de nombreuses exécutions. C'est
+l'usage qui m'en paraît le plus légitime, puisqu'il sert à vérifier des
+résultats dont le contenu scientifique reste celui de nos articles. Pour la
+recherche comme pour l'encadrement, j'entends désormais me donner les moyens de
+rejouer mes expériences, et pas seulement de les publier. Le chapitre
+\hyperref[ch:simulations]{Expériences numériques et reproductibilité} décrit
+l'organisation mise en place à cet effet.
 
-% ============ TODO texte (~0,5 page) --- LA REPRODUCTIBILITE COMME RESULTAT ========
-% Ce que l'appareil de reproductibilite demontre en tant que METHODE DE TRAVAIL,
-% et non comme detail technique.
-%
-% L'argument le plus fort est factuel: c'est en instrumentant les simulations
-% que des erreurs de signe et de conjugaison presentes dans du code deja publie
-% sont apparues. Le dire sobrement, sans en faire une lecon.
-% ====================================================================================
-
-% ============ TODO texte (~0,5 page) --- CE QUE LE MEMOIRE NE TRANCHE PAS ==========
-% Un jury d'hdr attend cette section, et elle se lit comme de la maturite et non
-% comme un aveu. Points disponibles, tous deja etablis dans le corps du texte:
-%
-%  - l'unicite de l'estimateur a deux textures n'est etablie que numeriquement
-%    (\cref{eq:detection-mills-tyler}); la convergence sous-lineaire mesuree est
-%    un RESULTAT, pas un dysfonctionnement --- le dire ainsi;
-%  - les seuils en forme close manquent pour les detecteurs structures
-%    adaptatifs, d'ou le recours systematique a la simulation;
-%  - aucun des travaux ne combine estimation en ligne ET contrainte de structure
-%    (Toeplitz), la contrainte n'etant pas compatible avec la geometrie du cone;
-%  - une anomalie non expliquee subsiste sur la puissance en regime gaussien
-%    (non-monotonie a T faible). Si elle est mentionnee en legende, y renvoyer;
-%    sinon, ne pas l'introduire ici.
-% ====================================================================================
-
-% ============ TODO texte (~4 lignes) --- PASSAGE DE RELAIS ========================
-% Une transition courte vers \cref{ch:perspectives}, de sorte que les deux
-% chapitres ne se recouvrent pas: la conclusion dit ce qui est acquis et ce qui
-% ne l'est pas, les perspectives disent ce que l'on va faire. Si les deux
-% chapitres disent la meme chose, c'est celui-ci qu'il faut raccourcir.
-% ====================================================================================
-
-\wip{Ce que les chapitres établissent ensemble}{Ce que les trois chapitres de contribution établissent CONJOINTEMENT et qu'aucun n'établit seul: la contrainte --- statistique puis géométrique --- n'est pas un raffinement de performance mais ce qui rend le problème faisable au nombre d'observations dont on dispose. Environ 1 page.}
-
-\wip{La thèse que l'on défendrait}{Choisir une moyenne, c'est choisir une géométrie, donc un modèle statistique. Ici ce n'est plus une annonce ni une proposition mais un bilan: on a vu ce que cela coûte et ce que cela achète. Environ 0,5 page.}
-
-\wip{La reproductibilité comme résultat}{Ce que l'appareil démontre en tant que méthode de travail. L'argument le plus fort est factuel: instrumenter les simulations a fait apparaître des erreurs de signe et de conjugaison dans du code déjà publié. Sobrement. Environ 0,5 page.}
-
-\wip{Ce que le mémoire ne tranche pas}{Unicité de l'estimateur à deux textures établie seulement numériquement; seuils en forme close manquants pour les détecteurs structurés adaptatifs; aucun travail ne combine estimation en ligne et contrainte de structure. Se lit comme de la maturité. Environ 0,5 page.}
-
-\wip{Passage de relais}{Transition courte vers les perspectives: la conclusion dit ce qui est acquis, les perspectives disent ce que l'on va faire. Environ 4 lignes.}
-
+Les perspectives du \cref{ch:perspectives} suivent deux directions. La première
+poursuit vers l'apprentissage, avec des mécanismes d'attention définis sur le
+cône et des géométries moins coûteuses à calculer, en tenant compte du fait que
+l'efficacité gagnée est souvent dépensée en modèles plus gros. La seconde revient
+vers le capteur et la physique de l'acquisition, avec l'étude de la phase
+géométrique en interférométrie radar, où les invariances physiques se traduisent
+déjà par des structures sur la covariance. La matrice de covariance reste
+l'objet central de ces deux directions. La seconde demande en outre de relier
+les modèles physiques de l'acquisition au cadre géométrique et statistique
+développé dans ce mémoire, ce que les travaux présentés ici n'ont pas encore
+fait.
