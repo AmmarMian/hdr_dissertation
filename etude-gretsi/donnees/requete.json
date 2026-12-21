@@ -1,0 +1,27 @@
+{
+  "date_utc": "2026-12-21T19:06:05+00:00",
+  "gretsi_urls": {
+    "2009": "https://gretsi.fr/archives/colloque/2009",
+    "2011": "https://gretsi.fr/archives/colloque/2011",
+    "2013": "https://gretsi.fr/archives/colloque/2013",
+    "2015": "https://gretsi.fr/archives/colloque/2015",
+    "2017": "https://gretsi.fr/archives/colloque/2017",
+    "2019": "https://gretsi.fr/archives/colloque/2019",
+    "2022": "https://gretsi.fr/archives/colloque/2022",
+    "2023": "https://gretsi.fr/archives/colloque/2023",
+    "2025": "https://gretsi.fr/archives/colloque/2025"
+  },
+  "hal_api": "https://api.archives-ouvertes.fr/search/",
+  "hal_parametres": {
+    "q": "conferenceTitle_t:GRETSI",
+    "fq": [
+      "producedDateY_i:[2009 TO 2026]",
+      "docType_s:(COMM OR POSTER)"
+    ],
+    "fl": "docid,halId_s,title_s,abstract_s,keyword_s,producedDateY_i,conferenceStartDateY_i,conferenceTitle_s,language_s,docType_s,authFullName_s",
+    "rows": 1000,
+    "sort": "docid asc",
+    "wt": "json"
+  },
+  "hal_nombre": 2003
+}

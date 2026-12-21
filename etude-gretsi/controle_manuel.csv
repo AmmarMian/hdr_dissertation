@@ -1,0 +1,51 @@
+id,annee,numero,titre,manuel_stat,manuel_app,manuel_geom,douteux,note
+0,2015,97,Approximation parcimonieuse simultanée constante par morceaux,0,0,0,0,"approximation parcimonieuse, ADMM"
+1,2023,133,Sélection de relais robuste aux canaux imparfaits pour la radio cognitive coopérative exploitant des réseaux profonds,0,1,0,0,reseaux de neurones profonds pour l'allocation
+2,2015,145,Modélisation de points imprimés à l'échelle micro-métrique,1,0,0,0,"estimateur bayesien MCMC, borne"
+3,2023,141,Détection de changements dans des signaux sur graphe à valeur dans des variétés riemanniennes,1,0,1,0,statistique de test sur variete riemannienne
+4,2019,292,Concentration de la Mesure et Apprentissage pour le Traitement des Données de Grande Dimension,0,1,0,0,analyse d'un reseau de neurones aleatoire
+5,2022,228,Un processus ponctuel déterminantal fini pour l’exploration de données éco-acoustiques,0,0,0,0,echantillonnage par processus ponctuel
+6,2015,137,"Vers une approche unifiée pour la séparation aveugle de sources en sur et sous-déterminé, basée sur la parcimonie et la décorrélation",0,0,0,0,"separation de sources, parcimonie"
+7,2017,152,Détection d'anomalie de composantes principales pour des cibles mobiles étendues en SAR,1,0,0,0,"maximum de vraisemblance, rapport de vraisemblance"
+8,2017,156,Visual tracking of multiple objects using a local particle filter,1,0,0,0,filtrage particulaire (estimation bayesienne sequentielle)
+9,2015,270,Apprentissage d'un modèle graphique non orienté hybride parcimonieux par utilisation du gradient proximal stochastique,1,0,0,1,"apprentissage de structure d'un modele graphique par vraisemblance : statistique, pas apprentissage automatique au sens du dictionnaire"
+10,2023,280,Apprentissage Bayésien Semi-supervisé par modélisation Générative,1,1,0,0,apprentissage bayesien semi-supervise
+11,2015,112,Estimation de canal avec a priori de position pour communications aéronautiques par satellite,1,0,0,0,estimation de canal
+12,2017,71,Bornes d’estimation pour modèles mal spécifiés,1,0,0,0,bornes d'estimation
+13,2017,215,Localisation par antenne acoustique avec peu de capteurs : goniométrie et formation de voies,1,0,0,0,"estimation des retards, goniometrie"
+14,2023,62,A propos de bornes de Cramer-Rao pour l'estimation distribuée,1,0,0,0,Cramer-Rao
+15,2023,92,Garanties de convergence pour la résolution de problèmes inverses linéaires par réseaux de neurones génératifs,0,1,0,0,"reseaux generatifs, garanties"
+16,2022,110,Optimisation des perturbations pour l'apprentissage contrastif,0,1,0,0,apprentissage contrastif
+17,2022,148,Apport de la séparation de sources au traitement des signaux audiophoniques issus de « boîtes noires aéronautiques »,0,0,0,0,separation de sources audio
+18,2025,2,Géométrie de l’information et signaux d’énergie finie,1,0,1,0,"geometrie de l'information, distance de Rao"
+19,2017,118,Détection de l’eau dans les images radar du futur satellite SWOT,1,0,0,1,"detection d'eau en imagerie radar, methode non precisee"
+20,2023,6,Peeling pour le problème des moindres carrés avec régularisation L0,0,0,0,0,"moindres carres L0, branch and bound"
+21,2015,220,Modèle semi-paramétrique RSSI/distance pour le suivi d'une cible dans les réseaux de capteurs sans fil,1,1,0,1,"modele semi-parametrique estime par methodes a noyaux, suivi"
+22,2015,306,Débruitage spatio-temporel de séquences d'images fluoroscopiques,0,0,0,0,debruitage par ondelettes
+23,2025,95,Détection des Données Hors Distribution : Une Approche Basée sur un Auto-Encodeur Variationnel Structuré,0,1,0,0,auto-encodeur variationnel
+24,2022,126,Identification des relations de parité d'un code de canal à partir de données souples,0,0,0,1,"identification de code, distribution des distances"
+25,2019,269,Segmentation d'images texturées en grande dimension. Application à l'analyse d'écoulements multiphasiques.,1,0,0,1,"estimation de regularite locale, variation totale"
+26,2015,39,Estimation Robuste de la Matrice de Covariance en contexte Hétérogène Rang Faible,1,0,0,0,estimation robuste de covariance
+27,2023,26,Modulation de Fréquence et de Phase à Ecrêtage Asymétrique pour les Communications Optiques Sans-Fil Efficaces en Energie,0,0,0,0,modulation
+28,2025,247,Une distance de style stochastique pour la synthèse de textures multispectrales,0,1,0,0,reseau de neurones pre-entraine
+29,2019,181,Caractérisation de la variabilité glycémique par analyse statistique multivariée,1,0,0,0,"modele statistique multivarie, log-vraisemblance"
+30,2022,123,Factorisation Non-Négative de Matrice pour séparation de sources en Imagerie par Bioluminescence préclinique,0,0,0,0,"NMF, separation de sources"
+31,2017,233,Nouvelles propriétés asymptotiques de détecteurs robustes,1,0,0,0,"detecteurs robustes, M-estimateur"
+32,2017,56,Une nouvelle solution pour l'identification aveugle de mélanges de sources cyclostationnaires appliquée aux signaux de télécommunications,0,0,0,1,"identification aveugle, detecteur de rang un, classification hierarchique"
+33,2023,112,Synthèse d'images basée sur le VAE Hamiltonien discriminant pour la segmentation de tumeurs dans le cas de petites bases de données,0,1,0,0,"VAE hamiltonien, apprentissage profond"
+34,2025,160,Utilisation d’un STN-Rotation pour la segmentation avec Florence-2,0,1,0,0,"Spatial Transformer Networks, Florence-2"
+35,2015,149,Stabilité des Mémoires de Taylor-Kuznetsov construites à partir d'un Décodeur LDPC de type Gallager B,0,0,0,0,decodeur LDPC
+36,2017,36,Echantillonnage de lois non-régulières en grande dimension par méthodes de Monte Carlo par Chaîne de Markov proximale,1,0,0,0,"MCMC proximal (titre seul, pas de resume)"
+37,2019,258,Construction de Codes LDPC Compatibles en Rendement pour le Codage de Sources avec Information Adjacente,0,0,0,0,codes LDPC
+38,2017,54,Consommation des émetteurs récepteurs Wi-Fi,0,0,0,0,consommation Wi-Fi
+39,2023,116,Dérivées de l'information mutuelle dans les canaux gaussiens,1,0,0,0,"I-MMSE, theorie de l'estimation"
+40,2022,268,Optimisation Rapide du Filtre Désadapté pour des Problèmes à Grande Échelle: Cas de l'Imagerie Radar,0,0,0,0,optimisation de filtre radar
+41,2019,211,Évaluation de la qualité visuelle des maillages 3D en utilisant un réseau neuronal convolutif et la saillance visuelle,0,1,0,0,CNN
+42,2022,153,Système de mesure et d’information d’un bâtiment dédié à la rénovation thermique de ses studios,0,0,0,0,instrumentation batiment
+43,2015,302,Applications des ondelettes sur graphe en génomique,0,0,0,0,"ondelettes sur graphe, detection de communautes"
+44,2022,160,Comparaison de l’attention visuelle d’etudiants selon les séquences d’apprentissage,0,0,0,0,oculometrie
+45,2023,165,Hotelling Deflation on Large Symmetric Spiked Tensors,1,0,0,0,estimation d'un tenseur de rang faible dans un bruit gaussien
+46,2017,139,RCNN RGBD pour la détection de personnes en conditions difficiles,0,1,0,0,Faster-RCNN
+47,2022,258,Densité de probabilité gaussienne à maximum d’Entropie pour les groupes de Lie basée sur le modèle symplectique de Jean-Marie Souriau,1,0,1,1,densites de probabilite sur groupes de Lie
+48,2025,123,Quantification de l’incertitude sur des modèles de classification en IA : évaluation comparative de méthodes post-hoc,0,1,0,0,"ResNet, quantification d'incertitude"
+49,2023,241,A Linear Complementarity Problem based on non-Symmetric Large Random Matrices,0,0,0,0,"matrices aleatoires, AMP"
