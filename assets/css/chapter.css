@@ -631,3 +631,11 @@ figure.pictures { max-width: calc(var(--col) + var(--mgap) + var(--mcol)); }
 .js-plotly-plot .plotly .modebar, .js-plotly-plot .plotly .modebar-group { background: transparent !important; }
 .js-plotly-plot .plotly .modebar-btn path { fill: var(--ink-3) !important; }
 .js-plotly-plot .plotly .modebar-btn:hover path, .js-plotly-plot .plotly .modebar-btn.active path { fill: var(--accent) !important; }
+
+/* table of notations and list of acronyms: symbol on the left, meaning beside */
+.notations dl { display: grid; grid-template-columns: minmax(7.5em, 30%) 1fr; column-gap: 1.2em; row-gap: .35em; margin: .6em 0 1.6em; font-size: .94em; }
+.notations dt { font-weight: normal; text-align: left; color: var(--ink); }
+.notations dd { margin: 0; color: var(--ink-2); text-align: left; hyphens: manual; }
+.notations dt + dd { border-bottom: 1px dotted var(--rule-2); padding-bottom: .3em; }
+.notations dt { border-bottom: 1px dotted var(--rule-2); padding-bottom: .3em; }
+@media (max-width: 560px) { .notations dl { grid-template-columns: 1fr; row-gap: 0; } .notations dt { border: 0; padding: .5em 0 0; } }
