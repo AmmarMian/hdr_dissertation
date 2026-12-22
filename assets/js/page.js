@@ -26,7 +26,9 @@
       /* let the scene play a moment, even when the page is ready at once */
       var wait = Math.max(0, Math.max(900, window.__sceneMin || 0) - (performance.now() - t0));
       lifted = true;
-      setTimeout(function () {
+      setTimeout(function hold() {
+        /* let the party finish joining him (2.5 s more at most) */
+        if (window.__sceneBusy && window.__sceneBusy() && performance.now() - t0 < 6000) { setTimeout(hold, 80); return; }
         ld.classList.add("done");
         setTimeout(function () { if (window.__sceneStop) window.__sceneStop(); ld.remove(); }, 600);
       }, wait);

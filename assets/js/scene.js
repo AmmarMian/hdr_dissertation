@@ -229,7 +229,13 @@
     party = (party || []).slice(0, 7);
     var note = cv.parentNode && cv.parentNode.querySelector(".ld-note"), told = 0;
     var MEET = 76, START = 92, GAP = 11, SPEED = 56, HOP = .35;
-    window.__sceneMin = party.length ? Math.round(((START + (party.length - 1) * GAP - MEET) / SPEED + HOP + .5) * 1000) : 0;
+    var meetEnd = party.length ? (START + (party.length - 1) * GAP - MEET) / SPEED + HOP + .4 : 0;
+    window.__sceneMin = Math.round(meetEnd * 1000);
+    /* the scene runs on its own clock: a late frame (the page is busy setting
+       formulas) slows it down for a moment instead of making everyone jump */
+    var clock = 0, lastNow = 0;
+    window.__sceneBusy = function () { return clock < meetEnd; };
+    party.forEach(function (p) { Sprites.companionFrames(p.cls); });
     function drawParty(t) {
       var joined = 0;
       party.forEach(function (p, i) {
@@ -242,7 +248,7 @@
           for (var q = 0; q < 5; q++) fx.fillRect(Math.round(MEET + Math.cos(q * 1.26 + k * 8) * 8 * k), Math.round(54 + Math.sin(q * 1.26 + k * 8) * 8 * k), 1, 1);
         }
         fx.fillStyle = "rgba(36,33,29,.18)"; fx.fillRect(Math.round(x) - 4, 64, 9, 1);
-        Sprites.companion(fx, p.cls, f, x, y, flip);
+        Sprites.companion(fx, p.cls, f, Math.round(x), y, flip);
       });
       if (note && joined !== told) {
         told = joined;
@@ -250,7 +256,9 @@
       }
     }
     function frame(now) {
-      var t = Math.max(0, now - t0) / 1000, night = document.documentElement.dataset.theme === "dark";
+      var dt = lastNow ? Math.min(1 / 30, Math.max(0, now - lastNow) / 1000) : 0;
+      lastNow = now; clock += dt;
+      var t = clock, night = document.documentElement.dataset.theme === "dark";
       /* sky */
       ctx.globalCompositeOperation = "source-over";
       ctx.drawImage(skyC, 0, 0);
