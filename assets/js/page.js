@@ -14,6 +14,18 @@
   function escapeHtml(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var narrow = matchMedia("(max-width: 860px)");
 
+  /* phones: the button pill steps aside while reading down, comes back on the way up */
+  (function () {
+    var lastY = scrollY, acc = 0;
+    addEventListener("scroll", function () {
+      if (!narrow.matches) return;
+      var dy = scrollY - lastY; lastY = scrollY;
+      acc = (dy > 0) === (acc > 0) ? acc + dy : dy;
+      if (acc > 40 && scrollY > 120) root.classList.add("nav-away");
+      else if (acc < -20 || scrollY < 120) root.classList.remove("nav-away");
+    }, { passive: true });
+  })();
+
   /* loading screen: lifted when the fonts are in and the formulas are set (8 s at most) */
   (function () {
     var ld = document.getElementById("loader");
@@ -630,6 +642,10 @@
       delete L.template; delete L.width;
       L.autosize = true;
       L.paper_bgcolor = L.plot_bgcolor = "rgba(0,0,0,0)";
+      /* drag to zoom (double-click goes back), except where the figure is 3-D;
+         on touch screens the finger scrolls the page */
+      if (L.dragmode !== "orbit" && L.dragmode !== "turntable") L.dragmode = matchMedia("(hover: none)").matches ? false : "zoom";
+      L.modebar = { bgcolor: "rgba(0,0,0,0)", color: P.ink3 || "#7b756c", activecolor: P.red || "#b3261e", orientation: "h" };
       L.separators = ",\u202f";
       L.font = { family: FONT, size: 13 * k, color: P.ink };
       L.hoverlabel = { bgcolor: P.paper, bordercolor: P.rule, font: { family: FONT, size: 13, color: P.ink } };

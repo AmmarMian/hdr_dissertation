@@ -597,3 +597,37 @@ figure.pictures { max-width: calc(var(--col) + var(--mgap) + var(--mcol)); }
   .figart, .figlive, figure.pictures { width: min(calc(var(--col) + var(--mgap) + var(--mcol)), calc(100vw - 160px)); }
 }
 .plotpanels > .plotbox { min-width: 0; }
+
+/* ── Phones: the progress on the very top edge, the four buttons in one small
+   pill in the bottom right corner, out of the way while reading down ───────── */
+@media (max-width: 860px) {
+  .spine { padding: 0; height: 0; }
+  .spine-track { position: fixed; top: 0; left: 0; right: 0; height: 3px; margin: 0; z-index: 90; }
+  .spine-fill { position: absolute; inset: 0 auto auto 0; height: 3px; width: 100%; margin: 0; }
+  .spine::after {
+    content: ""; position: fixed; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: 164px; height: 44px;
+    background: color-mix(in srgb, var(--paper) 92%, transparent); border: 1px solid var(--rule-2); border-radius: 22px;
+    box-shadow: 0 6px 18px -10px rgb(0 0 0 / .35); pointer-events: none; z-index: 0;
+    transition: transform .25s ease, opacity .25s ease;
+  }
+  .spine-btn {
+    position: fixed; z-index: 1; width: 38px !important; height: 38px !important; padding: 0 !important; gap: 0 !important;
+    bottom: calc(13px + env(safe-area-inset-bottom)) !important; top: auto !important; left: auto !important;
+    border: 0 !important; box-shadow: none !important; background: none !important; border-radius: 50%;
+    display: grid !important; place-items: center; transition: transform .25s ease, opacity .25s ease;
+  }
+  .spine-btn svg { width: 18px; height: 18px; }
+  .spine-theme   { right: 14px !important; }
+  .spine-top     { right: 52px !important; }
+  .spine-toc     { right: 90px !important; }
+  .spine-chapbtn { right: 128px !important; }
+  .spine-chap { font-size: 1.05rem; }
+  .spine-toc > :not(svg):not(.sr) { display: none; }
+  /* reading down hides the pill; any move up brings it back */
+  :root.nav-away .spine::after, :root.nav-away .spine-btn { transform: translateY(70px); opacity: 0; pointer-events: none; }
+  .chap-menu { bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+/* the Plotly toolbar: no grey band, icons in the ink of the page */
+.js-plotly-plot .plotly .modebar, .js-plotly-plot .plotly .modebar-group { background: transparent !important; }
+.js-plotly-plot .plotly .modebar-btn path { fill: var(--ink-3) !important; }
+.js-plotly-plot .plotly .modebar-btn:hover path, .js-plotly-plot .plotly .modebar-btn.active path { fill: var(--accent) !important; }
