@@ -23,11 +23,17 @@
       à l'apprentissage profond}, mémoire d'habilitation à diriger des
       recherches, Université Savoie Mont Blanc, 2026.
 
+      {\textls[60]{\scshape version web}}\\
+      Le mémoire se lit aussi en ligne, avec ses figures interactives et sa
+      carte : \texttt{ammarmian.fr/hdr\_dissertation}.
+
       {\textls[60]{\scshape simulations}}\\
       Chaque figure issue d'une expérience porte sa provenance (commit, graine,
       paramètres) et un code QR vers son dépôt :
       \texttt{ammarmian.fr/simulations\_hdr}.
     \end{minipage}};
+  % --- le mage de la version web, qui fait paraître son code QR
+  \node[anchor=south west] at ($(O)+(\L,196)$) {\href{https://ammarmian.fr/hdr_dissertation/}{\input{gfx/tikZ/title/wizard-spell.tex}}};
   \draw[line width=.4pt,black!75] ($(O)+(\L,268)$) -- ($(O)+(\R,268)$);
   \node[anchor=base west,text=black!60] at ($(O)+(\L,274)$)
     {\footnotesize\textcopyright\ \lfstyle 2026 Ammar Mian};
