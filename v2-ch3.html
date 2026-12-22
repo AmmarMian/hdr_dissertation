@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/chapter.css?v=8b01acb1">
+  <link rel="stylesheet" href="assets/css/chapter.css?v=46e86ee9">
   <script>
     (function () {
       var d = document.documentElement, t;
@@ -46,6 +46,14 @@
     <div class="spine-fill" id="spine-fill"></div>
     <canvas class="spine-hero" id="spine-hero" width="22" height="30" title="Faites-le glisser pour vous déplacer dans le chapitre" aria-hidden="true"></canvas>
   </div>
+  <button class="spine-btn spine-search" id="btn-search" aria-controls="aux-panel" aria-expanded="false" title="Chercher dans le mémoire (touche /)">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="M12.3 12.3l4.4 4.4"/></svg>
+    <span class="sr">Chercher dans le mémoire</span>
+  </button>
+  <button class="spine-btn spine-nota" id="btn-nota" aria-controls="aux-panel" aria-expanded="false" title="Notations et sigles (touche n)">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14.5 4.5h-9l5 5.5-5 5.5h9"/></svg>
+    <span class="sr">Table des notations et des sigles</span>
+  </button>
   <button class="spine-btn spine-top" id="btn-top" title="Haut de page (touche Début)">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9l5-5 5 5M10 4v12"/></svg>
     <span class="sr">Revenir en haut de la page</span>
@@ -70,6 +78,7 @@
 <li><a href="v1-ch4.html"><span class="cmn">4</span><span class="cmt">Perspectives : fuir en avant, ou rebrousser chemin</span></a></li>
 <li><a href="v1-conclusion.html"><span class="cmn">¶</span><span class="cmt">Conclusion générale</span></a></li>
 <li><a href="v1-simulations.html"><span class="cmn">¶</span><span class="cmt">Expériences numériques et reproductibilité</span></a></li>
+<li><a href="v1-colophon.html"><span class="cmn">¶</span><span class="cmt">Colophon</span></a></li>
 <li class="cm-vol">Volume II</li><li><a href="v2-lire.html"><span class="cmn">¶</span><span class="cmt">Comment lire ce volume</span></a></li>
 <li><a href="v2-ch1.html"><span class="cmn">1</span><span class="cmt">Définition et caractérisation statistique de l’objet covariance</span></a></li>
 <li><a href="v2-ch2.html"><span class="cmn">2</span><span class="cmt">Distribution de probabilités à paramètre de covariance</span></a></li>
@@ -138,6 +147,520 @@
   </nav>
 </aside>
 <div class="scrim" id="scrim"></div>
+
+<aside class="aux-panel" id="aux-panel" aria-label="Notations et recherche" aria-hidden="true">
+  <div class="aux-head">
+    <div class="aux-tabs" role="tablist">
+      <button role="tab" id="tab-search" data-mode="search" aria-selected="false">Recherche</button>
+      <button role="tab" id="tab-nota" data-mode="nota" aria-selected="false">Notations et sigles</button>
+    </div>
+    <button class="toc-tool" id="btn-aux-close" title="Fermer (Échap)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      <span class="sr">Fermer</span>
+    </button>
+  </div>
+  <label class="aux-field"><span class="sr">Texte à chercher</span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="M12.3 12.3l4.4 4.4"/></svg>
+    <input id="aux-q" type="search" autocomplete="off" spellcheck="false">
+  </label>
+  <p class="aux-count" id="aux-count" aria-live="polite"></p>
+  <div class="aux-body" id="aux-search"></div>
+  <div class="aux-body notations-panel" id="aux-nota" hidden></div>
+</aside>
+<template id="nota-tpl"><h2 class="np-h">Table des notations</h2>
+<p>Les symboles sont rassemblés ici par domaine, dans l’ordre où les chapitres les introduisent. Sauf mention contraire, ils sont donnés dans le cas réel ; le passage au cas complexe remplace la transposition <span class="math inline">\((\cdot)^\T\)</span> par la transposition conjuguée <span class="math inline">\((\cdot)^\herm\)</span>, les matrices symétriques par les matrices hermitiennes, et l’accent tilde marque les grandeurs correspondantes lorsqu’elles diffèrent.</p>
+<h3 class="np-sub">Généralités et algèbre linéaire</h3>
+<div class="notations">
+<dl>
+<dt><span><span class="math inline">\(\R\)</span>, <span class="math inline">\(\C\)</span>, <span class="math inline">\(\N\)</span></span></dt>
+<dd>
+<p>corps des réels, des complexes, entiers naturels</p>
+</dd>
+<dt><span><span class="math inline">\(\Nvar\)</span></span></dt>
+<dd>
+<p>dimension des vecteurs observés (nombre de variables)</p>
+</dd>
+<dt><span><span class="math inline">\(\Nobs\)</span></span></dt>
+<dd>
+<p>nombre d’observations disponibles</p>
+</dd>
+<dt><span><span class="math inline">\(\Id{\Nvar}\)</span></span></dt>
+<dd>
+<p>matrice identité de taille <span class="math inline">\(\Nvar\)</span></p>
+</dd>
+<dt><span><span class="math inline">\((\cdot)^\T\)</span>, <span class="math inline">\((\cdot)^\herm\)</span>, <span class="math inline">\(\conj{(\cdot)}\)</span></span></dt>
+<dd>
+<p>transposition, transposition conjuguée, conjugaison</p>
+</dd>
+<dt><span><span class="math inline">\(\inv{(\cdot)}\)</span>, <span class="math inline">\(\Det(\cdot)\)</span>, <span class="math inline">\(\trace{\cdot}\)</span></span></dt>
+<dd>
+<p>inverse, déterminant, trace</p>
+</dd>
+<dt><span><span class="math inline">\(\Realp(\cdot)\)</span>, <span class="math inline">\(\Imagp(\cdot)\)</span></span></dt>
+<dd>
+<p>parties réelle et imaginaire</p>
+</dd>
+<dt><span><span class="math inline">\(\Diag(\cdot)\)</span>, <span class="math inline">\(\Cond(\cdot)\)</span></span></dt>
+<dd>
+<p>matrice diagonale, conditionnement</p>
+</dd>
+<dt><span><span class="math inline">\(\norm{\cdot}\)</span>, <span class="math inline">\(\norm{\cdot}_\frob\)</span>, <span class="math inline">\(\abs{\cdot}\)</span></span></dt>
+<dd>
+<p>norme, norme de Frobenius, module</p>
+</dd>
+<dt><span><span class="math inline">\(\expm(\cdot)\)</span>, <span class="math inline">\(\logm(\cdot)\)</span></span></dt>
+<dd>
+<p>exponentielle et logarithme de matrice</p>
+</dd>
+<dt><span><span class="math inline">\(\symop(\cdot)\)</span>, <span class="math inline">\(\hermop(\cdot)\)</span></span></dt>
+<dd>
+<p>parties symétrique et hermitienne</p>
+</dd>
+<dt><span><span class="math inline">\(\vecop(\cdot)\)</span>, <span class="math inline">\(\Kmat\)</span></span></dt>
+<dd>
+<p>vectorisation, matrice de commutation</p>
+</dd>
+<dt><span><span class="math inline">\(\otimes\)</span>, <span class="math inline">\(\had\)</span></span></dt>
+<dd>
+<p>produits de Kronecker et de Hadamard</p>
+</dd>
+<dt><span><span class="math inline">\(\eig\)</span>, <span class="math inline">\(\eigset\)</span></span></dt>
+<dd>
+<p>valeur propre, matrice des valeurs propres</p>
+</dd>
+<dt><span><span class="math inline">\(\Sym{\Nvar}\)</span>, <span class="math inline">\(\Herm{\Nvar}\)</span></span></dt>
+<dd>
+<p>matrices symétriques réelles, hermitiennes</p>
+</dd>
+<dt><span><span class="math inline">\(\SPD{\Nvar}\)</span>, <span class="math inline">\(\HPD{\Nvar}\)</span></span></dt>
+<dd>
+<p>matrices définies positives, réelles et hermitiennes</p>
+</dd>
+<dt><span><span class="math inline">\(\SPDdet{\Nvar}\)</span>, <span class="math inline">\(\HPDdet{\Nvar}\)</span></span></dt>
+<dd>
+<p>les mêmes, de déterminant unité</p>
+</dd>
+<dt><span><span class="math inline">\(\Toep{\Nvar}\)</span></span></dt>
+<dd>
+<p>matrices de Toeplitz de taille <span class="math inline">\(\Nvar\)</span></p>
+</dd>
+<dt><span><span class="math inline">\(\complexform{\cdot}\)</span></span></dt>
+<dd>
+<p>forme réelle d’une matrice complexe</p>
+</dd>
+<dt><span><span class="math inline">\(\eqdef\)</span>, <span class="math inline">\(\bigO(\cdot)\)</span></span></dt>
+<dd>
+<p>égalité par définition, ordre de grandeur</p>
+</dd>
+</dl>
+</div>
+<h3 class="np-sub">Statistiques et probabilités</h3>
+<div class="notations">
+<dl>
+<dt><span><span class="math inline">\(\Universe\)</span>, <span class="math inline">\(\event\)</span></span></dt>
+<dd>
+<p>univers, événement élémentaire</p>
+</dd>
+<dt><span><span class="math inline">\(\Variable\)</span>, <span class="math inline">\(\x\)</span></span></dt>
+<dd>
+<p>vecteur aléatoire, réalisation observée</p>
+</dd>
+<dt><span><span class="math inline">\(\X\)</span>, <span class="math inline">\(\Xset\)</span></span></dt>
+<dd>
+<p>données rassemblées en matrice, en ensemble</p>
+</dd>
+<dt><span><span class="math inline">\(\E\{\cdot\}\)</span>, <span class="math inline">\(\Prob\)</span></span></dt>
+<dd>
+<p>espérance, probabilité</p>
+</dd>
+<dt><span><span class="math inline">\(\Vmoy\)</span>, <span class="math inline">\(\MCov\)</span></span></dt>
+<dd>
+<p>moyenne et matrice de covariance</p>
+</dd>
+<dt><span><span class="math inline">\(\MPCov\)</span></span></dt>
+<dd>
+<p>matrice de pseudo-covariance (cas complexe)</p>
+</dd>
+<dt><span><span class="math inline">\(\Smat\)</span></span></dt>
+<dd>
+<p>matrice des moments d’ordre deux <span class="math inline">\(\X\X^\T\)</span></p>
+</dd>
+<dt><span><span class="math inline">\(\ddp{\param}\)</span>, <span class="math inline">\(\likelihood\)</span></span></dt>
+<dd>
+<p>densité de probabilité, log-vraisemblance</p>
+</dd>
+<dt><span><span class="math inline">\(\param\)</span></span></dt>
+<dd>
+<p>paramètre générique d’un modèle</p>
+</dd>
+<dt><span><span class="math inline">\(\score\)</span>, <span class="math inline">\(\Fisher\)</span></span></dt>
+<dd>
+<p>vecteur score, matrice d’information de Fisher</p>
+</dd>
+<dt><span><span class="math inline">\(\gaussian\)</span>, <span class="math inline">\(\cgaussian\)</span></span></dt>
+<dd>
+<p>loi gaussienne réelle, complexe circulaire</p>
+</dd>
+<dt><span><span class="math inline">\(\gcgaussian\)</span></span></dt>
+<dd>
+<p>loi gaussienne complexe non circulaire</p>
+</dd>
+<dt><span><span class="math inline">\(\elliptical\)</span>, <span class="math inline">\(\celliptical\)</span></span></dt>
+<dd>
+<p>lois elliptiques, réelles et complexes</p>
+</dd>
+<dt><span><span class="math inline">\(\compoundgaussian\)</span>, <span class="math inline">\(\ccompoundgaussian\)</span></span></dt>
+<dd>
+<p>lois gaussiennes composées</p>
+</dd>
+<dt><span><span class="math inline">\(\studentdist\)</span>, <span class="math inline">\(\kdist\)</span>, <span class="math inline">\(\gengaussian\)</span></span></dt>
+<dd>
+<p>lois de Student, <span class="math inline">\(K\)</span> et gaussienne généralisée</p>
+</dd>
+<dt><span><span class="math inline">\(\gammadist\)</span>, <span class="math inline">\(\chisquared\)</span>, <span class="math inline">\(\uniform\)</span></span></dt>
+<dd>
+<p>lois gamma, du khi-deux, uniforme</p>
+</dd>
+<dt><span><span class="math inline">\(\wishart\)</span>, <span class="math inline">\(\cwishart\)</span></span></dt>
+<dd>
+<p>lois de Wishart, réelle et complexe</p>
+</dd>
+<dt><span><span class="math inline">\(\angular\)</span>, <span class="math inline">\(\cangular\)</span></span></dt>
+<dd>
+<p>lois angulaires elliptiques</p>
+</dd>
+</dl>
+</div>
+<h3 class="np-sub">Distributions elliptiques et estimation robuste</h3>
+<div class="notations">
+<dl>
+<dt><span><span class="math inline">\(\densgen\)</span></span></dt>
+<dd>
+<p>générateur de densité</p>
+</dd>
+<dt><span><span class="math inline">\(\logderiv\)</span></span></dt>
+<dd>
+<p>dérivée logarithmique <span class="math inline">\(\densgen&#39;/\densgen\)</span></p>
+</dd>
+<dt><span><span class="math inline">\(\densgenmoment{k}\)</span>, <span class="math inline">\(\densgenconst{\Nvar}\)</span></span></dt>
+<dd>
+<p>moments et constante de normalisation du générateur</p>
+</dd>
+<dt><span><span class="math inline">\(\modvar\)</span>, <span class="math inline">\(\quadvar\)</span></span></dt>
+<dd>
+<p>variable modulaire, forme quadratique aléatoire</p>
+</dd>
+<dt><span><span class="math inline">\(\sphere{\Nvar-1}\)</span>, <span class="math inline">\(\spherearea{\Nvar}\)</span></span></dt>
+<dd>
+<p>sphère unité et son aire</p>
+</dd>
+<dt><span><span class="math inline">\(\texture\)</span>, <span class="math inline">\(\dof\)</span></span></dt>
+<dd>
+<p>texture, paramètre de forme (degrés de liberté)</p>
+</dd>
+<dt><span><span class="math inline">\(\MScatter\)</span>, <span class="math inline">\(\MShape\)</span></span></dt>
+<dd>
+<p>matrice de dispersion, matrice de forme</p>
+</dd>
+<dt><span><span class="math inline">\(\Mestim\)</span>, <span class="math inline">\(\Tyler\)</span></span></dt>
+<dd>
+<p><span class="math inline">\(M\)</span>-estimateur de dispersion, estimateur de Tyler</p>
+</dd>
+<dt><span><span class="math inline">\(\weight\)</span>, <span class="math inline">\(\scorefun\)</span></span></dt>
+<dd>
+<p>fonction de poids, fonction <span class="math inline">\(\scorefun(t)=t\,\weight(t)\)</span></p>
+</dd>
+<dt><span><span class="math inline">\(\coefledoitwolf\)</span>, <span class="math inline">\(\targetledoitwolf\)</span></span></dt>
+<dd>
+<p>coefficient et cible d’un estimateur régularisé</p>
+</dd>
+<dt><span><span class="math inline">\(\iiter\)</span>, <span class="math inline">\(\Niter\)</span></span></dt>
+<dd>
+<p>indice et nombre d’itérations d’un algorithme</p>
+</dd>
+</dl>
+</div>
+<h3 class="np-sub">Géométrie riemannienne</h3>
+<div class="notations">
+<dl>
+<dt><span><span class="math inline">\(\Manifold\)</span>, <span class="math inline">\(\ambient\)</span></span></dt>
+<dd>
+<p>variété, espace ambiant euclidien</p>
+</dd>
+<dt><span><span class="math inline">\(\Tangent{\param}{\Manifold}\)</span></span></dt>
+<dd>
+<p>espace tangent à <span class="math inline">\(\Manifold\)</span> en <span class="math inline">\(\param\)</span></p>
+</dd>
+<dt><span><span class="math inline">\(\tvec\)</span>, <span class="math inline">\(\tvecbis\)</span></span></dt>
+<dd>
+<p>vecteurs tangents</p>
+</dd>
+<dt><span><span class="math inline">\(\metric{\tvec}{\tvecbis}{\param}\)</span></span></dt>
+<dd>
+<p>métrique riemannienne au point <span class="math inline">\(\param\)</span></p>
+</dd>
+<dt><span><span class="math inline">\(\normriem{\tvec}{\param}\)</span></span></dt>
+<dd>
+<p>norme induite par la métrique</p>
+</dd>
+<dt><span><span class="math inline">\(\projman_\param\)</span></span></dt>
+<dd>
+<p>projection orthogonale sur l’espace tangent</p>
+</dd>
+<dt><span><span class="math inline">\(\connection\)</span>, <span class="math inline">\(\transport\)</span></span></dt>
+<dd>
+<p>connexion de Levi-Civita, transport parallèle</p>
+</dd>
+<dt><span><span class="math inline">\(\geod\)</span>, <span class="math inline">\(\geodist\)</span></span></dt>
+<dd>
+<p>géodésique, distance géodésique</p>
+</dd>
+<dt><span><span class="math inline">\(\geodmean\)</span></span></dt>
+<dd>
+<p>moyenne géodésique de deux points</p>
+</dd>
+<dt><span><span class="math inline">\(\Fmean\)</span></span></dt>
+<dd>
+<p>moyenne de Fréchet (de Karcher)</p>
+</dd>
+<dt><span><span class="math inline">\(\Retr\)</span></span></dt>
+<dd>
+<p>rétraction</p>
+</dd>
+<dt><span><span class="math inline">\(\Rgrad\)</span>, <span class="math inline">\(\Rhess\)</span>, <span class="math inline">\(\dirderiv\)</span></span></dt>
+<dd>
+<p>gradient et hessien riemanniens, dérivée directionnelle</p>
+</dd>
+<dt><span><span class="math inline">\(\Stiefel{\Nvar}{\Nrank}\)</span>, <span class="math inline">\(\Grassmann{\Nvar}{\Nrank}\)</span></span></dt>
+<dd>
+<p>variétés de Stiefel et de Grassmann</p>
+</dd>
+<dt><span><span class="math inline">\(\Orthgroup{\Nvar}\)</span>, <span class="math inline">\(\Unitgroup{\Nvar}\)</span></span></dt>
+<dd>
+<p>groupes orthogonal et unitaire</p>
+</dd>
+<dt><span><span class="math inline">\(\Rpos{\Nvar}\)</span></span></dt>
+<dd>
+<p>cône des vecteurs à entrées strictement positives</p>
+</dd>
+<dt><span><span class="math inline">\(\loss\)</span>, <span class="math inline">\(\risk\)</span>, <span class="math inline">\((\cdot)^\opt\)</span></span></dt>
+<dd>
+<p>fonction de coût, risque, point optimal</p>
+</dd>
+<dt><span><span class="math inline">\(\KL\)</span></span></dt>
+<dd>
+<p>divergence de Kullback-Leibler</p>
+</dd>
+<dt><span><span class="math inline">\(\metriccoefa\)</span>, <span class="math inline">\(\metriccoefb\)</span></span></dt>
+<dd>
+<p>coefficients de la métrique de Fisher elliptique</p>
+</dd>
+</dl>
+</div>
+<h3 class="np-sub">Détection et modèles de signal</h3>
+<div class="notations">
+<dl>
+<dt><span><span class="math inline">\(\hypothesis_0\)</span>, <span class="math inline">\(\hypothesis_1\)</span></span></dt>
+<dd>
+<p>hypothèses nulle et alternative</p>
+</dd>
+<dt><span><span class="math inline">\(\DetectorStat \detect\)</span></span></dt>
+<dd>
+<p>règle de décision au seuil <span class="math inline">\(\DetectorTreshold\)</span></p>
+</dd>
+<dt><span><span class="math inline">\(\statGLRT\)</span>, <span class="math inline">\(\statRao\)</span></span></dt>
+<dd>
+<p>statistiques du <abbr class="acro" title="test du rapport de vraisemblance généralisé (generalized likelihood ratio test, \textsc{glrt})">trvg</abbr> et du test de Rao</p>
+</dd>
+<dt><span><span class="math inline">\(\statWald\)</span>, <span class="math inline">\(\statANMF\)</span></span></dt>
+<dd>
+<p>statistiques du test de Wald et de l’<abbr class="acro" title="filtre adapté normalisé adaptatif (adaptive normalized matched filter)">anmf</abbr></p>
+</dd>
+<dt><span><span class="math inline">\(\pfa\)</span>, <span class="math inline">\(\pdet\)</span>, <span class="math inline">\(\snr\)</span></span></dt>
+<dd>
+<p>probabilités de fausse alarme, de détection, rapport signal à bruit</p>
+</dd>
+<dt><span><span class="math inline">\(\paramtest\)</span>, <span class="math inline">\(\paramnuis\)</span></span></dt>
+<dd>
+<p>paramètres testés et paramètres de nuisance</p>
+</dd>
+<dt><span><span class="math inline">\(\z\)</span>, <span class="math inline">\(\speckle\)</span></span></dt>
+<dd>
+<p>bruit observé, composante speckle gaussienne</p>
+</dd>
+<dt><span><span class="math inline">\(\amplitude\)</span>, <span class="math inline">\(\Vamplitude\)</span></span></dt>
+<dd>
+<p>amplitude complexe de la cible, vecteur des amplitudes</p>
+</dd>
+<dt><span><span class="math inline">\(\steering\)</span>, <span class="math inline">\(\steerfull\)</span></span></dt>
+<dd>
+<p>vecteurs directionnels, par antenne et complet</p>
+</dd>
+<dt><span><span class="math inline">\(\Steermat\)</span>, <span class="math inline">\(\Steerspace\)</span>, <span class="math inline">\(\Nrank\)</span></span></dt>
+<dd>
+<p>matrice directionnelle, base du sous-espace signal, son rang</p>
+</dd>
+<dt><span><span class="math inline">\(\projspace{\Steerspace}\)</span></span></dt>
+<dd>
+<p>projecteur sur le sous-espace signal</p>
+</dd>
+<dt><span><span class="math inline">\(\Nsensor\)</span>, <span class="math inline">\(\Narray\)</span>, <span class="math inline">\(\Nping\)</span></span></dt>
+<dd>
+<p>nombres de capteurs, d’antennes et de pings</p>
+</dd>
+<dt><span><span class="math inline">\(\wavelength\)</span>, <span class="math inline">\(\doa\)</span></span></dt>
+<dd>
+<p>longueur d’onde centrale, direction d’arrivée</p>
+</dd>
+<dt><span><span class="math inline">\(\powerscale\)</span>, <span class="math inline">\(\escale\)</span>, <span class="math inline">\(\Scalemat\)</span></span></dt>
+<dd>
+<p>facteur d’échelle, échelle effective, matrice des échelles</p>
+</dd>
+<dt><span><span class="math inline">\(\Kronleft \otimes \Kronright\)</span></span></dt>
+<dd>
+<p>structure de Kronecker de la dispersion</p>
+</dd>
+<dt><span><span class="math inline">\(\dimleft\)</span>, <span class="math inline">\(\dimright\)</span></span></dt>
+<dd>
+<p>dimensions des deux opérandes, <span class="math inline">\(\Nvar=\dimleft\dimright\)</span></p>
+</dd>
+<dt><span><span class="math inline">\(\obsmat\)</span></span></dt>
+<dd>
+<p>remise en matrice d’une observation vectorisée</p>
+</dd>
+<dt><span><span class="math inline">\(\Ntime\)</span>, <span class="math inline">\(\itime\)</span></span></dt>
+<dd>
+<p>nombre d’instants et indice temporel</p>
+</dd>
+<dt><span><span class="math inline">\(\HH\)</span>, <span class="math inline">\(\HV\)</span>, <span class="math inline">\(\VH\)</span>, <span class="math inline">\(\VV\)</span></span></dt>
+<dd>
+<p>canaux de polarisation en imagerie <abbr class="acro" title="radar à synthèse d&#x27;ouverture (synthetic aperture radar)">rso</abbr></p>
+</dd>
+</dl>
+</div>
+<h3 class="np-sub">Apprentissage sur les covariances</h3>
+<div class="notations">
+<dl>
+<dt><span><span class="math inline">\(\Nmat\)</span>, <span class="math inline">\(\imat\)</span></span></dt>
+<dd>
+<p>nombre de covariances de la collection, indice associé</p>
+</dd>
+<dt><span><span class="math inline">\(\SCM\)</span></span></dt>
+<dd>
+<p>covariance empirique (<abbr class="acro" title="matrice de covariance empirique (sample covariance matrix)">scm</abbr>)</p>
+</dd>
+<dt><span><span class="math inline">\(\cratio\)</span></span></dt>
+<dd>
+<p>rapport de concentration <span class="math inline">\(\Nvar/\Nobs\)</span></p>
+</dd>
+<dt><span><span class="math inline">\(\MPdens\)</span>, <span class="math inline">\(\eig_\pm\)</span></span></dt>
+<dd>
+<p>densité de Marčenko-Pastur et bornes de son support</p>
+</dd>
+<dt><span><span class="math inline">\(\eigvec\)</span>, <span class="math inline">\(\Eigmat\)</span></span></dt>
+<dd>
+<p>vecteur et matrice diagonale des valeurs propres</p>
+</dd>
+<dt><span><span class="math inline">\(\distrmt\)</span>, <span class="math inline">\(\Fmeanrmt\)</span></span></dt>
+<dd>
+<p>distance et moyenne de Fréchet corrigées par la théorie des matrices aléatoires</p>
+</dd>
+<dt><span><span class="math inline">\(\Diagpos{\Nvar}\)</span></span></dt>
+<dd>
+<p>matrices diagonales définies positives</p>
+</dd>
+<dt><span><span class="math inline">\(\Nclass\)</span>, <span class="math inline">\(\iclass\)</span>, <span class="math inline">\(\classlabel\)</span></span></dt>
+<dd>
+<p>nombre de classes, indice de classe, étiquette</p>
+</dd>
+<dt><span><span class="math inline">\(\Fmeanclass{\iclass}\)</span></span></dt>
+<dd>
+<p>moyenne de Fréchet de la classe <span class="math inline">\(\iclass\)</span></p>
+</dd>
+<dt><span><span class="math inline">\(\graph=(\vertexset,\edgeset)\)</span></span></dt>
+<dd>
+<p>graphe appris, ses sommets et ses arêtes</p>
+</dd>
+<dt><span><span class="math inline">\(\Precision=\inv{\MCov}\)</span></span></dt>
+<dd>
+<p>matrice de précision</p>
+</dd>
+<dt><span><span class="math inline">\(\penfun\)</span>, <span class="math inline">\(\penaltyelem\)</span>, <span class="math inline">\(\regparam\)</span></span></dt>
+<dd>
+<p>pénalité, pénalité élément par élément, paramètre de régularisation</p>
+</dd>
+<dt><span><span class="math inline">\(\Lowrank\)</span>, <span class="math inline">\(\Diagpart\)</span>, <span class="math inline">\(\Factormat\)</span></span></dt>
+<dd>
+<p>cœur de rang faible, partie diagonale, matrice des facteurs</p>
+</dd>
+<dt><span><span class="math inline">\(\PSDrank{\Nvar}{\Nrank}\)</span></span></dt>
+<dd>
+<p>matrices semi-définies positives de rang <span class="math inline">\(\Nrank\)</span></p>
+</dd>
+<dt><span><span class="math inline">\(\Factorman{\Nvar}{\Nrank}\)</span></span></dt>
+<dd>
+<p>matrices « rang faible plus diagonale »</p>
+</dd>
+</dl>
+</div>
+<h2 class="np-h">Liste des sigles</h2>
+<p>Chaque sigle est développé à son premier emploi dans chaque chapitre, pour que les chapitres se lisent séparément ; la liste ne retient que les sigles employés dans ce volume.</p>
+<div class="notations">
+<dl>
+<dt><span><span class="smallcaps">anmf</span></span></dt>
+<dd>
+<p>filtre adapté normalisé adaptatif (<em>adaptive normalized matched filter</em>)</p>
+</dd>
+<dt><span><span class="smallcaps">d.d.p.</span></span></dt>
+<dd>
+<p>densité de probabilité</p>
+</dd>
+<dt><span><span class="smallcaps">gah</span></span></dt>
+<dd>
+<p>géométrique-arithmétique-harmonique</p>
+</dd>
+<dt><span><span class="smallcaps">kl</span></span></dt>
+<dd>
+<p>divergence de Kullback-Leibler</p>
+</dd>
+<dt><span><span class="smallcaps">le</span></span></dt>
+<dd>
+<p>log-euclidienne</p>
+</dd>
+<dt><span><span class="smallcaps">lw</span></span></dt>
+<dd>
+<p>estimateur de Ledoit-Wolf</p>
+</dd>
+<dt><span><span class="smallcaps">mle</span></span></dt>
+<dd>
+<p>estimateur du maximum de vraisemblance (<em>maximum likelihood estimator</em>)</p>
+</dd>
+<dt><span><span class="smallcaps">oas</span></span></dt>
+<dd>
+<p>rétrécissement approchant l’oracle (<em>oracle approximating shrinkage</em>)</p>
+</dd>
+<dt><span><span class="smallcaps">rsb</span></span></dt>
+<dd>
+<p>rapport signal à bruit (<em>signal-to-noise ratio</em>)</p>
+</dd>
+<dt><span><span class="smallcaps">rso</span></span></dt>
+<dd>
+<p>radar à synthèse d’ouverture (<em>synthetic aperture radar</em>)</p>
+</dd>
+<dt><span><span class="smallcaps">scm</span></span></dt>
+<dd>
+<p>matrice de covariance empirique (<em>sample covariance matrix</em>)</p>
+</dd>
+<dt><span><span class="smallcaps">spd</span></span></dt>
+<dd>
+<p>symétrique définie positive (<em>symmetric positive definite</em>)</p>
+</dd>
+<dt><span><span class="smallcaps">trvg</span></span></dt>
+<dd>
+<p>test du rapport de vraisemblance généralisé (<em>generalized likelihood ratio test, <span class="smallcaps">glrt</span></em>)</p>
+</dd>
+</dl>
+</div></template>
 
 <main class="page" id="content">
   <article class="chapter" id="top">
@@ -1148,7 +1671,7 @@ En partant de cette connexion, on peut alors définir la notion de géodésique 
   }
 }
 </script>
-<script src="assets/js/page.js?v=228cf60c"></script>
+<script src="assets/js/page.js?v=9a8cf392"></script>
 <script src="assets/js/mathjax-config.js?v=dc296b8e"></script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"
         integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC"
