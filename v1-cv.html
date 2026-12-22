@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Curriculum vitae · mémoire d’habilitation, vol. I</title>
+  <meta name="description" content="Curriculum vitae, volume I du mémoire d’habilitation, version web générée à partir du source LaTeX.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/chapter.css?v=41bd57ce">
+  <script>
+    (function () {
+      var d = document.documentElement, t;
+      try { t = localStorage.getItem("hdr-theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.dataset.theme = t;
+      try { if (localStorage.getItem("hdr-toc-open") === "1" && innerWidth > 860) d.classList.add("toc-open"); } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-inner">
+    <canvas class="ld-scene" id="ld-scene" width="192" height="72"></canvas>
+    <div class="ld-cap"><span class="ld-num">¶</span><span class="ld-title">Curriculum vitae</span></div>
+    <span class="ld-note">En route · composition des formules</span>
+  </div>
+</div>
+<script src="assets/js/sprites.js?v=139d717f"></script>
+<script src="assets/js/scene.js?v=6e0a2fd5"></script>
+<script>window.__sceneStop = LoadScene.start(document.getElementById("ld-scene"), "i0", []);</script>
+<a class="skip-link" href="#content">Aller au texte</a>
+
+<nav class="spine" id="spine" aria-label="Position dans le chapitre">
+  <button class="spine-btn spine-chapbtn" id="btn-chap" aria-controls="chap-menu" aria-expanded="false" title="Changer de chapitre (touches [ et ])">
+    <span class="spine-chap" aria-hidden="true">¶</span>
+    <span class="sr">Changer de chapitre</span>
+  </button>
+  <button class="spine-btn spine-toc" id="btn-toc" aria-controls="toc-panel" aria-expanded="false" title="Sommaire (touche s)">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h9M3 15h12"/></svg>
+    <span class="sr">Ouvrir le sommaire</span>
+  </button>
+  <div class="spine-track" id="spine-track">
+    <div class="spine-rule"></div>
+    <div class="spine-fill" id="spine-fill"></div>
+    <canvas class="spine-hero" id="spine-hero" width="22" height="30" title="Faites-le glisser pour vous déplacer dans le chapitre" aria-hidden="true"></canvas>
+  </div>
+  <button class="spine-btn spine-top" id="btn-top" title="Haut de page (touche Début)">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9l5-5 5 5M10 4v12"/></svg>
+    <span class="sr">Revenir en haut de la page</span>
+  </button>
+  <button class="spine-btn spine-theme" id="btn-theme" title="Thème clair ou sombre">
+    <svg class="ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 1 1 7.8 3.5a5.5 5.5 0 0 0 8.7 8.7z"/></svg>
+    <svg class="ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M15.8 4.2l-1.4 1.4M5.6 14.4l-1.4 1.4"/></svg>
+    <span class="sr">Changer de thème</span>
+  </button>
+</nav>
+<div class="spine-tip" id="spine-tip" aria-hidden="true"></div>
+<nav class="chap-menu" id="chap-menu" aria-label="Chapitres du volume" hidden>
+  <div class="cm-maps"><a href="index.html">Sommaire du volume</a><a href="pixel.html">Carte pixel</a></div>
+  <ol>
+<li class="cm-vol">Volume I</li><li><a href="v1-resume.html"><span class="cmn">¶</span><span class="cmt">Résumé</span></a></li>
+<li><a href="v1-intro.html"><span class="cmn">¶</span><span class="cmt">Introduction générale</span></a></li>
+<li><a href="v1-lire.html"><span class="cmn">¶</span><span class="cmt">Comment lire ce mémoire</span></a></li>
+<li><a href="v1-cv.html" aria-current="page"><span class="cmn">¶</span><span class="cmt">Curriculum vitae</span></a></li>
+<li><a href="v1-ch1.html"><span class="cmn">1</span><span class="cmt">Décider sous un modèle spécifié : tests robustes en milieu non gaussien</span></a></li>
+<li><a href="v1-ch2.html"><span class="cmn">2</span><span class="cmt">Apprendre sous un modèle corrigé : graphes et moyennes en grande dimension</span></a></li>
+<li><a href="v1-ch3.html"><span class="cmn">3</span><span class="cmt">Apprendre sans modèle : réseaux profonds sur la variété SPD</span></a></li>
+<li><a href="v1-ch4.html"><span class="cmn">4</span><span class="cmt">Perspectives : fuir en avant, ou rebrousser chemin</span></a></li>
+<li><a href="v1-conclusion.html"><span class="cmn">¶</span><span class="cmt">Conclusion générale</span></a></li>
+<li><a href="v1-simulations.html"><span class="cmn">¶</span><span class="cmt">Expériences numériques et reproductibilité</span></a></li>
+<li class="cm-vol">Volume II</li><li><a href="v2-lire.html"><span class="cmn">¶</span><span class="cmt">Comment lire ce volume</span></a></li>
+<li><a href="v2-ch1.html"><span class="cmn">1</span><span class="cmt">Définition et caractérisation statistique de l’objet covariance</span></a></li>
+<li><a href="v2-ch2.html"><span class="cmn">2</span><span class="cmt">Distribution de probabilités à paramètre de covariance</span></a></li>
+<li><a href="v2-ch3.html"><span class="cmn">3</span><span class="cmt">Une vision riemannienne : géométrie du cône SPD et des matrices orthogonales</span></a></li>
+<li><a href="v2-ch4.html"><span class="cmn">4</span><span class="cmt">Une géométrie de l’information pour la covariance</span></a></li>
+<li><a href="v2-articles.html"><span class="cmn">¶</span><span class="cmt">Articles reproduits</span></a></li>
+  </ol>
+</nav>
+
+<aside class="toc-panel" id="toc-panel" aria-label="Sommaire du chapitre" aria-hidden="true">
+  <div class="toc-top">
+    <a class="toc-map" href="index.html">Sommaire du volume</a>
+    <a class="toc-chap" href="#top"><span class="toc-chapnum"></span><span class="toc-chaptitle">Curriculum vitae</span></a>
+    <button class="toc-tool" id="btn-toc-close" title="Fermer (Échap ou s)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      <span class="sr">Fermer le sommaire</span>
+    </button>
+  </div>
+  <svg class="rl-lines" id="rl-lines" aria-hidden="true"></svg>
+  <div class="toc-ruler" id="toc-ruler"></div>
+  <nav class="toc-nav" id="toc-nav">
+<ol class="toc">
+<li class="t1" data-for="sec:cv-identification"><div class="trow"><a href="#sec:cv-identification"><span class="tnum"></span><span class="ttl">Identification et parcours</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+<ol class="tsub">
+<li class="t2" data-for="subsec:cv-carriere"><a href="#subsec:cv-carriere"><span class="tnum"></span><span class="ttl">Parcours professionnel</span></a></li>
+<li class="t2" data-for="subsec:cv-formation"><a href="#subsec:cv-formation"><span class="tnum"></span><span class="ttl">Formation</span></a></li>
+</ol></li>
+<li class="t1" data-for="sec:cv-recherche"><div class="trow"><a href="#sec:cv-recherche"><span class="tnum"></span><span class="ttl">Activités de recherche</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+<ol class="tsub">
+<li class="t2" data-for="subsec:cv-thematiques"><a href="#subsec:cv-thematiques"><span class="tnum"></span><span class="ttl">Thématiques</span></a></li>
+<li class="t2" data-for="subsec:cv-publications-significatives"><a href="#subsec:cv-publications-significatives"><span class="tnum"></span><span class="ttl">Cinq publications significatives</span></a></li>
+<li class="t2" data-for="subsec:cv-encadrement"><a href="#subsec:cv-encadrement"><span class="tnum"></span><span class="ttl">Encadrement doctoral et scientifique</span></a></li>
+<li class="t2" data-for="subsec:cv-collaborations"><a href="#subsec:cv-collaborations"><span class="tnum"></span><span class="ttl">Collaborations</span></a></li>
+</ol></li>
+<li class="t1" data-for="sec:cv-rayonnement"><div class="trow"><a href="#sec:cv-rayonnement"><span class="tnum"></span><span class="ttl">Rayonnement scientifique</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+<ol class="tsub">
+<li class="t2" data-for="subsec:cv-animation"><a href="#subsec:cv-animation"><span class="tnum"></span><span class="ttl">Animation et responsabilités scientifiques</span></a></li>
+<li class="t2" data-for="subsec:cv-diffusion"><a href="#subsec:cv-diffusion"><span class="tnum"></span><span class="ttl">Diffusion et valorisation</span></a></li>
+<li class="t2" data-for="subsec:cv-jurys"><a href="#subsec:cv-jurys"><span class="tnum"></span><span class="ttl">Participation à des jurys</span></a></li>
+</ol></li>
+<li class="t1" data-for="sec:cv-enseignement"><div class="trow"><a href="#sec:cv-enseignement"><span class="tnum"></span><span class="ttl">Activités d’enseignement</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+<ol class="tsub">
+<li class="t2" data-for="subsec:cv-enseignement-synthese"><a href="#subsec:cv-enseignement-synthese"><span class="tnum"></span><span class="ttl">Synthèse</span></a></li>
+<li class="t2" data-for="subsec:cv-modules"><a href="#subsec:cv-modules"><span class="tnum"></span><span class="ttl">Modules et responsabilités</span></a></li>
+</ol></li>
+<li class="t1" data-for="sec:cv-responsabilites"><div class="trow"><a href="#sec:cv-responsabilites"><span class="tnum"></span><span class="ttl">Responsabilités collectives</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:cv-production"><div class="trow"><a href="#sec:cv-production"><span class="tnum"></span><span class="ttl">Production scientifique</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:cv-annexe-enseignements"><div class="trow"><a href="#sec:cv-annexe-enseignements"><span class="tnum"></span><span class="ttl">Annexe : service d’enseignement détaillé</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:cv-annexe-encadrements"><div class="trow"><a href="#sec:cv-annexe-encadrements"><span class="tnum"></span><span class="ttl">Annexe : fiches d’encadrement doctoral</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1 tref" data-for="references"><div class="trow"><a href="#references"><span class="tnum"></span><span class="ttl">Références</span></a></div></li></ol>
+  </nav>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<main class="page" id="content">
+  <article class="chapter" id="top">
+    <header class="chap-head">
+      <p class="chap-book"><a href="index.html">Mémoire d’habilitation, volume I</a></p>
+      <h1><span class="chap-num"></span><span class="chap-title">Curriculum vitae</span></h1>
+    </header>
+<p><span class="initial">C</span><span class="smallcaps">e premier chapitre</span> dresse le bilan de mon activité depuis la thèse : parcours, recherche, encadrement, rayonnement, enseignement et responsabilités collectives. Il se termine par la liste classée de ma production scientifique et par deux annexes détaillant le service d’enseignement et les encadrements doctoraux.</p>
+<h2 id="sec:cv-identification">Identification et parcours<a class="heading-anchor" href="#sec:cv-identification" aria-label="Lien vers cette section">#</a></h2>
+<div class="cvfields">
+<dl>
+<dt>Nom</dt>
+<dd>
+<p>Ammar Mian</p>
+</dd>
+<dt>Corps</dt>
+<dd>
+<p>Maître de conférences, classe normale, échelon 5</p>
+</dd>
+<dt>Section <abbr class="acro" title="Conseil national des universités">cnu</abbr></dt>
+<dd>
+<p>61 — Génie informatique, automatique et traitement du signal</p>
+</dd>
+<dt>Établissement</dt>
+<dd>
+<p>Université Savoie Mont-Blanc, Polytech Annecy-Chambéry</p>
+</dd>
+<dt>Laboratoire</dt>
+<dd>
+<p><abbr class="acro" title="Laboratoire d&#x27;informatique, systèmes, traitement de l&#x27;information et de la connaissance">listic</abbr> (<span class="smallcaps">ea</span> 3703)</p>
+</dd>
+<dt>Contact</dt>
+<dd>
+<p><a href="mailto:ammar.mian@univ-smb.fr">ammar.mian@univ-smb.fr</a> —<a href="https://ammarmian.fr" class="uri">https://ammarmian.fr</a></p>
+</dd>
+</dl>
+</div>
+<h3 id="subsec:cv-carriere">Parcours professionnel<a class="heading-anchor" href="#subsec:cv-carriere" aria-label="Lien vers cette section">#</a></h3>
+<p><span class="cv-date">à partir de 2026</span><strong>Délégation Centre national de la recherche scientifique (<abbr class="acro" title="Centre national de la recherche scientifique">cnrs</abbr>)</strong><br />
+<span class="cv-sub"><span class="smallcaps">gipsa</span>-lab, équipe <span class="smallcaps">gaia</span>, Grenoble</span></p>
+<p>À compter de septembre 2026. Cette délégation prolonge mes travaux sur la géométrie des données multivariées vers la polarimétrie et l’interférométrie radar, en collaboration avec Nicolas Le Bihan et Pierre-Olivier Amblard.</p>
+<p><span class="cv-date">depuis 2020</span><strong>Maître de conférences</strong><br />
+<span class="cv-sub">Université Savoie Mont-Blanc — Laboratoire d&#x27;informatique, systèmes, traitement de l&#x27;information et de la connaissance (<abbr class="acro" title="Laboratoire d&#x27;informatique, systèmes, traitement de l&#x27;information et de la connaissance">listic</abbr>) et Polytech Annecy-Chambéry</span></p>
+<p>Recherche au <abbr class="acro" title="Laboratoire d&#x27;informatique, systèmes, traitement de l&#x27;information et de la connaissance">listic</abbr>, enseignement à Polytech Annecy-Chambéry. Responsable du thème AFUTE (Apprentissage, Fusion, Télédétection) depuis mars 2024 ; chargé de mission « intelligence artificielle dans les formations » depuis 2023.</p>
+<p><span class="cv-date">2019–2020</span><strong>Post-doctorant</strong><br />
+<span class="cv-sub">Université Aalto, Helsinki, Finlande</span></p>
+<p><em>Géométrie riemannienne pour l’apprentissage statistique</em>, sous la responsabilité du <span class="smallcaps">pr</span> Esa Ollila.</p>
+<p><span class="cv-date">2016–2019</span><strong>Doctorant</strong><br />
+<span class="cv-sub">Laboratoire franco-singapourien de recherche en radar, à CentraleSupélec (<abbr class="acro" title="Laboratoire franco-singapourien de recherche en radar, à CentraleSupélec">sondra</abbr>) et université Paris-Saclay</span></p>
+<p><em>Contributions à l’analyse de séries temporelles d’images radar à synthèse d&#x27;ouverture (<abbr class="acro" title="radar à synthèse d&#x27;ouverture (synthetic aperture radar)">rso</abbr>, <i>synthetic aperture radar</i>)</em> <span class="cite">(<a class="citeref" data-k="THESE19" href="#ref-THESE19">Mian 2019</a>)</span>.</p>
+<p><span class="cv-date">2016</span><strong>Enseignant vacataire</strong><br />
+<span class="cv-sub"><span class="smallcaps">iut</span> d’Orsay, département informatique</span></p>
+<p>Programmation C++ et Java, projet de robotique.</p>
+<h3 id="subsec:cv-formation">Formation<a class="heading-anchor" href="#subsec:cv-formation" aria-label="Lien vers cette section">#</a></h3>
+<p><span class="cv-date">2019</span><strong>Doctorat de l’université Paris-Saclay</strong><br />
+<span class="cv-sub">Spécialité traitement du signal, préparé au laboratoire <abbr class="acro" title="laboratoire franco-singapourien de recherche en radar, à CentraleSupélec">sondra</abbr> (CentraleSupélec)</span></p>
+<div class="cvfields">
+<dl>
+<dt>Titre</dt>
+<dd>
+<p><em>Contributions to <span class="smallcaps">sar</span> Image Time Series Analysis</em> <span class="cite">(<a class="citeref" data-k="THESE19" href="#ref-THESE19">Mian 2019</a>)</span></p>
+</dd>
+<dt>Soutenance</dt>
+<dd>
+<p>26 septembre 2019</p>
+</dd>
+<dt>Direction</dt>
+<dd>
+<p>Guillaume Ginolhac et Jean-Philippe Ovarlez ; encadrement : Abdourahmane Atto</p>
+</dd>
+<dt>Jury</dt>
+<dd>
+<ul>
+<li><p>Jean-Yves Tourneret, Professeur INP-ENSEIHHT (rapporteur)</p></li>
+<li><p>André Ferrari, PU Université de Nice (rapporteur)</p></li>
+<li><p>Frédéric Pascal, Professeur CentraleSupélec (président)</p></li>
+<li><p>Maria Greco, PU Université de Pise (Examinatrice)</p></li>
+</ul>
+</dd>
+<dt>Distinction</dt>
+<dd>
+<p>Prix de la meilleure contribution scientifique, école doctorale <span class="smallcaps">stic</span>, 2019</p>
+</dd>
+</dl>
+</div>
+<p><span class="cv-date">2016</span><strong>Diplôme d’ingénieur</strong><br />
+<span class="cv-sub">Grenoble <span class="smallcaps">inp</span> — Phelma, spécialité traitement du signal</span></p>
+<p class="runin-p" id="formation-pédagogique"><span class="runin">Formation pédagogique</span> J’ai suivi le cycle de formation à la pédagogie pour l’enseignement supérieur du département <span class="smallcaps">apprendre</span> de l’université Savoie Mont-Blanc, soit 32 h équivalent <span class="smallcaps">td</span>. Dans ce cadre, j’ai développé pour le module <span class="smallcaps">info</span>501 une évaluation automatisée des travaux pratiques qui donne aux étudiants un retour immédiat et les fait progresser par itérations successives ; ce développement a été reconnu par une décharge de 32 h équivalent <span class="smallcaps">td</span>.</p>
+<h2 id="sec:cv-recherche">Activités de recherche<a class="heading-anchor" href="#sec:cv-recherche" aria-label="Lien vers cette section">#</a></h2>
+<h3 id="subsec:cv-thematiques">Thématiques<a class="heading-anchor" href="#subsec:cv-thematiques" aria-label="Lien vers cette section">#</a></h3>
+<div class="cvfields">
+<dl>
+<dt>Mots-clés</dt>
+<dd>
+<p>Télédétection, imagerie satellitaire, apprentissage statistique, géométrie riemannienne, statistiques robustes, optimisation sur variétés, science reproductible</p>
+</dd>
+</dl>
+</div>
+<p>Ma recherche articule deux versants complémentaires : le développement théorique d’estimateurs et de détecteurs d’une part, la mise en pratique d’algorithmes rapides et robustes pour de grands volumes de données de télédétection d’autre part. Le fil conducteur en est la matrice de covariance — objet de ce mémoire — prise comme descripteur des données, et la géométrie riemannienne de l’espace des matrices symétriques définies positives comme cadre naturel pour l’estimer et l’exploiter. Mes contributions se répartissent sur quatre axes.</p>
+<div class="cvfields">
+<dl>
+<dt>Télédétection</dt>
+<dd>
+<p>Traitement et classification d’images satellitaires, radar et géophysiques : séries temporelles <abbr class="acro" title="radar à synthèse d&#x27;ouverture (synthetic aperture radar)">rso</abbr>, détection de changements, classification d’objets enfouis à partir de radargrammes géoradar (<abbr class="acro" title="géoradar (ground-penetrating radar)">gpr</abbr>, <i>ground-penetrating radar</i>), analyse de texture par ondelettes adaptées. C’est le versant applicatif de mes travaux, mené avec des partenaires industriels <span class="cite">(<a class="citeref" data-k="JSTARS25" href="#ref-JSTARS25">Jafuno et al. 2025</a>&#8239; ; <a class="citeref" data-k="TGRS23" href="#ref-TGRS23">Gallet et al. 2023</a>&#8239; ; <a class="citeref" data-k="TGRS19" href="#ref-TGRS19">Mian et al. 2019</a>&#8239; ; <a class="citeref" data-k="JSTARS20" href="#ref-JSTARS20">Mian et al. 2020</a>&#8239; ; <a class="citeref" data-k="CHAP21a" href="#ref-CHAP21a">Mian et al. 2021</a>&#8239; ; <a class="citeref" data-k="CHAP22" href="#ref-CHAP22">Mian et al. 2022</a>&#8239; ; <a class="citeref" data-k="ICASSP24" href="#ref-ICASSP24">Gallet, Mian et Atto 2024</a>&#8239; ; <a class="citeref" data-k="IGARSS24" href="#ref-IGARSS24">Jafuno et al. 2024</a>)</span>.</p>
+</dd>
+<dt>Géométrie riemannienne</dt>
+<dd>
+<p>Estimation et apprentissage sur la variété des matrices symétriques définies positives : moyenne de Fréchet corrigée en grande dimension, lois sur variétés et estimation robuste, apprentissage de modèles graphiques factoriels, structures de Kronecker, et plus récemment apprentissage profond sur variété symétrique définie positive (<abbr class="acro" title="symétrique définie positive (symmetric positive definite)">spd</abbr>, <i>symmetric positive definite</i>) <span class="cite">(<a class="citeref" data-k="ICML24" href="#ref-ICML24">Bouchard et al. 2024</a>&#8239; ; <a class="citeref" data-k="SP20" href="#ref-SP20">Bouchard et al. 2020</a>&#8239; ; <a class="citeref" data-k="EUSIPCO21" href="#ref-EUSIPCO21">Bouchard et al. 2021</a>&#8239; ; <a class="citeref" data-k="ECML23" href="#ref-ECML23">Hippert-Ferrer et al. 2023</a>&#8239; ; <a class="citeref" data-k="GRETSI23c" href="#ref-GRETSI23c">Hippert-Ferrer et al. 2023</a>&#8239; ; <a class="citeref" data-k="EUSIPCO22" href="#ref-EUSIPCO22">Hippert-Ferrer et al. 2022</a>&#8239; ; <a class="citeref" data-k="IGARSS22" href="#ref-IGARSS22">Gallet et al. 2022</a>&#8239; ; <a class="citeref" data-k="EUSIPCO26a" href="#ref-EUSIPCO26a">Gallet et al. 2026</a>)</span>.</p>
+</dd>
+<dt>Estimation et détection</dt>
+<dd>
+<p>Détection de cibles multivariées pour réseaux d’antennes sous hypothèse non gaussienne, en imagerie <abbr class="acro" title="radar à synthèse d&#x27;ouverture (synthetic aperture radar)">rso</abbr> puis en milieu sous-marin — sonar à croix de Mills <span class="cite">(<a class="citeref" data-k="TSP19" href="#ref-TSP19">Mian et al. 2019</a>&#8239; ; <a class="citeref" data-k="GRSL19" href="#ref-GRSL19">Ben Abdallah et al. 2019</a>&#8239; ; <a class="citeref" data-k="JOE24" href="#ref-JOE24">Lerda et al. 2024</a>&#8239; ; <a class="citeref" data-k="SP24" href="#ref-SP24">Mian et al. 2024</a>&#8239; ; <a class="citeref" data-k="JOE26" href="#ref-JOE26">Lerda et al. 2026</a>)</span>.</p>
+</dd>
+<dt>Frugalité</dt>
+<dd>
+<p>Outils de gestion et d’archivage d’expériences scientifiques, mesure de la frugalité des algorithmes, apprentissage fédéré décentralisé <span class="cite">(<a class="citeref" data-k="EUSIPCO25" href="#ref-EUSIPCO25">Verlynde, Mian et Yan 2025</a>&#8239; ; <a class="citeref" data-k="MEAS25" href="#ref-MEAS25">Benoit et Mian 2025</a>&#8239; ; <a class="citeref" data-k="IGARSS25" href="#ref-IGARSS25">Verlynde, Mian et Yan 2025</a>)</span>.</p>
+</dd>
+</dl>
+</div>
+<h3 id="subsec:cv-publications-significatives">Cinq publications significatives<a class="heading-anchor" href="#subsec:cv-publications-significatives" aria-label="Lien vers cette section">#</a></h3>
+<p><span class="cv-date">JSTARS25</span><strong>Classification of Buried Objects From Ground Penetrating Radar Images by Using Second-Order Deep Learning Models</strong><br />
+<span class="cv-sub"><u>D. Jafuno</u>, <strong>A. Mian</strong>, G. Ginolhac, N. Stelzenmuller. <em><span class="smallcaps">ieee</span> Journal of Selected Topics in Applied Earth Observations and Remote Sensing</em>, 2025</span></p>
+<p>Aboutissement de la thèse de Douba Jafuno. L’article montre qu’un modèle profond du second ordre — où la couche de représentation produit une matrice de covariance traitée dans sa géométrie propre — classe les objets enfouis à partir de radargrammes <abbr class="acro" title="géoradar (ground-penetrating radar)">gpr</abbr> plus finement qu’une architecture convolutive standard, sur des données industrielles acquises en conditions réelles.</p>
+<p><span class="cv-date">ICML24</span><strong>Random Matrix Theory Improved Fréchet Mean of Symmetric Positive Definite Matrices</strong><br />
+<span class="cv-sub">F. Bouchard, <strong>A. Mian</strong>, M. Tiomoko, G. Ginolhac, F. Pascal. <em><span class="smallcaps">icml</span></em>, Vienne, 2024. Conférence de rang <span class="smallcaps">a</span><span class="math inline">\(^\ast\)</span></span></p>
+<p>Contribution théorique : la moyenne de Fréchet, estimateur central de tout traitement riemannien de matrices <abbr class="acro" title="symétriques définies positives (symmetric positive definite)">spd</abbr>, est biaisée en grande dimension lorsque le nombre d’échantillons est du même ordre que la dimension. Nous en donnons une correction issue de la théorie des matrices aléatoires, et montrons le gain qu’elle procure sur des tâches de classification.</p>
+<p><span class="cv-date">JOE24</span><strong>Robust Detection for Mills Cross Sonar</strong><br />
+<span class="cv-sub"><u>O. Lerda</u>, <strong>A. Mian</strong>, G. Ginolhac, J.-P. Ovarlez, D. Charlot. <em><span class="smallcaps">ieee</span> Journal of Oceanic Engineering</em>, 2024</span></p>
+<p>Issu de la thèse d’Olivier Lerda, en partenariat avec iXBlue. Transposition au sonar à croix de Mills des détecteurs robustes développés en radar : la prise en compte du caractère non gaussien du fouillis sous-marin et de la structure de la matrice de covariance améliore nettement la détection lorsque les données secondaires sont peu nombreuses.</p>
+<p><span class="cv-date">ECML23</span><strong>Learning Graphical Factor Models with Riemannian Optimization</strong><br />
+<span class="cv-sub">A. Hippert-Ferrer, F. Bouchard, <strong>A. Mian</strong>, T. Vayer, A. Breloy. <em><span class="smallcaps">ecml-pkdd</span></em>, Turin, 2023. Conférence de rang <span class="smallcaps">a</span></span></p>
+<p>Apprentissage de modèles graphiques dont la matrice de précision se décompose en un terme de faible rang et un terme structuré. La formulation riemannienne permet d’optimiser conjointement les deux composantes sous contrainte de définie positivité.</p>
+<p><span class="cv-date">TGRS23</span><strong>New Robust Sparse Convolutional Coding Inversion Algorithm for Ground Penetrating Radar Images</strong><br />
+<span class="cv-sub"><u>M. Gallet</u>, <strong>A. Mian</strong>, G. Ginolhac, E. Ollila, N. Stelzenmuller. <em><span class="smallcaps">ieee</span> Transactions on Geoscience and Remote Sensing</em>, 2023</span></p>
+<p>Issu du stage de master 2 de Matthieu Gallet. Nouvel algorithme d’inversion pour le codage convolutif parcimonieux appliqué au <abbr class="acro" title="géoradar (ground-penetrating radar)">gpr</abbr>, robuste aux aberrations et aux hétérogénéités du sous-sol.</p>
+<h3 id="subsec:cv-encadrement">Encadrement doctoral et scientifique<a class="heading-anchor" href="#subsec:cv-encadrement" aria-label="Lien vers cette section">#</a></h3>
+<p>À ce jour j’ai co-encadré deux thèses soutenues et j’encadre deux thèses en cours, auxquelles s’ajoutera celle de Roman Wild à partir de 2026, soit un taux d’encadrement cumulé de <strong>204 %</strong>. S’y ajoutent deux post-doctorants, un ingénieur de recherche et sept stagiaires de master 2. Le détail de chaque encadrement — financement, jury, devenir professionnel — figure en <span class="cref">section <a class="xref" href="#sec:cv-annexe-encadrements">8</a></span>.</p>
+<p class="runin-p" id="thèses-soutenues"><span class="runin">Thèses soutenues</span> <span class="cv-date">2022–2025</span><strong>Douba Jafuno</strong><br />
+<span class="cv-sub">Classification de signaux <abbr class="acro" title="géoradar (ground-penetrating radar)">gpr</abbr> — convention industrielle de formation par la recherche (<abbr class="acro" title="convention industrielle de formation par la recherche">cifre</abbr>) Géolithe</span></p>
+<div class="cvfields">
+<dl>
+<dt>Soutenance</dt>
+<dd>
+<p>4 novembre 2025</p>
+</dd>
+<dt>Encadrement</dt>
+<dd>
+<p>45 %, avec Guillaume Ginolhac et Nickolas Stelzenmuller</p>
+</dd>
+<dt>Publications</dt>
+<dd>
+<p><span class="cite">(<a class="citeref" data-k="JSTARS25" href="#ref-JSTARS25">Jafuno et al. 2025</a>&#8239; ; <a class="citeref" data-k="IGARSS24" href="#ref-IGARSS24">Jafuno et al. 2024</a>&#8239; ; <a class="citeref" data-k="GRETSI23b" href="#ref-GRETSI23b">Jafuno et al. 2023</a>)</span></p>
+</dd>
+</dl>
+</div>
+<p><span class="cv-date">2021–2024</span><strong>Olivier Lerda</strong><br />
+<span class="cv-sub">Détection robuste pour un sonar à croix de Mills — ingénieur iXBlue à mi-temps</span></p>
+<div class="cvfields">
+<dl>
+<dt>Calendrier</dt>
+<dd>
+<p>Début en avril 2021, soutenance le 17 décembre 2024</p>
+</dd>
+<dt>Encadrement</dt>
+<dd>
+<p>33 %, avec Guillaume Ginolhac et Jean-Philippe Ovarlez</p>
+</dd>
+<dt>Particularité</dt>
+<dd>
+<p>Thèse menée à mi-temps, en parallèle de son poste d’ingénieur chez iXBlue</p>
+</dd>
+<dt>Publications</dt>
+<dd>
+<p><span class="cite">(<a class="citeref" data-k="JOE24" href="#ref-JOE24">Lerda et al. 2024</a>&#8239; ; <a class="citeref" data-k="JOE26" href="#ref-JOE26">Lerda et al. 2026</a>&#8239; ; <a class="citeref" data-k="GRETSI23a" href="#ref-GRETSI23a">Lerda et al. 2023</a>)</span></p>
+</dd>
+<dt>Devenir</dt>
+<dd>
+<p>Ingénieur de recherche chez Exail</p>
+</dd>
+</dl>
+</div>
+<p class="runin-p" id="thèses-en-cours"><span class="runin">Thèses en cours</span> <span class="cv-date">depuis 2024</span><strong>Matthieu Verlynde</strong><br />
+<span class="cv-sub">Apprentissage frugal pour la télédétection — bourse ministérielle</span></p>
+<div class="cvfields">
+<dl>
+<dt>Calendrier</dt>
+<dd>
+<p>Début octobre 2024, soutenance prévue en 2027</p>
+</dd>
+<dt>Encadrement</dt>
+<dd>
+<p>60 %, avec Yajing Yan</p>
+</dd>
+<dt>Publications</dt>
+<dd>
+<p><span class="cite">(<a class="citeref" data-k="IGARSS25" href="#ref-IGARSS25">Verlynde, Mian et Yan 2025</a>&#8239; ; <a class="citeref" data-k="EUSIPCO25" href="#ref-EUSIPCO25">Verlynde, Mian et Yan 2025</a>)</span></p>
+</dd>
+</dl>
+</div>
+<p><span class="cv-date">depuis 2025</span><strong>Wenli Shi</strong><br />
+<span class="cv-sub">Réseaux de diffusion parcimonieux sur données non textuelles — <abbr class="acro" title="convention industrielle de formation par la recherche">cifre</abbr> Givaudan</span></p>
+<div class="cvfields">
+<dl>
+<dt>Calendrier</dt>
+<dd>
+<p>Début décembre 2025, soutenance prévue en 2028</p>
+</dd>
+<dt>Encadrement</dt>
+<dd>
+<p>Co-direction à 33 %, avec Frédéric Pascal (<span class="smallcaps">l2s</span>, université Paris-Saclay) et Matthieu Jonckheere (<span class="smallcaps">dr cnrs</span>, <span class="smallcaps">laas</span>)</p>
+</dd>
+</dl>
+</div>
+<p><span class="cv-date">à partir de 2026</span><strong>Roman Wild</strong><br />
+<span class="cv-sub">Phase géométrique en interférométrie radar polarimétrique (<abbr class="acro" title="interférométrie radar polarimétrique (polarimetric interferometric synthetic aperture radar)">polinsar</abbr>, <i>polarimetric interferometric synthetic aperture radar</i>) — chaire <span class="smallcaps">miai</span></span></p>
+<div class="cvfields">
+<dl>
+<dt>Calendrier</dt>
+<dd>
+<p>Début en octobre 2026</p>
+</dd>
+<dt>Encadrement</dt>
+<dd>
+<p>33 %, avec Nicolas Le Bihan et Pierre-Olivier Amblard</p>
+</dd>
+<dt>Laboratoire</dt>
+<dd>
+<p><span class="smallcaps">gipsa</span>-lab, équipe <span class="smallcaps">gaia</span></p>
+</dd>
+</dl>
+</div>
+<p class="runin-p" id="post-doctorants"><span class="runin">Post-doctorants</span> J’encadre deux post-doctorants accueillis au laboratoire <span class="smallcaps">l2s</span> (CentraleSupélec).</p>
+<p><span class="cv-date"></span><strong>Hugo Brehier</strong><br />
+<span class="cv-sub">Mécanismes d’attention et transformers pour données sur la variété <abbr class="acro" title="symétrique définie positive (symmetric positive definite)">spd</abbr></span></p>
+<p>Avec Florent Bouchard et Sylvain Chevallier entre Octobre 2024 et Décembre 2025.</p>
+<p><span class="cv-date"></span><strong>Thibault Pautrel</strong><br />
+<span class="cv-sub">Apprentissage fédéré par géométrie riemannienne</span></p>
+<p>Avec Florent Bouchard et Guillaume Ginolhac avec un début Septembre 2025 pour une fin Aout 2027.</p>
+<p class="runin-p" id="ingénieur-de-recherche"><span class="runin">Ingénieur de recherche</span> Dans le cadre de ma mission « intelligence artificielle », j’encadre un ingénieur de recherche dédié au développement d’une plateforme d’intelligence artificielle (<abbr class="acro" title="intelligence artificielle">ia</abbr>) souveraine hébergée par l’école.</p>
+<p class="runin-p" id="stages-de-master-2"><span class="runin">Stages de master 2</span> <span class="cv-date">2026</span><strong>Robin Dussaud</strong><br />
+<span class="cv-sub">Phase géométrique en <abbr class="acro" title="interférométrie radar polarimétrique (polarimetric interferometric synthetic aperture radar)">polinsar</abbr></span></p>
+<p>Avril à septembre 2026, encadrement à 33 %, avec Nicolas Le Bihan et Pierre-Olivier Amblard au <span class="smallcaps">gipsa</span>-lab. Stage préparatoire à la thèse de R. Wild sur le même sujet.</p>
+<p><span class="cv-date">2025</span><strong>Thibault Pautrel</strong><br />
+<span class="cv-sub">Apprentissage fédéré par géométrie riemannienne</span></p>
+<p>Encadrement à 33 %, avec F. Bouchard et G. Ginolhac. Devenu post-doctorant.</p>
+<p><span class="cv-date">2025</span><strong>Mamour Ndiaye</strong><br />
+<span class="cv-sub">Pansharpening par variation totale</span></p>
+<p>Encadrement à 33 %, avec Y. Mhiri et A. Bhanot.</p>
+<p><span class="cv-date">2025</span><strong>Thomas Petellat</strong><br />
+<span class="cv-sub">Détection de fissures volcaniques par apprentissage automatique</span></p>
+<p>Encadrement à 33 %, avec C. Lin-Kwong-Chon et Y. Yan. Publication : <span class="cite">(<a class="citeref" data-k="RSV25" href="#ref-RSV25">Petellat et al. 2025</a>)</span>.</p>
+<p><span class="cv-date">2024</span><strong>Matthieu Verlynde</strong><br />
+<span class="cv-sub">Apprentissage frugal en télédétection</span></p>
+<p>Encadrement à 100 %. Devenu doctorant sous ma direction.</p>
+<p><span class="cv-date">2024</span><strong>Emma Molière</strong><br />
+<span class="cv-sub">Apprentissage frugal en télédétection</span></p>
+<p>Encadrement à 50 % avec Argheesh Bhanot. Devenue doctorante.</p>
+<p><span class="cv-date">2020</span><strong>Matthieu Gallet</strong><br />
+<span class="cv-sub">Inversion robuste de signaux <abbr class="acro" title="géoradar (ground-penetrating radar)">gpr</abbr></span></p>
+<p>Encadrement à 50 %, avec G. Ginolhac. Devenu doctorant ; publication associée : <span class="cite">(<a class="citeref" data-k="TGRS23" href="#ref-TGRS23">Gallet et al. 2023</a>)</span>.</p>
+<p><span id="subsec:cv-projets" data-label="subsec:cv-projets"></span></p>
+<p class="runin-p" id="appels-à-projets-financés"><span class="runin">Appels à projets financés</span> <span class="cv-date">2027</span><strong>MULTIFLOW-RISK — MULTIsensor FLOW-matching for natural RISK monitoring</strong><br />
+<span class="cv-sub"><span class="smallcaps">aap</span> Recherche Université Savoie Mont Blanc (<abbr class="acro" title="Université Savoie Mont Blanc">usmb</abbr>), 5,4 k€ — <u>porteur</u></span></p>
+<p>Avec M. Gallet, G. Ginolhac, A. Breloy.</p>
+<p><span class="cv-date">2025</span><strong>ATROCE — Apprentissage fédéré décentralisé et frugal sur des données continues</strong><br />
+<span class="cv-sub"><span class="smallcaps">aap</span> Recherche <abbr class="acro" title="Université Savoie Mont Blanc">usmb</abbr>, 10 k€ — <u>co-porteur</u></span></p>
+<p>Avec S. Monnet, A. Benoit, M. Bettineli, S. Plassart, G. Ginolhac.</p>
+<p><span class="cv-date">2024</span><strong>AFREU — Apprentissage fédéré riemannien résilient et dynamique</strong><br />
+<span class="cv-sub"><span class="smallcaps">aap</span> Recherche <abbr class="acro" title="Université Savoie Mont Blanc">usmb</abbr>, 15 k€ — <u>co-porteur</u></span></p>
+<p>Avec S. Monnet, A. Benoit, M. Bettineli, S. Plassart, G. Ginolhac.</p>
+<p><span class="cv-date">2021</span><strong>ELABORATE — Plateforme ouverte pour la classification géométrique robuste de signaux d’électroencéphalographie (<abbr class="acro" title="électroencéphalographie">eeg</abbr>)</strong><br />
+<span class="cv-sub"><span class="smallcaps">aap</span> Recherche <abbr class="acro" title="Université Savoie Mont Blanc">usmb</abbr>, 3 k€, et appel exploratoire <span class="smallcaps">gdr-iasis</span>, 7 k€ — <u>co-porteur</u> des deux</span></p>
+<p>Avec F. Bouchard et S. Fortunati. Publication associée : <span class="cite">(<a class="citeref" data-k="EUSIPCO22" href="#ref-EUSIPCO22">Hippert-Ferrer et al. 2022</a>)</span>.</p>
+<p><span class="cv-date">2020</span><strong>SMGA — Stratigraphie de montagne aéroportée</strong><br />
+<span class="cv-sub"><span class="smallcaps">aap</span> Recherche et montagne <abbr class="acro" title="Université Savoie Mont Blanc">usmb</abbr>, 11 k€ — <u>porteur</u></span></p>
+<p>Avec G. Ginolhac, A. Atto et E. Trouvé. Algorithmes d’inversion de données <abbr class="acro" title="géoradar (ground-penetrating radar)">gpr</abbr> géophysiques.</p>
+<p class="runin-p" id="contrats-de-gré-à-gré"><span class="runin">Contrats de gré à gré</span> <span class="cv-date">2025–2028</span><strong>Accompagnement de thèse <abbr class="acro" title="convention industrielle de formation par la recherche">cifre</abbr>, CentraleSupélec</strong><br />
+<span class="cv-sub">25 k€ — <u>porteur</u></span></p>
+<p>Réseaux de diffusion parcimonieux, thèse de W. Shi.</p>
+<p><span class="cv-date">2022–2025</span><strong>Contrat <abbr class="acro" title="convention industrielle de formation par la recherche">cifre</abbr>, Géolithe</strong><br />
+<span class="cv-sub">24 k€ — <u>porteur</u></span></p>
+<p>Stratigraphie de montagne aéroportée, thèse de D. Jafuno.</p>
+<p><span class="cv-date">2021–2024</span><strong>Contrat <abbr class="acro" title="convention industrielle de formation par la recherche">cifre</abbr>, iXBlue</strong><br />
+<span class="cv-sub">30 k€ — <u>participant</u></span></p>
+<p>Détection robuste pour sonar à croix de Mills, thèse d’O. Lerda.</p>
+<p><span class="cv-date">2020–2021</span><strong>Contrat Géolithe</strong><br />
+<span class="cv-sub">12 k€ — <u>participant</u></span></p>
+<p>Apprentissage automatique pour le traitement de données géoradar aéroportées.</p>
+<h3 id="subsec:cv-collaborations">Collaborations<a class="heading-anchor" href="#subsec:cv-collaborations" aria-label="Lien vers cette section">#</a></h3>
+<div class="cvfields">
+<dl>
+<dt>Aalto</dt>
+<dd>
+<p>Université Aalto, Finlande (Esa Ollila). Collaboration entretenue depuis mon post-doctorat par des séjours réciproques : j’ai invité E. Ollila un mois en 2023 et une semaine en 2024, et effectué plusieurs séjours de recherche à Helsinki. Publications : <span class="cite">(<a class="citeref" data-k="SP26" href="#ref-SP26">Wang et al. 2026</a>&#8239; ; <a class="citeref" data-k="TGRS23" href="#ref-TGRS23">Gallet et al. 2023</a>)</span>.</p>
+</dd>
+<dt><span class="smallcaps">l2s</span></dt>
+<dd>
+<p>CentraleSupélec (Frédéric Pascal, Florent Bouchard). Co-encadrement des deux post-doctorants et de la thèse de W. Shi, projets communs en géométrie riemannienne : <span class="cite">(<a class="citeref" data-k="ICML24" href="#ref-ICML24">Bouchard et al. 2024</a>&#8239; ; <a class="citeref" data-k="ECML23" href="#ref-ECML23">Hippert-Ferrer et al. 2023</a>&#8239; ; <a class="citeref" data-k="CHAP21a" href="#ref-CHAP21a">Mian et al. 2021</a>&#8239; ; <a class="citeref" data-k="CHAP22" href="#ref-CHAP22">Mian et al. 2022</a>)</span>.</p>
+</dd>
+<dt><abbr class="acro" title="laboratoire franco-singapourien de recherche en radar, à CentraleSupélec">sondra</abbr></dt>
+<dd>
+<p>Université Paris-Saclay (Jean-Philippe Ovarlez). Collaboration continue depuis la thèse, en détection robuste radar et sonar : <span class="cite">(<a class="citeref" data-k="TSP19" href="#ref-TSP19">Mian et al. 2019</a>&#8239; ; <a class="citeref" data-k="JOE24" href="#ref-JOE24">Lerda et al. 2024</a>&#8239; ; <a class="citeref" data-k="JOE26" href="#ref-JOE26">Lerda et al. 2026</a>)</span>.</p>
+</dd>
+<dt><span class="smallcaps">cedric</span></dt>
+<dd>
+<p><span class="smallcaps">cnam</span> (Arnaud Breloy). Apprentissage de modèles graphiques et optimisation riemannienne, ainsi que l’estimation en ligne sous structure de Kronecker : <span class="cite">(<a class="citeref" data-k="ECML23" href="#ref-ECML23">Hippert-Ferrer et al. 2023</a>&#8239; ; <a class="citeref" data-k="GRETSI23c" href="#ref-GRETSI23c">Hippert-Ferrer et al. 2023</a>&#8239; ; <a class="citeref" data-k="SP24" href="#ref-SP24">Mian et al. 2024</a>&#8239; ; <a class="citeref" data-k="CHAP22" href="#ref-CHAP22">Mian et al. 2022</a>)</span>.</p>
+</dd>
+<dt><span class="smallcaps">ign</span></dt>
+<dd>
+<p>Alexandre Hippert-Ferrer. Apprentissage de graphes structurés et classification riemannienne en présence de données manquantes : <span class="cite">(<a class="citeref" data-k="ECML23" href="#ref-ECML23">Hippert-Ferrer et al. 2023</a>&#8239; ; <a class="citeref" data-k="GRETSI23c" href="#ref-GRETSI23c">Hippert-Ferrer et al. 2023</a>&#8239; ; <a class="citeref" data-k="EUSIPCO22" href="#ref-EUSIPCO22">Hippert-Ferrer et al. 2022</a>)</span>.</p>
+</dd>
+<dt>Industriels</dt>
+<dd>
+<p>Géolithe (<abbr class="acro" title="géoradar (ground-penetrating radar)">gpr</abbr>), iXBlue (sonar), Givaudan (réseaux de diffusion).</p>
+</dd>
+</dl>
+</div>
+<h2 id="sec:cv-rayonnement">Rayonnement scientifique<a class="heading-anchor" href="#sec:cv-rayonnement" aria-label="Lien vers cette section">#</a></h2>
+<h3 id="subsec:cv-animation">Animation et responsabilités scientifiques<a class="heading-anchor" href="#subsec:cv-animation" aria-label="Lien vers cette section">#</a></h3>
+<p><span class="cv-date">depuis 2024</span><strong>Responsable du thème AFUTE</strong><br />
+<span class="cv-sub">Apprentissage, Fusion, Télédétection — <abbr class="acro" title="Laboratoire d&#x27;informatique, systèmes, traitement de l&#x27;information et de la connaissance">listic</abbr>, 17 permanents et 8 doctorants</span></p>
+<p>J’organise les réunions et séminaires de l’équipe, définis ses orientations scientifiques et ai mis en place ses outils de travail collaboratif.</p>
+<p><span class="cv-date">2022–2024</span><strong>Co-animateur de l’action « Télédétection »</strong><br />
+<span class="cv-sub"><span class="smallcaps">gdr-iasis</span>, groupement de recherche <abbr class="acro" title="Centre national de la recherche scientifique">cnrs</abbr></span></p>
+<p>Le <span class="smallcaps">gdr-iasis</span> fédère la communauté nationale du traitement du signal et des images ; sa restructuration en 2024 a mis fin à cette organisation par actions.</p>
+<p><span class="cv-date">2026–2028</span><strong>Co-animateur du groupe de travail « Recherche reproductible »</strong><br />
+<span class="cv-sub"><span class="smallcaps">gdr-iasis</span> — <a href="https://gt-rr-iasis.github.io" class="uri">https://gt-rr-iasis.github.io</a></span></p>
+<p>Le groupe forme la communauté du traitement du signal et des images aux bonnes pratiques de la recherche reproductible : gestion de versions, environnements logiciels, dépôt des données et du code. Il prend la forme de conférences et de séances pratiques, à partir de 2027.</p>
+<p><span class="cv-date">depuis 2026</span><strong>Membre de la commission informatique du <span class="smallcaps">gretsi</span></strong><br />
+<span class="cv-sub">Société savante du traitement du signal et des images</span></p>
+<p>Je participe aux choix d’évolution de l’infrastructure informatique de la société.</p>
+<p class="runin-p" id="organisation-de-journées-scientifiques"><span class="runin">Organisation de journées scientifiques</span> Dans le cadre du <span class="smallcaps">gdr-iasis</span>, j’ai organisé deux journées thématiques — contact avec les intervenants, logistique, communication, animation — réunissant chacune une centaine de participants.</p>
+<div class="cvfields">
+<dl>
+<dt>Janvier 2023</dt>
+<dd>
+<p>Apprentissage faiblement supervisé en télédétection, co-labellisée <span class="smallcaps">comet cnes</span></p>
+</dd>
+<dt>Décembre 2024</dt>
+<dd>
+<p>Télédétection et climat, co-labellisée <span class="smallcaps">comet cnes</span> et groupement de recherche (<abbr class="acro" title="groupement de recherche">gdr</abbr>) Climat</p>
+</dd>
+</dl>
+</div>
+<p class="runin-p" id="responsabilités-au-sein-de-conférences-internationales"><span class="runin">Responsabilités au sein de conférences internationales</span> <span class="cv-date">2027</span><strong>Local chair de <span class="smallcaps">ssp</span> 2027</strong><br />
+<span class="cv-sub"><span class="smallcaps">ieee</span> Statistical Signal Processing Workshop, Annecy</span></p>
+<p>Point de contact principal avec le centre de congrès d’Annecy pour l’ensemble des aspects logistiques — réservation des salles, gestion des espaces, coordination technique. J’ai également établi le budget prévisionnel initial avec le comité d’organisation international.</p>
+<p><span class="cv-date">2027</span><strong>Équipe de communication d’<span class="smallcaps">eusipco</span> 2027</strong></p>
+<p><span class="cv-date">2023</span><strong>Social media chair d’<span class="smallcaps">eusipco</span> 2023</strong></p>
+<h3 id="subsec:cv-diffusion">Diffusion et valorisation<a class="heading-anchor" href="#subsec:cv-diffusion" aria-label="Lien vers cette section">#</a></h3>
+<p class="runin-p" id="activités-éditoriales-et-expertise"><span class="runin">Activités éditoriales et expertise</h4>
+<div class="cvfields">
+<dl>
+<dt>Édition</dt>
+<dd>
+<p>Éditeur associé du <em>Springer Journal of Applied Signal Processing</em> (<span class="smallcaps">jasp</span>) de janvier à décembre 2025. J’ai mis fin à cette fonction après le changement de politique éditoriale de Springer intervenu en décembre 2025.</p>
+</dd>
+<dt>Revues</dt>
+<dd>
+<p>Relecteur régulier — une dizaine d’articles par an — pour <em><span class="smallcaps">ieee</span> Transactions on Signal Processing</em>, <em><span class="smallcaps">ieee</span> Journal of Selected Topics in Signal Processing</em>, <em><span class="smallcaps">ieee</span> Signal Processing Letters</em>, <em>Signal Processing</em> (Elsevier), <em><span class="smallcaps">ieee</span> Transactions on Geoscience and Remote Sensing</em>, <em><span class="smallcaps">ieee</span> Journal of Selected Topics in Applied Earth Observations and Remote Sensing</em> et <em><span class="smallcaps">ieee</span> Geoscience and Remote Sensing Letters</em>.</p>
+</dd>
+<dt>Conférences</dt>
+<dd>
+<p>Relecteur pour <span class="smallcaps">eusipco</span>, <span class="smallcaps">icassp</span>, <span class="smallcaps">gretsi</span> et <span class="smallcaps">ssp</span>.</p>
+</dd>
+<dt>Expertises</dt>
+<dd>
+<p>Un projet de l’Agence nationale de la recherche (<abbr class="acro" title="Agence nationale de la recherche">anr</abbr>) — <span class="smallcaps">astrid</span> (Accompagnement spécifique des travaux de recherches et d’innovation défense) et un projet <abbr class="acro" title="Agence nationale de la recherche">anr</abbr> Bienvenüe (programme régional Bretagne).</p>
+</dd>
+</dl>
+</div>
+<h4 class="paragraph" id="sessions-spéciales-et-tutoriaux">Sessions spéciales et tutoriaux</span> <span class="cv-date">2024</span><strong>Graph Learning in Signal Processing &amp ; Machine Learning</strong><br />
+<span class="cv-sub">Tutoriel de 3 h à <span class="smallcaps">eusipco</span> 2024, avec A. Breloy, F. Bouchard et A. Hippert-Ferrer</span></p>
+<p><span class="cv-date">2023</span><strong>Géométrie riemannienne</strong><br />
+<span class="cv-sub">Session spéciale <span class="smallcaps">ss</span>12 à <span class="smallcaps">eusipco</span> 2023 — organisateur</span></p>
+<p>J’ai par ailleurs animé la session « Traitements multi-capteurs » au <span class="smallcaps">gretsi</span> 2023.</p>
+<p><span class="cv-date">2022</span><strong>Riemannian and Information Geometry in Signal Processing and Machine Learning</strong><br />
+<span class="cv-sub">Tutoriel de 6 h à <span class="smallcaps">eusipco</span> 2022, avec A. Breloy et F. Bouchard</span></p>
+<p>J’ai également animé la session « Remote Sensing » de la même édition.</p>
+<p class="runin-p" id="conférences-et-séminaires-invités"><span class="runin">Conférences et séminaires invités</span> <span class="cv-date">2026</span><strong>Apprentissage profond sur matrices de covariance : optimisation riemannienne</strong><br />
+<span class="cv-sub">Journée <span class="smallcaps">popills</span> 2026 — <a href="https://popils-day.github.io" class="uri">https://popils-day.github.io</a></span></p>
+<p><span class="cv-date">2022</span><strong>Riemannian Geometry in Machine Learning</strong><br />
+<span class="cv-sub">Laboratoire <span class="smallcaps">cristal</span>, université de Lille, février 2022</span></p>
+<p class="runin-p" id="logiciels-libres"><span class="runin">Logiciels libres</span> Le développement logiciel est le prolongement naturel du travail méthodologique : il conditionne la reproductibilité des résultats publiés et leur reprise par la communauté.</p>
+<div class="cvfields">
+<dl>
+<dt>qanat</dt>
+<dd>
+<p><em>Auteur.</em> Gestion, archivage et traçabilité d’expériences scientifiques. <a href="https://github.com/ammarmian/qanat" class="uri">https://github.com/ammarmian/qanat</a></p>
+</dd>
+<dt>robuststats</dt>
+<dd>
+<p><em>Auteur.</em> Estimation robuste de statistiques d’ordre 2. <a href="https://github.com/ammarmian/robuststats" class="uri">https://github.com/ammarmian/robuststats</a></p>
+</dd>
+<dt>pyRiemann</dt>
+<dd>
+<p><em>Contributeur.</em> Bibliothèque de référence pour le traitement de données sur la variété <abbr class="acro" title="symétrique définie positive (symmetric positive definite)">spd</abbr>. <a href="https://github.com/pyRiemann/pyRiemann" class="uri">https://github.com/pyRiemann/pyRiemann</a></p>
+</dd>
+<dt>spdlearn</dt>
+<dd>
+<p><em>Contributeur.</em> Apprentissage profond sur données <abbr class="acro" title="symétriques définies positives (symmetric positive definite)">spd</abbr>. <a href="https://github.com/bruAristimunha/spd_learn" class="uri">https://github.com/bruAristimunha/spd_learn</a></p>
+</dd>
+</dl>
+</div>
+<p class="runin-p" id="vulgarisation"><span class="runin">Vulgarisation</span> Fête de la science 2025 : animation d’un atelier grand public sur l’intelligence artificielle appliquée à la détection d’avalanches, illustrant l’apport des algorithmes d’apprentissage à la sécurité en montagne.</p>
+<h3 id="subsec:cv-jurys">Participation à des jurys<a class="heading-anchor" href="#subsec:cv-jurys" aria-label="Lien vers cette section">#</a></h3>
+<div class="cvfields">
+<dl>
+<dt>Jurys de thèse</dt>
+<dd>
+<p>Je n’ai à ce jour siégé dans aucun jury de thèse.</p>
+</dd>
+<dt>Comités de suivi</dt>
+<dd>
+<p>Comité de suivi individuel de Huy Nguyen, laboratoire <abbr class="acro" title="laboratoire franco-singapourien de recherche en radar, à CentraleSupélec">sondra</abbr>.</p>
+</dd>
+</dl>
+</div>
+<p class="runin-p" id="comités-de-sélection"><span class="runin">Comités de sélection</span> J’ai siégé dans cinq comités de sélection de maîtres de conférences, dans trois établissements et sur les deux sections dont relèvent mes activités.</p>
+<div class="cvfields">
+<dl>
+<dt><abbr class="acro" title="Laboratoire d&#x27;informatique, systèmes, traitement de l&#x27;information et de la connaissance">listic</abbr></dt>
+<dd>
+<p>Université Savoie Mont-Blanc : un comités en 2023, en section 61 du Conseil national des universités (<abbr class="acro" title="Conseil national des universités">cnu</abbr>), et un comité en 2026 en section <abbr class="acro" title="Conseil national des universités">cnu</abbr> 27.</p>
+</dd>
+<dt><span class="smallcaps">leme</span></dt>
+<dd>
+<p><span class="smallcaps">iut</span> de Ville-d’Avray : deux comités, en 2023 et en 2024, tous deux en section <abbr class="acro" title="Conseil national des universités">cnu</abbr> 61.</p>
+</dd>
+<dt><span class="smallcaps">cedric</span></dt>
+<dd>
+<p><span class="smallcaps">cnam</span> : un comité en 2026, en section <abbr class="acro" title="Conseil national des universités">cnu</abbr> 27.</p>
+</dd>
+</dl>
+</div>
+<h2 id="sec:cv-enseignement">Activités d’enseignement<a class="heading-anchor" href="#sec:cv-enseignement" aria-label="Lien vers cette section">#</a></h2>
+<h3 id="subsec:cv-enseignement-synthese">Synthèse<a class="heading-anchor" href="#subsec:cv-enseignement-synthese" aria-label="Lien vers cette section">#</a></h3>
+<p>J’enseigne à Polytech Annecy-Chambéry sur l’ensemble du cursus d’ingénieur — du cycle préparatoire intégré au master 2 — ainsi que dans la formation doctorale de l’école <span class="smallcaps">sie</span>. Mes enseignements se répartissent entre l’informatique (programmation, algorithmique, structures de données, bases de données, développement web), les mathématiques appliquées (optimisation) et l’intelligence artificielle. Le détail annuel du service figure en <span class="cref">section <a class="xref" href="#sec:cv-annexe-enseignements">7</a></span>.</p>
+<h3 id="subsec:cv-modules">Modules et responsabilités<a class="heading-anchor" href="#subsec:cv-modules" aria-label="Lien vers cette section">#</a></h3>
+<p>Je suis responsable pédagogique des modules ci-dessous : montage du cours, réalisation des supports, coordination de l’équipe d’intervenants, sujets d’examen et bilan.</p>
+<p><span class="cv-date">L1</span><strong><span class="smallcaps">info</span>101 — Introduction à la programmation</strong><br />
+<span class="cv-sub">Tronc commun, 80 étudiants — <span class="smallcaps">cm</span>, <span class="smallcaps">td</span>, <span class="smallcaps">tp</span></span></p>
+<p>Bases de la programmation en Python. Responsable sur le site d’Annecy, en coordination avec le site du Bourget ; équipe de 4 intervenants.</p>
+<p><span class="cv-date">L3</span><strong><span class="smallcaps">info</span>501 — Numération et algorithmique</strong><br />
+<span class="cv-sub">Tronc commun, 200 étudiants — <span class="smallcaps">cm</span>, <span class="smallcaps">td</span>, <span class="smallcaps">tp</span></span></p>
+<p>Représentation des nombres et algorithmique en Python. Responsable d’une équipe de 9 à 10 intervenants.</p>
+<p><span class="cv-date">L3</span><strong><span class="smallcaps">info</span>503 — Algorithmes et structures de données</strong><br />
+<span class="cv-sub">Filières <span class="smallcaps">sni</span> et <span class="smallcaps">idu</span> — <span class="smallcaps">cm</span>, <span class="smallcaps">td</span>, <span class="smallcaps">tp</span></span></p>
+<p>Algorithmique en langage C et analyse de structures de données.</p>
+<p><span class="cv-date">L3</span><strong><span class="smallcaps">data</span>601 — Enjeux de l’intelligence artificielle</strong><br />
+<span class="cv-sub">Tronc commun — <span class="smallcaps">cm</span>, <span class="smallcaps">td</span>, <span class="smallcaps">tp</span></span></p>
+<p>Mécanismes des <abbr class="acro" title="intelligence artificielle">ia</abbr> génératives, enjeux éthiques et environnementaux. Montage du cours pour la rentrée 2026.</p>
+<p><span class="cv-date">L3</span><strong><span class="smallcaps">math</span>641 — Mathématiques spécialisées : optimisation</strong><br />
+<span class="cv-sub">Filière <span class="smallcaps">sni</span> — <span class="smallcaps">cm</span>, <span class="smallcaps">td</span></span></p>
+<p>Co-responsable avec Abdourahmane Atto.</p>
+<p><span class="cv-date">M1</span><strong><span class="smallcaps">info</span>734 — Développement full-stack</strong><br />
+<span class="cv-sub">Filière <span class="smallcaps">idu</span> — <span class="smallcaps">cm</span>, <span class="smallcaps">td</span>, projet</span></p>
+<p>Application JavaScript complète : front-end, back-end, base de données.</p>
+<p><span class="cv-date">M1</span><strong><span class="smallcaps">data</span>832 — Machine learning I</strong><br />
+<span class="cv-sub">Filière <span class="smallcaps">idu</span> — <span class="smallcaps">cm</span>, <span class="smallcaps">td</span>, <span class="smallcaps">tp</span></span></p>
+<p>Introduction à l’apprentissage automatique, orientée pratique.</p>
+<p><span class="cv-date">M2</span><strong><span class="smallcaps">data</span>931 — Théorie de l’apprentissage</strong><br />
+<span class="cv-sub">Filière <span class="smallcaps">idu</span> — <span class="smallcaps">cm</span>, <span class="smallcaps">td</span>, <span class="smallcaps">tp</span></span></p>
+<p>Concepts fondateurs de l’apprentissage automatique et de l’optimisation.</p>
+<p><span class="cv-date">M2</span><strong><span class="smallcaps">isoc</span>931 — Introduction à la recherche</strong><br />
+<span class="cv-sub">Filière <span class="smallcaps">idu</span> et école doctorale <span class="smallcaps">sie</span> — <span class="smallcaps">cm</span>, <span class="smallcaps">td</span>, <span class="smallcaps">tp</span></span></p>
+<p>Méthodologie de la recherche en informatique, état de l’art, rédaction scientifique.</p>
+<p><span class="cv-date">Doctorat</span><strong>Numerical Optimisation : Theory &amp ; Applications</strong><br />
+<span class="cv-sub">Formation doctorale de l’école <span class="smallcaps">sie</span> — <span class="smallcaps">cm</span>, <span class="smallcaps">td</span>, <span class="smallcaps">tp</span></span></p>
+<p>Outils mathématiques des algorithmes d’optimisation continue, application aux problèmes inverses et à l’apprentissage automatique.</p>
+<p>J’interviens par ailleurs dans les modules de modélisation stochastique et d’apprentissage non supervisé placés sous la responsabilité de collègues, et j’assure chaque année le suivi de stages pour les filières <span class="smallcaps">idu</span> et <span class="smallcaps">sni</span>. J’ai enfin été responsable des semestres 7 et 8 de la filière <span class="smallcaps">sni</span> de septembre 2023 à août 2026.</p>
+<h2 id="sec:cv-responsabilites">Responsabilités collectives<a class="heading-anchor" href="#sec:cv-responsabilites" aria-label="Lien vers cette section">#</a></h2>
+<p><span class="cv-date">depuis 2023</span><strong>Chargé de mission « intelligence artificielle dans les formations »</strong><br />
+<span class="cv-sub">Polytech Annecy-Chambéry — 12 h équivalent <span class="smallcaps">td</span></span></p>
+<p>Référent <abbr class="acro" title="intelligence artificielle">ia</abbr> de l’établissement, je définis la stratégie pédagogique en matière d’intelligence artificielle et coordonne les enseignements associés dans les différentes filières.</p>
+<div class="cvfields">
+<dl>
+<dt>Cadrage</dt>
+<dd>
+<p>Animation de groupes de réflexion sur l’usage de l’<abbr class="acro" title="intelligence artificielle">ia</abbr> par les élèves</p>
+</dd>
+<dt>Formation</dt>
+<dd>
+<p>Accompagnement des collègues souhaitant intégrer l’<abbr class="acro" title="intelligence artificielle">ia</abbr> générative à leurs cours</p>
+</dd>
+<dt>Plateforme</dt>
+<dd>
+<p>Développement d’une plateforme d’<abbr class="acro" title="intelligence artificielle">ia</abbr> souveraine hébergée par l’école, avec encadrement de l’ingénieur de recherche dédié</p>
+</dd>
+<dt>Communication</dt>
+<dd>
+<p>Diffusion de ces enjeux auprès de l’école et des laboratoires de l’université</p>
+</dd>
+</dl>
+</div>
+<p><span class="cv-date">depuis 2024</span><strong>Responsable du thème AFUTE</strong><br />
+<span class="cv-sub"><abbr class="acro" title="Laboratoire d&#x27;informatique, systèmes, traitement de l&#x27;information et de la connaissance">listic</abbr> — 17 permanents, 8 doctorants</span></p>
+<p>Voir <span class="cref">section <a class="xref" href="#subsec:cv-animation">3.1</a></span>.</p>
+<p><span class="cv-date">2023–2026</span><strong>Responsable des semestres 7 et 8</strong><br />
+<span class="cv-sub">Filière <span class="smallcaps">sni</span>, Polytech Annecy-Chambéry</span></p>
+<p>De septembre 2023 à août 2026.</p>
+<h2 id="sec:cv-production">Production scientifique<a class="heading-anchor" href="#sec:cv-production" aria-label="Lien vers cette section">#</a></h2>
+<p>Ma production compte à ce jour 12 articles de revue internationale à comité de lecture, 3 chapitres d’ouvrage, 2 communications dans des conférences d’apprentissage automatique de rang <span class="smallcaps">a</span> ou <span class="smallcaps">a</span><span class="math inline">\(^\ast\)</span>, 14 communications dans des conférences internationales de traitement du signal et 7 communications nationales. L’ensemble est déposé sur <span class="smallcaps">hal</span> (extraction disponible ici : <a href="https://ammarmian.fr/Publications.html" class="uri">https://ammarmian.fr/Publications.html</a>).</p>
+<p>Les noms <u>soulignés</u> sont ceux d’étudiants ou de post-doctorants que j’ai encadrés. La clé portée en regard de chaque référence est celle qui la désigne dans le reste du mémoire. Chaque catégorie est donnée par date de parution décroissante.</p>
+<h4 class="paragraph" id="revues-internationales-à-comité-de-lecture-12">Revues internationales à comité de lecture (12)</h4>
+<div class="cvpublist">
+<dl>
+<dt>SP27</dt>
+<dd>
+<p><span class="fullcite" id="art-SP27">Gallet, Matthieu, Ammar Mian, Florent Bouchard, et Guillaume Ginolhac. 2027. <span>« <span>On batch normalization for SPDnet</span> »</span>. <em><span>Signal Processing</span></em> 250 (janvier): 110793. <a href="https://doi.org/10.1016/j.sigpro.2026.110793">https://doi.org/10.1016/j.sigpro.2026.110793</a>. <a class="explink" href="https://doi.org/10.1016/j.sigpro.2026.110793" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>SP26</dt>
+<dd>
+<p><span class="fullcite" id="art-SP26">Wang, Xinjue, Esa Ollila, Sergiy Vorobyov, et Ammar Mian. 2026. <span>« <span>Generalized Nonnegative Structured Kruskal Tensor Regression</span> »</span>. <em><span>Signal Processing</span></em> 240: 110338. <a href="https://doi.org/10.1016/j.sigpro.2025.110338">https://doi.org/10.1016/j.sigpro.2025.110338</a>. <a class="explink" href="https://doi.org/10.1016/j.sigpro.2025.110338" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>JOE26</dt>
+<dd>
+<p><span class="fullcite" id="art-JOE26">Lerda, Olivier, Guillaume Ginolhac, Ammar Mian, Jean-Philippe Ovarlez, Guillaume Matte, et Didier Charlot. 2026. <span>« <span>Robust Multiping Forward-Looking Sonar Coherent Detection</span> »</span>. <em><span class="nocase">IEEE Journal of Oceanic Engineering</span></em>, publication en ligne anticipée. <a href="https://doi.org/10.1109/JOE.2026.3693862">https://doi.org/10.1109/JOE.2026.3693862</a>. <a class="explink" href="https://doi.org/10.1109/JOE.2026.3693862" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>JSTARS25</dt>
+<dd>
+<p><span class="fullcite" id="art-JSTARS25">Jafuno, Douba, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2025. <span>« <span>Classification of Buried Objects From Ground Penetrating Radar Images by Using Second-Order Deep Learning Models</span> »</span>. <em><span class="nocase">IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</span></em> 18: 3185‑97. <a href="https://doi.org/10.1109/JSTARS.2024.3524424">https://doi.org/10.1109/JSTARS.2024.3524424</a>. <a class="explink" href="https://doi.org/10.1109/JSTARS.2024.3524424" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>SP24</dt>
+<dd>
+<p><span class="fullcite" id="art-SP24">Mian, Ammar, Guillaume Ginolhac, Florent Bouchard, et Arnaud Breloy. 2024. <span>« <span>Online change detection in SAR time-series with Kronecker product structured scaled Gaussian models</span> »</span>. <em><span>Signal Processing</span></em> 224: 109589. <a href="https://doi.org/10.1016/j.sigpro.2024.109589">https://doi.org/10.1016/j.sigpro.2024.109589</a>. <a class="explink" href="https://doi.org/10.1016/j.sigpro.2024.109589" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>JOE24</dt>
+<dd>
+<p><span class="fullcite" id="art-JOE24">Lerda, Olivier, Ammar Mian, Guillaume Ginolhac, Jean-Philippe Ovarlez, et Didier Charlot. 2024. <span>« <span>Robust Detection for Mills Cross Sonar</span> »</span>. <em><span class="nocase">IEEE Journal of Oceanic Engineering</span></em> 49 (3). <a href="https://doi.org/10.1109/JOE.2024.3374958">https://doi.org/10.1109/JOE.2024.3374958</a>. <a class="explink" href="https://doi.org/10.1109/JOE.2024.3374958" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>TGRS23</dt>
+<dd>
+<p><span class="fullcite" id="art-TGRS23">Gallet, Matthieu, Ammar Mian, Guillaume Ginolhac, Esa Ollila, et Nickolas Stelzenmuller. 2023. <span>« <span>New Robust Sparse Convolutional Coding Inversion Algorithm for Ground Penetrating Radar Images</span> »</span>. <em><span class="nocase">IEEE Transactions on Geoscience and Remote Sensing</span></em>, publication en ligne anticipée. <a href="https://doi.org/10.1109/TGRS.2023.3268477">https://doi.org/10.1109/TGRS.2023.3268477</a>. <a class="explink" href="https://doi.org/10.1109/TGRS.2023.3268477" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>JSTARS20</dt>
+<dd>
+<p><span class="fullcite" id="art-JSTARS20">Mian, Ammar, Antoine Collas, Arnaud Breloy, Guillaume Ginolhac, et Jean-Philippe Ovarlez. 2020. <span>« <span>Robust Low-rank Change Detection for SAR Image Time Series</span> »</span>. <em><span class="nocase">IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</span></em> 13: 3545‑56. <a href="https://doi.org/10.1109/JSTARS.2020.2999615">https://doi.org/10.1109/JSTARS.2020.2999615</a>. <a class="explink" href="https://doi.org/10.1109/JSTARS.2020.2999615" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>SP20</dt>
+<dd>
+<p><span class="fullcite" id="art-SP20">Bouchard, Florent, Ammar Mian, Jialun Zhou, Salem Said, Guillaume Ginolhac, et Yannick Berthoumieu. 2020. <span>« <span>Riemannian geometry for compound Gaussian distributions: Application to recursive change detection</span> »</span>. <em><span>Signal Processing</span></em> 176: 107716. <a href="https://doi.org/10.1016/j.sigpro.2020.107716">https://doi.org/10.1016/j.sigpro.2020.107716</a>. <a class="explink" href="https://doi.org/10.1016/j.sigpro.2020.107716" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>TSP19</dt>
+<dd>
+<p><span class="fullcite" id="art-TSP19">Mian, Ammar, Guillaume Ginolhac, Jean-Philippe Ovarlez, et Abdourrahmane Atto. 2019. <span>« <span>New Robust Statistics for Change Detection in Time Series of Multivariate SAR Images</span> »</span>. <em><span class="nocase">IEEE Transactions on Signal Processing</span></em> 67 (2): 520‑34. <a href="https://doi.org/10.1109/tsp.2018.2883011">https://doi.org/10.1109/tsp.2018.2883011</a>. <a class="explink" href="https://doi.org/10.1109/tsp.2018.2883011" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>TGRS19</dt>
+<dd>
+<p><span class="fullcite" id="art-TGRS19">Mian, Ammar, Jean-Philippe Ovarlez, Abdourrahmane Atto, et Guillaume Ginolhac. 2019. <span>« <span>Design of New Wavelet Packets Adapted to High-Resolution SAR Images With an Application to Target Detection</span> »</span>. <em><span class="nocase">IEEE Transactions on Geoscience and Remote Sensing</span></em> 57 (6): 3919‑32. <a href="https://doi.org/10.1109/tgrs.2018.2888993">https://doi.org/10.1109/tgrs.2018.2888993</a>. <a class="explink" href="https://doi.org/10.1109/tgrs.2018.2888993" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>GRSL19</dt>
+<dd>
+<p><span class="fullcite" id="art-GRSL19">Ben Abdallah, Rayen, Ammar Mian, Arnaud Breloy, Abigaël Taylor, Mohammed Nabil El Korso, et David Lautru. 2019. <span>« <span>Detection Methods Based on Structured Covariance Matrices for Multivariate SAR Images Processing</span> »</span>. <em><span class="nocase">IEEE Geoscience and Remote Sensing Letters</span></em> 16 (7): 1160‑64. <a href="https://doi.org/10.1109/LGRS.2018.2890155">https://doi.org/10.1109/LGRS.2018.2890155</a>. <a class="explink" href="https://doi.org/10.1109/LGRS.2018.2890155" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+</dl>
+</div>
+<h4 class="paragraph" id="chapitres-douvrage-3">Chapitres d’ouvrage (3)</h4>
+<div class="cvpublist">
+<dl>
+<dt>CHAP22</dt>
+<dd>
+<p><span class="fullcite" id="art-CHAP22">Mian, Ammar, Guillaume Ginolhac, Jean-Philippe Ovarlez, Arnaud Breloy, et Frédéric Pascal. 2022. <span>« <span>D<span>é</span>tection de changements bas<span>é</span>e sur les covariances de s<span>é</span>ries d’images SAR</span> »</span>. In <em><span>D<span>é</span>tection de changements et analyse des s<span>é</span>ries temporelles d’images 1: M<span>é</span>thodes non supervis<span>é</span>es</span></em>. <span>Wiley</span>. <a href="https://centralesupelec.hal.science/hal-04014783">https://centralesupelec.hal.science/hal-04014783</a>. <a class="explink" href="https://centralesupelec.hal.science/hal-04014783" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>CHAP21a</dt>
+<dd>
+<p><span class="fullcite" id="art-CHAP21a">Mian, Ammar, Guillaume Ginolhac, Jean-Philippe Ovarlez, Arnaud Breloy, et Frédéric Pascal. 2021. <span>« <span>An Overview of Covariance-based Change Detection Methodologies in Multivariate SAR Image Time Series</span> »</span>. In <em><span>Change Detection and Image Time Series Analysis 1</span></em>. <span>Wiley</span>. <a href="https://doi.org/10.1002/9781119882268.ch3">https://doi.org/10.1002/9781119882268.ch3</a>. <a class="explink" href="https://doi.org/10.1002/9781119882268.ch3" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>CHAP21b</dt>
+<dd>
+<p><span class="fullcite" id="art-CHAP21b">Mian, Ammar, et Frédéric Pascal. 2021. <span>« <span>A Comparative Study of Statistical-Based Change Detection Methods for Multidimensional and Multitemporal SAR Images</span> »</span>. In <em><span>Advances in Condition Monitoring and Structural Health Monitoring</span></em>. Lecture Notes in Mechanical Engineering. <span>Springer Singapore</span>. <a href="https://doi.org/10.1007/978-981-15-9199-0_18">https://doi.org/10.1007/978-981-15-9199-0_18</a>. <a class="explink" href="https://doi.org/10.1007/978-981-15-9199-0_18" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+</dl>
+</div>
+<h4 class="paragraph" id="conférences-dapprentissage-automatique-2">Conférences d’apprentissage automatique (2)</h4>
+<div class="cvpublist">
+<dl>
+<dt>ICML24</dt>
+<dd>
+<p><span class="fullcite" id="art-ICML24">Bouchard, Florent, Ammar Mian, Malik Tiomoko, Guillaume Ginolhac, et Frédéric Pascal. 2024. <span>« <span>Random matrix theory improved Fr<span>é</span>chet mean of symmetric positive definite matrices</span> »</span>. <em><span>Proceedings of the ICML 2024</span></em> (Vienna, Austria). <a href="https://hal.science/hal-04694884">https://hal.science/hal-04694884</a>. <a class="explink" href="https://hal.science/hal-04694884" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>ECML23</dt>
+<dd>
+<p><span class="fullcite" id="art-ECML23">Hippert-Ferrer, Alexandre, Florent Bouchard, Ammar Mian, Titouan Vayer, et Arnaud Breloy. 2023a. <span>« <span>Learning Graphical Factor Models with Riemannian Optimization</span> »</span>. <em><span>Joint European Conference on Machine Learning and Knowledge Discovery in Databases (ECML PKDD 2023)</span></em> (Torino, Italy). <a href="https://doi.org/10.1007/978-3-031-43421-1_21">https://doi.org/10.1007/978-3-031-43421-1_21</a>. <a class="explink" href="https://doi.org/10.1007/978-3-031-43421-1_21" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+</dl>
+</div>
+<h4 class="paragraph" id="conférences-internationales-de-traitement-du-signal-14">Conférences internationales de traitement du signal (14)</h4>
+<div class="cvpublist">
+<dl>
+<dt>EUSIPCO26a</dt>
+<dd>
+<p><span class="fullcite" id="art-EUSIPCO26a">Gallet, Matthieu, Florent Bouchard, Ammar Mian, et Guillaume Ginolhac. 2026. <span>« <span>ARMAGNAC: A New Parametric Batch Normalization Layer for SPDNet Architecture</span> »</span>. <em><span>European Signal Processing Conference (EUSIPCO)</span></em>. <a href="https://hal.science/hal-05529546">https://hal.science/hal-05529546</a>. <a class="explink" href="https://hal.science/hal-05529546" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>EUSIPCO26b</dt>
+<dd>
+<p><span class="fullcite" id="art-EUSIPCO26b">Pautrel, Thibault, Florent Bouchard, Ammar Mian, et Guillaume Ginolhac. 2026. <span>« <span>FedSPDnet: Geometry-Aware Federated Deep Learning with SPDnet</span> »</span>. <em><span>European Signal Processing Conference (EUSIPCO)</span></em> (Bruges, Belgium). <a href="https://arxiv.org/abs/2604.22494">https://arxiv.org/abs/2604.22494</a>. <a class="explink" href="https://arxiv.org/abs/2604.22494" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>IGARSS25</dt>
+<dd>
+<p><span class="fullcite" id="art-IGARSS25">Verlynde, Matthieu, Ammar Mian, et Yajing Yan. 2025a. <span>« <span>Effects of Class Distribution Shift in Multi-Label Classification Splits: a Study Case on BigEarthNet</span> »</span>. <em><span>IGARSS</span></em> (Brisbane (AU), Australia). <a href="https://hal.science/hal-05314112">https://hal.science/hal-05314112</a>. <a class="explink" href="https://hal.science/hal-05314112" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>EUSIPCO25</dt>
+<dd>
+<p><span class="fullcite" id="art-EUSIPCO25">Verlynde, Matthieu, Ammar Mian, et Yajing Yan. 2025b. <span>« <span>Scoring Frugality for Remote Sensing Data Processing Algorithms</span> »</span>. <em><span>European Signal Processing Conference (EUSIPCO)</span></em> (Palermo, Italy), 1722‑26. <a href="https://doi.org/10.23919/EUSIPCO63237.2025.11226263">https://doi.org/10.23919/EUSIPCO63237.2025.11226263</a>. <a class="explink" href="https://doi.org/10.23919/EUSIPCO63237.2025.11226263" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>MEAS25</dt>
+<dd>
+<p><span class="fullcite" id="art-MEAS25">Benoit, Eric, et Ammar Mian. 2025. <span>« <span>Reproducibility related to machine learning assisted measurements</span> »</span>. <em><span>Measurement: Sensors</span></em> 38: 101791. <a href="https://doi.org/10.1016/j.measen.2024.101791">https://doi.org/10.1016/j.measen.2024.101791</a>. <a class="explink" href="https://doi.org/10.1016/j.measen.2024.101791" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>ICASSP24</dt>
+<dd>
+<p><span class="fullcite" id="art-ICASSP24">Gallet, Matthieu, Ammar Mian, et Abdourrahmane Atto. 2024. <span>« <span>Renyi Divergences Learning for Explainable Classification of SAR Image Pairs</span> »</span>. <em><span>ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</span></em> (Seoul, South Korea), 7445‑49. <a href="https://doi.org/10.1109/ICASSP48485.2024.10448227">https://doi.org/10.1109/ICASSP48485.2024.10448227</a>. <a class="explink" href="https://doi.org/10.1109/ICASSP48485.2024.10448227" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>IGARSS24</dt>
+<dd>
+<p><span class="fullcite" id="art-IGARSS24">Jafuno, Douba, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2024. <span>« <span>Buried Object Classification from GPR Data by using Second Order Deep Learning Models</span> »</span>. <em><span>International Geoscience and Remote Sensing Symposium (IGARSS)</span></em> (Athenes, Greece). <a href="https://hal.univ-grenoble-alpes.fr/hal-04770269">https://hal.univ-grenoble-alpes.fr/hal-04770269</a>. <a class="explink" href="https://hal.univ-grenoble-alpes.fr/hal-04770269" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>EUSIPCO22</dt>
+<dd>
+<p><span class="fullcite" id="art-EUSIPCO22">Hippert-Ferrer, Alexandre, Ammar Mian, Florent Bouchard, et Frédéric Pascal. 2022. <span>« <span>Riemannian classification of EEG signals with missing values</span> »</span>. <em><span>European Signal Processing Conference (EUSIPCO) 2022</span></em> (Belgrade, Serbia). <a href="https://doi.org/10.23919/eusipco55093.2022.9909703">https://doi.org/10.23919/eusipco55093.2022.9909703</a>. <a class="explink" href="https://doi.org/10.23919/eusipco55093.2022.9909703" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>IGARSS22</dt>
+<dd>
+<p><span class="fullcite" id="art-IGARSS22">Gallet, Matthieu, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2022a. <span>« <span>Classification of GPR Signals via Covariance Pooling on CNN Features within a Riemannian Framework</span> »</span>. <em><span>International Geoscience and Remote Sensing Symposium</span></em> (Kuala Lampur, Malaysia). <a href="https://doi.org/10.1109/IGARSS46834.2022.9884684">https://doi.org/10.1109/IGARSS46834.2022.9884684</a>. <a class="explink" href="https://doi.org/10.1109/IGARSS46834.2022.9884684" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>EUSIPCO21</dt>
+<dd>
+<p><span class="fullcite" id="art-EUSIPCO21">Bouchard, Florent, Arnaud Breloy, Ammar Mian, et Guillaume Ginolhac. 2021. <span>« <span>On-line Kronecker Product Structured Covariance Estimation with Riemannian geometry for t-distributed data</span> »</span>. <em><span>The 29th European Signal Processing Conference (EUSIPCO 2021)</span></em> (Dublin, Ireland), 856‑59. <a href="https://doi.org/10.23919/EUSIPCO54536.2021.9616101">https://doi.org/10.23919/EUSIPCO54536.2021.9616101</a>. <a class="explink" href="https://doi.org/10.23919/EUSIPCO54536.2021.9616101" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>ICASSP19</dt>
+<dd>
+<p><span class="fullcite" id="art-ICASSP19">Mian, Ammar, Lucien Bacharach, Guillaume Ginolhac, Alexandre Renaux, Mohammed Nabil El Korso, et Jean-Philippe Ovarlez. 2019. <span>« <span>Designing Sar Images Change-point Estimation Strategies Using an Mse Lower Bound</span> »</span>. <em><span>ICASSP 2019 - 2019 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</span></em> (Brighton, United Kingdom), ICASSP 2019 - 2019 IEEE International Conference on Acoustics, Speech et Signal Processing (ICASSP), 5312‑16. <a href="https://doi.org/10.1109/ICASSP.2019.8682875">https://doi.org/10.1109/ICASSP.2019.8682875</a>. <a class="explink" href="https://doi.org/10.1109/ICASSP.2019.8682875" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>ICASSP18</dt>
+<dd>
+<p><span class="fullcite" id="art-ICASSP18">Mian, Ammar, Jean-Philippe Ovarlez, Guillaume Ginolhac, et Abdourahmane M Atto. 2018. <span>« <span>A Robust Change Detector for Highly Heterogeneous Multivariate Images</span> »</span>. <em><span>ICASSP 2018</span></em> (Calgary, Canada). <a href="https://doi.org/10.1109/icassp.2018.8462253">https://doi.org/10.1109/icassp.2018.8462253</a>. <a class="explink" href="https://doi.org/10.1109/icassp.2018.8462253" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>EUSIPCO18</dt>
+<dd>
+<p><span class="fullcite" id="art-EUSIPCO18">Mian, Ammar, Jean-Philippe Ovarlez, Guillaume Ginolhac, et Abdourrahmane Atto. 2018. <span>« <span>Robust Detection and Estimation of Change-Points in a Time Series of Multivariate Images</span> »</span>. <em><span>EUSIPCO 2018</span></em> (Rome, Italy). <a href="https://doi.org/10.23919/eusipco.2018.8553285">https://doi.org/10.23919/eusipco.2018.8553285</a>. <a class="explink" href="https://doi.org/10.23919/eusipco.2018.8553285" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>EUSIPCO17</dt>
+<dd>
+<p><span class="fullcite" id="art-EUSIPCO17">Mian, Ammar, Jean-Philippe Ovarlez, Guillaume Ginolhac, et A Atto. 2017. <span>« <span>Multivariate Change Detection on High Resolution Monovariate SAR Image Using Linear Time-Frequency Analysis</span> »</span>. <em><span>2017 25th European Signal Processing Conference (EUSIPCO)</span></em> (Kos, Greece), 2017 25th European Signal Processing Conference (EUSIPCO). <a href="https://doi.org/10.23919/EUSIPCO.2017.8081548">https://doi.org/10.23919/EUSIPCO.2017.8081548</a>. <a class="explink" href="https://doi.org/10.23919/EUSIPCO.2017.8081548" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+</dl>
+</div>
+<h4 class="paragraph" id="conférences-nationales-7">Conférences nationales (7)</h4>
+<div class="cvpublist">
+<dl>
+<dt>RSV25</dt>
+<dd>
+<p><span class="fullcite" id="art-RSV25">Petellat, Thomas, Christophe Lin Kwong Chon, Yajing Yan, et Ammar Mian. 2025. <span>« <span>D<span>é</span>tection et Localisation des Fissures Volcaniques dans les Interf<span>é</span>rogrammes par IA</span> »</span>. <em><span>Rencontre Scientifique Volcanologique</span></em> (Chamb<span>é</span>ry, France). <a href="https://hal.science/hal-05154984">https://hal.science/hal-05154984</a>. <a class="explink" href="https://hal.science/hal-05154984" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>GRETSI23a</dt>
+<dd>
+<p><span class="fullcite" id="art-GRETSI23a">Lerda, Olivier, Ammar Mian, Guillaume Ginolhac, et Jean-Philippe Ovarlez. 2023. <span>« <span>D<span>é</span>tecteur de Rao robuste pour un sonar <span>à</span> croix de Mills</span> »</span>. <em><span>GRETSI</span></em> (Grenoble, France). <a href="https://hal.science/hal-04234464">https://hal.science/hal-04234464</a>. <a class="explink" href="https://hal.science/hal-04234464" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>GRETSI23b</dt>
+<dd>
+<p><span class="fullcite" id="art-GRETSI23b">Jafuno, Douba, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2023. <span>« <span>Classification d’objets enfouis par un mod<span>è</span>le du second d’ordre en utilisant des donn<span>é</span>es GPR</span> »</span>. <em><span>GRETSI</span></em> (Grenoble (38000), France). <a href="https://hal.science/hal-04234436">https://hal.science/hal-04234436</a>. <a class="explink" href="https://hal.science/hal-04234436" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>GRETSI23c</dt>
+<dd>
+<p><span class="fullcite" id="art-GRETSI23c">Hippert-Ferrer, Alexandre, Florent Bouchard, Ammar Mian, Titouan Vayer, et Arnaud Breloy. 2023b. <span>« <span>Optimisation Riemannienne pour l’apprentissage de graphes structur<span>é</span>s</span> »</span>. <em><span>COLLOQUE GRETSI 2023</span></em> (Grenoble, France), 585‑88. <a href="https://hal.science/hal-04228029">https://hal.science/hal-04228029</a>. <a class="explink" href="https://hal.science/hal-04228029" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>GRETSI22</dt>
+<dd>
+<p><span class="fullcite" id="art-GRETSI22">Gallet, Matthieu, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2022b. <span>« <span>Nouvel algorithme d’inversion robuste pour le RADAR GPR</span> »</span>. <em><span>GRETSI, XXVIII<span>è</span>me Colloque Francophone de Traitement du Signal et des Images</span></em> (Nancy, France). <a href="https://hal.science/hal-03726282">https://hal.science/hal-03726282</a>. <a class="explink" href="https://hal.science/hal-03726282" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>GRETSI19</dt>
+<dd>
+<p><span class="fullcite" id="art-GRETSI19">Mian, Ammar, Arnaud Breloy, Guillaume Ginolhac, et Jean-Philippe Ovarlez. 2019. <span>« <span>D<span>é</span>tection de Changement Robuste en Rang Faible pour les S<span>é</span>ries Temporelles d’Images SAR</span> »</span>. <em><span>GRETSI 2019</span></em> (Lille, France). <a href="https://hal.univ-grenoble-alpes.fr/hal-02388708">https://hal.univ-grenoble-alpes.fr/hal-02388708</a>. <a class="explink" href="https://hal.univ-grenoble-alpes.fr/hal-02388708" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+<dt>GRETSI17</dt>
+<dd>
+<p><span class="fullcite" id="art-GRETSI17">Mian, Ammar, Jean-Philippe Ovarlez, Guillaume Ginolhac, et Abdourrahmane Atto. 2017. <span>« <span>D<span>é</span>tection de changement sur images SAR monovari<span>é</span>es par analyse temps-fr<span>é</span>quence lin<span>é</span>aire</span> »</span>. <em><span>GRETSI 2017</span></em> (Juan-Les-Pins, France). <a href="https://hal.univ-grenoble-alpes.fr/hal-01617062">https://hal.univ-grenoble-alpes.fr/hal-01617062</a>. <a class="explink" href="https://hal.univ-grenoble-alpes.fr/hal-01617062" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+</dl>
+</div>
+<h4 class="paragraph" id="thèse-de-doctorat">Thèse de doctorat</h4>
+<div class="cvpublist">
+<dl>
+<dt>THESE19</dt>
+<dd>
+<p><span class="fullcite" id="art-THESE19">Mian, Ammar. 2019. <span>« <span>Contributions to SAR Image Time Series Analysis</span> »</span>. thèse de doctorat 2019SACLC074. <span>Universit<span>é</span> Paris Saclay (COmUE)</span>. <a href="https://doi.org/10.70675/1537eeccz247fz46b4za4c7z294c82ecd5c7">https://doi.org/10.70675/1537eeccz247fz46b4za4c7z294c82ecd5c7</a>. <a class="explink" href="https://doi.org/10.70675/1537eeccz247fz46b4za4c7z294c82ecd5c7" target="_blank" rel="noopener">Version de l’éditeur<span aria-hidden="true"> ↗</span></a></span></p>
+</dd>
+</dl>
+</div>
+<h2 id="sec:cv-annexe-enseignements">Annexe : service d’enseignement détaillé<a class="heading-anchor" href="#sec:cv-annexe-enseignements" aria-label="Lien vers cette section">#</a></h2>
+<p>Sauf mention contraire, les enseignements ci-dessous sont dispensés à Polytech Annecy-Chambéry en formation initiale. Les volumes sont donnés en heures effectives.</p>
+<h4 class="paragraph" id="année-20202021">Année 2020–2021</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="smallcaps">Intitulé</span></th>
+<th style="text-align: center;"><span class="smallcaps">Niv.</span></th>
+<th style="text-align: center;"><span class="smallcaps">Form.</span></th>
+<th style="text-align: right;"><span class="smallcaps">Eff.</span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">cm</span></span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">td</span></span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">tp</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>101 — Introduction à la programmation</td>
+<td style="text-align: center;">L1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>501 — Numération et algorithmique</td>
+<td style="text-align: center;">L3</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">21,50</td>
+<td style="text-align: right;">21,33</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>502 — Bases de données</td>
+<td style="text-align: center;">L3</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>890 — Algorithmique et bases de données<span class="fnref" data-sn="1">1</span><span class="sidenote fn" id="sn1"><span class="sn-num">1</span>Enseignement dispensé en formation continue (<span class="smallcaps">ige</span>4 <span class="smallcaps">mp ap</span>, cohorte apprentissage), hors formation initiale.</span></td>
+<td style="text-align: center;">M1</td>
+<td style="text-align: center;"><span class="smallcaps">fc</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>33,50</strong></td>
+<td style="text-align: right;"><strong>53,33</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 class="paragraph" id="année-20212022">Année 2021–2022</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="smallcaps">Intitulé</span></th>
+<th style="text-align: center;"><span class="smallcaps">Niv.</span></th>
+<th style="text-align: center;"><span class="smallcaps">Form.</span></th>
+<th style="text-align: right;"><span class="smallcaps">Eff.</span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">cm</span></span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">td</span></span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">tp</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>101 — Introduction à la programmation</td>
+<td style="text-align: center;">L1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>501 — Numération et algorithmique</td>
+<td style="text-align: center;">L3</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>502 — Bases de données</td>
+<td style="text-align: center;">L3</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">data</span>931 — Machine learning</td>
+<td style="text-align: center;">M2</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4,50</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>25,50</strong></td>
+<td style="text-align: right;"><strong>37</strong></td>
+<td style="text-align: right;"><strong>18</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 class="paragraph" id="année-20222023">Année 2022–2023</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="smallcaps">Intitulé</span></th>
+<th style="text-align: center;"><span class="smallcaps">Niv.</span></th>
+<th style="text-align: center;"><span class="smallcaps">Form.</span></th>
+<th style="text-align: right;"><span class="smallcaps">Eff.</span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">cm</span></span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">td</span></span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">tp</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>101 — Introduction à la programmation</td>
+<td style="text-align: center;">L1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>501 — Numération et algorithmique</td>
+<td style="text-align: center;">L3</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>502 — Bases de données</td>
+<td style="text-align: center;">L3</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>701 — Programmation Python (<span class="smallcaps">iae</span> Annecy)</td>
+<td style="text-align: center;">L3</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">data</span>731 — Modélisation stochastique</td>
+<td style="text-align: center;">M1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">4,5</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">data</span>832 — Théorie de l’apprentissage</td>
+<td style="text-align: center;">M1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">data</span>931 — Machine learning</td>
+<td style="text-align: center;">M2</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>942 — Apprentissage non supervisé</td>
+<td style="text-align: center;">M2</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">4,5</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">isoc</span>931 — Introduction à la recherche</td>
+<td style="text-align: center;">M2</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Suivi de stage</td>
+<td style="text-align: center;">M2</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>60</strong></td>
+<td style="text-align: right;"><strong>64</strong></td>
+<td style="text-align: right;"><strong>84</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 class="paragraph" id="année-20232024">Année 2023–2024</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="smallcaps">Intitulé</span></th>
+<th style="text-align: center;"><span class="smallcaps">Niv.</span></th>
+<th style="text-align: center;"><span class="smallcaps">Form.</span></th>
+<th style="text-align: right;"><span class="smallcaps">Eff.</span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">cm</span></span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">td</span></span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">tp</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>101 — Introduction à la programmation</td>
+<td style="text-align: center;">L1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">4,5</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>501 — Numération et algorithmique</td>
+<td style="text-align: center;">L3</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>502 — Bases de données</td>
+<td style="text-align: center;">L3</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">math</span>642 — Optimisation</td>
+<td style="text-align: center;">L3</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4,5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">data</span>731 — Modélisation stochastique</td>
+<td style="text-align: center;">M1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>734 — Développement full-stack</td>
+<td style="text-align: center;">M1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">data</span>832 — Théorie de l’apprentissage</td>
+<td style="text-align: center;">M1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">data</span>931 — Machine learning</td>
+<td style="text-align: center;">M2</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">isoc</span>931 — Introduction à la recherche</td>
+<td style="text-align: center;">M2</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;">4,5</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Suivi de stage</td>
+<td style="text-align: center;">M2</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>51</strong></td>
+<td style="text-align: right;"><strong>64,5</strong></td>
+<td style="text-align: right;"><strong>86</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 class="paragraph" id="année-20242025">Année 2024–2025</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="smallcaps">Intitulé</span></th>
+<th style="text-align: center;"><span class="smallcaps">Niv.</span></th>
+<th style="text-align: center;"><span class="smallcaps">Form.</span></th>
+<th style="text-align: right;"><span class="smallcaps">Eff.</span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">cm</span></span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">td</span></span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">tp</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>101 — Introduction à la programmation</td>
+<td style="text-align: center;">L1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10,5</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>201 — Systèmes d’exploitation</td>
+<td style="text-align: center;">L1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>501 — Numération et algorithmique</td>
+<td style="text-align: center;">L3</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>502 — Bases de données</td>
+<td style="text-align: center;">L3</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">4,5</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">math</span>642 — Optimisation</td>
+<td style="text-align: center;">L3</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4,5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">data</span>731 — Modélisation stochastique</td>
+<td style="text-align: center;">M1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>734 — Développement full-stack</td>
+<td style="text-align: center;">M1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">data</span>832 — Théorie de l’apprentissage</td>
+<td style="text-align: center;">M1</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">data</span>931 — Machine learning</td>
+<td style="text-align: center;">M2</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">isoc</span>931 — Introduction à la recherche</td>
+<td style="text-align: center;">M2</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;">7,5</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">pr&amp;d sni</span></td>
+<td style="text-align: center;">M2</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Numerical Optimisation : Theory &amp ; Applications</td>
+<td style="text-align: center;">Doc.</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">13,5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Suivi de stage</td>
+<td style="text-align: center;">M2</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>87</strong></td>
+<td style="text-align: right;"><strong>124,5</strong></td>
+<td style="text-align: right;"><strong>109</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 class="paragraph" id="année-2025-2026">Année 2025-2026</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="smallcaps">Intitulé</span></th>
+<th style="text-align: center;"><span class="smallcaps">Niv.</span></th>
+<th style="text-align: center;"><span class="smallcaps">Form.</span></th>
+<th style="text-align: right;"><span class="smallcaps">Eff.</span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">cm</span></span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">td</span></span></th>
+<th style="text-align: right;"><span class="smallcaps"><span class="smallcaps">tp</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>101 — Introduction à la programmation</td>
+<td style="text-align: center;">1A</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>201 — Systèmes d’exploitation</td>
+<td style="text-align: center;">1A</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>501 — Algorithmique et programmation Python</td>
+<td style="text-align: center;">3A</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>502 — Bases de données</td>
+<td style="text-align: center;">3A</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">math</span>642 — Optimisation</td>
+<td style="text-align: center;">3A</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">4,5</td>
+<td style="text-align: right;">4,5</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="smallcaps">info</span>734 — Développement full-stack</td>
+<td style="text-align: center;">4A</td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">10,5</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Entretien de recrutement Formation initiale</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0,5</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Suivi de stage ingénieur S10</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="smallcaps">fi</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>45</strong></td>
+<td style="text-align: right;"><strong>114</strong></td>
+<td style="text-align: right;"><strong>39</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec:cv-annexe-encadrements">Annexe : fiches d’encadrement doctoral<a class="heading-anchor" href="#sec:cv-annexe-encadrements" aria-label="Lien vers cette section">#</a></h2>
+<p><span class="cv-date">2021–2024</span><strong>Olivier Lerda</strong><br />
+<span class="cv-sub">Détection robuste pour un sonar à croix de Mills</span></p>
+<div class="cvfields">
+<dl>
+<dt>Période</dt>
+<dd>
+<p>Début en avril 2021, soutenance le 17 décembre 2024</p>
+</dd>
+<dt>Financement</dt>
+<dd>
+<p>Ingénieur chez iXBlue, thèse préparée à mi-temps en parallèle de son poste — il ne s’agit pas d’un contrat <abbr class="acro" title="convention industrielle de formation par la recherche">cifre</abbr></p>
+</dd>
+<dt>Encadrement</dt>
+<dd>
+<p>33 %, avec Guillaume Ginolhac et Jean-Philippe Ovarlez</p>
+</dd>
+<dt>Discipline</dt>
+<dd>
+<p><span class="smallcaps">stic</span> — traitement de l’information</p>
+</dd>
+<dt>École doctorale</dt>
+<dd>
+<p>Sciences, ingénierie, environnement (Chambéry)</p>
+</dd>
+<dt>Laboratoire</dt>
+<dd>
+<p><abbr class="acro" title="Laboratoire d&#x27;informatique, systèmes, traitement de l&#x27;information et de la connaissance">listic</abbr>, Annecy — soutenance à Chambéry</p>
+</dd>
+<dt>Jury</dt>
+<dd>
+<p>Nicolas Le Bihan (président) ; Philippe Forster et Éric Chaumette (rapporteurs) ; Angélique Drémeau (examinatrice)</p>
+</dd>
+<dt><span class="smallcaps">doi</span></dt>
+<dd>
+<p><a href="https://doi.org/10.70675/342ac9b9z6383z42acza2aez69f69e3bbfcf">10.70675/342ac9b9z6383z42acza2aez69f69e3bbfcf</a></p>
+</dd>
+<dt>Publications</dt>
+<dd>
+<p><span class="cite">(<a class="citeref" data-k="JOE24" href="#ref-JOE24">Lerda et al. 2024</a>&#8239; ; <a class="citeref" data-k="JOE26" href="#ref-JOE26">Lerda et al. 2026</a>&#8239; ; <a class="citeref" data-k="GRETSI23a" href="#ref-GRETSI23a">Lerda et al. 2023</a>)</span></p>
+</dd>
+<dt>Devenir</dt>
+<dd>
+<p>Ingénieur de recherche chez Exail</p>
+</dd>
+</dl>
+</div>
+<p><span class="cv-date">2022–2025</span><strong>Douba Jafuno</strong><br />
+<span class="cv-sub">Classification de signaux <abbr class="acro" title="géoradar (ground-penetrating radar)">gpr</abbr></span></p>
+<div class="cvfields">
+<dl>
+<dt>Période</dt>
+<dd>
+<p>Début le 1<sup>er</sup> juin 2022, soutenance le 4 novembre 2025</p>
+</dd>
+<dt>Financement</dt>
+<dd>
+<p>Contrat <abbr class="acro" title="convention industrielle de formation par la recherche">cifre</abbr> avec Géolithe</p>
+</dd>
+<dt>Encadrement</dt>
+<dd>
+<p>45 %, avec Guillaume Ginolhac et Nickolas Stelzenmuller</p>
+</dd>
+<dt>Discipline</dt>
+<dd>
+<p><span class="smallcaps">stic</span> — traitement de l’information</p>
+</dd>
+<dt>École doctorale</dt>
+<dd>
+<p>Sciences, ingénierie, environnement (Chambéry)</p>
+</dd>
+<dt>Laboratoire</dt>
+<dd>
+<p><abbr class="acro" title="Laboratoire d&#x27;informatique, systèmes, traitement de l&#x27;information et de la connaissance">listic</abbr>, Annecy — soutenance à Chambéry</p>
+</dd>
+<dt>Jury</dt>
+<dd>
+<p>Thomas Oberlin (président) ; Sylvain Chevallier et Audrey Giremus (rapporteurs) ; Sophie Giffard-Roisin (examinatrice)</p>
+</dd>
+<dt><span class="smallcaps">doi</span></dt>
+<dd>
+<p><a href="https://doi.org/10.70675/2b4df77cz09d2z4ad1z8c43z5ab013c30172">10.70675/2b4df77cz09d2z4ad1z8c43z5ab013c30172</a></p>
+</dd>
+<dt>Publications</dt>
+<dd>
+<p><span class="cite">(<a class="citeref" data-k="JSTARS25" href="#ref-JSTARS25">Jafuno et al. 2025</a>&#8239; ; <a class="citeref" data-k="IGARSS24" href="#ref-IGARSS24">Jafuno et al. 2024</a>&#8239; ; <a class="citeref" data-k="GRETSI23b" href="#ref-GRETSI23b">Jafuno et al. 2023</a>)</span></p>
+</dd>
+</dl>
+</div>
+<p><span class="cv-date">depuis 2024</span><strong>Matthieu Verlynde</strong><br />
+<span class="cv-sub">Apprentissage frugal pour la télédétection</span></p>
+<div class="cvfields">
+<dl>
+<dt>Période</dt>
+<dd>
+<p>Début le 1<sup>er</sup> octobre 2024, soutenance prévue en 2027</p>
+</dd>
+<dt>Financement</dt>
+<dd>
+<p>Bourse ministérielle</p>
+</dd>
+<dt>Encadrement</dt>
+<dd>
+<p>60 %, avec Yajing Yan</p>
+</dd>
+<dt>École doctorale</dt>
+<dd>
+<p><span class="smallcaps">sie</span></p>
+</dd>
+<dt>Publications</dt>
+<dd>
+<p><span class="cite">(<a class="citeref" data-k="IGARSS25" href="#ref-IGARSS25">Verlynde, Mian et Yan 2025</a>&#8239; ; <a class="citeref" data-k="EUSIPCO25" href="#ref-EUSIPCO25">Verlynde, Mian et Yan 2025</a>)</span></p>
+</dd>
+</dl>
+</div>
+<p><span class="cv-date">depuis 2025</span><strong>Wenli Shi</strong><br />
+<span class="cv-sub">Réseaux de diffusion parcimonieux sur données non textuelles</span></p>
+<div class="cvfields">
+<dl>
+<dt>Période</dt>
+<dd>
+<p>Début en décembre 2025, soutenance prévue en 2028</p>
+</dd>
+<dt>Financement</dt>
+<dd>
+<p>Contrat <abbr class="acro" title="convention industrielle de formation par la recherche">cifre</abbr> avec Givaudan</p>
+</dd>
+<dt>Encadrement</dt>
+<dd>
+<p>Co-direction à 33 %, avec Frédéric Pascal (<span class="smallcaps">l2s</span>, université Paris-Saclay) et Matthieu Jonckheere (<span class="smallcaps">dr cnrs</span>, <span class="smallcaps">laas</span>)</p>
+</dd>
+<dt>École doctorale</dt>
+<dd>
+<p>STIC, Paris-Saclay</p>
+</dd>
+</dl>
+</div>
+<p><span class="cv-date">à partir de 2026</span><strong>Roman Wild</strong><br />
+<span class="cv-sub">Phase géométrique en <abbr class="acro" title="interférométrie radar polarimétrique (polarimetric interferometric synthetic aperture radar)">polinsar</abbr></span></p>
+<div class="cvfields">
+<dl>
+<dt>Période</dt>
+<dd>
+<p>Début Octobre 2026</p>
+</dd>
+<dt>Financement</dt>
+<dd>
+<p>Chaire <span class="smallcaps">miai</span></p>
+</dd>
+<dt>Encadrement</dt>
+<dd>
+<p>33 %, avec Nicolas Le Bihan et Pierre-Olivier Amblard</p>
+</dd>
+<dt>Laboratoire</dt>
+<dd>
+<p><span class="smallcaps">gipsa</span>-lab, équipe <span class="smallcaps">gaia</span></p>
+</dd>
+</dl>
+</div>
+    <section class="refs" id="references">
+      <h2>Références</h2>
+<ol class="references"><li id="ref-GRSL19">Ben Abdallah, Rayen, Ammar Mian, Arnaud Breloy, Abigaël Taylor, Mohammed Nabil El Korso, et David Lautru. 2019. <span>« <span>Detection Methods Based on Structured Covariance Matrices for Multivariate SAR Images Processing</span> »</span>. <em><span class="nocase">IEEE Geoscience and Remote Sensing Letters</span></em> 16 (7): 1160‑64. <a href="https://doi.org/10.1109/LGRS.2018.2890155">https://doi.org/10.1109/LGRS.2018.2890155</a>.</li>
+<li id="ref-MEAS25">Benoit, Eric, et Ammar Mian. 2025. <span>« <span>Reproducibility related to machine learning assisted measurements</span> »</span>. <em><span>Measurement: Sensors</span></em> 38: 101791. <a href="https://doi.org/10.1016/j.measen.2024.101791">https://doi.org/10.1016/j.measen.2024.101791</a>.</li>
+<li id="ref-EUSIPCO21">Bouchard, Florent, Arnaud Breloy, Ammar Mian, et Guillaume Ginolhac. 2021. <span>« <span>On-line Kronecker Product Structured Covariance Estimation with Riemannian geometry for t-distributed data</span> »</span>. <em><span>The 29th European Signal Processing Conference (EUSIPCO 2021)</span></em> (Dublin, Ireland), 856‑59. <a href="https://doi.org/10.23919/EUSIPCO54536.2021.9616101">https://doi.org/10.23919/EUSIPCO54536.2021.9616101</a>.</li>
+<li id="ref-ICML24">Bouchard, Florent, Ammar Mian, Malik Tiomoko, Guillaume Ginolhac, et Frédéric Pascal. 2024. <span>« <span>Random matrix theory improved Fr<span>é</span>chet mean of symmetric positive definite matrices</span> »</span>. <em><span>Proceedings of the ICML 2024</span></em> (Vienna, Austria). <a href="https://hal.science/hal-04694884">https://hal.science/hal-04694884</a>.</li>
+<li id="ref-SP20">Bouchard, Florent, Ammar Mian, Jialun Zhou, Salem Said, Guillaume Ginolhac, et Yannick Berthoumieu. 2020. <span>« <span>Riemannian geometry for compound Gaussian distributions: Application to recursive change detection</span> »</span>. <em><span>Signal Processing</span></em> 176: 107716. <a href="https://doi.org/10.1016/j.sigpro.2020.107716">https://doi.org/10.1016/j.sigpro.2020.107716</a>.</li>
+<li id="ref-EUSIPCO26a">Gallet, Matthieu, Florent Bouchard, Ammar Mian, et Guillaume Ginolhac. 2026. <span>« <span>ARMAGNAC: A New Parametric Batch Normalization Layer for SPDNet Architecture</span> »</span>. <em><span>European Signal Processing Conference (EUSIPCO)</span></em>. <a href="https://hal.science/hal-05529546">https://hal.science/hal-05529546</a>.</li>
+<li id="ref-ICASSP24">Gallet, Matthieu, Ammar Mian, et Abdourrahmane Atto. 2024. <span>« <span>Renyi Divergences Learning for Explainable Classification of SAR Image Pairs</span> »</span>. <em><span>ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</span></em> (Seoul, South Korea), 7445‑49. <a href="https://doi.org/10.1109/ICASSP48485.2024.10448227">https://doi.org/10.1109/ICASSP48485.2024.10448227</a>.</li>
+<li id="ref-SP27">Gallet, Matthieu, Ammar Mian, Florent Bouchard, et Guillaume Ginolhac. 2027. <span>« <span>On batch normalization for SPDnet</span> »</span>. <em><span>Signal Processing</span></em> 250 (janvier): 110793. <a href="https://doi.org/10.1016/j.sigpro.2026.110793">https://doi.org/10.1016/j.sigpro.2026.110793</a>.</li>
+<li id="ref-TGRS23">Gallet, Matthieu, Ammar Mian, Guillaume Ginolhac, Esa Ollila, et Nickolas Stelzenmuller. 2023. <span>« <span>New Robust Sparse Convolutional Coding Inversion Algorithm for Ground Penetrating Radar Images</span> »</span>. <em><span class="nocase">IEEE Transactions on Geoscience and Remote Sensing</span></em>, publication en ligne anticipée. <a href="https://doi.org/10.1109/TGRS.2023.3268477">https://doi.org/10.1109/TGRS.2023.3268477</a>.</li>
+<li id="ref-IGARSS22">Gallet, Matthieu, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2022a. <span>« <span>Classification of GPR Signals via Covariance Pooling on CNN Features within a Riemannian Framework</span> »</span>. <em><span>International Geoscience and Remote Sensing Symposium</span></em> (Kuala Lampur, Malaysia). <a href="https://doi.org/10.1109/IGARSS46834.2022.9884684">https://doi.org/10.1109/IGARSS46834.2022.9884684</a>.</li>
+<li id="ref-GRETSI22">Gallet, Matthieu, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2022b. <span>« <span>Nouvel algorithme d’inversion robuste pour le RADAR GPR</span> »</span>. <em><span>GRETSI, XXVIII<span>è</span>me Colloque Francophone de Traitement du Signal et des Images</span></em> (Nancy, France). <a href="https://hal.science/hal-03726282">https://hal.science/hal-03726282</a>.</li>
+<li id="ref-ECML23">Hippert-Ferrer, Alexandre, Florent Bouchard, Ammar Mian, Titouan Vayer, et Arnaud Breloy. 2023a. <span>« <span>Learning Graphical Factor Models with Riemannian Optimization</span> »</span>. <em><span>Joint European Conference on Machine Learning and Knowledge Discovery in Databases (ECML PKDD 2023)</span></em> (Torino, Italy). <a href="https://doi.org/10.1007/978-3-031-43421-1_21">https://doi.org/10.1007/978-3-031-43421-1_21</a>.</li>
+<li id="ref-GRETSI23c">Hippert-Ferrer, Alexandre, Florent Bouchard, Ammar Mian, Titouan Vayer, et Arnaud Breloy. 2023b. <span>« <span>Optimisation Riemannienne pour l’apprentissage de graphes structur<span>é</span>s</span> »</span>. <em><span>COLLOQUE GRETSI 2023</span></em> (Grenoble, France), 585‑88. <a href="https://hal.science/hal-04228029">https://hal.science/hal-04228029</a>.</li>
+<li id="ref-EUSIPCO22">Hippert-Ferrer, Alexandre, Ammar Mian, Florent Bouchard, et Frédéric Pascal. 2022. <span>« <span>Riemannian classification of EEG signals with missing values</span> »</span>. <em><span>European Signal Processing Conference (EUSIPCO) 2022</span></em> (Belgrade, Serbia). <a href="https://doi.org/10.23919/eusipco55093.2022.9909703">https://doi.org/10.23919/eusipco55093.2022.9909703</a>.</li>
+<li id="ref-GRETSI23b">Jafuno, Douba, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2023. <span>« <span>Classification d’objets enfouis par un mod<span>è</span>le du second d’ordre en utilisant des donn<span>é</span>es GPR</span> »</span>. <em><span>GRETSI</span></em> (Grenoble (38000), France). <a href="https://hal.science/hal-04234436">https://hal.science/hal-04234436</a>.</li>
+<li id="ref-IGARSS24">Jafuno, Douba, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2024. <span>« <span>Buried Object Classification from GPR Data by using Second Order Deep Learning Models</span> »</span>. <em><span>International Geoscience and Remote Sensing Symposium (IGARSS)</span></em> (Athenes, Greece). <a href="https://hal.univ-grenoble-alpes.fr/hal-04770269">https://hal.univ-grenoble-alpes.fr/hal-04770269</a>.</li>
+<li id="ref-JSTARS25">Jafuno, Douba, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2025. <span>« <span>Classification of Buried Objects From Ground Penetrating Radar Images by Using Second-Order Deep Learning Models</span> »</span>. <em><span class="nocase">IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</span></em> 18: 3185‑97. <a href="https://doi.org/10.1109/JSTARS.2024.3524424">https://doi.org/10.1109/JSTARS.2024.3524424</a>.</li>
+<li id="ref-JOE26">Lerda, Olivier, Guillaume Ginolhac, Ammar Mian, Jean-Philippe Ovarlez, Guillaume Matte, et Didier Charlot. 2026. <span>« <span>Robust Multiping Forward-Looking Sonar Coherent Detection</span> »</span>. <em><span class="nocase">IEEE Journal of Oceanic Engineering</span></em>, publication en ligne anticipée. <a href="https://doi.org/10.1109/JOE.2026.3693862">https://doi.org/10.1109/JOE.2026.3693862</a>.</li>
+<li id="ref-GRETSI23a">Lerda, Olivier, Ammar Mian, Guillaume Ginolhac, et Jean-Philippe Ovarlez. 2023. <span>« <span>D<span>é</span>tecteur de Rao robuste pour un sonar <span>à</span> croix de Mills</span> »</span>. <em><span>GRETSI</span></em> (Grenoble, France). <a href="https://hal.science/hal-04234464">https://hal.science/hal-04234464</a>.</li>
+<li id="ref-JOE24">Lerda, Olivier, Ammar Mian, Guillaume Ginolhac, Jean-Philippe Ovarlez, et Didier Charlot. 2024. <span>« <span>Robust Detection for Mills Cross Sonar</span> »</span>. <em><span class="nocase">IEEE Journal of Oceanic Engineering</span></em> 49 (3). <a href="https://doi.org/10.1109/JOE.2024.3374958">https://doi.org/10.1109/JOE.2024.3374958</a>.</li>
+<li id="ref-THESE19">Mian, Ammar. 2019. <span>« <span>Contributions to SAR Image Time Series Analysis</span> »</span>. thèse de doctorat 2019SACLC074. <span>Universit<span>é</span> Paris Saclay (COmUE)</span>. <a href="https://doi.org/10.70675/1537eeccz247fz46b4za4c7z294c82ecd5c7">https://doi.org/10.70675/1537eeccz247fz46b4za4c7z294c82ecd5c7</a>.</li>
+<li id="ref-ICASSP19">Mian, Ammar, Lucien Bacharach, Guillaume Ginolhac, Alexandre Renaux, Mohammed Nabil El Korso, et Jean-Philippe Ovarlez. 2019. <span>« <span>Designing Sar Images Change-point Estimation Strategies Using an Mse Lower Bound</span> »</span>. <em><span>ICASSP 2019 - 2019 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</span></em> (Brighton, United Kingdom), ICASSP 2019 - 2019 IEEE International Conference on Acoustics, Speech et Signal Processing (ICASSP), 5312‑16. <a href="https://doi.org/10.1109/ICASSP.2019.8682875">https://doi.org/10.1109/ICASSP.2019.8682875</a>.</li>
+<li id="ref-GRETSI19">Mian, Ammar, Arnaud Breloy, Guillaume Ginolhac, et Jean-Philippe Ovarlez. 2019. <span>« <span>D<span>é</span>tection de Changement Robuste en Rang Faible pour les S<span>é</span>ries Temporelles d’Images SAR</span> »</span>. <em><span>GRETSI 2019</span></em> (Lille, France). <a href="https://hal.univ-grenoble-alpes.fr/hal-02388708">https://hal.univ-grenoble-alpes.fr/hal-02388708</a>.</li>
+<li id="ref-JSTARS20">Mian, Ammar, Antoine Collas, Arnaud Breloy, Guillaume Ginolhac, et Jean-Philippe Ovarlez. 2020. <span>« <span>Robust Low-rank Change Detection for SAR Image Time Series</span> »</span>. <em><span class="nocase">IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</span></em> 13: 3545‑56. <a href="https://doi.org/10.1109/JSTARS.2020.2999615">https://doi.org/10.1109/JSTARS.2020.2999615</a>.</li>
+<li id="ref-SP24">Mian, Ammar, Guillaume Ginolhac, Florent Bouchard, et Arnaud Breloy. 2024. <span>« <span>Online change detection in SAR time-series with Kronecker product structured scaled Gaussian models</span> »</span>. <em><span>Signal Processing</span></em> 224: 109589. <a href="https://doi.org/10.1016/j.sigpro.2024.109589">https://doi.org/10.1016/j.sigpro.2024.109589</a>.</li>
+<li id="ref-TSP19">Mian, Ammar, Guillaume Ginolhac, Jean-Philippe Ovarlez, et Abdourrahmane Atto. 2019. <span>« <span>New Robust Statistics for Change Detection in Time Series of Multivariate SAR Images</span> »</span>. <em><span class="nocase">IEEE Transactions on Signal Processing</span></em> 67 (2): 520‑34. <a href="https://doi.org/10.1109/tsp.2018.2883011">https://doi.org/10.1109/tsp.2018.2883011</a>.</li>
+<li id="ref-CHAP21a">Mian, Ammar, Guillaume Ginolhac, Jean-Philippe Ovarlez, Arnaud Breloy, et Frédéric Pascal. 2021. <span>« <span>An Overview of Covariance-based Change Detection Methodologies in Multivariate SAR Image Time Series</span> »</span>. In <em><span>Change Detection and Image Time Series Analysis 1</span></em>. <span>Wiley</span>. <a href="https://doi.org/10.1002/9781119882268.ch3">https://doi.org/10.1002/9781119882268.ch3</a>.</li>
+<li id="ref-CHAP22">Mian, Ammar, Guillaume Ginolhac, Jean-Philippe Ovarlez, Arnaud Breloy, et Frédéric Pascal. 2022. <span>« <span>D<span>é</span>tection de changements bas<span>é</span>e sur les covariances de s<span>é</span>ries d’images SAR</span> »</span>. In <em><span>D<span>é</span>tection de changements et analyse des s<span>é</span>ries temporelles d’images 1: M<span>é</span>thodes non supervis<span>é</span>es</span></em>. <span>Wiley</span>. <a href="https://centralesupelec.hal.science/hal-04014783">https://centralesupelec.hal.science/hal-04014783</a>.</li>
+<li id="ref-TGRS19">Mian, Ammar, Jean-Philippe Ovarlez, Abdourrahmane Atto, et Guillaume Ginolhac. 2019. <span>« <span>Design of New Wavelet Packets Adapted to High-Resolution SAR Images With an Application to Target Detection</span> »</span>. <em><span class="nocase">IEEE Transactions on Geoscience and Remote Sensing</span></em> 57 (6): 3919‑32. <a href="https://doi.org/10.1109/tgrs.2018.2888993">https://doi.org/10.1109/tgrs.2018.2888993</a>.</li>
+<li id="ref-EUSIPCO17">Mian, Ammar, Jean-Philippe Ovarlez, Guillaume Ginolhac, et A Atto. 2017. <span>« <span>Multivariate Change Detection on High Resolution Monovariate SAR Image Using Linear Time-Frequency Analysis</span> »</span>. <em><span>2017 25th European Signal Processing Conference (EUSIPCO)</span></em> (Kos, Greece), 2017 25th European Signal Processing Conference (EUSIPCO). <a href="https://doi.org/10.23919/EUSIPCO.2017.8081548">https://doi.org/10.23919/EUSIPCO.2017.8081548</a>.</li>
+<li id="ref-ICASSP18">Mian, Ammar, Jean-Philippe Ovarlez, Guillaume Ginolhac, et Abdourahmane M Atto. 2018. <span>« <span>A Robust Change Detector for Highly Heterogeneous Multivariate Images</span> »</span>. <em><span>ICASSP 2018</span></em> (Calgary, Canada). <a href="https://doi.org/10.1109/icassp.2018.8462253">https://doi.org/10.1109/icassp.2018.8462253</a>.</li>
+<li id="ref-GRETSI17">Mian, Ammar, Jean-Philippe Ovarlez, Guillaume Ginolhac, et Abdourrahmane Atto. 2017. <span>« <span>D<span>é</span>tection de changement sur images SAR monovari<span>é</span>es par analyse temps-fr<span>é</span>quence lin<span>é</span>aire</span> »</span>. <em><span>GRETSI 2017</span></em> (Juan-Les-Pins, France). <a href="https://hal.univ-grenoble-alpes.fr/hal-01617062">https://hal.univ-grenoble-alpes.fr/hal-01617062</a>.</li>
+<li id="ref-EUSIPCO18">Mian, Ammar, Jean-Philippe Ovarlez, Guillaume Ginolhac, et Abdourrahmane Atto. 2018. <span>« <span>Robust Detection and Estimation of Change-Points in a Time Series of Multivariate Images</span> »</span>. <em><span>EUSIPCO 2018</span></em> (Rome, Italy). <a href="https://doi.org/10.23919/eusipco.2018.8553285">https://doi.org/10.23919/eusipco.2018.8553285</a>.</li>
+<li id="ref-CHAP21b">Mian, Ammar, et Frédéric Pascal. 2021. <span>« <span>A Comparative Study of Statistical-Based Change Detection Methods for Multidimensional and Multitemporal SAR Images</span> »</span>. In <em><span>Advances in Condition Monitoring and Structural Health Monitoring</span></em>. Lecture Notes in Mechanical Engineering. <span>Springer Singapore</span>. <a href="https://doi.org/10.1007/978-981-15-9199-0_18">https://doi.org/10.1007/978-981-15-9199-0_18</a>.</li>
+<li id="ref-EUSIPCO26b">Pautrel, Thibault, Florent Bouchard, Ammar Mian, et Guillaume Ginolhac. 2026. <span>« <span>FedSPDnet: Geometry-Aware Federated Deep Learning with SPDnet</span> »</span>. <em><span>European Signal Processing Conference (EUSIPCO)</span></em> (Bruges, Belgium). <a href="https://arxiv.org/abs/2604.22494">https://arxiv.org/abs/2604.22494</a>.</li>
+<li id="ref-RSV25">Petellat, Thomas, Christophe Lin Kwong Chon, Yajing Yan, et Ammar Mian. 2025. <span>« <span>D<span>é</span>tection et Localisation des Fissures Volcaniques dans les Interf<span>é</span>rogrammes par IA</span> »</span>. <em><span>Rencontre Scientifique Volcanologique</span></em> (Chamb<span>é</span>ry, France). <a href="https://hal.science/hal-05154984">https://hal.science/hal-05154984</a>.</li>
+<li id="ref-IGARSS25">Verlynde, Matthieu, Ammar Mian, et Yajing Yan. 2025a. <span>« <span>Effects of Class Distribution Shift in Multi-Label Classification Splits: a Study Case on BigEarthNet</span> »</span>. <em><span>IGARSS</span></em> (Brisbane (AU), Australia). <a href="https://hal.science/hal-05314112">https://hal.science/hal-05314112</a>.</li>
+<li id="ref-EUSIPCO25">Verlynde, Matthieu, Ammar Mian, et Yajing Yan. 2025b. <span>« <span>Scoring Frugality for Remote Sensing Data Processing Algorithms</span> »</span>. <em><span>European Signal Processing Conference (EUSIPCO)</span></em> (Palermo, Italy), 1722‑26. <a href="https://doi.org/10.23919/EUSIPCO63237.2025.11226263">https://doi.org/10.23919/EUSIPCO63237.2025.11226263</a>.</li>
+<li id="ref-SP26">Wang, Xinjue, Esa Ollila, Sergiy Vorobyov, et Ammar Mian. 2026. <span>« <span>Generalized Nonnegative Structured Kruskal Tensor Regression</span> »</span>. <em><span>Signal Processing</span></em> 240: 110338. <a href="https://doi.org/10.1016/j.sigpro.2025.110338">https://doi.org/10.1016/j.sigpro.2025.110338</a>.</li></ol>
+    </section>
+<nav class="pager" aria-label="Chapitres"><a class="pnav prev" href="v1-lire.html"><span class="pnav-dir">Précédent</span><span class="pnav-t">Comment lire ce mémoire</span></a><a class="pnav map" href="index.html"><span class="pnav-dir">Sommaire du volume</span></a><a class="pnav next" href="v1-ch1.html"><span class="pnav-dir">Suivant</span><span class="pnav-t"><span class="pnav-n">1</span>Décider sous un modèle spécifié: tests robustes en milieu non gaussien</span></a></nav>
+    <footer class="colophon">
+      <p>Page produite par script à partir du source LaTeX du mémoire. La version imprimée fait foi pour la pagination ; les renvois vers l’autre volume ne sont pas des liens.</p>
+    </footer>
+  </article>
+</main>
+
+<div class="pop" id="pop" role="dialog" aria-modal="false" hidden></div>
+
+<script id="refdata" type="application/json">{"GRSL19": {"html": "Ben Abdallah, Rayen, Ammar Mian, Arnaud Breloy, Abigaël Taylor, Mohammed Nabil El Korso, et David Lautru. 2019. <span>« <span>Detection Methods Based on Structured Covariance Matrices for Multivariate SAR Images Processing<\/span> »<\/span>. <em><span class=\"nocase\">IEEE Geoscience and Remote Sensing Letters<\/span><\/em> 16 (7): 1160‑64. <a href=\"https://doi.org/10.1109/LGRS.2018.2890155\">https://doi.org/10.1109/LGRS.2018.2890155<\/a>.", "link": "https://doi.org/10.1109/LGRS.2018.2890155"}, "MEAS25": {"html": "Benoit, Eric, et Ammar Mian. 2025. <span>« <span>Reproducibility related to machine learning assisted measurements<\/span> »<\/span>. <em><span>Measurement: Sensors<\/span><\/em> 38: 101791. <a href=\"https://doi.org/10.1016/j.measen.2024.101791\">https://doi.org/10.1016/j.measen.2024.101791<\/a>.", "link": "https://doi.org/10.1016/j.measen.2024.101791"}, "EUSIPCO21": {"html": "Bouchard, Florent, Arnaud Breloy, Ammar Mian, et Guillaume Ginolhac. 2021. <span>« <span>On-line Kronecker Product Structured Covariance Estimation with Riemannian geometry for t-distributed data<\/span> »<\/span>. <em><span>The 29th European Signal Processing Conference (EUSIPCO 2021)<\/span><\/em> (Dublin, Ireland), 856‑59. <a href=\"https://doi.org/10.23919/EUSIPCO54536.2021.9616101\">https://doi.org/10.23919/EUSIPCO54536.2021.9616101<\/a>.", "link": "https://doi.org/10.23919/EUSIPCO54536.2021.9616101"}, "ICML24": {"html": "Bouchard, Florent, Ammar Mian, Malik Tiomoko, Guillaume Ginolhac, et Frédéric Pascal. 2024. <span>« <span>Random matrix theory improved Fr<span>é<\/span>chet mean of symmetric positive definite matrices<\/span> »<\/span>. <em><span>Proceedings of the ICML 2024<\/span><\/em> (Vienna, Austria). <a href=\"https://hal.science/hal-04694884\">https://hal.science/hal-04694884<\/a>.", "link": "https://hal.science/hal-04694884"}, "SP20": {"html": "Bouchard, Florent, Ammar Mian, Jialun Zhou, Salem Said, Guillaume Ginolhac, et Yannick Berthoumieu. 2020. <span>« <span>Riemannian geometry for compound Gaussian distributions: Application to recursive change detection<\/span> »<\/span>. <em><span>Signal Processing<\/span><\/em> 176: 107716. <a href=\"https://doi.org/10.1016/j.sigpro.2020.107716\">https://doi.org/10.1016/j.sigpro.2020.107716<\/a>.", "link": "https://doi.org/10.1016/j.sigpro.2020.107716"}, "EUSIPCO26a": {"html": "Gallet, Matthieu, Florent Bouchard, Ammar Mian, et Guillaume Ginolhac. 2026. <span>« <span>ARMAGNAC: A New Parametric Batch Normalization Layer for SPDNet Architecture<\/span> »<\/span>. <em><span>European Signal Processing Conference (EUSIPCO)<\/span><\/em>. <a href=\"https://hal.science/hal-05529546\">https://hal.science/hal-05529546<\/a>.", "link": "https://hal.science/hal-05529546"}, "ICASSP24": {"html": "Gallet, Matthieu, Ammar Mian, et Abdourrahmane Atto. 2024. <span>« <span>Renyi Divergences Learning for Explainable Classification of SAR Image Pairs<\/span> »<\/span>. <em><span>ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)<\/span><\/em> (Seoul, South Korea), 7445‑49. <a href=\"https://doi.org/10.1109/ICASSP48485.2024.10448227\">https://doi.org/10.1109/ICASSP48485.2024.10448227<\/a>.", "link": "https://doi.org/10.1109/ICASSP48485.2024.10448227"}, "SP27": {"html": "Gallet, Matthieu, Ammar Mian, Florent Bouchard, et Guillaume Ginolhac. 2027. <span>« <span>On batch normalization for SPDnet<\/span> »<\/span>. <em><span>Signal Processing<\/span><\/em> 250 (janvier): 110793. <a href=\"https://doi.org/10.1016/j.sigpro.2026.110793\">https://doi.org/10.1016/j.sigpro.2026.110793<\/a>.", "link": "https://doi.org/10.1016/j.sigpro.2026.110793"}, "TGRS23": {"html": "Gallet, Matthieu, Ammar Mian, Guillaume Ginolhac, Esa Ollila, et Nickolas Stelzenmuller. 2023. <span>« <span>New Robust Sparse Convolutional Coding Inversion Algorithm for Ground Penetrating Radar Images<\/span> »<\/span>. <em><span class=\"nocase\">IEEE Transactions on Geoscience and Remote Sensing<\/span><\/em>, publication en ligne anticipée. <a href=\"https://doi.org/10.1109/TGRS.2023.3268477\">https://doi.org/10.1109/TGRS.2023.3268477<\/a>.", "link": "https://doi.org/10.1109/TGRS.2023.3268477"}, "IGARSS22": {"html": "Gallet, Matthieu, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2022a. <span>« <span>Classification of GPR Signals via Covariance Pooling on CNN Features within a Riemannian Framework<\/span> »<\/span>. <em><span>International Geoscience and Remote Sensing Symposium<\/span><\/em> (Kuala Lampur, Malaysia). <a href=\"https://doi.org/10.1109/IGARSS46834.2022.9884684\">https://doi.org/10.1109/IGARSS46834.2022.9884684<\/a>.", "link": "https://doi.org/10.1109/IGARSS46834.2022.9884684"}, "GRETSI22": {"html": "Gallet, Matthieu, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2022b. <span>« <span>Nouvel algorithme d’inversion robuste pour le RADAR GPR<\/span> »<\/span>. <em><span>GRETSI, XXVIII<span>è<\/span>me Colloque Francophone de Traitement du Signal et des Images<\/span><\/em> (Nancy, France). <a href=\"https://hal.science/hal-03726282\">https://hal.science/hal-03726282<\/a>.", "link": "https://hal.science/hal-03726282"}, "ECML23": {"html": "Hippert-Ferrer, Alexandre, Florent Bouchard, Ammar Mian, Titouan Vayer, et Arnaud Breloy. 2023a. <span>« <span>Learning Graphical Factor Models with Riemannian Optimization<\/span> »<\/span>. <em><span>Joint European Conference on Machine Learning and Knowledge Discovery in Databases (ECML PKDD 2023)<\/span><\/em> (Torino, Italy). <a href=\"https://doi.org/10.1007/978-3-031-43421-1_21\">https://doi.org/10.1007/978-3-031-43421-1_21<\/a>.", "link": "https://doi.org/10.1007/978-3-031-43421-1_21"}, "GRETSI23c": {"html": "Hippert-Ferrer, Alexandre, Florent Bouchard, Ammar Mian, Titouan Vayer, et Arnaud Breloy. 2023b. <span>« <span>Optimisation Riemannienne pour l’apprentissage de graphes structur<span>é<\/span>s<\/span> »<\/span>. <em><span>COLLOQUE GRETSI 2023<\/span><\/em> (Grenoble, France), 585‑88. <a href=\"https://hal.science/hal-04228029\">https://hal.science/hal-04228029<\/a>.", "link": "https://hal.science/hal-04228029"}, "EUSIPCO22": {"html": "Hippert-Ferrer, Alexandre, Ammar Mian, Florent Bouchard, et Frédéric Pascal. 2022. <span>« <span>Riemannian classification of EEG signals with missing values<\/span> »<\/span>. <em><span>European Signal Processing Conference (EUSIPCO) 2022<\/span><\/em> (Belgrade, Serbia). <a href=\"https://doi.org/10.23919/eusipco55093.2022.9909703\">https://doi.org/10.23919/eusipco55093.2022.9909703<\/a>.", "link": "https://doi.org/10.23919/eusipco55093.2022.9909703"}, "GRETSI23b": {"html": "Jafuno, Douba, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2023. <span>« <span>Classification d’objets enfouis par un mod<span>è<\/span>le du second d’ordre en utilisant des donn<span>é<\/span>es GPR<\/span> »<\/span>. <em><span>GRETSI<\/span><\/em> (Grenoble (38000), France). <a href=\"https://hal.science/hal-04234436\">https://hal.science/hal-04234436<\/a>.", "link": "https://hal.science/hal-04234436"}, "IGARSS24": {"html": "Jafuno, Douba, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2024. <span>« <span>Buried Object Classification from GPR Data by using Second Order Deep Learning Models<\/span> »<\/span>. <em><span>International Geoscience and Remote Sensing Symposium (IGARSS)<\/span><\/em> (Athenes, Greece). <a href=\"https://hal.univ-grenoble-alpes.fr/hal-04770269\">https://hal.univ-grenoble-alpes.fr/hal-04770269<\/a>.", "link": "https://hal.univ-grenoble-alpes.fr/hal-04770269"}, "JSTARS25": {"html": "Jafuno, Douba, Ammar Mian, Guillaume Ginolhac, et Nickolas Stelzenmuller. 2025. <span>« <span>Classification of Buried Objects From Ground Penetrating Radar Images by Using Second-Order Deep Learning Models<\/span> »<\/span>. <em><span class=\"nocase\">IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing<\/span><\/em> 18: 3185‑97. <a href=\"https://doi.org/10.1109/JSTARS.2024.3524424\">https://doi.org/10.1109/JSTARS.2024.3524424<\/a>.", "link": "https://doi.org/10.1109/JSTARS.2024.3524424"}, "JOE26": {"html": "Lerda, Olivier, Guillaume Ginolhac, Ammar Mian, Jean-Philippe Ovarlez, Guillaume Matte, et Didier Charlot. 2026. <span>« <span>Robust Multiping Forward-Looking Sonar Coherent Detection<\/span> »<\/span>. <em><span class=\"nocase\">IEEE Journal of Oceanic Engineering<\/span><\/em>, publication en ligne anticipée. <a href=\"https://doi.org/10.1109/JOE.2026.3693862\">https://doi.org/10.1109/JOE.2026.3693862<\/a>.", "link": "https://doi.org/10.1109/JOE.2026.3693862"}, "GRETSI23a": {"html": "Lerda, Olivier, Ammar Mian, Guillaume Ginolhac, et Jean-Philippe Ovarlez. 2023. <span>« <span>D<span>é<\/span>tecteur de Rao robuste pour un sonar <span>à<\/span> croix de Mills<\/span> »<\/span>. <em><span>GRETSI<\/span><\/em> (Grenoble, France). <a href=\"https://hal.science/hal-04234464\">https://hal.science/hal-04234464<\/a>.", "link": "https://hal.science/hal-04234464"}, "JOE24": {"html": "Lerda, Olivier, Ammar Mian, Guillaume Ginolhac, Jean-Philippe Ovarlez, et Didier Charlot. 2024. <span>« <span>Robust Detection for Mills Cross Sonar<\/span> »<\/span>. <em><span class=\"nocase\">IEEE Journal of Oceanic Engineering<\/span><\/em> 49 (3). <a href=\"https://doi.org/10.1109/JOE.2024.3374958\">https://doi.org/10.1109/JOE.2024.3374958<\/a>.", "link": "https://doi.org/10.1109/JOE.2024.3374958"}, "THESE19": {"html": "Mian, Ammar. 2019. <span>« <span>Contributions to SAR Image Time Series Analysis<\/span> »<\/span>. thèse de doctorat 2019SACLC074. <span>Universit<span>é<\/span> Paris Saclay (COmUE)<\/span>. <a href=\"https://doi.org/10.70675/1537eeccz247fz46b4za4c7z294c82ecd5c7\">https://doi.org/10.70675/1537eeccz247fz46b4za4c7z294c82ecd5c7<\/a>.", "link": "https://doi.org/10.70675/1537eeccz247fz46b4za4c7z294c82ecd5c7"}, "ICASSP19": {"html": "Mian, Ammar, Lucien Bacharach, Guillaume Ginolhac, Alexandre Renaux, Mohammed Nabil El Korso, et Jean-Philippe Ovarlez. 2019. <span>« <span>Designing Sar Images Change-point Estimation Strategies Using an Mse Lower Bound<\/span> »<\/span>. <em><span>ICASSP 2019 - 2019 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)<\/span><\/em> (Brighton, United Kingdom), ICASSP 2019 - 2019 IEEE International Conference on Acoustics, Speech et Signal Processing (ICASSP), 5312‑16. <a href=\"https://doi.org/10.1109/ICASSP.2019.8682875\">https://doi.org/10.1109/ICASSP.2019.8682875<\/a>.", "link": "https://doi.org/10.1109/ICASSP.2019.8682875"}, "GRETSI19": {"html": "Mian, Ammar, Arnaud Breloy, Guillaume Ginolhac, et Jean-Philippe Ovarlez. 2019. <span>« <span>D<span>é<\/span>tection de Changement Robuste en Rang Faible pour les S<span>é<\/span>ries Temporelles d’Images SAR<\/span> »<\/span>. <em><span>GRETSI 2019<\/span><\/em> (Lille, France). <a href=\"https://hal.univ-grenoble-alpes.fr/hal-02388708\">https://hal.univ-grenoble-alpes.fr/hal-02388708<\/a>.", "link": "https://hal.univ-grenoble-alpes.fr/hal-02388708"}, "JSTARS20": {"html": "Mian, Ammar, Antoine Collas, Arnaud Breloy, Guillaume Ginolhac, et Jean-Philippe Ovarlez. 2020. <span>« <span>Robust Low-rank Change Detection for SAR Image Time Series<\/span> »<\/span>. <em><span class=\"nocase\">IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing<\/span><\/em> 13: 3545‑56. <a href=\"https://doi.org/10.1109/JSTARS.2020.2999615\">https://doi.org/10.1109/JSTARS.2020.2999615<\/a>.", "link": "https://doi.org/10.1109/JSTARS.2020.2999615"}, "SP24": {"html": "Mian, Ammar, Guillaume Ginolhac, Florent Bouchard, et Arnaud Breloy. 2024. <span>« <span>Online change detection in SAR time-series with Kronecker product structured scaled Gaussian models<\/span> »<\/span>. <em><span>Signal Processing<\/span><\/em> 224: 109589. <a href=\"https://doi.org/10.1016/j.sigpro.2024.109589\">https://doi.org/10.1016/j.sigpro.2024.109589<\/a>.", "link": "https://doi.org/10.1016/j.sigpro.2024.109589"}, "TSP19": {"html": "Mian, Ammar, Guillaume Ginolhac, Jean-Philippe Ovarlez, et Abdourrahmane Atto. 2019. <span>« <span>New Robust Statistics for Change Detection in Time Series of Multivariate SAR Images<\/span> »<\/span>. <em><span class=\"nocase\">IEEE Transactions on Signal Processing<\/span><\/em> 67 (2): 520‑34. <a href=\"https://doi.org/10.1109/tsp.2018.2883011\">https://doi.org/10.1109/tsp.2018.2883011<\/a>.", "link": "https://doi.org/10.1109/tsp.2018.2883011"}, "CHAP21a": {"html": "Mian, Ammar, Guillaume Ginolhac, Jean-Philippe Ovarlez, Arnaud Breloy, et Frédéric Pascal. 2021. <span>« <span>An Overview of Covariance-based Change Detection Methodologies in Multivariate SAR Image Time Series<\/span> »<\/span>. In <em><span>Change Detection and Image Time Series Analysis 1<\/span><\/em>. <span>Wiley<\/span>. <a href=\"https://doi.org/10.1002/9781119882268.ch3\">https://doi.org/10.1002/9781119882268.ch3<\/a>.", "link": "https://doi.org/10.1002/9781119882268.ch3"}, "CHAP22": {"html": "Mian, Ammar, Guillaume Ginolhac, Jean-Philippe Ovarlez, Arnaud Breloy, et Frédéric Pascal. 2022. <span>« <span>D<span>é<\/span>tection de changements bas<span>é<\/span>e sur les covariances de s<span>é<\/span>ries d’images SAR<\/span> »<\/span>. In <em><span>D<span>é<\/span>tection de changements et analyse des s<span>é<\/span>ries temporelles d’images 1: M<span>é<\/span>thodes non supervis<span>é<\/span>es<\/span><\/em>. <span>Wiley<\/span>. <a href=\"https://centralesupelec.hal.science/hal-04014783\">https://centralesupelec.hal.science/hal-04014783<\/a>.", "link": "https://centralesupelec.hal.science/hal-04014783"}, "TGRS19": {"html": "Mian, Ammar, Jean-Philippe Ovarlez, Abdourrahmane Atto, et Guillaume Ginolhac. 2019. <span>« <span>Design of New Wavelet Packets Adapted to High-Resolution SAR Images With an Application to Target Detection<\/span> »<\/span>. <em><span class=\"nocase\">IEEE Transactions on Geoscience and Remote Sensing<\/span><\/em> 57 (6): 3919‑32. <a href=\"https://doi.org/10.1109/tgrs.2018.2888993\">https://doi.org/10.1109/tgrs.2018.2888993<\/a>.", "link": "https://doi.org/10.1109/tgrs.2018.2888993"}, "EUSIPCO17": {"html": "Mian, Ammar, Jean-Philippe Ovarlez, Guillaume Ginolhac, et A Atto. 2017. <span>« <span>Multivariate Change Detection on High Resolution Monovariate SAR Image Using Linear Time-Frequency Analysis<\/span> »<\/span>. <em><span>2017 25th European Signal Processing Conference (EUSIPCO)<\/span><\/em> (Kos, Greece), 2017 25th European Signal Processing Conference (EUSIPCO). <a href=\"https://doi.org/10.23919/EUSIPCO.2017.8081548\">https://doi.org/10.23919/EUSIPCO.2017.8081548<\/a>.", "link": "https://doi.org/10.23919/EUSIPCO.2017.8081548"}, "ICASSP18": {"html": "Mian, Ammar, Jean-Philippe Ovarlez, Guillaume Ginolhac, et Abdourahmane M Atto. 2018. <span>« <span>A Robust Change Detector for Highly Heterogeneous Multivariate Images<\/span> »<\/span>. <em><span>ICASSP 2018<\/span><\/em> (Calgary, Canada). <a href=\"https://doi.org/10.1109/icassp.2018.8462253\">https://doi.org/10.1109/icassp.2018.8462253<\/a>.", "link": "https://doi.org/10.1109/icassp.2018.8462253"}, "GRETSI17": {"html": "Mian, Ammar, Jean-Philippe Ovarlez, Guillaume Ginolhac, et Abdourrahmane Atto. 2017. <span>« <span>D<span>é<\/span>tection de changement sur images SAR monovari<span>é<\/span>es par analyse temps-fr<span>é<\/span>quence lin<span>é<\/span>aire<\/span> »<\/span>. <em><span>GRETSI 2017<\/span><\/em> (Juan-Les-Pins, France). <a href=\"https://hal.univ-grenoble-alpes.fr/hal-01617062\">https://hal.univ-grenoble-alpes.fr/hal-01617062<\/a>.", "link": "https://hal.univ-grenoble-alpes.fr/hal-01617062"}, "EUSIPCO18": {"html": "Mian, Ammar, Jean-Philippe Ovarlez, Guillaume Ginolhac, et Abdourrahmane Atto. 2018. <span>« <span>Robust Detection and Estimation of Change-Points in a Time Series of Multivariate Images<\/span> »<\/span>. <em><span>EUSIPCO 2018<\/span><\/em> (Rome, Italy). <a href=\"https://doi.org/10.23919/eusipco.2018.8553285\">https://doi.org/10.23919/eusipco.2018.8553285<\/a>.", "link": "https://doi.org/10.23919/eusipco.2018.8553285"}, "CHAP21b": {"html": "Mian, Ammar, et Frédéric Pascal. 2021. <span>« <span>A Comparative Study of Statistical-Based Change Detection Methods for Multidimensional and Multitemporal SAR Images<\/span> »<\/span>. In <em><span>Advances in Condition Monitoring and Structural Health Monitoring<\/span><\/em>. Lecture Notes in Mechanical Engineering. <span>Springer Singapore<\/span>. <a href=\"https://doi.org/10.1007/978-981-15-9199-0_18\">https://doi.org/10.1007/978-981-15-9199-0_18<\/a>.", "link": "https://doi.org/10.1007/978-981-15-9199-0_18"}, "EUSIPCO26b": {"html": "Pautrel, Thibault, Florent Bouchard, Ammar Mian, et Guillaume Ginolhac. 2026. <span>« <span>FedSPDnet: Geometry-Aware Federated Deep Learning with SPDnet<\/span> »<\/span>. <em><span>European Signal Processing Conference (EUSIPCO)<\/span><\/em> (Bruges, Belgium). <a href=\"https://arxiv.org/abs/2604.22494\">https://arxiv.org/abs/2604.22494<\/a>.", "link": "https://arxiv.org/abs/2604.22494"}, "RSV25": {"html": "Petellat, Thomas, Christophe Lin Kwong Chon, Yajing Yan, et Ammar Mian. 2025. <span>« <span>D<span>é<\/span>tection et Localisation des Fissures Volcaniques dans les Interf<span>é<\/span>rogrammes par IA<\/span> »<\/span>. <em><span>Rencontre Scientifique Volcanologique<\/span><\/em> (Chamb<span>é<\/span>ry, France). <a href=\"https://hal.science/hal-05154984\">https://hal.science/hal-05154984<\/a>.", "link": "https://hal.science/hal-05154984"}, "IGARSS25": {"html": "Verlynde, Matthieu, Ammar Mian, et Yajing Yan. 2025a. <span>« <span>Effects of Class Distribution Shift in Multi-Label Classification Splits: a Study Case on BigEarthNet<\/span> »<\/span>. <em><span>IGARSS<\/span><\/em> (Brisbane (AU), Australia). <a href=\"https://hal.science/hal-05314112\">https://hal.science/hal-05314112<\/a>.", "link": "https://hal.science/hal-05314112"}, "EUSIPCO25": {"html": "Verlynde, Matthieu, Ammar Mian, et Yajing Yan. 2025b. <span>« <span>Scoring Frugality for Remote Sensing Data Processing Algorithms<\/span> »<\/span>. <em><span>European Signal Processing Conference (EUSIPCO)<\/span><\/em> (Palermo, Italy), 1722‑26. <a href=\"https://doi.org/10.23919/EUSIPCO63237.2025.11226263\">https://doi.org/10.23919/EUSIPCO63237.2025.11226263<\/a>.", "link": "https://doi.org/10.23919/EUSIPCO63237.2025.11226263"}, "SP26": {"html": "Wang, Xinjue, Esa Ollila, Sergiy Vorobyov, et Ammar Mian. 2026. <span>« <span>Generalized Nonnegative Structured Kruskal Tensor Regression<\/span> »<\/span>. <em><span>Signal Processing<\/span><\/em> 240: 110338. <a href=\"https://doi.org/10.1016/j.sigpro.2025.110338\">https://doi.org/10.1016/j.sigpro.2025.110338<\/a>.", "link": "https://doi.org/10.1016/j.sigpro.2025.110338"}}</script>
+<script id="figstyles" type="application/json">{
+  "_doc": "Plotly traces of the experiment pages -> the line roles of the printed figure (gfx/tikZ/contexte/style.tex: cx ref, cx rouge, cx bleu, cx ocre, cx gris). Key: trace name, or 'name@x2' for one subplot. Roles are resolved against the page's colours by page.js, so the figure follows the theme.",
+  "roles": {
+    "ink":    {"color": "ink",   "width": 1.6},
+    "ref":    {"color": "ink",   "width": 1.2, "dash": "5px,2.6px"},
+    "red":    {"color": "red",   "width": 1.9},
+    "blue":   {"color": "blue",  "width": 1.6, "dash": "7px,2.2px,1.5px,2.2px"},
+    "bluedash": {"color": "blue", "width": 1.7, "dash": "6px,6px"},
+    "ocre":   {"color": "ocre",  "width": 1.6, "dash": "1.6px,2px"},
+    "green":  {"color": "green", "width": 1.6, "dash": "7.5px,2.2px,1.5px,2.2px"},
+    "gray":   {"color": "gray",  "width": 0.7},
+    "inkdot": {"marker": "ink"},
+    "reddot": {"marker": "red"}
+  },
+  "fallback": {"#b85c2a": "red", "#59bfa3": "blue", "#d4a535": "ocre", "#8c5a8c": "green", "#c49a2c": "green", "#9a8a75": "ref"},
+  "figures": {
+    "context_riemann_interpolation": {
+      "extrémités": "ref", "euclidienne": "ink", "affine invariante": "red", "log-euclidienne": "blue",
+      "log-euclidienne@x4": "bluedash"
+    },
+    "context_riemann_moyennes": {
+      "échantillon": "gray", "arithmétique": "ref", "harmonique": "ocre", "de Fréchet": "red",
+      "log-euclidienne": "bluedash", "GAH": "green"
+    },
+    "context_riemann_gconvexite": {
+      "segment euclidien": "ref", "géodésique": "red", "minima locaux@x": "inkdot", "minima locaux@x2": "reddot"
+    },
+    "context_riemann_convergence": {
+      "point fixe": "ref", "gradient riemannien": "red", "gradient euclidien projeté": "blue"
+    }
+  }
+}
+</script>
+<script src="assets/js/page.js?v=3f6d7ff9"></script>
+<script src="assets/js/mathjax-config.js?v=dc296b8e"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"
+        integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC"
+        crossorigin="anonymous" async></script>
+</body>
+</html>

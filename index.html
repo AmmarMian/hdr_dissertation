@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Matrices de covariance · mémoire d’habilitation</title>
+  <meta name="description" content="Mémoire d’habilitation à diriger des recherches : synthèse des travaux (volume I), état des lieux sur la covariance et articles reproduits (volume II).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=IM+Fell+English:ital@0;1&family=Pixelify+Sans:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/chapter.css?v=41bd57ce">
+  <script>
+    (function () {
+      var d = document.documentElement, t;
+      try { t = localStorage.getItem("hdr-theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.dataset.theme = t;
+    })();
+  </script>
+  <style>
+    body.home { font-size: 19px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .home-wrap { display: grid; grid-template-columns: minmax(0, 40em) minmax(300px, 480px); gap: clamp(32px, 6vw, 96px);
+      padding: clamp(28px, 6vh, 72px) clamp(18px, 5vw, 88px) 48px; max-width: 1400px; }
+    .h-tools { position: fixed; top: 14px; right: 16px; z-index: 5; }
+    .h-tools button { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 4px; color: var(--ink-2); background: none; border: 0; cursor: pointer; }
+    .h-tools button:hover { background: var(--wash); color: var(--ink); }
+    .h-tools svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+    .h-book { margin: 0 0 1rem; font-style: italic; color: var(--ink-3); font-size: .95rem; }
+    .h-title { margin: 0 0 1.4rem; font: 400 clamp(2.3rem, 4.6vw, 3.4rem)/1.04 var(--f-title); color: var(--ink); text-wrap: balance; }
+    .h-intro { margin: 0 0 1.3rem; color: var(--ink-2); line-height: 1.55; hyphens: auto; max-width: 36em; }
+    .h-resume { display: inline-flex; gap: .5em; align-items: baseline; padding: .45rem .9rem .5rem; border: 1px solid var(--rule-2);
+      border-radius: 3px; color: var(--ink); text-decoration: none; font-size: .9rem; }
+    .h-resume:hover { border-color: var(--accent); color: var(--accent); }
+    .h-resume b { font-weight: 400; font-style: italic; color: var(--ink-3); }
+    .h-resume[hidden] { display: none; }
+
+    .h-list { list-style: none; margin: 2.4rem 0 0; padding: 0; }
+    .h-vol { padding: 2.4rem 0 .6rem; border-bottom: 1px solid var(--ink); display: flex; align-items: baseline; gap: .7rem; }
+    .h-vol:first-child { padding-top: 0; }
+    .h-vol b { font: 400 1.05rem/1 var(--f-text); color: var(--accent); letter-spacing: .04em; }
+    .h-vol span { font: italic 400 1.05rem/1.2 var(--f-title); color: var(--ink-2); }
+    .h-ch { padding: 1.5rem 0 1.4rem; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 3.2rem 1fr; column-gap: .4rem; }
+    .h-num { font: 400 2.5rem/1 var(--f-text); color: var(--accent); font-variant-numeric: lining-nums; }
+    /* the numbers take the colour of their land on the map */
+    .h-ch[data-ch="v2-ch1"] .h-num { color: var(--c-property); }
+    .h-ch[data-ch="v2-ch2"] .h-num { color: var(--c-lemma); }
+    .h-ch[data-ch="v2-ch3"] .h-num { color: var(--c-theorem); }
+    .h-ch[data-ch="v2-ch4"] .h-num { color: var(--c-definition); }
+    .h-ch[data-ch="v2-articles"] .h-num { color: var(--c-remark); }
+    .h-ch[data-ch="v1-cv"] .h-num { color: #6f7a4b; }
+    .h-ch[data-ch="v1-ch1"] .h-num { color: #9b7b2f; }
+    .h-ch[data-ch="v1-ch2"] .h-num { color: #417537; }
+    .h-ch[data-ch="v1-ch3"] .h-num { color: #664669; }
+    .h-ch[data-ch="v1-ch4"] .h-num { color: #56606a; }
+    [data-theme="dark"] .h-ch[data-ch="v1-cv"] .h-num { color: #adb886; }
+    [data-theme="dark"] .h-ch[data-ch="v1-ch1"] .h-num { color: #e3c987; }
+    [data-theme="dark"] .h-ch[data-ch="v1-ch2"] .h-num { color: #84b06d; }
+    [data-theme="dark"] .h-ch[data-ch="v1-ch3"] .h-num { color: #a786aa; }
+    [data-theme="dark"] .h-ch[data-ch="v1-ch4"] .h-num { color: #b3bcc4; }
+    .h-head { display: block; font: 400 1.42rem/1.18 var(--f-title); color: var(--ink); text-decoration: none; text-wrap: balance; padding-top: .25rem; }
+    .h-head:hover { color: var(--accent); }
+    .h-sum { margin: .55rem 0 .75rem; font-size: .9rem; line-height: 1.5; color: var(--ink-2); hyphens: auto; }
+    .h-secs { list-style: none; margin: 0; padding: 0; columns: 2 15rem; column-gap: 1.6rem; font-size: .84rem; line-height: 1.3; }
+    .h-secs li { break-inside: avoid; margin: 0 0 .32rem; }
+    .h-secs a { display: grid; grid-template-columns: 2.3em 1fr; color: var(--ink-2); text-decoration: none; }
+    .h-secs a:hover { color: var(--accent); }
+    .h-secs a.seen .h-st::after { content: " ✓"; color: var(--c-contributions); }
+    .h-sn { color: var(--ink-3); font-variant-numeric: lining-nums tabular-nums; }
+
+    /* the way into the pixel map */
+    .h-side { position: sticky; top: 72px; align-self: start; }
+    .h-game { display: block; text-decoration: none; color: var(--ink); }
+    .h-game-pic { position: relative; display: block; line-height: 0; box-shadow: 0 0 0 2px var(--ink), 0 0 0 6px var(--paper), 0 0 0 7px var(--ink); }
+    .h-game-pic img { width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
+    .h-game-pic canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+    .h-game-btn { display: inline-block; margin: 1.2rem 0 0 2px; padding: 9px 14px 8px; font: 500 1rem/1 "Pixelify Sans", sans-serif; background: var(--paper); color: var(--ink);
+      box-shadow: 0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink); }
+    .h-game:hover .h-game-btn { color: var(--accent); }
+    .h-game:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; }
+    .h-game-note { margin: .8rem 0 0; font-size: .82rem; font-style: italic; color: var(--ink-3); line-height: 1.45; }
+    .h-foot { grid-column: 1; margin-top: 1rem; font-size: .8rem; font-style: italic; color: var(--ink-3); }
+    .h-game-mini { display: none; text-decoration: none; margin: 0 1rem 1rem 2px; }
+    .h-game-mini:hover { color: var(--accent); }
+    @media (max-width: 980px) {
+      .h-game-mini { display: inline-block; }
+      .home-wrap { grid-template-columns: minmax(0, 1fr); }
+      .h-side { position: static; max-width: 520px; }
+    }
+  </style>
+</head>
+<body class="home">
+<div class="h-tools">
+  <button id="btn-theme" type="button" aria-label="Basculer le thème clair ou sombre">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 1 1 7.8 3.5a5.5 5.5 0 0 0 8.7 8.7z"/></svg>
+  </button>
+</div>
+<main class="home-wrap">
+  <div class="h-col">
+    <p class="h-book">Habilitation à diriger des recherches · Ammar Mian</p>
+    <h1 class="h-title">Matrices de covariance : des statistiques multivariées à l’apprentissage profond</h1>
+    <p class="h-intro">Ce manuscrit présente une synthèse des travaux de recherche menés avec mes collègues et étudiants depuis ma thèse, du traitement statistique du signal à l’apprentissage profond, pour des données issues de capteurs radar et sonar. L’amélioration de la résolution de ces capteurs engendre une augmentation de la dimension et de l’hétérogénéité des données, pour lesquelles l’hypothèse gaussienne, traditionnellement considérée, n’est plus valide. Dans ce contexte, la matrice de covariance, utilisée de longue date en détection, reste un descripteur pertinent, que l’on retrouve aujourd’hui jusque dans les réseaux de neurones profonds. Elle constitue le fil conducteur de ce manuscrit.</p>
+    <a class="h-game-btn h-game-mini" href="pixel.html">Ouvrir la carte pixel</a>
+    <a class="h-resume" id="h-resume" href="#" hidden><b>Reprendre la lecture</b> <span id="h-resume-t"></span></a>
+    <ol class="h-list">
+<li class="h-vol"><b>Volume I</b><span>Synthèse des travaux</span></li>
+<li class="h-ch" data-ch="v1-resume"><span class="h-num">¶</span><div><a class="h-head" href="v1-resume.html">Résumé</a><p class="h-sum">Le résumé du mémoire, en français puis en anglais.</p><ol class="h-secs"><li><a href="v1-resume.html#abstract"><span class="h-sn"></span><span class="h-st">Abstract</span></a></li></ol></div></li>
+<li class="h-ch" data-ch="v1-intro"><span class="h-num">¶</span><div><a class="h-head" href="v1-intro.html">Introduction générale</a><p class="h-sum">Ce mémoire raconte une histoire personnelle qui se confond avec celle d’une discipline, le traitement statistique du signal, au moment où l’apprentissage y est apparu.</p></div></li>
+<li class="h-ch" data-ch="v1-lire"><span class="h-num">¶</span><div><a class="h-head" href="v1-lire.html">Comment lire ce mémoire</a><p class="h-sum">Ce mémoire s’adresse à des lecteurs venus d’horizons différents. De par la multiplicité des sujets que j’ai pu aborder en ce début de carrière, mes contributions se reposent sur des outils issus de la littérature statistique robuste, de la géométrie riemannienne ou bien encore de l’optimisation sous contrainte.</p><ol class="h-secs"><li><a href="v1-lire.html#sec:commentlire-carte"><span class="h-sn"></span><span class="h-st">Carte des dépendances</span></a></li><li><a href="v1-lire.html#sec:commentlire-parcours"><span class="h-sn"></span><span class="h-st">Parcours de lecture</span></a></li><li><a href="v1-lire.html#sec:commentlire-conventions"><span class="h-sn"></span><span class="h-st">Conventions</span></a></li></ol></div></li>
+<li class="h-ch" data-ch="v1-cv"><span class="h-num">¶</span><div><a class="h-head" href="v1-cv.html">Curriculum vitae</a><p class="h-sum">Ce premier chapitre dresse le bilan de mon activité depuis la thèse : parcours, recherche, encadrement, rayonnement, enseignement et responsabilités collectives. Il se termine par la liste classée de ma production scientifique et par deux annexes détaillant le service d’enseignement et les encadrements doctoraux.</p><ol class="h-secs"><li><a href="v1-cv.html#sec:cv-identification"><span class="h-sn"></span><span class="h-st">Identification et parcours</span></a></li><li><a href="v1-cv.html#sec:cv-recherche"><span class="h-sn"></span><span class="h-st">Activités de recherche</span></a></li><li><a href="v1-cv.html#sec:cv-rayonnement"><span class="h-sn"></span><span class="h-st">Rayonnement scientifique</span></a></li><li><a href="v1-cv.html#sec:cv-enseignement"><span class="h-sn"></span><span class="h-st">Activités d’enseignement</span></a></li><li><a href="v1-cv.html#sec:cv-responsabilites"><span class="h-sn"></span><span class="h-st">Responsabilités collectives</span></a></li><li><a href="v1-cv.html#sec:cv-production"><span class="h-sn"></span><span class="h-st">Production scientifique</span></a></li><li><a href="v1-cv.html#sec:cv-annexe-enseignements"><span class="h-sn"></span><span class="h-st">Annexe : service d’enseignement détaillé</span></a></li><li><a href="v1-cv.html#sec:cv-annexe-encadrements"><span class="h-sn"></span><span class="h-st">Annexe : fiches d’encadrement doctoral</span></a></li></ol></div></li>
+<li class="h-ch" data-ch="v1-ch1"><span class="h-num">1</span><div><a class="h-head" href="v1-ch1.html">Décider sous un modèle spécifié : tests robustes en milieu non gaussien</a><p class="h-sum">Ce chapitre reprend et reformule, tout en établissant des liens, un ensemble de résultats obtenus au cours de deux collaborations différentes sur des problématiques de détection robuste.</p><ol class="h-secs"><li><a href="v1-ch1.html#sec:detection-introduction"><span class="h-sn">1.1</span><span class="h-st">Introduction</span></a></li><li><a href="v1-ch1.html#sec:detection-cadre"><span class="h-sn">1.2</span><span class="h-st">Cadre commun : décider en environnement non gaussien</span></a></li><li><a href="v1-ch1.html#sec:detection-mills-antenna"><span class="h-sn">1.3</span><span class="h-st">Détection multivariée pour un sonar à croix de Mills</span></a></li><li><a href="v1-ch1.html#sec:detection-fls"><span class="h-sn">1.4</span><span class="h-st">Détection multi-pings pour un sonar frontal</span></a></li><li><a href="v1-ch1.html#sec:detection-online-change-detection"><span class="h-sn">1.5</span><span class="h-st">Détection de changements en-ligne pour les séries temporelles d’images rso</span></a></li><li><a href="v1-ch1.html#sec:detection-synthese"><span class="h-sn">1.6</span><span class="h-st">Bilan</span></a></li></ol></div></li>
+<li class="h-ch" data-ch="v1-ch2"><span class="h-num">2</span><div><a class="h-head" href="v1-ch2.html">Apprendre sous un modèle corrigé : graphes et moyennes en grande dimension</a><p class="h-sum">Ce chapitre présente deux travaux, qui à la différence de ceux des chapitres 1 et 3, ne sont pas issus d’un encadrement.</p><ol class="h-secs"><li><a href="v1-ch2.html#sec:learning-introduction"><span class="h-sn">2.1</span><span class="h-st">Introduction</span></a></li><li><a href="v1-ch2.html#sec:learning-graphes"><span class="h-sn">2.2</span><span class="h-st">Apprendre un graphe : vraisemblance elliptique pénalisée et modèle factoriel</span></a></li><li><a href="v1-ch2.html#sec:learning-frechet"><span class="h-sn">2.3</span><span class="h-st">Corriger la moyenne : matrices aléatoires et moyenne de Fréchet</span></a></li><li><a href="v1-ch2.html#sec:learning-bilan"><span class="h-sn">2.4</span><span class="h-st">Bilan</span></a></li></ol></div></li>
+<li class="h-ch" data-ch="v1-ch3"><span class="h-num">3</span><div><a class="h-head" href="v1-ch3.html">Apprendre sans modèle : réseaux profonds sur la variété SPD</a><p class="h-sum">Au premier chapitre, la covariance était le paramètre d’un test. Au deuxième, elle devenait la donnée elle-même, que l’on compare à d’autres et dont on calcule la moyenne. Elle est ici une représentation, qu’un réseau de neurones apprend à former et à transformer pour la tâche qu’on lui confie.</p><ol class="h-secs"><li><a href="v1-ch3.html#sec:spdnet-introduction"><span class="h-sn">3.1</span><span class="h-st">Introduction</span></a></li><li><a href="v1-ch3.html#sec:spdnet-cadre"><span class="h-sn">3.2</span><span class="h-st">Du descripteur au réseau</span></a></li><li><a href="v1-ch3.html#sec:spdnet-covpool"><span class="h-sn">3.3</span><span class="h-st">Former la matrice : la covariance comme couche apprise</span></a></li><li><a href="v1-ch3.html#sec:spdnet-batchnorm"><span class="h-sn">3.4</span><span class="h-st">Normaliser un batch : quelle moyenne sur le cône ?</span></a></li><li><a href="v1-ch3.html#sec:spdnet-federe"><span class="h-sn">3.5</span><span class="h-st">Partager un réseau sans partager les données</span></a></li><li><a href="v1-ch3.html#sec:spdnet-bilan"><span class="h-sn">3.6</span><span class="h-st">Bilan</span></a></li></ol></div></li>
+<li class="h-ch" data-ch="v1-ch4"><span class="h-num">4</span><div><a class="h-head" href="v1-ch4.html">Perspectives : fuir en avant, ou rebrousser chemin</a><p class="h-sum">Les titres des trois chapitres précédents décrivent une pente. Au chapitre 1, on décide sous un modèle spécifié : la loi des observations est posée, et les détecteurs en découlent. Au chapitre 2, on apprend sous un modèle corrigé, qui ne sert plus qu’à contraindre ou à débiaiser un estimateur.</p><ol class="h-secs"><li><a href="v1-ch4.html#sec:perspectives-introduction"><span class="h-sn">4.1</span><span class="h-st">Introduction</span></a></li><li><a href="v1-ch4.html#sec:perspectives-fuite"><span class="h-sn">4.2</span><span class="h-st">La fuite en avant</span></a></li><li><a href="v1-ch4.html#sec:perspectives-phase"><span class="h-sn">4.3</span><span class="h-st">Le recul vers la physique du signal</span></a></li><li><a href="v1-ch4.html#sec:perspectives-moyens"><span class="h-sn">4.4</span><span class="h-st">Moyens et calendrier</span></a></li><li><a href="v1-ch4.html#sec:perspectives-bilan"><span class="h-sn">4.5</span><span class="h-st">Bilan</span></a></li></ol></div></li>
+<li class="h-ch" data-ch="v1-conclusion"><span class="h-num">¶</span><div><a class="h-head" href="v1-conclusion.html">Conclusion générale</a><p class="h-sum">D’un chapitre à l’autre, ce que l’on pouvait attendre du modèle statistique a changé. En détection, il fournissait à la fois l’estimateur et le critère qui juge la décision, si bien qu’un modèle juste suffisait presque à garantir un bon détecteur.</p></div></li>
+<li class="h-ch" data-ch="v1-simulations"><span class="h-num">¶</span><div><a class="h-head" href="v1-simulations.html">Expériences numériques et reproductibilité</a><p class="h-sum">Les chapitres de contribution reposent pour une large part sur des expériences numériques : des simulations de Monte Carlo, qui mesurent une probabilité de détection ou une erreur d’estimation, et des traitements de données réelles, d’images radar à synthèse d&amp;#x27;ouverture (rso, synthetic aperture radar), de signaux SONAR ou d’images hyperspectrales.</p><ol class="h-secs"><li><a href="v1-simulations.html#sec:simulations-environnement"><span class="h-sn"></span><span class="h-st">Un environnement figé</span></a></li><li><a href="v1-simulations.html#sec:simulations-qanat"><span class="h-sn"></span><span class="h-st">Exécuter et garder trace</span></a></li><li><a href="v1-simulations.html#sec:simulations-figures"><span class="h-sn"></span><span class="h-st">De l’exécution à la figure</span></a></li><li><a href="v1-simulations.html#sec:simulations-backends"><span class="h-sn"></span><span class="h-st">Un même code pour toutes les machines</span></a></li><li><a href="v1-simulations.html#sec:simulations-rejouer"><span class="h-sn"></span><span class="h-st">Ce que rejouer veut dire</span></a></li><li><a href="v1-simulations.html#sec:simulations-tests"><span class="h-sn"></span><span class="h-st">Les tests</span></a></li><li><a href="v1-simulations.html#sec:simulations-temps"><span class="h-sn"></span><span class="h-st">Mesure des temps de calcul</span></a></li><li><a href="v1-simulations.html#sec:simulations-limites"><span class="h-sn"></span><span class="h-st">Ce qui n’est pas rejouable</span></a></li></ol></div></li>
+<li class="h-vol"><b>Volume II</b><span>État des lieux sur la covariance et articles reproduits</span></li>
+<li class="h-ch" data-ch="v2-lire"><span class="h-num">¶</span><div><a class="h-head" href="v2-lire.html">Comment lire ce volume</a><p class="h-sum">Comment les deux volumes se répondent : la carte des dépendances entre sections et chapitres, des parcours de lecture, et les conventions communes.</p><ol class="h-secs"><li><a href="v2-lire.html#sec:commentlire-carte"><span class="h-sn"></span><span class="h-st">Carte des dépendances</span></a></li><li><a href="v2-lire.html#sec:commentlire-parcours"><span class="h-sn"></span><span class="h-st">Parcours de lecture</span></a></li><li><a href="v2-lire.html#sec:commentlire-conventions"><span class="h-sn"></span><span class="h-st">Conventions</span></a></li></ol></div></li>
+<li class="h-ch" data-ch="v2-ch1"><span class="h-num">1</span><div><a class="h-head" href="v2-ch1.html">Définition et caractérisation statistique de l’objet covariance</a><p class="h-sum">Ce chapitre donne une définition de la covariance liée aux statistiques multivariées, sous laquelle elle mesure une notion de corrélation entre variables observées, puis s’intéresse à son estimation à partir d’observations, y compris dans le cas où le nombre de variables peut être supérieur au nombre d’observations. Il se clôt sur le cas complexe, où la covariance doit être complétée par une matrice de pseudo-covariance.</p><ol class="h-secs"><li><a href="v2-ch1.html#sec:context-definition-contexte"><span class="h-sn">1.1</span><span class="h-st">Contexte</span></a></li><li><a href="v2-ch1.html#sec:context-definition-multivariate"><span class="h-sn">1.2</span><span class="h-st">Le cas multivarié et l’émergence de la matrice de covariance</span></a></li><li><a href="v2-ch1.html#sec:context-covariance-estimation"><span class="h-sn">1.3</span><span class="h-st">Estimation</span></a></li><li><a href="v2-ch1.html#sec:context-covariance-regularized-estimation"><span class="h-sn">1.4</span><span class="h-st">Estimation régularisée</span></a></li><li><a href="v2-ch1.html#sec:context-definition-complex"><span class="h-sn">1.5</span><span class="h-st">Le cas complexe</span></a></li><li><a href="v2-ch1.html#sec:context-definition-bilan"><span class="h-sn">1.6</span><span class="h-st">Bilan</span></a></li></ol></div></li>
+<li class="h-ch" data-ch="v2-ch2"><span class="h-num">2</span><div><a class="h-head" href="v2-ch2.html">Distribution de probabilités à paramètre de covariance</a><p class="h-sum">Ce chapitre ajoute un à priori de distribution de probabilités : la matrice de covariance apparaît alors naturellement comme un paramètre de lois multivariées, ce qui conduit à l’estimation par maximum de vraisemblance et à la caractérisation statistique des estimateurs étant donnée la distribution.</p><ol class="h-secs"><li><a href="v2-ch2.html#sec:context-distributions-reel"><span class="h-sn">2.1</span><span class="h-st">Le cas réel</span></a></li><li><a href="v2-ch2.html#sec:context-distributions-complex"><span class="h-sn">2.2</span><span class="h-st">Le cas complexe</span></a></li><li><a href="v2-ch2.html#sec:context-distributions-bilan"><span class="h-sn">2.3</span><span class="h-st">Bilan</span></a></li></ol></div></li>
+<li class="h-ch" data-ch="v2-ch3"><span class="h-num">3</span><div><a class="h-head" href="v2-ch3.html">Une vision riemannienne : géométrie du cône SPD et des matrices orthogonales</a><p class="h-sum">Ce chapitre présente un développement relativement récent, dans la communauté du traitement du signal, sur la géométrie des espaces de matrices SPD. Cette vision, basée sur la géométrie riemannienne, apporte des outils utiles pour traiter les problèmes d’optimisation découlant des matrices de covariance.</p><ol class="h-secs"><li><a href="v2-ch3.html#sec:context-riemann-notion"><span class="h-sn">3.1</span><span class="h-st">Notion de géométrie riemannienne</span></a></li><li><a href="v2-ch3.html#sec:context-riemann-spd"><span class="h-sn">3.2</span><span class="h-st">Le cône des matrices symétriques définies positives</span></a></li><li><a href="v2-ch3.html#sec:context-riemann-moyennes"><span class="h-sn">3.3</span><span class="h-st">Moyennes sur le cône</span></a></li><li><a href="v2-ch3.html#sec:context-riemann-orthogonal"><span class="h-sn">3.4</span><span class="h-st">Les matrices orthogonales</span></a></li><li><a href="v2-ch3.html#sec:context-riemann-quotient"><span class="h-sn">3.5</span><span class="h-st">Variétés quotients et matrices de rang faible</span></a></li><li><a href="v2-ch3.html#sec:context-riemann-optimization"><span class="h-sn">3.6</span><span class="h-st">Optimisation en contexte riemannien</span></a></li><li><a href="v2-ch3.html#sec:context-riemann-complexe"><span class="h-sn">3.7</span><span class="h-st">Le cas complexe</span></a></li><li><a href="v2-ch3.html#sec:context-riemann-bilan"><span class="h-sn">3.8</span><span class="h-st">Bilan</span></a></li></ol></div></li>
+<li class="h-ch" data-ch="v2-ch4"><span class="h-num">4</span><div><a class="h-head" href="v2-ch4.html">Une géométrie de l’information pour la covariance</a><p class="h-sum">Ce chapitre fait le lien entre modélisation probabiliste et géométrie des espaces de covariance en introduisant l’objet de la variété riemannienne statistique, qui lie naturellement distributions de probabilité et géométrie différentielle à l’aide de la matrice d’information de Fisher.</p><ol class="h-secs"><li><a href="v2-ch4.html#sec:context-geometry-fisher"><span class="h-sn">4.1</span><span class="h-st">La métrique de Fisher et la variété statistique</span></a></li><li><a href="v2-ch4.html#sec:context-geometry-gaussian"><span class="h-sn">4.2</span><span class="h-st">Géométrie sous modèle gaussien</span></a></li><li><a href="v2-ch4.html#sec:context-geometry-elliptical"><span class="h-sn">4.3</span><span class="h-st">Géométrie des modèles elliptiques</span></a></li><li><a href="v2-ch4.html#sec:context-geometry-compound-gaussian"><span class="h-sn">4.4</span><span class="h-st">Géométrie du modèle de gaussienne-composée déterministe</span></a></li><li><a href="v2-ch4.html#sec:context-geometry-icrb"><span class="h-sn">4.5</span><span class="h-st">Borne de Cramér-Rao intrinsèque</span></a></li><li><a href="v2-ch4.html#sec:context-geometry-divergences"><span class="h-sn">4.6</span><span class="h-st">Divergences</span></a></li><li><a href="v2-ch4.html#sec:context-geometry-bilan"><span class="h-sn">4.7</span><span class="h-st">Bilan</span></a></li></ol></div></li>
+<li class="h-ch" data-ch="v2-articles"><span class="h-num">¶</span><div><a class="h-head" href="v2-articles.html">Articles reproduits</a><p class="h-sum">Les articles commentés dans le volume I, groupés par chapitre de contribution, avec leur référence complète et un lien vers la version de l’éditeur.</p><ol class="h-secs"><li><a href="v2-articles.html#art:robust-detection"><span class="h-sn"></span><span class="h-st">Décider sous un modèle spécifié</span></a></li><li><a href="v2-articles.html#art:learning"><span class="h-sn"></span><span class="h-st">Apprendre sous un modèle corrigé</span></a></li><li><a href="v2-articles.html#art:spdnet"><span class="h-sn"></span><span class="h-st">Apprendre sans modèle</span></a></li></ol></div></li>
+    </ol>
+    <p class="h-foot">Pages produites par script à partir du source LaTeX du mémoire. La version imprimée fait foi pour la pagination.</p>
+  </div>
+  <aside class="h-side">
+    <a class="h-game" href="pixel.html">
+      <span class="h-game-pic"><img src="assets/img/world.png" width="760" height="250" alt=""><canvas id="h-hero" width="760" height="250"></canvas></span>
+      <span class="h-game-btn">Ouvrir la carte pixel</span>
+    </a>
+  </aside>
+</main>
+<script src="assets/js/sprites.js?v=139d717f"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  document.getElementById("btn-theme").addEventListener("click", function () {
+    var t = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = t;
+    try { localStorage.setItem("hdr-theme", t); } catch (e) {}
+  });
+  var seen = [], last = null;
+  try { seen = JSON.parse(localStorage.getItem("hdr-seen") || "[]"); last = JSON.parse(localStorage.getItem("hdr-last") || "null"); } catch (e) {}
+  document.querySelectorAll(".h-secs a").forEach(function (a) { if (seen.indexOf(a.getAttribute("href")) >= 0) a.classList.add("seen"); });
+  if (last && last.href) {
+    var r = document.getElementById("h-resume");
+    r.href = last.href; r.hidden = false;
+    document.getElementById("h-resume-t").textContent = (last.num ? last.num + " " : "") + last.title;
+  }
+  /* the scholar waits on the map preview, where he last stood */
+  var cv = document.getElementById("h-hero"), W = {"start":0,"w":1040,"h":250,"pos":[[57,125,1,"port","#b3261e"],[80,104,1,"house","#b3261e"],[82,146,1,"house","#b3261e"],[95,118,1,"castle","#a8487a"],[142,45,1,"castle","#c9a227"],[118,196,1,"castle","#2f8a22"],[196,102,1,"castle","#d2462a"],[186,190,1,"castle","#3f93b8"],[222,120,1,"house","#24211d"],[244,137,1,"dock","#24211d"],[77,126,0,"level","#a8487a"],[62,145,0,"level","#a8487a"],[107,134,0,"level","#a8487a"],[124,122,0,"level","#a8487a"],[111,106,0,"level","#a8487a"],[96,92,0,"level","#a8487a"],[115,85,0,"level","#a8487a"],[77,84,0,"level","#a8487a"],[126,57,0,"level","#c9a227"],[138,73,0,"level","#c9a227"],[154,61,0,"level","#c9a227"],[158,33,0,"level","#c9a227"],[126,33,0,"level","#c9a227"],[110,45,0,"level","#c9a227"],[118,216,0,"level","#2f8a22"],[98,196,0,"level","#2f8a22"],[109,178,0,"level","#2f8a22"],[130,180,0,"level","#2f8a22"],[184,86,0,"level","#d2462a"],[168,98,0,"level","#d2462a"],[180,114,0,"level","#d2462a"],[200,122,0,"level","#d2462a"],[212,90,0,"level","#d2462a"],[200,74,0,"level","#d2462a"],[186,170,0,"level","#3f93b8"],[168,180,0,"level","#3f93b8"],[170,202,0,"level","#3f93b8"],[202,202,0,"level","#3f93b8"],[204,181,0,"level","#3f93b8"],[700,128,1,"port","#b3261e"],[770,105,1,"castle","#b8620b"],[800,179,1,"castle","#0b7a75"],[864,90,1,"castle","#1d4e9e"],[894,172,1,"castle","#b3261e"],[758,121,0,"level","#b8620b"],[776,130,0,"level","#b8620b"],[788,114,0,"level","#b8620b"],[786,93,0,"level","#b8620b"],[758,89,0,"level","#b8620b"],[744,105,0,"level","#b8620b"],[800,199,0,"level","#0b7a75"],[816,167,0,"level","#0b7a75"],[784,167,0,"level","#0b7a75"],[880,102,0,"level","#1d4e9e"],[898,93,0,"level","#1d4e9e"],[882,81,0,"level","#1d4e9e"],[864,70,0,"level","#1d4e9e"],[844,70,0,"level","#1d4e9e"],[844,90,0,"level","#1d4e9e"],[835,108,0,"level","#1d4e9e"],[855,108,0,"level","#1d4e9e"],[874,172,0,"level","#b3261e"],[874,192,0,"level","#b3261e"],[894,192,0,"level","#b3261e"],[914,172,0,"level","#b3261e"],[894,152,0,"level","#b3261e"],[874,152,0,"level","#b3261e"],[910,140,0,"level","#b3261e"],[939,118,1,"dock","#5a6470"],[972,60,1,"tower","#5a6470"],[988,115,1,"tower","#5a6470"],[969,172,1,"tower","#5a6470"]]};
+  if (cv && window.Sprites) {
+    var ctx = cv.getContext("2d"), at = W.start;
+    try { var s0 = +localStorage.getItem("hdr-hero"); if (W.pos[s0]) at = s0; } catch (e) {}
+    var p = W.pos[at], reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now();
+    var KIND = { castle: "castle", level: "stone", port: "lighthouse", tower: "tower", dock: "dock", house: "house" };
+    cv.width = W.w; cv.height = W.h;
+    (function frame(now) {
+      ctx.clearRect(0, 0, W.w, W.h);
+      W.pos.slice().sort(function (a, b) { return a[1] - b[1]; }).forEach(function (n) {
+        Sprites.draw(ctx, KIND[n[3]], 0, n[0], n[1] + (n[3] === "level" ? 2 : 3), { pal: { f: n[4] || "#b3261e", w: n[3] === "house" ? "#f4efe4" : "#ffffff" } });
+      });
+      Sprites.draw(ctx, "down", 0, p[0] + (p[2] ? 10 : 0), p[1] + 2 - (Math.floor((now - t0) / 600) % 2));
+      if (!reduce) requestAnimationFrame(frame);
+    })(t0);
+  }
+})();
+</script>
+</body>
+</html>

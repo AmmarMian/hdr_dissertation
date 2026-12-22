@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Définition et caractérisation statistique de l’objet covariance · mémoire d’habilitation, vol. II</title>
+  <meta name="description" content="Définition et caractérisation statistique de l’objet covariance, volume II du mémoire d’habilitation, version web générée à partir du source LaTeX.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/chapter.css?v=41bd57ce">
+  <script>
+    (function () {
+      var d = document.documentElement, t;
+      try { t = localStorage.getItem("hdr-theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.dataset.theme = t;
+      try { if (localStorage.getItem("hdr-toc-open") === "1" && innerWidth > 860) d.classList.add("toc-open"); } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-inner">
+    <canvas class="ld-scene" id="ld-scene" width="192" height="72"></canvas>
+    <div class="ld-cap"><span class="ld-num">1</span><span class="ld-title">Définition et caractérisation statistique de l’objet covariance</span></div>
+    <span class="ld-note">En route · composition des formules</span>
+  </div>
+</div>
+<script src="assets/js/sprites.js?v=139d717f"></script>
+<script src="assets/js/scene.js?v=6e0a2fd5"></script>
+<script>window.__sceneStop = LoadScene.start(document.getElementById("ld-scene"), "ch1", []);</script>
+<a class="skip-link" href="#content">Aller au texte</a>
+
+<nav class="spine" id="spine" aria-label="Position dans le chapitre">
+  <button class="spine-btn spine-chapbtn" id="btn-chap" aria-controls="chap-menu" aria-expanded="false" title="Changer de chapitre (touches [ et ])">
+    <span class="spine-chap" aria-hidden="true">1</span>
+    <span class="sr">Changer de chapitre</span>
+  </button>
+  <button class="spine-btn spine-toc" id="btn-toc" aria-controls="toc-panel" aria-expanded="false" title="Sommaire (touche s)">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h9M3 15h12"/></svg>
+    <span class="sr">Ouvrir le sommaire</span>
+  </button>
+  <div class="spine-track" id="spine-track">
+    <div class="spine-rule"></div>
+    <div class="spine-fill" id="spine-fill"></div>
+    <canvas class="spine-hero" id="spine-hero" width="22" height="30" title="Faites-le glisser pour vous déplacer dans le chapitre" aria-hidden="true"></canvas>
+  </div>
+  <button class="spine-btn spine-top" id="btn-top" title="Haut de page (touche Début)">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9l5-5 5 5M10 4v12"/></svg>
+    <span class="sr">Revenir en haut de la page</span>
+  </button>
+  <button class="spine-btn spine-theme" id="btn-theme" title="Thème clair ou sombre">
+    <svg class="ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 1 1 7.8 3.5a5.5 5.5 0 0 0 8.7 8.7z"/></svg>
+    <svg class="ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M15.8 4.2l-1.4 1.4M5.6 14.4l-1.4 1.4"/></svg>
+    <span class="sr">Changer de thème</span>
+  </button>
+</nav>
+<div class="spine-tip" id="spine-tip" aria-hidden="true"></div>
+<nav class="chap-menu" id="chap-menu" aria-label="Chapitres du volume" hidden>
+  <div class="cm-maps"><a href="index.html">Sommaire du volume</a><a href="pixel.html">Carte pixel</a></div>
+  <ol>
+<li class="cm-vol">Volume I</li><li><a href="v1-resume.html"><span class="cmn">¶</span><span class="cmt">Résumé</span></a></li>
+<li><a href="v1-intro.html"><span class="cmn">¶</span><span class="cmt">Introduction générale</span></a></li>
+<li><a href="v1-lire.html"><span class="cmn">¶</span><span class="cmt">Comment lire ce mémoire</span></a></li>
+<li><a href="v1-cv.html"><span class="cmn">¶</span><span class="cmt">Curriculum vitae</span></a></li>
+<li><a href="v1-ch1.html"><span class="cmn">1</span><span class="cmt">Décider sous un modèle spécifié : tests robustes en milieu non gaussien</span></a></li>
+<li><a href="v1-ch2.html"><span class="cmn">2</span><span class="cmt">Apprendre sous un modèle corrigé : graphes et moyennes en grande dimension</span></a></li>
+<li><a href="v1-ch3.html"><span class="cmn">3</span><span class="cmt">Apprendre sans modèle : réseaux profonds sur la variété SPD</span></a></li>
+<li><a href="v1-ch4.html"><span class="cmn">4</span><span class="cmt">Perspectives : fuir en avant, ou rebrousser chemin</span></a></li>
+<li><a href="v1-conclusion.html"><span class="cmn">¶</span><span class="cmt">Conclusion générale</span></a></li>
+<li><a href="v1-simulations.html"><span class="cmn">¶</span><span class="cmt">Expériences numériques et reproductibilité</span></a></li>
+<li class="cm-vol">Volume II</li><li><a href="v2-lire.html"><span class="cmn">¶</span><span class="cmt">Comment lire ce volume</span></a></li>
+<li><a href="v2-ch1.html" aria-current="page"><span class="cmn">1</span><span class="cmt">Définition et caractérisation statistique de l’objet covariance</span></a></li>
+<li><a href="v2-ch2.html"><span class="cmn">2</span><span class="cmt">Distribution de probabilités à paramètre de covariance</span></a></li>
+<li><a href="v2-ch3.html"><span class="cmn">3</span><span class="cmt">Une vision riemannienne : géométrie du cône SPD et des matrices orthogonales</span></a></li>
+<li><a href="v2-ch4.html"><span class="cmn">4</span><span class="cmt">Une géométrie de l’information pour la covariance</span></a></li>
+<li><a href="v2-articles.html"><span class="cmn">¶</span><span class="cmt">Articles reproduits</span></a></li>
+  </ol>
+</nav>
+
+<aside class="toc-panel" id="toc-panel" aria-label="Sommaire du chapitre" aria-hidden="true">
+  <div class="toc-top">
+    <a class="toc-map" href="index.html">Sommaire du volume</a>
+    <a class="toc-chap" href="#top"><span class="toc-chapnum">1</span><span class="toc-chaptitle">Définition et caractérisation statistique de l’objet covariance</span></a>
+    <button class="toc-tool" id="btn-toc-close" title="Fermer (Échap ou s)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      <span class="sr">Fermer le sommaire</span>
+    </button>
+  </div>
+  <svg class="rl-lines" id="rl-lines" aria-hidden="true"></svg>
+  <div class="toc-ruler" id="toc-ruler"></div>
+  <nav class="toc-nav" id="toc-nav">
+<ol class="toc">
+<li class="t1" data-for="sec:context-definition-contexte"><div class="trow"><a href="#sec:context-definition-contexte"><span class="tnum">1.1</span><span class="ttl">Contexte</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:context-definition-multivariate"><div class="trow"><a href="#sec:context-definition-multivariate"><span class="tnum">1.2</span><span class="ttl">Le cas multivarié et l’émergence de la matrice de covariance</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:context-covariance-estimation"><div class="trow"><a href="#sec:context-covariance-estimation"><span class="tnum">1.3</span><span class="ttl">Estimation</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:context-covariance-regularized-estimation"><div class="trow"><a href="#sec:context-covariance-regularized-estimation"><span class="tnum">1.4</span><span class="ttl">Estimation régularisée</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:context-definition-complex"><div class="trow"><a href="#sec:context-definition-complex"><span class="tnum">1.5</span><span class="ttl">Le cas complexe</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+<ol class="tsub">
+<li class="t2" data-for="vecteurs-aléatoires-complexes-et-forme-réelle"><a href="#vecteurs-aléatoires-complexes-et-forme-réelle"><span class="tnum">1.5.1</span><span class="ttl">Vecteurs aléatoires complexes et forme réelle</span></a></li>
+<li class="t2" data-for="statistiques-dordre-deux-covariance-et-pseudo-covariance"><a href="#statistiques-dordre-deux-covariance-et-pseudo-covariance"><span class="tnum">1.5.2</span><span class="ttl">Statistiques d’ordre deux : covariance et pseudo-covariance</span></a></li>
+</ol></li>
+<li class="t1" data-for="sec:context-definition-bilan"><div class="trow"><a href="#sec:context-definition-bilan"><span class="tnum">1.6</span><span class="ttl">Bilan</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1 tref" data-for="references"><div class="trow"><a href="#references"><span class="tnum"></span><span class="ttl">Références</span></a></div></li></ol>
+  </nav>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<main class="page" id="content">
+  <article class="chapter" id="top">
+    <header class="chap-head">
+      <p class="chap-book"><a href="index.html">Mémoire d’habilitation, volume II</a></p>
+      <h1><span class="chap-num">1</span><span class="chap-title">Définition et caractérisation statistique de l’objet covariance</span></h1>
+    </header>
+<p><span class="initial">J</span><span class="smallcaps">e m’intéresse ici</span> à la notion de covariance entre des variables aléatoires, à partir de laquelle je définirai la matrice de covariance comme une extension naturelle au cas d’une représentation de variable aléatoire multivariée. Il s’agit d’un survol de ces notions mais pour plus de détails et définitions plus rigoureuses, le lecteur peut se reporter par exemple aux excellentes ressources <span class="cite">(<a class="citeref" data-k="anderson1958introduction" href="#ref-anderson1958introduction">Anderson 1958</a>&#8239; ; <a class="citeref" data-k="wasserman2004all" href="#ref-wasserman2004all">Wasserman 2004</a>)</span><span class="sidenote cite-note" id="sn1"><a class="mcite" data-k="anderson1958introduction" href="#ref-anderson1958introduction"><span class="mc-who">Anderson 1958</span> <span class="mc-title">An introduction to multivariate statistical analysis</span></a><a class="mcite" data-k="wasserman2004all" href="#ref-wasserman2004all"><span class="mc-who">Wasserman 2004</span> <span class="mc-title">All of statistics : a concise course in statistical inference</span></a></span>. L’exposé est mené dans le cas réel jusqu’à sa dernière section, qui reprend les statistiques d’ordre deux dans le cas complexe : la covariance n’y suffit plus à caractériser un vecteur aléatoire, et il faut lui adjoindre une matrice de pseudo-covariance dont l’annulation — la circularité — est l’hypothèse sous laquelle je me placerai ensuite.</p>
+<h2 id="sec:context-definition-contexte"><span class="hnum">1.1</span> Contexte<a class="heading-anchor" href="#sec:context-definition-contexte" aria-label="Lien vers cette section">#</a></h2>
+<p>Considérons un ensemble de variables aléatoires continues <span class="math inline">\(\{ \variable_1, \dots, \variable_\vdim \}\)</span> à valeurs réelles <span class="fnref" data-sn="2">2</span><span class="sidenote fn" id="sn2"><span class="sn-num">2</span>À ce stade, on considère que toute observation <span class="math inline">\(x_\ivar\)</span> de <span class="math inline">\(\variable_\ivar\)</span> est réelle : <span class="math inline">\(\forall \ivar\in\{1, \dots, \vdim\},\, x_\ivar \in \R\)</span>, l’extension aux données complexes fait l’objet de la <span class="cref">section <a class="xref" href="#sec:context-definition-complex">1.5</a></span>, au terme de ce chapitre.</span> correspondant à des quantités observables. Pour une variable <span class="math inline">\(\variable_\ivar\)</span>, toute observation sera dénotée <span class="math inline">\(x_\ivar\)</span> pour un seul échantillon ou bien <span class="math inline">\(x_{\ivar\iobs}\)</span> lorsque plusieurs observations de la même variable sont effectuées, <span class="math inline">\(\ivar\)</span> étant l’indice de la variable et <span class="math inline">\(\iobs\)</span> l’indice de l’échantillon.</p>
+<p>Si l’on convient de modéliser chaque variable aléatoire <span class="math inline">\(\variable_\ivar\)</span> par une loi qui est absolument continue par rapport à la mesure de Lebesgue, les variables aléatoires admettent alors une densité de probabilité (<abbr class="acro" title="densité de probabilité">d.d.p.</abbr>) <span class="math inline">\(\ddp{\variable_\ivar}:\R\to[0,+\infty)\)</span> vérifiant <span class="math display">\[\begin{equation*}
+  \int_{x\in$\mathbb{R}$} $f_{X_i}$(x)$\mathrm{d}$ x = 1.
+  \label{eq:context-definition-normalisation-densite}
+\end{equation*}\]</span> Plus généralement, pour tout ensemble mesurable <span class="math inline">\(A\subseteq\R\)</span>, la probabilité que <span class="math inline">\(\variable_\ivar\)</span> appartienne à <span class="math inline">\(A\)</span> est donnée par</p>
+<div class="eq" id="eq:context-definition-probabilite-densite">
+<p><span class="math display">\[\Prob(\variable_\ivar\in A)
+  =
+  \int_{x\in A}\ddp{\variable_\ivar}(x)\diff x. \tag{1.1}\]</span></p>
+</div>
+<p>On peut alors définir les quantités suivantes qui caractérisent statistiquement la variable <span class="math inline">\(\variable_\ivar\)</span>.</p>
+<section class="block block-definition" id="def:context-definition-moyenne"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><circle class="emc em" cx="0" cy="1.05" r=".16"/><path class="em" style="stroke-width:.085" d="M0 .9L-.42 -1.05M0 .9L.42 -1.05"/><path class="em" d="M-.62 -.55A.68 .68 0 0 1 .6126 -.55"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">D</span></span><p class="block-head"><span class="block-name">Définition 1.1</span> <span class="block-title">(Moyenne d’une variable aléatoire continue)</span></p><div class="block-body">
+<p>On définit la moyenne statistique de la variable aléatoire <span class="math inline">\(\variable_\ivar\)</span> comme la quantité :</p>
+<div class="eq" id="eq:context-definition-moyenne">
+<p><span class="math display">\[\Moy(\variable_\ivar)
+  =
+  \moy_{\variable_\ivar}
+  =
+  \E\{\variable_\ivar\}
+  =
+  \int_{x\in\R}
+  x\ddp{\variable_\ivar}(x)\diff x. \tag{1.2}\]</span></p>
+</div>
+</div></section>
+<section class="block block-definition" id="def:context-definition-variance"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><circle class="emc em" cx="0" cy="1.05" r=".16"/><path class="em" style="stroke-width:.085" d="M0 .9L-.42 -1.05M0 .9L.42 -1.05"/><path class="em" d="M-.62 -.55A.68 .68 0 0 1 .6126 -.55"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">D</span></span><p class="block-head"><span class="block-name">Définition 1.2</span> <span class="block-title">(Variance d’une variable aléatoire continue)</span></p><div class="block-body">
+<p>On définit la variance statistique de la variable aléatoire <span class="math inline">\(\variable_\ivar\)</span> comme la quantité :</p>
+<div class="eq" id="eq:context-definition-variance">
+<p><span class="math display">\[\Var(\variable_\ivar)
+  =
+  \var_{\variable_\ivar}
+  =
+  \E\left\{
+    \left(\variable_\ivar-\moy_{\variable_\ivar}\right)^2
+  \right\}, \tag{1.3}\]</span></p>
+</div>
+</div></section>
+<p>où <span class="math inline">\(\std\)</span> est l’écart type.<br />
+Lorsque l’on considère deux variables comme ceci, il est alors possible de définir la notion de covariance entre celles-ci :</p>
+<section class="block block-definition" id="def:context-definition-covariance"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><circle class="emc em" cx="0" cy="1.05" r=".16"/><path class="em" style="stroke-width:.085" d="M0 .9L-.42 -1.05M0 .9L.42 -1.05"/><path class="em" d="M-.62 -.55A.68 .68 0 0 1 .6126 -.55"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">D</span></span><p class="block-head"><span class="block-name">Définition 1.3</span> <span class="block-title">(Covariance)</span></p><div class="block-body">
+<p>On définit la covariance statistique de deux variables aléatoires <span class="math inline">\(\variable_\ivar\)</span>, <span class="math inline">\(\variable_\ivarbis\)</span> comme la quantité :</p>
+<div class="eq" id="eq:context-definition-covariance-formula">
+<p><span class="math display">\[\begin{aligned}
+    \Cov(\variable_\ivar,\variable_\ivarbis)
+    =
+    \var_{\variable_\ivar\variable_\ivarbis}
+    &amp;=
+    \E\left\{
+      \left(\variable_\ivar-\moy_{\variable_\ivar}\right)
+      \left(\variable_\ivarbis-\moy_{\variable_\ivarbis}\right)
+    \right\}
+    \\
+    &amp;=
+    \int_{x_\ivar\in\R}
+    \int_{x_\ivarbis\in\R}
+    \left(x_\ivar-\moy_{\variable_\ivar}\right)
+    \left(x_\ivarbis-\moy_{\variable_\ivarbis}\right)
+    \ddp{\variable_\ivar,\variable_\ivarbis}
+    (x_\ivar,x_\ivarbis)
+    \diff x_\ivar\diff x_\ivarbis,
+  \end{aligned} \tag{1.4}\]</span></p>
+</div>
+</div></section>
+<p>où <span class="math inline">\(\ddp{\variable_\ivar,\variable_\ivarbis}\)</span> est la <abbr class="acro" title="densité de probabilité">d.d.p.</abbr> jointe de <span class="math inline">\(\variable_\ivar\)</span> et <span class="math inline">\(\variable_\ivarbis\)</span>.<br />
+La covariance quantifie la tendance d’une relation linéaire entre deux variables aléatoires. En considérant deux réalisations <span class="math inline">\((x_{\ivar},x_{\ivarbis})\)</span> des variables <span class="math inline">\(\variable_{\ivar}\)</span> et <span class="math inline">\(\variable_{\ivarbis}\)</span> :</p>
+<ul>
+<li><p>une covariance positive <span class="math inline">\(\Cov(\variable_{\ivar},\variable_{\ivarbis})&gt;0\)</span> indique une tendance des deux variables à varier dans le même sens : lorsque <span class="math inline">\(x_{\ivar}\)</span> est supérieur à sa moyenne, <span class="math inline">\(x_{\ivarbis}\)</span> a également tendance à être supérieur à sa moyenne ;</p></li>
+<li><p>une covariance négative <span class="math inline">\(\Cov(\variable_{\ivar},\variable_{\ivarbis})&lt;0\)</span> indique une tendance des deux variables à varier en sens opposés : lorsque <span class="math inline">\(x_{\ivar}\)</span> est supérieur à sa moyenne, <span class="math inline">\(x_{\ivarbis}\)</span> a tendance à être inférieur à sa moyenne ;</p></li>
+<li><p>une covariance nulle <span class="math inline">\(\Cov(\variable_{\ivar},\variable_{\ivarbis})=0\)</span> indique l’absence d’association linéaire au sens de la covariance. Cela n’implique cependant pas l’indépendance des variables : une relation non linéaire peut subsister entre celles-ci.</p></li>
+</ul>
+<figure class="fig tikz" id="fig:covariance-types"><div class="figart"><img class="fig-light" src="assets/figs/contexte_types-covariance.svg" alt="" loading="lazy" width="721" height="272" style="width:721px"><img class="fig-dark" src="assets/figs/contexte_types-covariance-dark.svg" alt="" loading="lazy" width="721" height="272" style="width:721px"></div><figcaption><p><span class="figlabel">Figure 1.1</span> Nuages de points de deux variables de covariance positive, négative et nulle. Trait rouge : droite d’ajustement.</p></figcaption></figure>
+<p>Ce principe est illustré à la <span class="cref">figure <a class="xref" href="#fig:covariance-types">1.1</a></span> où l’on représente des données synthétiques avec différents valeurs de covariance correspondant ou non à des relations linéaires. Plus précisément on parle de relation linéaire entre les variables centrées : la relation serait d’ordre affine sur les variables de départ.</p>
+<h2 id="sec:context-definition-multivariate"><span class="hnum">1.2</span> Le cas multivarié et l’émergence de la matrice de covariance<a class="heading-anchor" href="#sec:context-definition-multivariate" aria-label="Lien vers cette section">#</a></h2>
+<p>Dans le cas de plus que deux variables, on peut généraliser à un vecteur de variables aléatoires comme suit :</p>
+<section class="block block-definition" id="def:context-definition-vecteuraleatoire"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><circle class="emc em" cx="0" cy="1.05" r=".16"/><path class="em" style="stroke-width:.085" d="M0 .9L-.42 -1.05M0 .9L.42 -1.05"/><path class="em" d="M-.62 -.55A.68 .68 0 0 1 .6126 -.55"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">D</span></span><p class="block-head"><span class="block-name">Définition 1.4</span> <span class="block-title">(Variable aléatoire multivariée)</span></p><div class="block-body">
+<p>Soit un ensemble de variables aléatoires <span class="math inline">\(\{\variable_1,\dots,\variable_\Nvar\}\)</span>. On définit <span class="math inline">\(\Variable\)</span> comme une <strong>variable aléatoire multivariée</strong> de dimension <span class="math inline">\(\Nvar\)</span>, dont une observation <span class="math inline">\(\x_\iobs\)</span> est un vecteur de <span class="math inline">\(\R^\Nvar\)</span> correspondant à la concaténation des observations <span class="math inline">\(\{x_{1\iobs},\dots,x_{\Nvar\iobs}\}\)</span> :</p>
+<div class="eq" id="eq:context-definition-observation-vector">
+<p><span class="math display">\[\x_{\iobs}
+  =
+  [x_{1\iobs},\dots,x_{\Nvar\iobs}]^\T. \tag{1.5}\]</span></p>
+</div>
+</div></section>
+<p>Plus formellement, <span class="math inline">\(\Variable:\Universe\mapsto\R^\Nvar\)</span> est une fonction qui associe à un événement élémentaire <span class="math inline">\(\event\in\Universe\)</span> un vecteur aléatoire <span class="math display">\[\begin{equation*}
+  $\mathcal{X}$($\omega$)
+  =
+  [X_1($\omega$),\dots,X_$d$($\omega$)]^$\mathrm{T}$.
+\end{equation*}\]</span></p>
+<p>De la même façon qu’en modélisation monovariée, on suppose que la loi de <span class="math inline">\(\Variable\)</span> est absolument continue par rapport à la mesure de Lebesgue. Elle admet alors une densité de probabilité jointe <span class="math inline">\(\ddp{\Variable}:\R^\Nvar\to[0,+\infty)\)</span> vérifiant <span class="math display">\[\begin{equation*}
+    \int_{$$\boldsymbol{x}$$\in$\mathbb{R}$^$d$}
+    $f_{$\mathcal{X}$}$($$\boldsymbol{x}$$)$\mathrm{d}$$$\boldsymbol{x}$$
+    =
+    1.
+\end{equation*}\]</span></p>
+<p>Pour tout ensemble mesurable <span class="math inline">\(A\subseteq\R^\Nvar\)</span>, cette densité permet d’exprimer la probabilité par</p>
+<div class="eq" id="eq:context-definition-ddpmultivariee">
+<p><span class="math display">\[\Prob(\Variable\in A)
+    =
+    \int_A
+    \ddp{\Variable}(\x)\diff\x. \tag{1.6}\]</span></p>
+</div>
+<p>On peut alors définir la moyenne de cette variable aléatoire multivariée comme suit :</p>
+<section class="block block-definition" id="def:context-definition-moyennemultivariee"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><circle class="emc em" cx="0" cy="1.05" r=".16"/><path class="em" style="stroke-width:.085" d="M0 .9L-.42 -1.05M0 .9L.42 -1.05"/><path class="em" d="M-.62 -.55A.68 .68 0 0 1 .6126 -.55"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">D</span></span><p class="block-head"><span class="block-name">Définition 1.5</span> <span class="block-title">(Moyenne d’une variable aléatoire multivariée continue)</span></p><div class="block-body">
+<p>On définit la moyenne statistique de la variable aléatoire multivariée <span class="math inline">\(\Variable\)</span> comme la quantité :</p>
+<div class="eq" id="eq:context-definition-moyennemultivariee">
+<p><span class="math display">\[\Moy(\Variable)
+  =
+  \Vmoy_{\Variable}
+  =
+  \E\{\Variable\}
+  =
+  \int_{\x\in\R^\Nvar}
+  \x\ddp{\Variable}(\x)\diff\x. \tag{1.7}\]</span></p>
+</div>
+</div></section>
+<section class="block block-remark"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M-.6 1L.6 1M-.6 -1L.6 -1"/><path class="emc" d="M-.18 -.55L.18 -.55L.45 -.9L-.45 -.9Z"/><path class="em" d="M-.5 .9C-.5 .3 -.08 .2 -.08 0C-.08 -.2 -.5 -.3 -.5 -.9M.5 .9C.5 .3 .08 .2 .08 0C.08 -.2 .5 -.3 .5 -.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">R</span></span><p class="block-head"><span class="block-name">Remarque</span></p><div class="block-body">
+<p>On remarque que la moyenne est dans ce cas un vecteur : <span class="math inline">\(\Vmoy_{\Variable}\in\R^\Nvar\)</span> et on a la relation suivante :</p>
+<div class="eq">
+<p><span class="math display">\[\Vmoy_{\Variable}
+  =
+  \left[
+    \moy_{\variable_1},\,
+    \dots,\,
+    \moy_{\variable_\Nvar}
+  \right]^\T, \tag{1.8}\]</span></p>
+</div>
+<p>où les <span class="math inline">\(\moy_{\variable_\ivar}\)</span> sont définies en <span class="cref">éq. <a class="xref" href="#eq:context-definition-moyenne">(1.2)</a></span>.</p>
+</div></section>
+<p>On peut enfin, à partir de ces développements, définir le sujet principal d’étude :</p>
+<section class="block block-definition" id="def:context-definition-covariance-matrix"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><circle class="emc em" cx="0" cy="1.05" r=".16"/><path class="em" style="stroke-width:.085" d="M0 .9L-.42 -1.05M0 .9L.42 -1.05"/><path class="em" d="M-.62 -.55A.68 .68 0 0 1 .6126 -.55"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">D</span></span><p class="block-head"><span class="block-name">Définition 1.6</span> <span class="block-title">(Matrice de covariance)</span></p><div class="block-body">
+<p>Pour une variable aléatoire multivariée <span class="math inline">\(\Variable=[\variable_1,\dots,\variable_\Nvar]^\T\)</span> dont chaque composante possède une variance finie, on définit la <strong>matrice de covariance</strong>, dénotée <span class="math inline">\(\MCov_\Variable\)</span>, par la quantité :</p>
+<div class="eq" id="eq:context-definition-matricecovariance">
+<p><span class="math display">\[\MCov_\Variable
+  =
+  \E\left\{
+    (\Variable-\Vmoy_\Variable)
+    (\Variable-\Vmoy_\Variable)^\T
+  \right\}. \tag{1.9}\]</span></p>
+</div>
+</div></section>
+<p>Intuitivement, cette quantité caractérise les variations simultanées de toutes les variables. En développant les termes de la matrice, on obtient :</p>
+<div class="eq">
+<p><span class="math display">\[\begin{aligned}
+  \MCov_\Variable
+  &amp;=
+  \left(
+  \begin{array}{cccc}
+    \Var(\variable_1)
+    &amp; \Cov(\variable_1,\variable_2)
+    &amp; \cdots
+    &amp; \Cov(\variable_1,\variable_\Nvar)
+    \\
+    \Cov(\variable_2,\variable_1)
+    &amp; \ddots
+    &amp; \cdots
+    &amp; \vdots
+    \\
+    \vdots
+    &amp; \vdots
+    &amp; \ddots
+    &amp; \vdots
+    \\
+    \Cov(\variable_\Nvar,\variable_1)
+    &amp; \cdots
+    &amp; \cdots
+    &amp; \Var(\variable_\Nvar)
+  \end{array}
+  \right)
+  \\
+  &amp;=
+  \left(
+  \begin{array}{cccc}
+    \var_{\variable_1}
+    &amp; \var_{\variable_1\variable_2}
+    &amp; \cdots
+    &amp; \var_{\variable_1\variable_\Nvar}
+    \\
+    \var_{\variable_2\variable_1}
+    &amp; \ddots
+    &amp; \cdots
+    &amp; \vdots
+    \\
+    \vdots
+    &amp; \vdots
+    &amp; \ddots
+    &amp; \vdots
+    \\
+    \var_{\variable_\Nvar\variable_1}
+    &amp; \cdots
+    &amp; \cdots
+    &amp; \var_{\variable_\Nvar}
+  \end{array}
+  \right)
+  \in\R^{\Nvar\times\Nvar}.
+\end{aligned} \tag{1.10}\]</span></p>
+</div>
+<p>où les <span class="math inline">\(\var_{\variable_\ivar}\)</span> et <span class="math inline">\(\var_{\variable_\ivar\variable_\ivarbis}\)</span> sont définis en <span class="cref">éq. <a class="xref" href="#eq:context-definition-variance">(1.3)</a></span> et <span class="cref">éq. <a class="xref" href="#eq:context-definition-covariance-formula">(1.4)</a></span>. On constate que la diagonale correspond aux variances des variables prises individuellement, tandis que les termes non diagonaux correspondent aux covariances entre toutes les paires de variables possibles, permettant ainsi d’avoir une vision globale de la présence de relation à tendance affine entre toutes les variables.<br />
+À titre d’exemple, différents régimes de matrices sont illustrés à la <span class="cref">figure <a class="xref" href="#fig:context-covariance-regimes">1.2</a></span>.</p>
+<figure class="fig tikz tracked" id="fig:context-covariance-regimes"><div class="figlive print" data-plotly="assets/data/context_example_covariances.js" data-keys="context_example_covariances" data-exp="context_example_covariances"><div class="figart"><img class="fig-light" src="assets/figs/contexte_regimes-covariance.svg" alt="" loading="lazy" width="814" height="316" style="width:814px"><img class="fig-dark" src="assets/figs/contexte_regimes-covariance-dark.svg" alt="" loading="lazy" width="814" height="316" style="width:814px"></div></div><p class="figprov"><span class="figmodes" role="group" aria-label="Version de la figure"><button type="button" data-mode="print" aria-pressed="true">imprimée</button><button type="button" data-mode="live" aria-pressed="false">interactive</button></span><a class="explink" href="https://ammarmian.fr/simulations_hdr/experiments/context_example_covariances/" target="_blank" rel="noopener">Page de l’expérience<span aria-hidden="true"> ↗</span></a><span class="provbits">run 89, graine 42, commit <code>1b917b0</code>, 2026-12-15</span></p><figcaption><p><span class="figlabel">Figure 1.2</span> Trois matrices de covariance de taille <span class="math inline">\(\Nvar=7\)</span>. À gauche, l’identité : les variables n’ont aucune relation linéaire. Au milieu, une structure de Toeplitz : les variables d’indices proches sont les plus corrélées, comme dans les réseaux d’antennes <span class="cite">(<a class="citeref" data-k="Pesavento2023" href="#ref-Pesavento2023">Pesavento, Trinh-Hoang et Viberg 2023</a>)</span>. À droite, une matrice de corrélation sans motif particulier, où certaines variables sont statistiquement liées.</p></figcaption></figure>
+<p>Caractérisons alors les propriétés de cette matrice, ce qui sera utile plus tard dans la dissertation :</p>
+<section class="block block-property" id="prop:context-prop-covariance"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M0 1L0 -1M-.45 -1L.45 -1M-.8 .65L.8 .65M-.8 .65L-1 .05M-.8 .65L-.6 .05M.8 .65L1 .05M.8 .65L.6 .05"/><path class="emc em" d="M-1.02 .05A.22 .22 0 0 1 -.58 .05Z"/><path class="em" d="M.58 .05A.22 .22 0 0 1 1.02 .05Z"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">Q</span></span><p class="block-head"><span class="block-name">Propriété 1.7</span> <span class="block-title">(<abbr class="acro" title="symétrique définie positive (symmetric positive definite)">spd</abbr>)</span></p><div class="block-body">
+<p>De par sa définition en <span class="cref">éq. <a class="xref" href="#eq:context-definition-covariance-formula">(1.4)</a></span>, <span class="math inline">\(\MCov_\Variable\)</span> est une matrice avec les propriétés suivantes :</p>
+<ul>
+<li><p>Symmétrique : <span class="math inline">\(\MCov_\Variable=\MCov_\Variable^\T\)</span>,</p></li>
+<li><p>Semi-positive définie : <span class="math inline">\(\forall \y\in\R^\Nvar,\, \y^\T\MCov_\Variable\y\geq 0\)</span>.</p></li>
+</ul>
+</div></section>
+<section class="block block-remark"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M-.6 1L.6 1M-.6 -1L.6 -1"/><path class="emc" d="M-.18 -.55L.18 -.55L.45 -.9L-.45 -.9Z"/><path class="em" d="M-.5 .9C-.5 .3 -.08 .2 -.08 0C-.08 -.2 -.5 -.3 -.5 -.9M.5 .9C.5 .3 .08 .2 .08 0C.08 -.2 .5 -.3 .5 -.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">R</span></span><p class="block-head"><span class="block-name">Remarque</span></p><div class="block-body">
+<p>De par cette caractérisation, on comprends alors que l’espace de toutes les matrices de covariances correspond à un cône et son intérieur. Pour s’en rendre compte, on peut s’intéresser au cas <span class="math inline">\(\Nvar=2\)</span>, où une matrice de covariance aura la forme<span class="fnref" data-sn="3">3</span><span class="sidenote fn" id="sn3"><span class="sn-num">3</span>En vertu de la symétrie. Celle-ci est dûe au fait que l’opérator <span class="math inline">\(\Cov\)</span> est un opérateur commutatif.</span> : <span class="math display">\[\MCov_\Variable = \begin{bmatrix} \alpha &amp; \gamma \\ \gamma &amp; \beta \end{bmatrix}.\]</span> En utilisant la deuxième propriété, on en déduit alors que <span class="math inline">\(\Det(\MCov_\Variable) = \alpha\beta - \gamma^2 \geq 0\)</span>. En représentant la bordure <span class="math inline">\(\alpha\beta=\gamma^2\)</span> à la <span class="cref">figure <a class="xref" href="#fig:context-figure-spdcone">1.3</a></span>, on voit apparaître naturellement la structure en cône.</p>
+</div></section>
+<figure class="fig tikz" id="fig:context-figure-spdcone"><div class="figart"><img class="fig-light" src="assets/figs/contexte_cone-spd.svg" alt="" loading="lazy" width="531" height="381" style="width:531px"><img class="fig-dark" src="assets/figs/contexte_cone-spd-dark.svg" alt="" loading="lazy" width="531" height="381" style="width:531px"></div><figcaption><p><span class="figlabel">Figure 1.3</span> spd</p></figcaption></figure>
+<p>Une caractérisation géométrique de cet espace sera développé dans la <span class="cref">chapitre <a class="xref other" href="v2-ch3.html">3</a></span> d’où l’on tirera des outils prenant en compte la structure intrinsèque de cet espace.<br />
+On peut également citer les propriétés suivantes, qui sont utiles pour les démonstrations de propriétés statistiques :</p>
+<section class="block block-property" id="prop:context-definition-linkmoy"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M0 1L0 -1M-.45 -1L.45 -1M-.8 .65L.8 .65M-.8 .65L-1 .05M-.8 .65L-.6 .05M.8 .65L1 .05M.8 .65L.6 .05"/><path class="emc em" d="M-1.02 .05A.22 .22 0 0 1 -.58 .05Z"/><path class="em" d="M.58 .05A.22 .22 0 0 1 1.02 .05Z"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">Q</span></span><p class="block-head"><span class="block-name">Propriété 1.8</span> <span class="block-title">(Lien à la moyenne)</span></p><div class="block-body">
+<p>On a la relation suivante avec la moyenne :</p>
+<div class="eq" id="eq:context-definition-linkmoy">
+<p><span class="math display">\[\MCov_\Variable = \E_\Variable\left\{ \Variable\Variable^\T \right\} - \Vmoy_\Variable\Vmoy_\Variable^\T. \tag{1.11}\]</span></p>
+</div>
+</div></section>
+<section class="block block-property" id="prop:context-definition-lineartraonsformation"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M0 1L0 -1M-.45 -1L.45 -1M-.8 .65L.8 .65M-.8 .65L-1 .05M-.8 .65L-.6 .05M.8 .65L1 .05M.8 .65L.6 .05"/><path class="emc em" d="M-1.02 .05A.22 .22 0 0 1 -.58 .05Z"/><path class="em" d="M.58 .05A.22 .22 0 0 1 1.02 .05Z"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">Q</span></span><p class="block-head"><span class="block-name">Propriété 1.9</span> <span class="block-title">(Transformation linéaire)</span></p><div class="block-body">
+<p>Soit un opérateur linéaire <span class="math inline">\(\mat{A}\in\R^{\Nvar\times p}\)</span>, et la variable aléatoire <span class="math inline">\(\Variablebis=\mat{A}\Variable\)</span>, on a alors :</p>
+<div class="eq" id="eq:context-definition-lineartraonsformation">
+<p><span class="math display">\[\MCov_\Variablebis = \mat{A}\MCov_\Variable\mat{A}^\T \in \R^{pp}. \tag{1.12}\]</span></p>
+</div>
+</div></section>
+<p>Cette dernière propriété est notamment utile quand il s’agit de montrer, comme on l’a fait au <span class="cref">chapitre <a class="xref other" href="v1-ch1.html">1</a> (vol. I)</span>, des invariances de tests statistiques vis-à-vis des paramètres du problème. En outre, la matrice de covariance étant une matrice symétrique définie positive (<abbr class="acro" title="symétrique définie positive (symmetric positive definite)">spd</abbr>, <i>symmetric positive definite</i>), on a la propriété suivante :</p>
+<section class="block block-property" id="prop:context-definition-diagonalisation"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M0 1L0 -1M-.45 -1L.45 -1M-.8 .65L.8 .65M-.8 .65L-1 .05M-.8 .65L-.6 .05M.8 .65L1 .05M.8 .65L.6 .05"/><path class="emc em" d="M-1.02 .05A.22 .22 0 0 1 -.58 .05Z"/><path class="em" d="M.58 .05A.22 .22 0 0 1 1.02 .05Z"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">Q</span></span><p class="block-head"><span class="block-name">Propriété 1.10</span> <span class="block-title">(Diagonalisation)</span></p><div class="block-body">
+<p>Puisque <span class="math inline">\(\MCov_\Variable\)</span> est symmétrique réelle, alors en vertu du théorème spectral, il existe un opérateur orthogonal <span class="math inline">\(\Orth\in\R^{\Nvar\Nvar}\)</span>, i.e <span class="math inline">\(\Orth=\Orth^\T\)</span> et <span class="math inline">\(\Orth^{-1}=\Orth^\T\)</span>, tel que :</p>
+<div class="eq" id="eq:context-definition-diagonalisation">
+<p><span class="math display">\[\Orth\MCov_\Variable\Orth^\T = \Diag(\eig_1\dots,\eig_\Nvar), \tag{1.13}\]</span></p>
+</div>
+<p>où <span class="math inline">\(\Diag\)</span> est l’opérateur qui construit une matrice diagonale à partir des éléments en argument et <span class="math inline">\(\{\eig_1,\dots\eig_\Nvar\}\)</span> sont les valeurs propres de <span class="math inline">\(\MCov_\Variable\)</span>.</p>
+</div></section>
+<h2 id="sec:context-covariance-estimation"><span class="hnum">1.3</span> Estimation<a class="heading-anchor" href="#sec:context-covariance-estimation" aria-label="Lien vers cette section">#</a></h2>
+<p>Une fois le cadre posé, un problème naturel qui émerge est l’estimation de la matrice de covariance étant donné un ensemble de données observées. Il s’agit alors à partir de mesures/observations d’estimer les tendances des variables présentes en termes de corrélations<span class="fnref" data-sn="4">4</span><span class="sidenote fn" id="sn4"><span class="sn-num">4</span>On s’intéresse dans ce paragraphe à l’estimation sans à priori sur la loi de probabilités sous-jacente. Si l’on connait la loi à priori des données, on peut proposer le cadre de l’estimation au sens du maximum de vraisemblance comme ce sera fait en <span class="cref">chapitre <a class="xref other" href="v2-ch2.html">2</a></span>.</span>.</p>
+<p>Supposons une variable aléatoire multivariée <span class="math inline">\(\Variable=[\variable_1,\dots,\variable_\Nvar]^\T\)</span>. Il est usuel d’observer ces variables sur un ensemble d’individus, ce qui amène à traiter un ensemble de données que l’on dénote <span class="math inline">\(\Xset = \{\x_\iobs:1\leq\iobs\leq\Nobs\}\)</span> ou bien sous forme de matrice :</p>
+<div class="eq" id="eq:context-definition-observed_data">
+<p><span class="math display">\[\X = \left[\x_1,\, \dots,\, \x_\Nobs \right]^\T = \left[ \begin{array}{ccc} x_{11} &amp; \dots &amp; x_{1\Nvar} \\ \vdots &amp; \ddots &amp; \vdots \\ x_{\Nvar 1} &amp; \dots &amp; x_{\Nvar \Nobs}   \end{array}  \right]\in\R^{\Nvar\Nobs}. \tag{1.14}\]</span></p>
+</div>
+<p>On suppose également que ces observations sont i.i.d. Pour pouvoir calculer la covariance, il est d’abord nécessaire de s’intéresser à la moyenne :</p>
+<section class="block block-proposition"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><rect class="emc" x="-0.90" y="0.45" width=".45" height=".45"/><rect class="emc" x="-0.45" y="0.00" width=".45" height=".45"/><rect class="emc" x="0.00" y="-0.45" width=".45" height=".45"/><rect class="emc" x="0.45" y="-0.90" width=".45" height=".45"/><path class="em" d="M-0.90 -.9V.9M-.9 -0.90H.9M-0.45 -.9V.9M-.9 -0.45H.9M0.00 -.9V.9M-.9 0.00H.9M0.45 -.9V.9M-.9 0.45H.9M0.90 -.9V.9M-.9 0.90H.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">P</span></span><p class="block-head"><span class="block-name">Proposition 1.1</span> <span class="block-title">(Estimation de la moyenne d’un vecteur aléatoire)</span></p><div class="block-body">
+<p>Étant donné un ensemble d’observations <span class="math inline">\(\X\)</span> de la variable <span class="math inline">\(\Variable\)</span>, un estimateur consistant et non-biaisé<span class="fnref" data-sn="5">5</span><span class="sidenote fn" id="sn5"><span class="sn-num">5</span>Soit <span class="math inline">\(\hat{\param}=f(\Variable)\)</span> un estimateur d’une quantité <span class="math inline">\(\param\)</span> découlant de la variable <span class="math inline">\(\Variable\)</span>. On dit que <span class="math inline">\(\hat{\param}\)</span> est <strong>non-biaisé</strong> si <span class="math inline">\(\E_\Variable\{\hat{\param}\} = \param\)</span>. De même, on dit que l’estimateur est <strong>consistant</strong> si <span class="math inline">\(\forall \epsilon&gt;0,\, \displaystyle\lim_{\Nobs\to\infty} \Prob\left(|\hat{\param}-\param|&gt;\epsilon\right)=0\)</span>.<br />
+En d ’autres termes un estimateur non-biaisé est en moyenne autour de la vraie valeur cherchée et un estimateur consistant converge vers la vraie valeur avec suffisamment d’observations.</span> de la moyenne est :</p>
+<div class="eq" id="eq:context-estimation-moyenne">
+<p><span class="math display">\[\hat{\Vmoy}_\Variable = \frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs} \x_\iobs. \tag{1.15}\]</span></p>
+</div>
+</div></section>
+<section class="block block-remark"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M-.6 1L.6 1M-.6 -1L.6 -1"/><path class="emc" d="M-.18 -.55L.18 -.55L.45 -.9L-.45 -.9Z"/><path class="em" d="M-.5 .9C-.5 .3 -.08 .2 -.08 0C-.08 -.2 -.5 -.3 -.5 -.9M.5 .9C.5 .3 .08 .2 .08 0C.08 -.2 .5 -.3 .5 -.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">R</span></span><p class="block-head"><span class="block-name">Remarque</span></p><div class="block-body">
+<p>Il est facile de montrer, en vertu de la loi des grands nombres que pour <span class="math inline">\(\Nobs\to\infty\)</span> : <span class="math display">\[\hat{\Vmoy}_\Variable \approx \E_\Variable\{\Variable\}=\Vmoy_\Variable.\]</span></p>
+</div></section>
+<section class="block block-remark"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M-.6 1L.6 1M-.6 -1L.6 -1"/><path class="emc" d="M-.18 -.55L.18 -.55L.45 -.9L-.45 -.9Z"/><path class="em" d="M-.5 .9C-.5 .3 -.08 .2 -.08 0C-.08 -.2 -.5 -.3 -.5 -.9M.5 .9C.5 .3 .08 .2 .08 0C.08 -.2 .5 -.3 .5 -.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">R</span></span><p class="block-head"><span class="block-name">Remarque</span></p><div class="block-body">
+<p>On peut retrouver le côté non-biaisé en prenant l’espérance de l’estimateur<span class="fnref" data-sn="6">6</span><span class="sidenote fn" id="sn6"><span class="sn-num">6</span>On se permettra à partir de maintenant d’utiliser par simplification l’opérateur espérance sur les valeurs observées des variables sans aller chercher la variable aléatoire sous-jacente. On comprends que l’on regarde l’espérance d’une fonction des variables aléatoires et non de valeurs précises observées.</span> : <span class="math display">\[\E_\Variable\left\{\hat{\Vmoy}_\Variable\right\} = \E_\Variable\left\{\frac{1}{\Nobs}\sum_{\iobs=1}^{\Nobs}\x_\iobs\right\} = \Vmoy_\Variable.\]</span></p>
+</div></section>
+<p>Afin d’estimer la matrice de covariance, on peut en partant de cette première estimation avoir l’estimateur suivant :</p>
+<section class="block block-proposition"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><rect class="emc" x="-0.90" y="0.45" width=".45" height=".45"/><rect class="emc" x="-0.45" y="0.00" width=".45" height=".45"/><rect class="emc" x="0.00" y="-0.45" width=".45" height=".45"/><rect class="emc" x="0.45" y="-0.90" width=".45" height=".45"/><path class="em" d="M-0.90 -.9V.9M-.9 -0.90H.9M-0.45 -.9V.9M-.9 -0.45H.9M0.00 -.9V.9M-.9 0.00H.9M0.45 -.9V.9M-.9 0.45H.9M0.90 -.9V.9M-.9 0.90H.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">P</span></span><p class="block-head"><span class="block-name">Proposition 1.2</span> <span class="block-title">(Estimateur de la matrice de covariance)</span></p><div class="block-body">
+<p>Étant donné un ensemble d’observations <span class="math inline">\(\X\)</span> de la variable <span class="math inline">\(\Variable\)</span>, un estimateur consistant et non-biaisé de la matrice de covariance est la matrice de covariance empirique (<abbr class="acro" title="matrice de covariance empirique (sample covariance matrix)">scm</abbr>, <i>sample covariance matrix</i>) :</p>
+<div class="eq" id="eq:context-estimation-covariance">
+<p><span class="math display">\[\hat{\MCov}_\Variable =  \frac{1}{\Nobs-1}\sum_{\iobs=1}^{\Nobs} \left(\x_\iobs-\hat{\Vmoy}_x\right)\left(\x_\iobs-\hat{\Vmoy}_x\right)^\T. \tag{1.16}\]</span></p>
+</div>
+</div></section>
+<section class="block block-remark"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M-.6 1L.6 1M-.6 -1L.6 -1"/><path class="emc" d="M-.18 -.55L.18 -.55L.45 -.9L-.45 -.9Z"/><path class="em" d="M-.5 .9C-.5 .3 -.08 .2 -.08 0C-.08 -.2 -.5 -.3 -.5 -.9M.5 .9C.5 .3 .08 .2 .08 0C.08 -.2 .5 -.3 .5 -.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">R</span></span><p class="block-head"><span class="block-name">Remarque</span> <span class="block-title">(Caractère non-biaisé)</span></p><div class="block-body">
+<p>On remarque que le coefficient <span class="math inline">\((N-1)\)</span> et non <span class="math inline">\(N\)</span> dans la fraction. Cela permet à l’estimateur d’être non biaisé. en effet, on peut montrer que : <span class="math display">\[E_\Variable\left\{\left(\x_\iobs-\hat{\Vmoy}_\Variable\right)\left(\x_\iobs-\hat{\Vmoy}_\Variable\right)^\T\right\} = \frac{N-1}{N}\MCov_\Variable.\]</span> Il est ainsi nécessaire de compenser par le facteur <span class="math inline">\(\frac{N}{N-1}\)</span> pour obtenir un estimateur non-biaisé :</p>
+</div></section>
+<section class="block block-remark"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M-.6 1L.6 1M-.6 -1L.6 -1"/><path class="emc" d="M-.18 -.55L.18 -.55L.45 -.9L-.45 -.9Z"/><path class="em" d="M-.5 .9C-.5 .3 -.08 .2 -.08 0C-.08 -.2 -.5 -.3 -.5 -.9M.5 .9C.5 .3 .08 .2 .08 0C.08 -.2 .5 -.3 .5 -.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">R</span></span><p class="block-head"><span class="block-name">Remarque</span></p><div class="block-body">
+<p>Une fois que l’on connait <span class="math inline">\(E_\Variable\left\{\left(\x_\iobs-\hat{\Vmoy}_\Variable\right)\left(\x_\iobs-\hat{\Vmoy}_\Variable\right)^\T\right\}\)</span>, on peut utiliser la loi des grands nombres pour dire que lorsque <span class="math inline">\(\Nobs\to\infty\)</span><span class="fnref" data-sn="7">7</span><span class="sidenote fn" id="sn7"><span class="sn-num">7</span>il ne s’agit pas d’une démonstration de la consistance théorique, qui requiert des conditions de régularité sur la <abbr class="acro" title="densité de probabilité">d.d.p.</abbr> sous-jacente mais cela illustre un comportement en ce sens.</span> : <span class="math display">\[\begin{align*}
+    \hat{$$\boldsymbol{\Sigma}$$}_$\mathcal{X}$ &amp;= \frac{N}{N-1}\times\frac{1}{N} \sum_{k=1}^N\left($$\boldsymbol{x}$$_k-\hat{$$\boldsymbol{$\mu$}$$}_$\mathcal{X}$\right)\left($$\boldsymbol{x}$$_k-\hat{$$\boldsymbol{$\mu$}$$}_$\mathcal{X}$\right)^$\mathrm{T}$ \\
+    &amp; \approx  \frac{N}{N-1} E_$\mathcal{X}$\left\{\left($$\boldsymbol{x}$$_k-\hat{$$\boldsymbol{$\mu$}$$}_$\mathcal{X}$\right)\left($$\boldsymbol{x}$$_k-\hat{$$\boldsymbol{$\mu$}$$}_$\mathcal{X}$\right)^$\mathrm{T}$\right\}  = $$\boldsymbol{\Sigma}$$_$\mathcal{X}$.
+\end{align*}\]</span></p>
+</div></section>
+<p>Il est intéressant de regarder à travers une simulation numérique, la convergence des deux estimateurs dans le régime <span class="math inline">\(\Nobs\to\infty\)</span>. Pour ce faire, on simule des données de moyenne <span class="math inline">\(\Vmoy_\Variable = [1,\dots,1]^\T\)</span> et de matrice de covariance <span class="math inline">\(\MCov_\Variable=\Id{\Nvar}\)</span> en générant des données gaussiennes de moyenne <span class="math inline">\(1\)</span> et variance <span class="math inline">\(1\)</span> pour chaque observation <span class="math inline">\(x_{\ivar\iobs}\)</span>. On représente alors en <span class="cref">figure <a class="xref" href="#fig:context-estimation-errorscm">1.4</a></span>, l’erreur d’estimation<span class="fnref" data-sn="8">8</span><span class="sidenote fn" id="sn8"><span class="sn-num">8</span>On utilise pour cela la norme euclidienne d’ordre 2 mais on verra dans la <span class="cref">chapitre <a class="xref other" href="v2-ch3.html">3</a></span> que ce choix peut être discuté.</span> en fonction du nombre d’observations <span class="math inline">\(\Nobs\)</span>. Même si ces simulations ne suffisent pas à elles seules à montrer la consistance et la convergence des estimateurs aux vrais paramètres des variables aléatoires, on peut observer à la fois une baisse de l’erreur en moyenne mais également que la variance de l’erreur diminue. On caractérisera ces deux comportements en <span class="cref">chapitre <a class="xref other" href="v2-ch2.html">2</a></span> dans un cadre où l’on ajoute un à priori sur la distribution sous-jacente des données.</p>
+<figure class="fig tikz tracked" id="fig:context-estimation-errorscm"><div class="figlive print" data-plotly="assets/data/context_scm_grandnombres.js" data-keys="context_scm_grandnombres" data-exp="context_scm_grandnombres"><div class="figart"><img class="fig-light" src="assets/figs/contexte_erreur-scm.svg" alt="" loading="lazy" width="805" height="297" style="width:805px"><img class="fig-dark" src="assets/figs/contexte_erreur-scm-dark.svg" alt="" loading="lazy" width="805" height="297" style="width:805px"></div></div><p class="figprov"><span class="figmodes" role="group" aria-label="Version de la figure"><button type="button" data-mode="print" aria-pressed="true">imprimée</button><button type="button" data-mode="live" aria-pressed="false">interactive</button></span><a class="explink" href="https://ammarmian.fr/simulations_hdr/experiments/context_scm_grandnombres/" target="_blank" rel="noopener">Page de l’expérience<span aria-hidden="true"> ↗</span></a><span class="provbits">run 7, graine 42, commit <code>7e9acc6</code>, 2026-07-02</span></p><figcaption><p><span class="figlabel">Figure 1.4</span> Erreur d’estimation de la moyenne et de la matrice de covariance en fonction de <span class="math inline">\(\Nobs\)</span>, pour <span class="math inline">\(\Nvar=7\)</span>. Courbe et bande : moyenne et écart type sur <span class="math inline">\(10^4\)</span> tirages. Tirets : pente <span class="math inline">\(\Nobs^{-1/2}\)</span>.</p></figcaption></figure>
+<h2 id="sec:context-covariance-regularized-estimation"><span class="hnum">1.4</span> Estimation régularisée<a class="heading-anchor" href="#sec:context-covariance-regularized-estimation" aria-label="Lien vers cette section">#</a></h2><span class="sidenote backlink"><span class="bl-head">Repris au vol. I</span> <a class="xref other" href="v1-lire.html.html#bl-1">v1-lire.html</a>, <a class="xref other" href="v1-ch2.html.html#bl-1">§ 2.1</a>, <a class="xref other" href="v1-ch2.html.html#bl-17">§ 2.3.2</a>, <a class="xref other" href="v1-ch3.html.html#bl-5">§ 3.2.4</a></span>
+<p>L’estimateur classique de la matrice de covariance donné par <span class="cref">éq. <a class="xref" href="#eq:context-definition-covariance-formula">(1.4)</a></span> présente des limitations importantes dans certains régimes dimensionnels. En effet, lorsque le nombre de variables <span class="math inline">\(\Nvar\)</span> devient comparable ou supérieur au nombre d’observations <span class="math inline">\(\Nobs\)</span>, cet estimateur souffre de plusieurs défauts majeurs qui compromettent sa fiabilité pratique.</p>
+<p>Le premier problème concerne le rang de la matrice estimée. Dans le cas extrême où <span class="math inline">\(\Nvar &gt; \Nobs\)</span>, la matrice <span class="math inline">\(\hat{\MCov}_\Variable\)</span> est nécessairement singulière, car elle est construite comme une somme de <span class="math inline">\(\Nobs\)</span> matrices de rang 1. Plus précisément, son rang est au plus <span class="math inline">\(\min(\Nvar, \Nobs-1)\)</span><span class="fnref" data-sn="9">9</span><span class="sidenote fn" id="sn9"><span class="sn-num">9</span>Le facteur <span class="math inline">\(N-1\)</span> plutôt que <span class="math inline">\(N\)</span> est dû au fait que l’on additionne des matrices construites à partir d’observations dont on a soustrait la moyenne et donc introduit une relation linéaire d’ordre 1.</span>, ce qui la rend non-inversible lorsque <span class="math inline">\(\Nvar \geq \Nobs\)</span>. Cette singularité pose des difficultés majeures pour de nombreuses applications statistiques nécessitant l’inversion de la matrice de covariance, comme l’analyse discriminante ou certaines méthodes de classification. Au-delà de ce problème de rang, même dans le régime sous-déterminé où <span class="math inline">\(\Nvar &lt; \Nobs\)</span> mais où le rapport <span class="math inline">\(\Nvar/\Nobs\)</span> n’est pas négligeable<span class="fnref" data-sn="10">10</span><span class="sidenote fn" id="sn10"><span class="sn-num">10</span>Ce qui sera le cas dans de nombreuses approches basé sur une estimation de la covariance en apprentissage profond. Voir pour cela le <span class="cref">chapitre <a class="xref other" href="v1-ch3.html">3</a> (vol. I)</span>.</span>, l’estimateur empirique souffre d’une grande variabilité. Cette variabilité se manifeste notamment par une dispersion importante des valeurs propres de <span class="math inline">\(\hat{\MCov}_\Variable\)</span> autour de celles de la vraie matrice <span class="math inline">\(\MCov_\Variable\)</span>. Cela peut être analysé au travers de la notion de conditionnement :</p>
+<figure class="fig tikz" id="fig:context-estimation-condition"><div class="figart"><img class="fig-light" src="assets/figs/contexte_conditionnement.svg" alt="" loading="lazy" width="762" height="259" style="width:762px"><img class="fig-dark" src="assets/figs/contexte_conditionnement-dark.svg" alt="" loading="lazy" width="762" height="259" style="width:762px"></div><figcaption><p><span class="figlabel">Figure 1.5</span> Conditionnement d’un système linéaire <span class="math inline">\(\mat{A}\x=\vector{b}\)</span> pour <span class="math inline">\(\mat{A}\in\R^{2\times2}\)</span>. La solution est l’intersection des deux droites continues. Une perturbation de <span class="math inline">\(\vector{b}\)</span> déplace la droite bleue (tirets) et la solution passe du point noir au point rouge. La perturbation est du même ordre dans les deux panneaux.</p></figcaption></figure>
+<section class="block block-definition"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><circle class="emc em" cx="0" cy="1.05" r=".16"/><path class="em" style="stroke-width:.085" d="M0 .9L-.42 -1.05M0 .9L.42 -1.05"/><path class="em" d="M-.62 -.55A.68 .68 0 0 1 .6126 -.55"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">D</span></span><p class="block-head"><span class="block-name">Définition 1.11</span> <span class="block-title">(Conditionnement d’une matrice à l’inversion)</span></p><div class="block-body">
+<p>Le conditionnement d’une matrice <span class="math inline">\(\mat{A}\in\R^{pq}\)</span> est donné par :</p>
+<div class="eq" id="eq:context-estimation-condition">
+<p><span class="math display">\[\Cond(\mat{A}) = \|\mat{A}\|_2\|\mat{A}^{-1}\|_2. \tag{1.17}\]</span></p>
+</div>
+</div></section>
+<section class="block block-remark"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M-.6 1L.6 1M-.6 -1L.6 -1"/><path class="emc" d="M-.18 -.55L.18 -.55L.45 -.9L-.45 -.9Z"/><path class="em" d="M-.5 .9C-.5 .3 -.08 .2 -.08 0C-.08 -.2 -.5 -.3 -.5 -.9M.5 .9C.5 .3 .08 .2 .08 0C.08 -.2 .5 -.3 .5 -.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">R</span></span><p class="block-head"><span class="block-name">Remarque</span></p><div class="block-body">
+<p>Il correspond à un nombre quantifiant la sensibilité de la solution au système linéaire : <span class="math display">\[\mat{A}\x = \vector{b},\]</span> où <span class="math inline">\(\x\in\R^q\)</span> est la solution cherchée et <span class="math inline">\(\vector{b}\in\R^q\)</span> est un vecteur de constantes. En effet, supposant une erreur d’approximation <span class="math inline">\(\vector{e}\in\R^q\)</span> sur le vecteur <span class="math inline">\(\vector{b}\)</span>, résoudre en pratique le système : <span class="math display">\[\mat{A}\x = \vector{b}+\vector{e},\]</span> provoque une erreur sur la solution de l’ordre <span class="math inline">\(\mat{A}^{-1}\vector{e}\)</span>. En quantifiant le ratio entre l’erreur relative sur la solution et sur <span class="math inline">\(\vector{b}\)</span> : <span class="math display">\[\epsilon(\vector{e}) =  \left. \frac{\|\mat{A}^{-1}\vector{e}\|_2}{\| \mat{A}^{-1}\vector{b}\|_2} \displaystyle \middle/ \frac{\|\vector{e}\|_2}{\| \vector{b}\|_2} \right. ,\]</span></p>
+<p>on a pour <span class="math inline">\(\vector{e}\neq \vector{0}\)</span> et <span class="math inline">\(\vector{b}\neq\vector{0}\)</span>, <span class="math inline">\(\max_{\vector{e}}\epsilon(\vector{e})=\Cond(\mat{A})\)</span>.</p>
+<p>Ainsi, ce nombre donne une information sur la praticabilité d’une matrice obtenue par estimation vis à vis de problèmes nécessitant son inversion. Ce principe est illustré en <span class="cref">figure <a class="xref" href="#fig:context-estimation-condition">1.5</a></span>.</p>
+</div></section>
+<p>Notamment dans le cas de matrices carrée symétriques, on a le résultat suivant :</p>
+<section class="block block-proposition"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><rect class="emc" x="-0.90" y="0.45" width=".45" height=".45"/><rect class="emc" x="-0.45" y="0.00" width=".45" height=".45"/><rect class="emc" x="0.00" y="-0.45" width=".45" height=".45"/><rect class="emc" x="0.45" y="-0.90" width=".45" height=".45"/><path class="em" d="M-0.90 -.9V.9M-.9 -0.90H.9M-0.45 -.9V.9M-.9 -0.45H.9M0.00 -.9V.9M-.9 0.00H.9M0.45 -.9V.9M-.9 0.45H.9M0.90 -.9V.9M-.9 0.90H.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">P</span></span><p class="block-head"><span class="block-name">Proposition 1.3</span> <span class="block-title">(Conditionnement d’une matrice symmétrique)</span></p><div class="block-body">
+<p>Soit une matrice <span class="math inline">\(\mat{A}\in\R^{\Nvar\Nvar}\)</span> tel que <span class="math inline">\(\mat{A}=\mat{A}^\T\)</span>, on peut calculer le conditionnement de cette matrice vis-à-vis de l’inversion donnée en <span class="cref">éq. <a class="xref" href="#eq:context-estimation-condition">(1.17)</a></span> avec :</p>
+<div class="eq" id="eq:context-estimation-conditionspd">
+<p><span class="math display">\[\Cond(\mat{A}) = \frac{\max |\eigset(\mat{A})|}{\min |\eigset(\mat{A})|}, \tag{1.18}\]</span></p>
+</div>
+<p>où <span class="math inline">\(\eigset(\mat{A})\)</span> est l’ensemble des valeurs propres de <span class="math inline">\(\mat{A}\)</span>.</p>
+</div></section>
+<p>Si l’on revient à l’estimation de la matrice de covariance, on peut quantifier la dispersion en pratique : en simulant des données aléatoires de la même façon que précédemment en <span class="cref">section <a class="xref" href="#sec:context-covariance-estimation">1.3</a></span> avec une moyenne et matrice covariance connues. Plutôt que de regarder l’erreur d’estimation, on s’intéresse au conditionnement de la matrice estimée en <span class="cref">figure <a class="xref" href="#fig:context-estimation-cond">1.6</a></span>. On s’aperçoit alors que dés que la taille de la matrice approche ou dépasse le nombre d’observations, le conditionnement de la matrice explose, i.e, les valeurs propres ont une très grande dispersion, ce qui est problématique pour un certain nombre d’applications dépendant d’une SVD de cette matrice, tel que l’analyse en composantes principales par exemple.<br />
+</p>
+<figure class="fig tikz tracked" id="fig:context-estimation-cond"><div class="figlive print" data-plotly="assets/data/context_scm_underregime.js" data-keys="context_scm_underregime" data-exp="context_scm_underregime"><div class="figart"><img class="fig-light" src="assets/figs/contexte_cond-scm.svg" alt="" loading="lazy" width="606" height="314" style="width:606px"><img class="fig-dark" src="assets/figs/contexte_cond-scm-dark.svg" alt="" loading="lazy" width="606" height="314" style="width:606px"></div></div><p class="figprov"><span class="figmodes" role="group" aria-label="Version de la figure"><button type="button" data-mode="print" aria-pressed="true">imprimée</button><button type="button" data-mode="live" aria-pressed="false">interactive</button></span><a class="explink" href="https://ammarmian.fr/simulations_hdr/experiments/context_scm_underregime/" target="_blank" rel="noopener">Page de l’expérience<span aria-hidden="true"> ↗</span></a><span class="provbits">run 2, graine 42, commit <code>5dd225a</code>, 2026-07-02</span></p><figcaption><p><span class="figlabel">Figure 1.6</span> scm</p></figcaption></figure>
+<p>Pour pallier les défauts de l’estimateur empirique en haute dimension, <span class="cite">(<a class="citeref" data-k="LedoitWolf2004" href="#ref-LedoitWolf2004">Ledoit et Wolf 2004</a>)</span><span class="sidenote cite-note" id="sn11"><a class="mcite" data-k="LedoitWolf2004" href="#ref-LedoitWolf2004"><span class="mc-who">Ledoit et Wolf 2004</span> <span class="mc-title">A well-conditioned estimator for large-dimensional covariance matrices</span></a></span> proposent un estimateur régularisé de la forme :</p>
+<section class="block block-definition"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><circle class="emc em" cx="0" cy="1.05" r=".16"/><path class="em" style="stroke-width:.085" d="M0 .9L-.42 -1.05M0 .9L.42 -1.05"/><path class="em" d="M-.62 -.55A.68 .68 0 0 1 .6126 -.55"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">D</span></span><p class="block-head"><span class="block-name">Définition 1.12</span> <span class="block-title">(Estimateur de Ledoit-Wolf)</span></p><div class="block-body">
+<div class="eq" id="eq:context-ledoit-wolf">
+<p><span class="math display">\[\hat{\MCov}_\Variable^{\text{LW}}(\coefledoitwolf) = (1-\coefledoitwolf) \hat{\MCov}_\Variable + \coefledoitwolf \targetledoitwolf \tag{1.19}\]</span></p>
+</div>
+<p>où <span class="math inline">\(\coefledoitwolf \in [0,1]\)</span> est un coefficient de régularisation et <span class="math inline">\(\targetledoitwolf\)</span> est une matrice cible (<em>target</em>) de même dimension que <span class="math inline">\(\hat{\MCov}_\Variable\)</span>.</p>
+</div></section>
+<p>L’idée fondamentale de cette approche consiste à contracter l’estimateur empirique vers une matrice cible <span class="math inline">\(\targetledoitwolf\)</span> possédant de meilleures propriétés de conditionnement. Le choix le plus courant pour cette matrice cible est la matrice identité mise à l’échelle : <span class="math inline">\(\targetledoitwolf = \frac{\Tr(\hat{\MCov}_\Variable)}{\Nvar} \mathbf{I}_\Nvar\)</span>. Cette cible correspond à l’hypothèse que toutes les variables ont la même variance (égale à la variance moyenne) et sont non corrélées entre elles. Ainsi, l’estimateur se veut être un compromis entre l’estimation <abbr class="acro" title="matrice de covariance empirique (sample covariance matrix)">scm</abbr> et une hypothèse de variables faiblement corrélées.</p>
+<p>Le choix du coefficient <span class="math inline">\(\coefledoitwolf\)</span> est fait à priori mais si l’on définit un critère de eqm sur la qualité de l’estimation :</p>
+<div class="eq" id="eq:context-estimation-losslwf">
+<p><span class="math display">\[\loss(\hat{\MCov}_\Variable(\coefledoitwolf), \MCov_\Variable) = \| \hat{\MCov}_\Variable(\coefledoitwolf) - \MCov_\Variable \|_\frob^2 \tag{1.20}\]</span></p>
+</div>
+<p>sous le modèle donné en <span class="cref">éq. <a class="xref" href="#eq:context-ledoit-wolf">(1.19)</a></span>, on peut alors vouloir trouver l’optimal au sens statistique.</p>
+<p>Pour ce faire, on s’intéresse à l’espérance du critère défini en <span class="cref">éq. <a class="xref" href="#eq:context-estimation-losslwf">(1.20)</a></span> : <span class="math display">\[\risk(\coefledoitwolf) = \E_\Variable\left\{\loss(\hat{\MCov}_\Variable(\coefledoitwolf), \MCov_\Variable)\right\},\]</span></p>
+<p>et l’on veut résoudre :</p>
+<div class="eq">
+<p><span class="math display">\[\coefledoitwolf^\star = \arg\min_\coefledoitwolf \risk(\coefledoitwolf). \tag{1.21}\]</span></p>
+</div>
+<figure class="fig tikz" id="fig:context-estimation-lwfbiasvar"><div class="figart"><img class="fig-light" src="assets/figs/contexte_biais-variance.svg" alt="" loading="lazy" width="556" height="301" style="width:556px"><img class="fig-dark" src="assets/figs/contexte_biais-variance-dark.svg" alt="" loading="lazy" width="556" height="301" style="width:556px"></div><figcaption><p><span class="figlabel">Figure 1.7</span> Compromis biais-variance de l’estimateur de Ledoit-Wolf (schéma). <span class="math inline">\(\coefledoitwolf^*\)</span> minimise l’erreur quadratique moyenne, somme de la variance et du biais au carré. D’après <span class="cite">(<a class="citeref" data-k="LedoitWolf2004" href="#ref-LedoitWolf2004">Ledoit et Wolf 2004</a>)</span>.</p></figcaption></figure>
+<p>L’estimation pratique de <span class="math inline">\(\coefledoitwolf^*\)</span> nécessite une connaissance de la <abbr class="acro" title="densité de probabilité">d.d.p.</abbr> des variables aléatoires dû à l’opérateur espérance dans le critère à minimiser. Sous l’hypothèse de normalité multivariée des données, ces variances peuvent être exprimées analytiquement en fonction des moments empiriques d’ordre supérieur comme on le verra par la suite. Pour le moment, on considère la valeur <span class="math inline">\(\coefledoitwolf\)</span> comme un choix de l’utilisateur.</p>
+<p>En introduisant cet estimateur, on a nécessairement biaisé l’estimation en vertu de la contraction vers une matrice cible <span class="math inline">\(\targetledoitwolf\)</span> fixée<span class="fnref" data-sn="12">12</span><span class="sidenote fn" id="sn12"><span class="sn-num">12</span>Sauf si on a par chance pris la vraie matrice mais l’on conviendra que ce scénario est très rare en pratique.</span>. Mais en permettant ce conditionnement de baisser, on a réduit la variance de l’estimateur. Ainsi on peut interpréter <span class="math inline">\(\coefledoitwolf\)</span> comme une valeur qui contrebalance le biais et la variance de l’estimateur, ce qui est détaillé dans le travail initial (<span class="cite">(<a class="citeref" data-k="LedoitWolf2004" href="#ref-LedoitWolf2004">Ledoit et Wolf 2004</a>)</span>). Une Illustration de ce principe est donné en <span class="cref">figure <a class="xref" href="#fig:context-estimation-lwfbiasvar">1.7</a></span>.</p>
+<section class="block block-remark"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M-.6 1L.6 1M-.6 -1L.6 -1"/><path class="emc" d="M-.18 -.55L.18 -.55L.45 -.9L-.45 -.9Z"/><path class="em" d="M-.5 .9C-.5 .3 -.08 .2 -.08 0C-.08 -.2 -.5 -.3 -.5 -.9M.5 .9C.5 .3 .08 .2 .08 0C.08 -.2 .5 -.3 .5 -.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">R</span></span><p class="block-head"><span class="block-name">Remarque</span> <span class="block-title">(Variants de régularisation)</span></p><div class="block-body">
+<p>Plusieurs variantes de l’estimateur de Ledoit-Wolf (<abbr class="acro" title="estimateur de Ledoit-Wolf">lw</abbr>) ont été développées selon le choix de la matrice cible <span class="math inline">\(\targetledoitwolf\)</span>. Outre la cible identité, on peut citer : (i) la cible diagonale <span class="math inline">\(\targetledoitwolf = \text{diag}(\hat{\MCov}_\Variable)\)</span> qui préserve les variances individuelles tout en annulant les corrélations <span class="cite">(<a class="citeref" data-k="schafer2005shrinkage" href="#ref-schafer2005shrinkage">Schäfer et Strimmer 2005</a>)</span><span class="sidenote cite-note" id="sn13"><a class="mcite" data-k="schafer2005shrinkage" href="#ref-schafer2005shrinkage"><span class="mc-who">Schäfer et Strimmer 2005</span> <span class="mc-title">A Shrinkage Approach to Large-Scale Covariance Matrix Estimation and Implications for Functional Genomics</span></a></span>, (ii) la cible à corrélation constante qui suppose une structure de corrélation équicorrélée <span class="cite">(<a class="citeref" data-k="ledoit2004honey" href="#ref-ledoit2004honey">Ledoit et Wolf 2004</a>)</span><span class="sidenote cite-note" id="sn14"><a class="mcite" data-k="ledoit2004honey" href="#ref-ledoit2004honey"><span class="mc-who">Ledoit et Wolf 2004</span> <span class="mc-title">Honey, I Shrunk the Sample Covariance Matrix</span></a></span>, et (iii) des cibles adaptatives construites à partir de connaissances a priori sur la structure des données <span class="cite">(<a class="citeref" data-k="stoica2008apriori" href="#ref-stoica2008apriori">Stoica et al. 2008</a>)</span><span class="sidenote cite-note" id="sn15"><a class="mcite" data-k="stoica2008apriori" href="#ref-stoica2008apriori"><span class="mc-who">Stoica et al. 2008</span> <span class="mc-title">On Using a priori Knowledge in Space-Time Adaptive Processing</span></a></span>.</p>
+</div></section>
+<p>L’estimateur de Ledoit-Wolf présente l’avantage théorique fondamental d’être toujours inversible dès lors que la matrice cible <span class="math inline">\(\targetledoitwolf\)</span> l’est, ce qui résout le problème de singularité inhérent à l’estimateur empirique en haute dimension. De plus, le choix optimal du coefficient <span class="math inline">\(\coefledoitwolf^*\)</span> garantit une réduction systématique de l’erreur quadratique moyenne par rapport à l’estimateur non régularisé, particulièrement prononcée dans les régimes où <span class="math inline">\(\Nvar/\Nobs\)</span> est élevé.</p>
+<p>Regardons enfin, le même problème d’estimation qu’en <span class="cref">figure <a class="xref" href="#fig:context-estimation-errorscm">1.4</a></span> en ajoutant l’estimateur régularisé avec un coefficient <span class="math inline">\(\coefledoitwolf=0.1\)</span>. Les résultats présentés en <span class="cref">figure <a class="xref" href="#fig:context-estimation-condlwf">1.8</a></span> montrent comment la matrice obtenue a un bien meilleur conditionnement<span class="fnref" data-sn="16">16</span><span class="sidenote fn" id="sn16"><span class="sn-num">16</span>Évidemment, cela se fait au prix d’un biais de l’estimateur en pratique sauf dans le cas d’une covariance théorique égale à la matrice <span class="math inline">\(\targetledoitwolf\)</span>.</span>.</p>
+<figure class="fig tikz tracked" id="fig:context-estimation-condlwf"><div class="figlive print" data-plotly="assets/data/context_lwf_underregime.js" data-keys="context_lwf_underregime" data-exp="context_lwf_underregime"><div class="figart"><img class="fig-light" src="assets/figs/contexte_cond-lwf.svg" alt="" loading="lazy" width="600" height="314" style="width:600px"><img class="fig-dark" src="assets/figs/contexte_cond-lwf-dark.svg" alt="" loading="lazy" width="600" height="314" style="width:600px"></div></div><p class="figprov"><span class="figmodes" role="group" aria-label="Version de la figure"><button type="button" data-mode="print" aria-pressed="true">imprimée</button><button type="button" data-mode="live" aria-pressed="false">interactive</button></span><a class="explink" href="https://ammarmian.fr/simulations_hdr/experiments/context_lwf_underregime/" target="_blank" rel="noopener">Page de l’expérience<span aria-hidden="true"> ↗</span></a><span class="provbits">run 3, graine 42, commit <code>5dd225a</code>, 2026-07-02</span></p><figcaption><p><span class="figlabel">Figure 1.8</span> Conditionnement de la <abbr class="acro" title="matrice de covariance empirique (sample covariance matrix)">scm</abbr> et de l’estimateur de Ledoit-Wolf en fonction de <span class="math inline">\(\Nvar\)</span>, pour <span class="math inline">\(\Nobs=30\)</span>, <span class="math inline">\(\coefledoitwolf=0{,}1\)</span> et <span class="math inline">\(\targetledoitwolf=\Id{\Nvar}\)</span> : moyenne sur <span class="math inline">\(10^4\)</span> tirages.</p></figcaption></figure>
+<p>Je me suis intéressé ici uniquement à la régularisation de Ledoit-Wolf car elle sera utile par la suite mais plusieurs approches alternatives existent. Pour un état de l’art sur le sujet, on peut se référer par exemple à <span class="cite">(<a class="citeref" data-k="Mohsen_Pourahmadi_2013" href="#ref-Mohsen_Pourahmadi_2013">Pourahmadi 2013</a>)</span><span class="sidenote cite-note" id="sn17"><a class="mcite" data-k="Mohsen_Pourahmadi_2013" href="#ref-Mohsen_Pourahmadi_2013"><span class="mc-who">Pourahmadi 2013</span> <span class="mc-title">High‐Dimensional Covariance Estimation</span></a></span>.</p>
+<h2 id="sec:context-definition-complex"><span class="hnum">1.5</span> Le cas complexe<a class="heading-anchor" href="#sec:context-definition-complex" aria-label="Lien vers cette section">#</a></h2><span class="sidenote backlink"><span class="bl-head">Repris au vol. I</span> <a class="xref other" href="v1-ch4.html.html#bl-6">§ 4.3.2</a></span>
+<p>On a jusqu’ici supposé des observations réelles. Or dans beaucoup de cas, les données que l’on manipule sont complexes : c’est par exemple le cas dans le traitement de données issus d’une démodulation d’un signal en bande étroite comme cela peut être le cas dans le cadre de l’imagerie radar à synthèse d&#x27;ouverture (<abbr class="acro" title="radar à synthèse d&#x27;ouverture (synthetic aperture radar)">rso</abbr>, <i>synthetic aperture radar</i>) ou SONAR<span class="fnref" data-sn="18">18</span><span class="sidenote fn" id="sn18"><span class="sn-num">18</span>Sound Navigation and Ranging</span> où le signal observé a une représentation complexe naturelle</p>
+<p>Il serait tentant de considérer que tout ce qui précède se transpose mécaniquement en remplaçant les transpositions par des transpositions conjuguées. Mais c’est insuffisant : un vecteur aléatoire complexe n’est pas caractérisé au second ordre par sa seule matrice de covariance, il en faut une seconde, et l’usage universel de la première seule repose sur une hypothèse — la circularité — qu’il convient d’expliciter. Cette section met donc en place les objets d’ordre deux du cas complexe : la forme réelle, qui sera l’outil de démonstration systématique, puis le couple covariance–pseudo-covariance et la circularité. Le versant probabiliste — constantes de normalisation, lois des formes quadratiques et jusqu’à la définition des fonctions de poids — est traité en <span class="cref">section <a class="xref other" href="v2-ch2.html#sec:context-distributions-complex">2.2</a></span>.</p>
+<h3 id="vecteurs-aléatoires-complexes-et-forme-réelle"><span class="hnum">1.5.1</span> Vecteurs aléatoires complexes et forme réelle<a class="heading-anchor" href="#vecteurs-aléatoires-complexes-et-forme-réelle" aria-label="Lien vers cette section">#</a></h3>
+<p>Un vecteur aléatoire complexe <span class="math inline">\(\Variable\in\C^\Nvar\)</span> est un couple de vecteurs aléatoires réels, <span class="math inline">\(\Variable = \Variable_x + j\Variable_y\)</span> avec <span class="math inline">\(\Variable_x,\Variable_y\in\R^\Nvar\)</span>. Sa loi <em>est</em>, par définition, la loi conjointe du vecteur réel <span class="math inline">\(2\Nvar\)</span>-dimensionnel obtenu par empilement, et il en va de même pour sa <abbr class="acro" title="densité de probabilité">d.d.p.</abbr> Tout ce que l’on écrira dans <span class="math inline">\(\C^\Nvar\)</span> peut donc être ramené à <span class="math inline">\(\R^{2\Nvar}\)</span>, ce qui sera l’outil de démonstration systématique. Encore faut-il préciser ce que devient une matrice complexe dans cette correspondance :</p>
+<section class="block block-definition" id="def:context-complex-form"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><circle class="emc em" cx="0" cy="1.05" r=".16"/><path class="em" style="stroke-width:.085" d="M0 .9L-.42 -1.05M0 .9L.42 -1.05"/><path class="em" d="M-.62 -.55A.68 .68 0 0 1 .6126 -.55"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">D</span></span><p class="block-head"><span class="block-name">Définition 1.13</span> <span class="block-title">(Forme réelle d’une matrice complexe)</span></p><div class="block-body">
+<p>Soit <span class="math inline">\(\mat{A}\in\C^{\Nvar\times\Nvar}\)</span>. On appelle <strong>forme réelle</strong> de <span class="math inline">\(\mat{A}\)</span> la matrice réelle <span class="math inline">\(2\Nvar\times2\Nvar\)</span></p>
+<div class="eq" id="eq:context-complex-form">
+<p><span class="math display">\[\complexform{\mat{A}}
+  \eqdef
+  \begin{pmatrix}
+    \Realp\mat{A} &amp; -\Imagp\mat{A} \\
+    \Imagp\mat{A} &amp; \Realp\mat{A}
+  \end{pmatrix}. \tag{1.22}\]</span></p>
+</div>
+<p>En notant <span class="math inline">\(\vector{v}=[\vector{x}^\T,\vector{y}^\T]^\T\in\R^{2\Nvar}\)</span> le vecteur réel associé à <span class="math inline">\(\vector{z}=\vector{x}+j\vector{y}\)</span>, on a l’équivalence <span class="math inline">\(\mat{A}\vector{z} \longleftrightarrow \complexform{\mat{A}}\vector{v}\)</span>.</p>
+</div></section>
+<p>De cette transformation complexe-réelle, on a naturellement les équivalences suivantes :</p>
+<section class="block block-property" id="prop:context-complex-transport"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M0 1L0 -1M-.45 -1L.45 -1M-.8 .65L.8 .65M-.8 .65L-1 .05M-.8 .65L-.6 .05M.8 .65L1 .05M.8 .65L.6 .05"/><path class="emc em" d="M-1.02 .05A.22 .22 0 0 1 -.58 .05Z"/><path class="em" d="M.58 .05A.22 .22 0 0 1 1.02 .05Z"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">Q</span></span><p class="block-head"><span class="block-name">Propriété 1.14</span> <span class="block-title">(Transport des structures)</span></p><div class="block-body">
+<p>L’application <span class="math inline">\(\complexform{\cdot}\)</span> est un morphisme injectif d’algèbres : <span class="math inline">\(\complexform{\mat{A}\mat{B}} = \complexform{\mat{A}}\complexform{\mat{B}}\)</span>, <span class="math inline">\(\complexform{\mat{A}+\mat{B}} = \complexform{\mat{A}}+\complexform{\mat{B}}\)</span> et <span class="math inline">\(\complexform{\inv{\mat{A}}} = \inv{\complexform{\mat{A}}}\)</span>. De plus :</p>
+<ul>
+<li><p><span class="math inline">\(\mat{A}\)</span> est hermitienne si et seulement si <span class="math inline">\(\complexform{\mat{A}}\)</span> est symétrique ;</p></li>
+<li><p><span class="math inline">\(\mat{A}\)</span> est hermitienne définie positive si et seulement si <span class="math inline">\(\complexform{\mat{A}}\)</span> est symétrique définie positive, i.e, <span class="math inline">\(\mat{A}\in\HPD{\Nvar}\iff\complexform{\mat{A}}\in\SPD{2\Nvar}\)</span> ;</p></li>
+<li><p><span class="math inline">\(\mat{A}\)</span> est unitaire si et seulement si <span class="math inline">\(\complexform{\mat{A}}\)</span> est orthogonale ;</p></li>
+<li><p><span class="math inline">\(\Det(\complexform{\mat{A}}) = \abs{\Det(\mat{A})}^2\)</span>.</p></li>
+</ul>
+</div></section>
+<p>Cette correspondance est classique en analyse matricielle <span class="cite">(<a class="citeref" data-k="hornjohnson2013matrix" href="#ref-hornjohnson2013matrix">Horn et Johnson 2013</a>)</span><span class="sidenote cite-note" id="sn19"><a class="mcite" data-k="hornjohnson2013matrix" href="#ref-hornjohnson2013matrix"><span class="mc-who">Horn et Johnson 2013</span> <span class="mc-title">Matrix Analysis</span></a></span>, et son emploi en statistique complexe remonte au moins à <span class="cite">(<a class="citeref" data-k="Goodman1963" href="#ref-Goodman1963">Goodman 1963</a>)</span><span class="sidenote cite-note" id="sn20"><a class="mcite" data-k="Goodman1963" href="#ref-Goodman1963"><span class="mc-who">Goodman 1963</span> <span class="mc-title">Statistical Analysis Based on a Certain Multivariate Complex Gaussian Distribution (An Introduction)</span></a></span>, qui dérive la <abbr class="acro" title="densité de probabilité">d.d.p.</abbr> gaussienne complexe en passant par le vecteur réel de dimension <span class="math inline">\(2\Nvar\)</span>. C’est en revanche sous la forme retenue ici, orientée estimation robuste, que la reprennent <span class="cite">(<a class="citeref" data-k="6263313" href="#ref-6263313">Ollila et al. 2012</a>)</span>. Cet énoncé est l’outil central de toute la suite : chaque fois qu’un résultat du cas réel repose sur la seule structure du cône <span class="math inline">\(\SPD{\cdot}\)</span> — ce sera le cas des théorèmes d’existence et d’unicité établis en <span class="cref">section <a class="xref other" href="v2-ch2.html#subsec:context-robust-m-estimation">2.1.3</a></span> — il se transporte au cas complexe sans nouvelle démonstration, en observant qu’une équation dans <span class="math inline">\(\HPD{\Nvar}\)</span> équivaut à la même équation dans <span class="math inline">\(\SPD{2\Nvar}\)</span> restreinte aux matrices de forme complexe.</p>
+<section class="block block-remark"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M-.6 1L.6 1M-.6 -1L.6 -1"/><path class="emc" d="M-.18 -.55L.18 -.55L.45 -.9L-.45 -.9Z"/><path class="em" d="M-.5 .9C-.5 .3 -.08 .2 -.08 0C-.08 -.2 -.5 -.3 -.5 -.9M.5 .9C.5 .3 .08 .2 .08 0C.08 -.2 .5 -.3 .5 -.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">R</span></span><p class="block-head"><span class="block-name">Remarque</span></p><div class="block-body">
+<p>Il donne aussi immédiatement le décompte des degrés de liberté, qui servira de fil conducteur. Une matrice de <span class="math inline">\(\HPD{\Nvar}\)</span> possède <span class="math inline">\(\Nvar\)</span> coefficients diagonaux réels et <span class="math inline">\(\Nvar(\Nvar-1)/2\)</span> coefficients extra-diagonaux complexes, soit <span class="math inline">\(\Nvar^2\)</span> paramètres réels libres, contre <span class="math inline">\(\Nvar(\Nvar+1)/2\)</span> dans le cas réel : il y a environ deux fois plus à estimer. Mais chaque observation apporte elle aussi deux fois plus de nombres réels, et l’on verra que ces deux facteurs se compensent exactement.</p>
+</div></section>
+<h3 id="statistiques-dordre-deux-covariance-et-pseudo-covariance"><span class="hnum">1.5.2</span> Statistiques d’ordre deux : covariance et pseudo-covariance<a class="heading-anchor" href="#statistiques-dordre-deux-covariance-et-pseudo-covariance" aria-label="Lien vers cette section">#</a></h3>
+<p>Venons-en au point qui n’a pas d’équivalent réel. Dans <span class="math inline">\(\R^\Nvar\)</span>, la matrice <span class="math inline">\(\E\{\Variable\Variable^\T\}\)</span> épuise l’information d’ordre deux. Dans <span class="math inline">\(\C^\Nvar\)</span>, les moments d’ordre deux d’un vecteur centré sont au nombre de deux, selon que l’on conjugue ou non le second facteur.</p>
+<section class="block block-definition" id="def:context-complex-pseudocov"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><circle class="emc em" cx="0" cy="1.05" r=".16"/><path class="em" style="stroke-width:.085" d="M0 .9L-.42 -1.05M0 .9L.42 -1.05"/><path class="em" d="M-.62 -.55A.68 .68 0 0 1 .6126 -.55"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">D</span></span><p class="block-head"><span class="block-name">Définition 1.15</span> <span class="block-title">(Covariance et pseudo-covariance)</span></p><div class="block-body">
+<p>Soit <span class="math inline">\(\Variable\in\C^\Nvar\)</span> un vecteur aléatoire complexe centré de moments d’ordre deux finis. On appelle <strong>matrice de covariance</strong> et <strong>matrice de pseudo-covariance</strong><span class="fnref" data-sn="21">21</span><span class="sidenote fn" id="sn21"><span class="sn-num">21</span>Également appelée <em>matrice de relation</em> par <span class="cite">(<a class="citeref" data-k="Picinbono1996" href="#ref-Picinbono1996">Picinbono 1996</a>)</span>, qui l’introduit sous ce nom, et <em>complementary covariance matrix</em> par <span class="cite">(<a class="citeref" data-k="SchreierScharf2010" href="#ref-SchreierScharf2010">Schreier et Scharf 2010</a>)</span>.</span> de <span class="math inline">\(\Variable\)</span> les matrices</p>
+<div class="eq" id="eq:context-complex-covpcov">
+<p><span class="math display">\[\MCov_\Variable \eqdef \E\{\Variable\Variable^\herm\},
+  \qquad
+  \MPCov_\Variable \eqdef \E\{\Variable\Variable^\T\}. \tag{1.23}\]</span></p>
+</div>
+<p>La première est hermitienne semi-définie positive, la seconde est symétrique complexe.</p>
+</div></section>
+<p>Ces deux matrices contiennent exactement la même information que les trois blocs réels <span class="math inline">\(\MCov_x=\E\{\Variable_x\Variable_x^\T\}\)</span>, <span class="math inline">\(\MCov_y=\E\{\Variable_y\Variable_y^\T\}\)</span> et <span class="math inline">\(\MCov_{xy}=\E\{\Variable_x\Variable_y^\T\}\)</span>, puisque</p>
+<div class="eq" id="eq:context-complex-blocs">
+<p><span class="math display">\[\MCov_\Variable = \MCov_x + \MCov_y + j\left(\MCov_{xy}^\T - \MCov_{xy}\right),
+  \qquad
+  \MPCov_\Variable = \MCov_x - \MCov_y + j\left(\MCov_{xy} + \MCov_{xy}^\T\right), \tag{1.24}\]</span></p>
+</div>
+<p>relations que l’on inverse en <span class="math inline">\(\MCov_x = \frac12\Realp(\MCov_\Variable+\MPCov_\Variable)\)</span>, <span class="math inline">\(\MCov_y = \frac12\Realp(\MCov_\Variable-\MPCov_\Variable)\)</span> et <span class="math inline">\(\MCov_{xy} = \frac12\Imagp(\MPCov_\Variable-\MCov_\Variable)\)</span>. La covariance seule ne détermine donc pas les trois blocs : elle en fixe la somme <span class="math inline">\(\MCov_x+\MCov_y\)</span> et la partie antisymétrique de <span class="math inline">\(\MCov_{xy}\)</span>, et laisse libre tout le reste.<br />
+Une question se pose alors naturellement : le couple <span class="math inline">\((\MCov_\Variable,\MPCov_\Variable)\)</span> peut-il être arbitraire, sous les seules réserves d’hermitianité et de symétrie ? La réponse est négative, et la contrainte qui les lie est explicite :</p>
+<section class="block block-proposition" id="prop:context-complex-picinbono"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><rect class="emc" x="-0.90" y="0.45" width=".45" height=".45"/><rect class="emc" x="-0.45" y="0.00" width=".45" height=".45"/><rect class="emc" x="0.00" y="-0.45" width=".45" height=".45"/><rect class="emc" x="0.45" y="-0.90" width=".45" height=".45"/><path class="em" d="M-0.90 -.9V.9M-.9 -0.90H.9M-0.45 -.9V.9M-.9 -0.45H.9M0.00 -.9V.9M-.9 0.00H.9M0.45 -.9V.9M-.9 0.45H.9M0.90 -.9V.9M-.9 0.90H.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">P</span></span><p class="block-head"><span class="block-name">Proposition 1.4</span> <span class="block-title">(Admissibilité du couple covariance–pseudo-covariance)</span></p><div class="block-body">
+<p>Soient <span class="math inline">\(\MCov\in\HPD{\Nvar}\)</span> et <span class="math inline">\(\MPCov\in\C^{\Nvar\times\Nvar}\)</span> symétrique. Il existe un vecteur aléatoire complexe <span class="math inline">\(\Variable\)</span> de covariance <span class="math inline">\(\MCov\)</span> et de pseudo-covariance <span class="math inline">\(\MPCov\)</span> si et seulement si la matrice</p>
+<div class="eq" id="eq:context-complex-picinbono">
+<p><span class="math display">\[\MErr \eqdef \conj{\MCov} - \MPCov^\herm\inv{\MCov}\MPCov \tag{1.25}\]</span></p>
+</div>
+<p>est hermitienne semi-définie positive.</p>
+</div></section>
+<section class="block block-remark"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M-.6 1L.6 1M-.6 -1L.6 -1"/><path class="emc" d="M-.18 -.55L.18 -.55L.45 -.9L-.45 -.9Z"/><path class="em" d="M-.5 .9C-.5 .3 -.08 .2 -.08 0C-.08 -.2 -.5 -.3 -.5 -.9M.5 .9C.5 .3 .08 .2 .08 0C.08 -.2 .5 -.3 .5 -.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">R</span></span><p class="block-head"><span class="block-name">Remarque</span> <span class="block-title">(Lecture en prédiction)</span></p><div class="block-body">
+<p>La démonstration, due à <span class="cite">(<a class="citeref" data-k="Picinbono1996" href="#ref-Picinbono1996">Picinbono 1996</a>)</span><span class="sidenote cite-note" id="sn22"><a class="mcite" data-k="Picinbono1996" href="#ref-Picinbono1996"><span class="mc-who">Picinbono 1996</span> <span class="mc-title">Second-Order Complex Random Vectors and Normal Distributions</span></a></span>, consiste à écrire la matrice de covariance du vecteur augmenté <span class="math inline">\([\Variable^\T,\Variable^\herm]^\T\in\C^{2\Nvar}\)</span>, <span class="math display">\[\E\left\{
+  \begin{pmatrix}\Variable\\\conj{\Variable}\end{pmatrix}
+  \begin{pmatrix}\Variable^\herm &amp; \Variable^\T\end{pmatrix}
+  \right\}
+  =
+  \begin{pmatrix}
+    \MCov &amp; \MPCov \\
+    \conj{\MPCov} &amp; \conj{\MCov}
+  \end{pmatrix},\]</span> puis à en prendre le complément de Schur : cette matrice est semi-définie positive, ce qu’elle doit être en tant que matrice de covariance, si et seulement si <span class="math inline">\(\MErr\succeq 0\)</span>. La réciproque s’obtient en repassant aux blocs réels par <span class="cref">éq. <a class="xref" href="#eq:context-complex-blocs">(1.24)</a></span>.</p>
+</div></section>
+<p>Le cas où cette pseudo-covariance s’annule est celui que je retiendrai, et il mérite une définition en propre.</p>
+<section class="block block-definition" id="def:context-complex-circularity"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><circle class="emc em" cx="0" cy="1.05" r=".16"/><path class="em" style="stroke-width:.085" d="M0 .9L-.42 -1.05M0 .9L.42 -1.05"/><path class="em" d="M-.62 -.55A.68 .68 0 0 1 .6126 -.55"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">D</span></span><p class="block-head"><span class="block-name">Définition 1.16</span> <span class="block-title">(Circularité)</span></p><div class="block-body">
+<p>Un vecteur aléatoire complexe <span class="math inline">\(\Variable\)</span> est dit <strong>circulaire</strong> (au sens strict) si sa loi est invariante par déphasage, i.e, si <span class="math inline">\(e^{j\alpha}\Variable\overset{d}{=}\Variable\)</span> pour tout <span class="math inline">\(\alpha\in\R\)</span>. Il est dit <strong>circulaire au second ordre</strong>, ou <strong>propre</strong><span class="fnref" data-sn="23">23</span><span class="sidenote fn" id="sn23"><span class="sn-num">23</span><em>Proper</em> en anglais, terminologie introduite par <span class="cite">(<a class="citeref" data-k="NeeserMassey1993" href="#ref-NeeserMassey1993">Neeser et Massey 1993</a>)</span>.</span>, si l’une des trois conditions équivalentes suivantes est vérifiée :</p>
+<ol>
+<li><p><span class="math inline">\(\MPCov_\Variable = \mat{0}\)</span> ;</p></li>
+<li><p><span class="math inline">\(\MCov_x = \MCov_y\)</span> et <span class="math inline">\(\MCov_{xy} = -\MCov_{xy}^\T\)</span> ;</p></li>
+<li><p>la matrice de covariance du vecteur réel associé est de forme complexe au sens de la <span class="cref">définition <a class="xref" href="#def:context-complex-form">1.13</a></span>, et vaut <span class="math inline">\(\frac12\complexform{\MCov_\Variable}\)</span>.</p></li>
+</ol>
+</div></section>
+<section class="block block-remark"><span class="cartouche" aria-hidden="true"><svg viewBox="-1.3194 -1.3194 2.6389 2.6389"><rect class="cbg" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><g transform="scale(1,-1)"><path class="em" d="M-.6 1L.6 1M-.6 -1L.6 -1"/><path class="emc" d="M-.18 -.55L.18 -.55L.45 -.9L-.45 -.9Z"/><path class="em" d="M-.5 .9C-.5 .3 -.08 .2 -.08 0C-.08 -.2 -.5 -.3 -.5 -.9M.5 .9C.5 .3 .08 .2 .08 0C.08 -.2 .5 -.3 .5 -.9"/></g><rect class="crule" x="-1.3194" y="-1.3194" width="2.6389" height="2.6389"/><rect class="crule2" x="-1.1528" y="-1.1528" width="2.3056" height="2.3056"/></svg><span class="cinit">R</span></span><p class="block-head"><span class="block-name">Remarque</span></p><div class="block-body">
+<p>L’équivalence des trois conditions se lit directement sur <span class="cref">éq. <a class="xref" href="#eq:context-complex-blocs">(1.24)</a></span>. La circularité stricte entraîne la circularité au second ordre dès lors que les moments existent, puisque <span class="math inline">\(\E\{e^{j\alpha}\Variable(e^{j\alpha}\Variable)^\T\} = e^{2j\alpha}\MPCov_\Variable\)</span> doit être indépendant de <span class="math inline">\(\alpha\)</span> ; la réciproque est fausse en général.</p>
+</div></section>
+<p>Sur le plan de la modélisation, la circularité traduit l’absence de référence de phase privilégiée. Elle est physiquement légitime pour un signal à bande étroite après démodulation, la phase absolue de l’écho résultant d’un trajet de propagation dont la longueur est très grande devant la longueur d’onde et pouvant être tenue pour uniforme : c’est le cas du fouillis radar, de l’écho <abbr class="acro" title="radar à synthèse d&#x27;ouverture (synthetic aperture radar)">rso</abbr> d’une cellule de résolution comportant de nombreux diffuseurs <span class="cite">(<a class="citeref" data-k="GoodmanSpeckle1975" href="#ref-GoodmanSpeckle1975">Goodman 1975</a>)</span><span class="sidenote cite-note" id="sn24"><a class="mcite" data-k="GoodmanSpeckle1975" href="#ref-GoodmanSpeckle1975"><span class="mc-who">Goodman 1975</span> <span class="mc-title">Statistical Properties of Laser Speckle Patterns</span></a></span>, et du bruit ambiant SONAR <span class="cite">(<a class="citeref" data-k="AbrahamLyons2004" href="#ref-AbrahamLyons2004">Abraham et Lyons 2004</a>)</span><span class="sidenote cite-note" id="sn25"><a class="mcite" data-k="AbrahamLyons2004" href="#ref-AbrahamLyons2004"><span class="mc-who">Abraham et Lyons 2004</span> <span class="mc-title">Reverberation Envelope Statistics and Their Dependence on Sonar Bandwidth and Scattering Patch Size</span></a></span>. La <span class="cref">figure <a class="xref" href="#fig:context-complex-circularity">1.9</a></span> montre ce que l’hypothèse recouvre exactement : à covariance fixée, la pseudo-covariance déforme librement le nuage, et c’est bien elle, et non la covariance, qui porte l’information de forme dans le plan complexe. Son module contrôle l’excentricité de la courbe de concentration, et son argument l’orientation, qui vaut <span class="math inline">\(\arg(\MPCov)/2\)</span>. Les courbes effective et prédite coïncident uniquement sous circularité. La circularité cesse en revanche d’être légitime en présence d’un déséquilibre entre les voies <span class="math inline">\(I\)</span> et <span class="math inline">\(Q\)</span>, d’un signal réel modulé, ou de certaines modulations numériques. Je supposerai la circularité acquise dans toute la suite de cette dissertation, mais il s’agit bien d’une hypothèse de modélisation et non d’une commodité d’écriture ; le lecteur intéressé par le cas général se reportera à <span class="cite">(<a class="citeref" data-k="Picinbono1994" href="#ref-Picinbono1994">Picinbono 1994</a>&#8239; ; <a class="citeref" data-k="SchreierScharf2010" href="#ref-SchreierScharf2010">Schreier et Scharf 2010</a>)</span><span class="sidenote cite-note" id="sn26"><a class="mcite" data-k="Picinbono1994" href="#ref-Picinbono1994"><span class="mc-who">Picinbono 1994</span> <span class="mc-title">On Circularity</span></a><a class="mcite" data-k="SchreierScharf2010" href="#ref-SchreierScharf2010"><span class="mc-who">Schreier et Scharf 2010</span> <span class="mc-title">Statistical Signal Processing of Complex-Valued Data : The Theory of Improper and Noncircular Signals</span></a></span>.</p>
+<figure class="fig tikz tracked" id="fig:context-complex-circularity"><div class="figlive print" data-plotly="assets/data/context_complex_circularity.js" data-keys="context_complex_circularity" data-exp="context_complex_circularity"><div class="figart"><img class="fig-light" src="assets/figs/contexte_circularite.svg" alt="" loading="lazy" width="763" height="296" style="width:763px"><img class="fig-dark" src="assets/figs/contexte_circularite-dark.svg" alt="" loading="lazy" width="763" height="296" style="width:763px"></div></div><p class="figprov"><span class="figmodes" role="group" aria-label="Version de la figure"><button type="button" data-mode="print" aria-pressed="true">imprimée</button><button type="button" data-mode="live" aria-pressed="false">interactive</button></span><a class="explink" href="https://ammarmian.fr/simulations_hdr/experiments/context_complex_circularity/" target="_blank" rel="noopener">Page de l’expérience<span aria-hidden="true"> ↗</span></a><span class="provbits">run 18, graine 42, commit <code>7812a73</code>, 2026-08-18</span></p><figcaption><p><span class="figlabel">Figure 1.9</span> Nuages de points d’une variable aléatoire complexe scalaire de covariance <span class="math inline">\(\MCov=1\)</span>, pour quatre pseudo-covariances <span class="math inline">\(\MPCov\)</span> vérifiant <span class="math inline">\(\abs{\MPCov}\leq\MCov\)</span> (<span class="cref">proposition <a class="xref" href="#prop:context-complex-picinbono">1.4</a></span>). Tirets : courbe de concentration à <span class="math inline">\(90\,\%\)</span> prédite par la covariance seule, identique dans les quatre panneaux. Trait rouge : courbe effective.</p></figcaption></figure>
+<h2 id="sec:context-definition-bilan"><span class="hnum">1.6</span> Bilan<a class="heading-anchor" href="#sec:context-definition-bilan" aria-label="Lien vers cette section">#</a></h2>
+<p>Le <span class="cref">tableau <a class="xref" href="#tab:context-definition-bilan">1.1</a></span> rassemble les estimateurs rencontrés dans ce chapitre et le régime dans lequel chacun reste utilisable.</p>
+<div class="tablewrap" id="tab:context-definition-bilan">
+<div class="tabcap"><p><span class="figlabel">Tableau 1.1</span> Estimateurs du chapitre et leur régime de validité, pour <span class="math inline">\(\Nobs\)</span> observations i.i.d. de dimension <span class="math inline">\(\Nvar\)</span>.</p></div>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Estimateur</th>
+<th style="text-align: left;">Propriétés</th>
+<th style="text-align: left;">Régime</th>
+<th style="text-align: left;">Limite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Moyenne empirique <span class="cref">éq. <a class="xref" href="#eq:context-estimation-moyenne">(1.15)</a></span></td>
+<td style="text-align: left;">non biaisée, consistante</td>
+<td style="text-align: left;">tout <span class="math inline">\(\Nobs\)</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr class="acro" title="matrice de covariance empirique (sample covariance matrix)">scm</abbr> <span class="cref">éq. <a class="xref" href="#eq:context-estimation-covariance">(1.16)</a></span></td>
+<td style="text-align: left;">non biaisée, consistante</td>
+<td style="text-align: left;"><span class="math inline">\(\Nobs\gg\Nvar\)</span></td>
+<td style="text-align: left;">rang au plus <span class="math inline">\(\min(\Nvar,\Nobs-1)\)</span>, conditionnement qui explose quand <span class="math inline">\(\Nobs\)</span> approche <span class="math inline">\(\Nvar\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ledoit-Wolf <span class="cref">éq. <a class="xref" href="#eq:context-ledoit-wolf">(1.19)</a></span></td>
+<td style="text-align: left;">biaisée vers la cible <span class="math inline">\(\targetledoitwolf\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Nobs\)</span> de l’ordre de <span class="math inline">\(\Nvar\)</span> ou moins</td>
+<td style="text-align: left;">bien conditionnée, au prix d’un coefficient <span class="math inline">\(\coefledoitwolf\)</span> à régler</td>
+</tr>
+<tr>
+<td style="text-align: left;">Covariance et pseudo-covariance <span class="cref">éq. <a class="xref" href="#eq:context-complex-covpcov">(1.23)</a></span></td>
+<td style="text-align: left;">caractérisent l’ordre deux d’un vecteur complexe</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">la pseudo-covariance est nulle sous circularité</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Deux notions de ce chapitre reviennent tout au long du mémoire. La première est le régime dimensionnel. La <abbr class="acro" title="matrice de covariance empirique (sample covariance matrix)">scm</abbr> n’est fiable que si le nombre d’observations est grand devant la dimension, et son conditionnement se dégrade bien avant qu’elle ne devienne singulière. Ce régime rend nécessaire, au <span class="cref">chapitre <a class="xref other" href="v1-ch1.html">1</a> (vol. I)</span>, de contraindre la structure de la dispersion lorsque la dimension augmente avec le nombre d’antennes ou de pings, et il motive au <span class="cref">chapitre <a class="xref other" href="v1-ch3.html">3</a> (vol. I)</span> la réduction de dimension <span class="smallcaps">bimap</span> et le seuillage des valeurs propres. Le <span class="cref">chapitre <a class="xref other" href="v1-ch2.html">2</a> (vol. I)</span> va plus loin et étudie le régime où <span class="math inline">\(\Nvar\)</span> et <span class="math inline">\(\Nobs\)</span> croissent ensemble.</p>
+<p>La seconde est la circularité. Toutes les données complexes des contributions du volume I, radar, sonar ou <abbr class="acro" title="radar à synthèse d&#x27;ouverture (synthetic aperture radar)">rso</abbr>, sont supposées circulaires, ce qui permet de résumer leur ordre deux par la seule covariance hermitienne. C’est une hypothèse de modélisation, justifiée physiquement pour des signaux à bande étroite, et sa remise en cause est l’une des pistes du <span class="cref">section <a class="xref other" href="v1-ch4.html#sec:perspectives-phase">4.3</a> (vol. I)</span>.</p>
+<p>Les deux premières sections du chapitre fixent surtout les notations et peuvent être parcourues rapidement par un lecteur familier du sujet. Les liens entre ce chapitre et les suivants sont résumés par la carte de la <span class="math inline">\(\href{cref:fig:volII-carte}{.}\)</span>.</p>
+    <section class="refs" id="references">
+      <h2>Références</h2>
+<ol class="references"><li id="ref-AbrahamLyons2004">Abraham, Douglas A., et Anthony P. Lyons. 2004. <span>« Reverberation Envelope Statistics and Their Dependence on Sonar Bandwidth and Scattering Patch Size »</span>. <em>IEEE Journal of Oceanic Engineering</em> 29 (1): 126‑37. <a href="https://doi.org/10.1109/JOE.2004.824039">https://doi.org/10.1109/JOE.2004.824039</a>.</li>
+<li id="ref-anderson1958introduction">Anderson, Theodore Wilbur. 1958. <em>An introduction to multivariate statistical analysis</em>. Wiley.</li>
+<li id="ref-GoodmanSpeckle1975">Goodman, Joseph W. 1975. <span>« Statistical Properties of Laser Speckle Patterns »</span>. In <em>Laser Speckle and Related Phenomena</em>, édité par J. C. Dainty, vol. 9. Topics in Applied Physics. Springer. <a href="https://doi.org/10.1007/978-3-662-43205-1_2">https://doi.org/10.1007/978-3-662-43205-1_2</a>.</li>
+<li id="ref-Goodman1963">Goodman, N. R. 1963. <span>« Statistical Analysis Based on a Certain Multivariate Complex <span>G</span>aussian Distribution (An Introduction) »</span>. <em>The Annals of Mathematical Statistics</em> 34 (1): 152‑77. <a href="https://doi.org/10.1214/aoms/1177704250">https://doi.org/10.1214/aoms/1177704250</a>.</li>
+<li id="ref-hornjohnson2013matrix">Horn, Roger A., et Charles R. Johnson. 2013. <em>Matrix Analysis</em>. 2ᵉ éd. Cambridge University Press.</li>
+<li id="ref-LedoitWolf2004">Ledoit, Olivier, et Michael Wolf. 2004a. <span>« A well-conditioned estimator for large-dimensional covariance matrices »</span>. <em>Journal of multivariate analysis</em> 88 (2): 365‑411.</li>
+<li id="ref-ledoit2004honey">Ledoit, Olivier, et Michael Wolf. 2004b. <span>« Honey, <span>I</span> Shrunk the Sample Covariance Matrix »</span>. <em>The Journal of Portfolio Management</em> 30 (4): 110‑19. <a href="https://doi.org/10.3905/jpm.2004.110">https://doi.org/10.3905/jpm.2004.110</a>.</li>
+<li id="ref-NeeserMassey1993">Neeser, Fredy D., et James L. Massey. 1993. <span>« Proper Complex Random Processes with Applications to Information Theory »</span>. <em>IEEE Transactions on Information Theory</em> 39 (4): 1293‑302. <a href="https://doi.org/10.1109/18.243446">https://doi.org/10.1109/18.243446</a>.</li>
+<li id="ref-6263313">Ollila, E., D. E. Tyler, V. Koivunen, et H. V. Poor. 2012. <span>« Complex Elliptically Symmetric Distributions: Survey, New Results and Applications »</span>. <em>IEEE Transactions on Signal Processing</em> 60 (11): 5597‑625. <a href="https://doi.org/10.1109/TSP.2012.2212433">https://doi.org/10.1109/TSP.2012.2212433</a>.</li>
+<li id="ref-Pesavento2023">Pesavento, Marius, Minh Trinh-Hoang, et Mats Viberg. 2023. <span>« Three More Decades in Array Signal Processing Research: An optimization and structure exploitation perspective »</span>. <em>IEEE Signal Processing Magazine</em> 40 (4): 92‑106. <a href="https://doi.org/10.1109/msp.2023.3255558">https://doi.org/10.1109/msp.2023.3255558</a>.</li>
+<li id="ref-Picinbono1994">Picinbono, Bernard. 1994. <span>« On Circularity »</span>. <em>IEEE Transactions on Signal Processing</em> 42 (12): 3473‑82. <a href="https://doi.org/10.1109/78.340781">https://doi.org/10.1109/78.340781</a>.</li>
+<li id="ref-Picinbono1996">Picinbono, Bernard. 1996. <span>« Second-Order Complex Random Vectors and Normal Distributions »</span>. <em>IEEE Transactions on Signal Processing</em> 44 (10): 2637‑40. <a href="https://doi.org/10.1109/78.539051">https://doi.org/10.1109/78.539051</a>.</li>
+<li id="ref-Mohsen_Pourahmadi_2013">Pourahmadi, Mohsen. 2013. <em>High‐Dimensional Covariance Estimation</em>. In <em>Wiley Series in Probability and Statistics</em>. Wiley. <a href="https://doi.org/10.1002/9781118573617">https://doi.org/10.1002/9781118573617</a>.</li>
+<li id="ref-schafer2005shrinkage">Schäfer, Juliane, et Korbinian Strimmer. 2005. <span>« A Shrinkage Approach to Large-Scale Covariance Matrix Estimation and Implications for Functional Genomics »</span>. <em>Statistical Applications in Genetics and Molecular Biology</em> 4 (1). <a href="https://doi.org/10.2202/1544-6115.1175">https://doi.org/10.2202/1544-6115.1175</a>.</li>
+<li id="ref-SchreierScharf2010">Schreier, Peter J., et Louis L. Scharf. 2010. <em>Statistical Signal Processing of Complex-Valued Data: The Theory of Improper and Noncircular Signals</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511815911">https://doi.org/10.1017/CBO9780511815911</a>.</li>
+<li id="ref-stoica2008apriori">Stoica, Petre, Jian Li, Xumin Zhu, et Joseph R. Guerci. 2008. <span>« On Using a priori Knowledge in Space-Time Adaptive Processing »</span>. <em>IEEE Transactions on Signal Processing</em> 56 (6): 2598‑602. <a href="https://doi.org/10.1109/TSP.2007.914347">https://doi.org/10.1109/TSP.2007.914347</a>.</li>
+<li id="ref-wasserman2004all">Wasserman, Larry. 2004. <em>All of statistics: a concise course in statistical inference</em>. Springer Science &amp; Business Media.</li></ol>
+    </section>
+<nav class="pager" aria-label="Chapitres"><a class="pnav prev" href="v2-lire.html"><span class="pnav-dir">Précédent</span><span class="pnav-t">Comment lire ce volume</span></a><a class="pnav map" href="index.html"><span class="pnav-dir">Sommaire du volume</span></a><a class="pnav next" href="v2-ch2.html"><span class="pnav-dir">Suivant</span><span class="pnav-t"><span class="pnav-n">2</span>Distribution de probabilités à paramètre de covariance</span></a></nav>
+    <footer class="colophon">
+      <p>Page produite par script à partir du source LaTeX du mémoire. La version imprimée fait foi pour la pagination ; les renvois vers l’autre volume ne sont pas des liens.</p>
+    </footer>
+  </article>
+</main>
+
+<div class="pop" id="pop" role="dialog" aria-modal="false" hidden></div>
+
+<script id="refdata" type="application/json">{"AbrahamLyons2004": {"html": "Abraham, Douglas A., et Anthony P. Lyons. 2004. <span>« Reverberation Envelope Statistics and Their Dependence on Sonar Bandwidth and Scattering Patch Size »<\/span>. <em>IEEE Journal of Oceanic Engineering<\/em> 29 (1): 126‑37. <a href=\"https://doi.org/10.1109/JOE.2004.824039\">https://doi.org/10.1109/JOE.2004.824039<\/a>.", "link": "https://doi.org/10.1109/JOE.2004.824039"}, "anderson1958introduction": {"html": "Anderson, Theodore Wilbur. 1958. <em>An introduction to multivariate statistical analysis<\/em>. Wiley.", "link": ""}, "GoodmanSpeckle1975": {"html": "Goodman, Joseph W. 1975. <span>« Statistical Properties of Laser Speckle Patterns »<\/span>. In <em>Laser Speckle and Related Phenomena<\/em>, édité par J. C. Dainty, vol. 9. Topics in Applied Physics. Springer. <a href=\"https://doi.org/10.1007/978-3-662-43205-1_2\">https://doi.org/10.1007/978-3-662-43205-1_2<\/a>.", "link": "https://doi.org/10.1007/978-3-662-43205-1_2"}, "Goodman1963": {"html": "Goodman, N. R. 1963. <span>« Statistical Analysis Based on a Certain Multivariate Complex <span>G<\/span>aussian Distribution (An Introduction) »<\/span>. <em>The Annals of Mathematical Statistics<\/em> 34 (1): 152‑77. <a href=\"https://doi.org/10.1214/aoms/1177704250\">https://doi.org/10.1214/aoms/1177704250<\/a>.", "link": "https://doi.org/10.1214/aoms/1177704250"}, "hornjohnson2013matrix": {"html": "Horn, Roger A., et Charles R. Johnson. 2013. <em>Matrix Analysis<\/em>. 2ᵉ éd. Cambridge University Press.", "link": ""}, "LedoitWolf2004": {"html": "Ledoit, Olivier, et Michael Wolf. 2004a. <span>« A well-conditioned estimator for large-dimensional covariance matrices »<\/span>. <em>Journal of multivariate analysis<\/em> 88 (2): 365‑411.", "link": ""}, "ledoit2004honey": {"html": "Ledoit, Olivier, et Michael Wolf. 2004b. <span>« Honey, <span>I<\/span> Shrunk the Sample Covariance Matrix »<\/span>. <em>The Journal of Portfolio Management<\/em> 30 (4): 110‑19. <a href=\"https://doi.org/10.3905/jpm.2004.110\">https://doi.org/10.3905/jpm.2004.110<\/a>.", "link": "https://doi.org/10.3905/jpm.2004.110"}, "NeeserMassey1993": {"html": "Neeser, Fredy D., et James L. Massey. 1993. <span>« Proper Complex Random Processes with Applications to Information Theory »<\/span>. <em>IEEE Transactions on Information Theory<\/em> 39 (4): 1293‑302. <a href=\"https://doi.org/10.1109/18.243446\">https://doi.org/10.1109/18.243446<\/a>.", "link": "https://doi.org/10.1109/18.243446"}, "6263313": {"html": "Ollila, E., D. E. Tyler, V. Koivunen, et H. V. Poor. 2012. <span>« Complex Elliptically Symmetric Distributions: Survey, New Results and Applications »<\/span>. <em>IEEE Transactions on Signal Processing<\/em> 60 (11): 5597‑625. <a href=\"https://doi.org/10.1109/TSP.2012.2212433\">https://doi.org/10.1109/TSP.2012.2212433<\/a>.", "link": "https://doi.org/10.1109/TSP.2012.2212433"}, "Pesavento2023": {"html": "Pesavento, Marius, Minh Trinh-Hoang, et Mats Viberg. 2023. <span>« Three More Decades in Array Signal Processing Research: An optimization and structure exploitation perspective »<\/span>. <em>IEEE Signal Processing Magazine<\/em> 40 (4): 92‑106. <a href=\"https://doi.org/10.1109/msp.2023.3255558\">https://doi.org/10.1109/msp.2023.3255558<\/a>.", "link": "https://doi.org/10.1109/msp.2023.3255558"}, "Picinbono1994": {"html": "Picinbono, Bernard. 1994. <span>« On Circularity »<\/span>. <em>IEEE Transactions on Signal Processing<\/em> 42 (12): 3473‑82. <a href=\"https://doi.org/10.1109/78.340781\">https://doi.org/10.1109/78.340781<\/a>.", "link": "https://doi.org/10.1109/78.340781"}, "Picinbono1996": {"html": "Picinbono, Bernard. 1996. <span>« Second-Order Complex Random Vectors and Normal Distributions »<\/span>. <em>IEEE Transactions on Signal Processing<\/em> 44 (10): 2637‑40. <a href=\"https://doi.org/10.1109/78.539051\">https://doi.org/10.1109/78.539051<\/a>.", "link": "https://doi.org/10.1109/78.539051"}, "Mohsen_Pourahmadi_2013": {"html": "Pourahmadi, Mohsen. 2013. <em>High‐Dimensional Covariance Estimation<\/em>. In <em>Wiley Series in Probability and Statistics<\/em>. Wiley. <a href=\"https://doi.org/10.1002/9781118573617\">https://doi.org/10.1002/9781118573617<\/a>.", "link": "https://doi.org/10.1002/9781118573617"}, "schafer2005shrinkage": {"html": "Schäfer, Juliane, et Korbinian Strimmer. 2005. <span>« A Shrinkage Approach to Large-Scale Covariance Matrix Estimation and Implications for Functional Genomics »<\/span>. <em>Statistical Applications in Genetics and Molecular Biology<\/em> 4 (1). <a href=\"https://doi.org/10.2202/1544-6115.1175\">https://doi.org/10.2202/1544-6115.1175<\/a>.", "link": "https://doi.org/10.2202/1544-6115.1175"}, "SchreierScharf2010": {"html": "Schreier, Peter J., et Louis L. Scharf. 2010. <em>Statistical Signal Processing of Complex-Valued Data: The Theory of Improper and Noncircular Signals<\/em>. Cambridge University Press. <a href=\"https://doi.org/10.1017/CBO9780511815911\">https://doi.org/10.1017/CBO9780511815911<\/a>.", "link": "https://doi.org/10.1017/CBO9780511815911"}, "stoica2008apriori": {"html": "Stoica, Petre, Jian Li, Xumin Zhu, et Joseph R. Guerci. 2008. <span>« On Using a priori Knowledge in Space-Time Adaptive Processing »<\/span>. <em>IEEE Transactions on Signal Processing<\/em> 56 (6): 2598‑602. <a href=\"https://doi.org/10.1109/TSP.2007.914347\">https://doi.org/10.1109/TSP.2007.914347<\/a>.", "link": "https://doi.org/10.1109/TSP.2007.914347"}, "wasserman2004all": {"html": "Wasserman, Larry. 2004. <em>All of statistics: a concise course in statistical inference<\/em>. Springer Science &amp; Business Media.", "link": ""}}</script>
+<script id="figstyles" type="application/json">{
+  "_doc": "Plotly traces of the experiment pages -> the line roles of the printed figure (gfx/tikZ/contexte/style.tex: cx ref, cx rouge, cx bleu, cx ocre, cx gris). Key: trace name, or 'name@x2' for one subplot. Roles are resolved against the page's colours by page.js, so the figure follows the theme.",
+  "roles": {
+    "ink":    {"color": "ink",   "width": 1.6},
+    "ref":    {"color": "ink",   "width": 1.2, "dash": "5px,2.6px"},
+    "red":    {"color": "red",   "width": 1.9},
+    "blue":   {"color": "blue",  "width": 1.6, "dash": "7px,2.2px,1.5px,2.2px"},
+    "bluedash": {"color": "blue", "width": 1.7, "dash": "6px,6px"},
+    "ocre":   {"color": "ocre",  "width": 1.6, "dash": "1.6px,2px"},
+    "green":  {"color": "green", "width": 1.6, "dash": "7.5px,2.2px,1.5px,2.2px"},
+    "gray":   {"color": "gray",  "width": 0.7},
+    "inkdot": {"marker": "ink"},
+    "reddot": {"marker": "red"}
+  },
+  "fallback": {"#b85c2a": "red", "#59bfa3": "blue", "#d4a535": "ocre", "#8c5a8c": "green", "#c49a2c": "green", "#9a8a75": "ref"},
+  "figures": {
+    "context_riemann_interpolation": {
+      "extrémités": "ref", "euclidienne": "ink", "affine invariante": "red", "log-euclidienne": "blue",
+      "log-euclidienne@x4": "bluedash"
+    },
+    "context_riemann_moyennes": {
+      "échantillon": "gray", "arithmétique": "ref", "harmonique": "ocre", "de Fréchet": "red",
+      "log-euclidienne": "bluedash", "GAH": "green"
+    },
+    "context_riemann_gconvexite": {
+      "segment euclidien": "ref", "géodésique": "red", "minima locaux@x": "inkdot", "minima locaux@x2": "reddot"
+    },
+    "context_riemann_convergence": {
+      "point fixe": "ref", "gradient riemannien": "red", "gradient euclidien projeté": "blue"
+    }
+  }
+}
+</script>
+<script src="assets/js/page.js?v=3f6d7ff9"></script>
+<script src="assets/js/mathjax-config.js?v=dc296b8e"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"
+        integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC"
+        crossorigin="anonymous" async></script>
+</body>
+</html>

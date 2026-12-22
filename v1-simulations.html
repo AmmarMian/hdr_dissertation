@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Expériences numériques et reproductibilité · mémoire d’habilitation, vol. I</title>
+  <meta name="description" content="Expériences numériques et reproductibilité, volume I du mémoire d’habilitation, version web générée à partir du source LaTeX.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/chapter.css?v=41bd57ce">
+  <script>
+    (function () {
+      var d = document.documentElement, t;
+      try { t = localStorage.getItem("hdr-theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.dataset.theme = t;
+      try { if (localStorage.getItem("hdr-toc-open") === "1" && innerWidth > 860) d.classList.add("toc-open"); } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-inner">
+    <canvas class="ld-scene" id="ld-scene" width="192" height="72"></canvas>
+    <div class="ld-cap"><span class="ld-num">¶</span><span class="ld-title">Expériences numériques et reproductibilité</span></div>
+    <span class="ld-note">En route · composition des formules</span>
+  </div>
+</div>
+<script src="assets/js/sprites.js?v=139d717f"></script>
+<script src="assets/js/scene.js?v=6e0a2fd5"></script>
+<script>window.__sceneStop = LoadScene.start(document.getElementById("ld-scene"), "commentlire", []);</script>
+<a class="skip-link" href="#content">Aller au texte</a>
+
+<nav class="spine" id="spine" aria-label="Position dans le chapitre">
+  <button class="spine-btn spine-chapbtn" id="btn-chap" aria-controls="chap-menu" aria-expanded="false" title="Changer de chapitre (touches [ et ])">
+    <span class="spine-chap" aria-hidden="true">¶</span>
+    <span class="sr">Changer de chapitre</span>
+  </button>
+  <button class="spine-btn spine-toc" id="btn-toc" aria-controls="toc-panel" aria-expanded="false" title="Sommaire (touche s)">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h9M3 15h12"/></svg>
+    <span class="sr">Ouvrir le sommaire</span>
+  </button>
+  <div class="spine-track" id="spine-track">
+    <div class="spine-rule"></div>
+    <div class="spine-fill" id="spine-fill"></div>
+    <canvas class="spine-hero" id="spine-hero" width="22" height="30" title="Faites-le glisser pour vous déplacer dans le chapitre" aria-hidden="true"></canvas>
+  </div>
+  <button class="spine-btn spine-top" id="btn-top" title="Haut de page (touche Début)">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9l5-5 5 5M10 4v12"/></svg>
+    <span class="sr">Revenir en haut de la page</span>
+  </button>
+  <button class="spine-btn spine-theme" id="btn-theme" title="Thème clair ou sombre">
+    <svg class="ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 1 1 7.8 3.5a5.5 5.5 0 0 0 8.7 8.7z"/></svg>
+    <svg class="ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M15.8 4.2l-1.4 1.4M5.6 14.4l-1.4 1.4"/></svg>
+    <span class="sr">Changer de thème</span>
+  </button>
+</nav>
+<div class="spine-tip" id="spine-tip" aria-hidden="true"></div>
+<nav class="chap-menu" id="chap-menu" aria-label="Chapitres du volume" hidden>
+  <div class="cm-maps"><a href="index.html">Sommaire du volume</a><a href="pixel.html">Carte pixel</a></div>
+  <ol>
+<li class="cm-vol">Volume I</li><li><a href="v1-resume.html"><span class="cmn">¶</span><span class="cmt">Résumé</span></a></li>
+<li><a href="v1-intro.html"><span class="cmn">¶</span><span class="cmt">Introduction générale</span></a></li>
+<li><a href="v1-lire.html"><span class="cmn">¶</span><span class="cmt">Comment lire ce mémoire</span></a></li>
+<li><a href="v1-cv.html"><span class="cmn">¶</span><span class="cmt">Curriculum vitae</span></a></li>
+<li><a href="v1-ch1.html"><span class="cmn">1</span><span class="cmt">Décider sous un modèle spécifié : tests robustes en milieu non gaussien</span></a></li>
+<li><a href="v1-ch2.html"><span class="cmn">2</span><span class="cmt">Apprendre sous un modèle corrigé : graphes et moyennes en grande dimension</span></a></li>
+<li><a href="v1-ch3.html"><span class="cmn">3</span><span class="cmt">Apprendre sans modèle : réseaux profonds sur la variété SPD</span></a></li>
+<li><a href="v1-ch4.html"><span class="cmn">4</span><span class="cmt">Perspectives : fuir en avant, ou rebrousser chemin</span></a></li>
+<li><a href="v1-conclusion.html"><span class="cmn">¶</span><span class="cmt">Conclusion générale</span></a></li>
+<li><a href="v1-simulations.html" aria-current="page"><span class="cmn">¶</span><span class="cmt">Expériences numériques et reproductibilité</span></a></li>
+<li class="cm-vol">Volume II</li><li><a href="v2-lire.html"><span class="cmn">¶</span><span class="cmt">Comment lire ce volume</span></a></li>
+<li><a href="v2-ch1.html"><span class="cmn">1</span><span class="cmt">Définition et caractérisation statistique de l’objet covariance</span></a></li>
+<li><a href="v2-ch2.html"><span class="cmn">2</span><span class="cmt">Distribution de probabilités à paramètre de covariance</span></a></li>
+<li><a href="v2-ch3.html"><span class="cmn">3</span><span class="cmt">Une vision riemannienne : géométrie du cône SPD et des matrices orthogonales</span></a></li>
+<li><a href="v2-ch4.html"><span class="cmn">4</span><span class="cmt">Une géométrie de l’information pour la covariance</span></a></li>
+<li><a href="v2-articles.html"><span class="cmn">¶</span><span class="cmt">Articles reproduits</span></a></li>
+  </ol>
+</nav>
+
+<aside class="toc-panel" id="toc-panel" aria-label="Sommaire du chapitre" aria-hidden="true">
+  <div class="toc-top">
+    <a class="toc-map" href="index.html">Sommaire du volume</a>
+    <a class="toc-chap" href="#top"><span class="toc-chapnum"></span><span class="toc-chaptitle">Expériences numériques et reproductibilité</span></a>
+    <button class="toc-tool" id="btn-toc-close" title="Fermer (Échap ou s)">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      <span class="sr">Fermer le sommaire</span>
+    </button>
+  </div>
+  <svg class="rl-lines" id="rl-lines" aria-hidden="true"></svg>
+  <div class="toc-ruler" id="toc-ruler"></div>
+  <nav class="toc-nav" id="toc-nav">
+<ol class="toc">
+<li class="t1" data-for="sec:simulations-environnement"><div class="trow"><a href="#sec:simulations-environnement"><span class="tnum"></span><span class="ttl">Un environnement figé</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:simulations-qanat"><div class="trow"><a href="#sec:simulations-qanat"><span class="tnum"></span><span class="ttl">Exécuter et garder trace</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:simulations-figures"><div class="trow"><a href="#sec:simulations-figures"><span class="tnum"></span><span class="ttl">De l’exécution à la figure</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:simulations-backends"><div class="trow"><a href="#sec:simulations-backends"><span class="tnum"></span><span class="ttl">Un même code pour toutes les machines</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:simulations-rejouer"><div class="trow"><a href="#sec:simulations-rejouer"><span class="tnum"></span><span class="ttl">Ce que rejouer veut dire</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:simulations-tests"><div class="trow"><a href="#sec:simulations-tests"><span class="tnum"></span><span class="ttl">Les tests</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:simulations-temps"><div class="trow"><a href="#sec:simulations-temps"><span class="tnum"></span><span class="ttl">Mesure des temps de calcul</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1" data-for="sec:simulations-limites"><div class="trow"><a href="#sec:simulations-limites"><span class="tnum"></span><span class="ttl">Ce qui n’est pas rejouable</span></a><button class="tfold" aria-expanded="false" aria-label="Sous-sections"></button></div>
+</li>
+<li class="t1 tref" data-for="references"><div class="trow"><a href="#references"><span class="tnum"></span><span class="ttl">Références</span></a></div></li></ol>
+  </nav>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<main class="page" id="content">
+  <article class="chapter" id="top">
+    <header class="chap-head">
+      <p class="chap-book"><a href="index.html">Mémoire d’habilitation, volume I</a></p>
+      <h1><span class="chap-num"></span><span class="chap-title">Expériences numériques et reproductibilité</span></h1>
+    </header>
+<p>Les chapitres de contribution reposent pour une large part sur des expériences numériques : des simulations de Monte Carlo, qui mesurent une probabilité de détection ou une erreur d’estimation, et des traitements de données réelles, d’images radar à synthèse d&#x27;ouverture (<abbr class="acro" title="radar à synthèse d&#x27;ouverture (synthetic aperture radar)">rso</abbr>, <i>synthetic aperture radar</i>), de signaux SONAR ou d’images hyperspectrales. Pour ce mémoire, j’ai choisi de ne reprendre aucune figure des articles et de rejouer l’ensemble de ces expériences avec un code écrit à cette occasion.</p>
+<p>Cette reprise a parfois changé les résultats eux-mêmes. La détection de changements en ligne de la <span class="cref">section <a class="xref other" href="v1-ch1.html#sec:detection-online-change-detection">1.5</a></span> en donne un exemple, détaillé en <span class="cref">section <a class="xref other" href="v1-ch1.html#subsec:detection-online-implementation">1.5.7</a></span>. Le code diffusé avec <span class="cite">(<a class="citeref" data-k="SP24" href="#ref-SP24">Mian et al. 2024</a>)</span> initialisait l’estimée récursive à l’identité. Sur les simulations de l’article, tirées à l’échelle unité, ce choix est sans conséquence ; sur les deux scènes radar à synthèse d&#x27;ouverture aéroporté de la \textsc{nasa} (<abbr class="acro" title="radar à synthèse d&#x27;ouverture aéroporté de la \textsc{nasa} (uninhabited aerial vehicle synthetic aperture radar)">uavsar</abbr>, <i>uninhabited aerial vehicle synthetic aperture radar</i>) munies d’une vérité terrain, il ramène l’aire sous la courbe \textsc{roc} (<abbr class="acro" title="aire sous la courbe \textsc{roc} (area under the curve)">auc</abbr>, <i>area under the curve</i>) du détecteur en ligne à <span class="math inline">\(0{,}62\)</span> et <span class="math inline">\(0{,}63\)</span>, contre <span class="math inline">\(0{,}949\)</span> et <span class="math inline">\(0{,}985\)</span> en partant du point fixe de la première date. La lente convergence publiée décrivait donc en partie l’implémentation. J’en retiens qu’une expérience numérique ne valide que les configurations qu’on lui soumet, et qu’une figure ne peut être jugée que si l’on peut dire de quel code et de quels paramètres elle provient.</p>
+<p>Ce chapitre décrit l’organisation mise en place à cet effet. Elle répond à deux exigences. La première est la reproductibilité : un lecteur doit pouvoir rejouer une expérience sur sa machine, et retrouver, à partir d’une figure du mémoire, le code et les paramètres qui l’ont produite. La seconde est le passage à l’échelle : une même expérience doit pouvoir tourner sur un ordinateur portable, sur les cœurs d’une station de travail ou sur une carte graphique, sans que l’algorithme soit réécrit. Les deux se règlent pour l’essentiel en dehors du code numérique, dans la manière dont l’environnement est figé, dont une exécution est lancée, et dans ce qui est enregistré pendant qu’elle a lieu.</p>
+<p>L’ensemble est regroupé dans un dépôt<span class="fnref" data-sn="1">1</span><span class="sidenote fn" id="sn1"><span class="sn-num">1</span><a href="https://github.com/AmmarMian/simulations_hdr" class="uri">https://github.com/AmmarMian/simulations_hdr</a>.</span> documenté par un site<span class="fnref" data-sn="2">2</span><span class="sidenote fn" id="sn2"><span class="sn-num">2</span><a href="https://ammarmian.fr/simulations_hdr/" class="uri">https://ammarmian.fr/simulations_hdr/</a>.</span>, tous deux rédigés en anglais pour servir au-delà de ce mémoire. Le dépôt contient une bibliothèque, <code>hdrlib</code>, consacrée aux matrices de covariance (estimation, géométrie riemannienne sur le cône des matrices symétriques définies positives (<abbr class="acro" title="symétriques définies positives (symmetric positive definite)">spd</abbr>, <i>symmetric positive definite</i>), corrections issues des matrices aléatoires, détection), et une quarantaine d’expériences rangées en quatre dossiers : illustrations de l’état des lieux ( volume II), détection (<span class="cref">chapitre <a class="xref other" href="v1-ch1.html">1</a></span>), apprentissage (<span class="cref">chapitre <a class="xref other" href="v1-ch2.html">2</a></span>) et apprentissage profond (<span class="cref">chapitre <a class="xref other" href="v1-ch3.html">3</a></span>).</p>
+<h2 id="sec:simulations-environnement">Un environnement figé<a class="heading-anchor" href="#sec:simulations-environnement" aria-label="Lien vers cette section">#</a></h2>
+<p>Un résultat ne peut être reproduit que si l’on peut reconstruire l’environnement qui l’a produit. Cet environnement est décrit par l’outil <code>uv</code><span class="fnref" data-sn="3">3</span><span class="sidenote fn" id="sn3"><span class="sn-num">3</span><a href="https://docs.astral.sh/uv/" class="uri">https://docs.astral.sh/uv/</a>.</span>, dont le fichier de verrouillage <code>uv.lock</code> enregistre la version exacte de chaque dépendance : la commande <code>uv sync</code> reconstruit alors le même interpréteur et les mêmes bibliothèques sur n’importe quelle machine. Les dépendances optionnelles sont déclarées selon deux axes indépendants, que l’on combine à l’installation. Le premier est le chapitre que l’on souhaite rejouer, le second le matériel disponible : CuPy et JAX pour les cartes <span class="smallcaps">nvidia</span>, JAX-Metal pour les puces Apple. Ces dernières bibliothèques sont propres à un matériel et s’excluent mutuellement, de sorte qu’elles ne sont installées que là où elles peuvent fonctionner. L’installation de base ne contient aucune dépendance à une carte graphique, et toutes les expériences y tournent.</p>
+<p>Toute opération qui demande plus d’une commande est écrite sous la forme d’une recette <code>just</code><span class="fnref" data-sn="4">4</span><span class="sidenote fn" id="sn4"><span class="sn-num">4</span><a href="https://just.systems" class="uri">https://just.systems</a>.</span> : enregistrer les expériences, transférer les figures vers le mémoire, régénérer le site. Une recette est exécutée à chaque usage, et ne peut donc pas s’écarter de ce qui fonctionne réellement, comme le ferait une suite d’instructions recopiée dans une documentation.</p>
+<h2 id="sec:simulations-qanat">Exécuter et garder trace<a class="heading-anchor" href="#sec:simulations-qanat" aria-label="Lien vers cette section">#</a></h2>
+<p>Les expériences sont exécutées par <code>qanat</code><span class="fnref" data-sn="5">5</span><span class="sidenote fn" id="sn5"><span class="sn-num">5</span>Un outil de gestion d’expériences numériques écrit par votre serviteur : <a href="https://github.com/ammarmian/qanat" class="uri">https://github.com/ammarmian/qanat</a>.</span>, un outil en ligne de commande qui lance tout programme prenant ses paramètres en arguments et enregistre tout ce qui entoure son exécution. Quatre notions suffisent à en décrire l’usage :</p>
+<ul>
+<li><p>une <em>expérience</em> est déclarée une fois pour toutes dans un fichier de configuration, qui nomme le programme à exécuter et les actions qui s’y rattachent. Les paramètres n’y figurent pas : ce sont les arguments du programme lui-même, fournis à chaque exécution ;</p></li>
+<li><p>une <em>exécution</em> est le lancement d’une expérience avec un jeu de paramètres. Les exécutions sont numérotées et conservées côte à côte, si bien qu’une exécution remplacée, ou même ratée, reste consignée au lieu d’être écrasée ;</p></li>
+<li><p>une <em>action</em> est un programme rattaché à une expérience, qui opère sur le répertoire de résultats d’une exécution donnée ;</p></li>
+<li><p>une <em>exécution groupée</em> parcourt une grille de paramètres, à raison d’une exécution par point de la grille.</p></li>
+</ul>
+<p>La déclaration de l’expérience qui produit la <span class="cref">figure <a class="xref other" href="v1-ch1.html#fig:detection-online-puissance">1.19</a></span> donne une idée de la forme de ces fichiers (les actions sont abrégées) :</p>
+<pre data-language="" data-basicstyle="\ttfamily" data-frame="l" data-xleftmargin="1em"><code>name: sar_mc_power
+description: Detection power against the number of dates,
+  for the four change detectors, offline and online
+executable: 2-detection/sar_experiments/mc_simulations/mc_power_detectors.py
+executable_command: uv run python
+tags: [detection, kronecker, puissance, H1, monte-carlo]
+actions:
+  - plot:        {executable: 2-detection/sar_experiments/action_plot.py}
+  - register:    {executable: register_latex.py}
+  - add_to_docs: {executable: .../mc_simulations/action_add_to_docs.py}</code></pre>
+<p>Chaque exécution crée un répertoire <code>results/&lt;expérience&gt;/run_&lt;N&gt;/</code>, qui contient à la fois les sorties et le compte rendu de leur production : les paramètres reçus, le commit du dépôt au moment du lancement, la durée, le statut de sortie, les sorties standard et d’erreur. Tout ce qui suit ne fait que lire ce répertoire. Le choix de l’exécuteur se fait au lancement, et le programme ne sait jamais lequel il a reçu : la même déclaration tourne en série sur un ordinateur portable, en parallèle sur une station de travail, ou sous forme de tâches confiées à un ordonnanceur comme HTCondor sur une grappe de calcul.</p>
+<h2 id="sec:simulations-figures">De l’exécution à la figure<a class="heading-anchor" href="#sec:simulations-figures" aria-label="Lien vers cette section">#</a></h2>
+<p>Trois actions reviennent dans toutes les expériences, et la <span class="cref">figure <a class="xref" href="#fig:simulations-chaine">4.2</a></span> les situe dans la chaîne. L’action <code>plot</code> retrace la figure d’une exécution sur place. L’action <code>register</code> choisit une figure, exportée en PGFPlots<span class="cite">(<a class="citeref" data-k="feuersanger_pgfplots" href="#ref-feuersanger_pgfplots">Feuersänger 2026</a>)</span><span class="sidenote cite-note" id="sn6"><a class="mcite" data-k="feuersanger_pgfplots" href="#ref-feuersanger_pgfplots"><span class="mc-who">Feuersänger 2026</span> <span class="mc-title">pgfplots : Software for Drawing Normal and/or Logarithmic Plots in Two and Three Dimensions</span></a></span>, et la dépose avec son fichier de provenance dans le répertoire <code>hdr_exports/</code> du dépôt. L’action <code>add_to_docs</code> exporte enfin les données tracées vers le site, où chaque expérience a sa page, avec ses paramètres, son code et des figures interactives.</p>
+<figure class="fig tikz" id="fig:simulations-chaine"><div class="figart"><img class="fig-light" src="assets/figs/lecture_chaine-simulations.svg" alt="" loading="lazy" width="777" height="525" style="width:777px"><img class="fig-dark" src="assets/figs/lecture_chaine-simulations-dark.svg" alt="" loading="lazy" width="777" height="525" style="width:777px"></div><figcaption><p><span class="figlabel">Figure 4.2</span> De la déclaration d’une expérience à la figure du mémoire. Le répertoire d’une exécution contient les sorties et la trace de leur production ; les trois actions ne font que le lire.</p></figcaption></figure>
+<p>Le répertoire <code>hdr_exports/</code> est suivi par git à dessein : une expérience peut ainsi tourner sur la machine de calcul et la figure être compilée sur une autre, le fichier PGFPlots voyageant par le dépôt au lieu d’être régénéré. Côté mémoire, la recette <code>just sync-figures</code> recopie les nouvelles figures sans jamais écraser une figure retouchée, et la recette <code>just figures</code> traduit chaque fichier de provenance en commandes LaTeX, appelées par la légende de la figure et par le code QR placé dans sa marge. La ligne grise qui en résulte, décrite dans <a href="v1-lire.html#sec:commentlire-conventions" class="xref other">Comment lire ce mémoire</a>, ne retient que les paramètres qui changent le résultat : la bibliothèque de calcul, le nombre de processus ou la taille des tuiles en sont exclus, puisqu’ils ne changent que la manière d’obtenir ce résultat. Chaque répertoire d’exécution contient enfin un programme <code>_plot.py</code> autonome, qui retrace la figure sans <code>qanat</code>, sans le dépôt et sans reconstruire l’environnement qui l’a produite.</p>
+<p>La chaîne se parcourt aussi à rebours. Depuis une figure du mémoire, le code QR mène à la page de l’expérience ; de là, on atteint le fichier de déclaration et le programme, et le commit de la ligne de provenance désigne la version exacte du code dont viennent les chiffres.</p>
+<h2 id="sec:simulations-backends">Un même code pour toutes les machines<a class="heading-anchor" href="#sec:simulations-backends" aria-label="Lien vers cette section">#</a></h2>
+<p>Un même estimateur de covariance doit pouvoir tourner sur un ordinateur portable équipé de la seule bibliothèque NumPy, sur une station de travail munie d’une carte <span class="smallcaps">nvidia</span> et sur une machine Apple, et il doit s’agir du <em>même</em> estimateur dans les trois cas, sans quoi les résultats ne sont pas comparables. Écrire l’estimateur pour NumPy seul revient à renoncer à la carte graphique, et l’écrire une fois par bibliothèque donne quatre implémentations qui divergent avec le temps.</p>
+<p><code>hdrlib</code> s’appuie sur le standard <em>Array API</em><span class="fnref" data-sn="7">7</span><span class="sidenote fn" id="sn7"><span class="sn-num">7</span><a href="https://data-apis.org/array-api/latest/" class="uri">https://data-apis.org/array-api/latest/</a>.</span>, une interface commune que NumPy, PyTorch, CuPy et JAX implémentent, directement ou par une couche de compatibilité. Un algorithme de <code>hdrlib</code> n’importe donc aucune bibliothèque de calcul et ne choisit aucun périphérique. Il demande à ses données à quelle bibliothèque elles appartiennent et calcule avec celle-ci, sur le périphérique où elles se trouvent. L’estimateur de Tyler appelé sur un tableau NumPy, puis sur un tenseur placé sur une carte graphique, est donc le même objet, et deux données venant de bibliothèques ou de périphériques différents provoquent une erreur au lieu d’une conversion silencieuse. Seules les bordures du programme choisissent où vont les données : le programme d’expérience, qui traduit son argument <code>--backend</code> en périphérique, y place les entrées une fois et ramène les résultats vers NumPy pour les tracer ou les enregistrer.</p>
+<p>Le standard est volontairement restreint. Là où il ne suffit pas, une seule implémentation comble le manque, avec un chemin natif pour les bibliothèques qui en disposent et un chemin de secours écrit dans le standard. Il en va ainsi de la sommation d’Einstein, omniprésente dans l’algèbre des covariances, de la décomposition en éléments propres d’un lot de matrices, que l’on découpe sur carte <span class="smallcaps">nvidia</span> pour rester dans les limites de la bibliothèque cuSOLVER, ou de l’inversion de matrices complexes, que PyTorch n’offre pas encore sur les puces Apple et que l’on remplace par la résolution d’un système linéaire.</p>
+<p>Le matériel reste toutefois visible, en premier lieu dans la précision numérique. Les cartes graphiques Apple n’ont pas de nombres flottants sur 64 bits, de sorte que les données <abbr class="acro" title="radar à synthèse d&#x27;ouverture (synthetic aperture radar)">rso</abbr> y sont traitées en simple précision complexe (voir plus loin ce que cela change aux résultats). Les calculs que la simple précision fausse, comme les corrections issues des matrices aléatoires du <span class="cref">chapitre <a class="xref other" href="v1-ch2.html">2</a></span>, refusent de s’exécuter en simple précision. JAX, enfin, effectue par défaut les produits matriciels des cartes <span class="smallcaps">nvidia</span> dans une précision réduite (TF32), que les estimateurs de point fixe amplifient : l’erreur de l’estimateur par gradient naturel du <span class="cref">chapitre <a class="xref other" href="v1-ch1.html">1</a></span> atteignait <span class="math inline">\(6\,\%\)</span>. Cette précision réduite est désactivée une fois pour toutes à la création du périphérique.</p>
+<p>La mémoire de la carte graphique demande un dernier mécanisme, que le standard ne prévoit pas. Un détecteur à fenêtre glissante manipule, pour une image de <span class="math inline">\(H\times W\)</span> pixels et une fenêtre de <span class="math inline">\(k\times k\)</span> pixels, <span class="math inline">\((H-k+1)(W-k+1)\)</span> fenêtres par date, soit un ou deux ordres de grandeur de plus que l’image elle-même, et une scène <abbr class="acro" title="radar à synthèse d&#x27;ouverture (synthetic aperture radar)">rso</abbr> ne tient sur aucune carte graphique sous cette forme. L’image est donc traitée par tuiles, dimensionnées d’après la mémoire libre du périphérique. Les tuiles sont découpées dans la grille des positions de fenêtre, de sorte que chaque fenêtre de l’image appartient à exactement une tuile et que la carte recollée est identique à celle de l’image entière. Lorsqu’une tuile dépasse malgré tout la mémoire disponible, la grille est raffinée et le calcul reprend ; les tuiles étant déterministes, le résultat est le même que si la bonne grille avait été choisie d’emblée. Les détecteurs en ligne de la <span class="cref">section <a class="xref other" href="v1-ch1.html#sec:detection-online-change-detection">1.5</a></span>, qui conservent un état par pixel d’une date à l’autre, sont traités de la même manière, tuile par tuile, chaque tuile étant mise à jour date par date sur le périphérique avant de passer à la suivante.</p>
+<p>Les simulations de Monte Carlo profitent du même arrangement. Tous les programmes partagent les mêmes arguments (bibliothèque, nombre de tirages, graine, répertoire d’export), et la parallélisation se choisit par l’argument <code>--backend</code> : avec NumPy, les tirages sont répartis entre les cœurs du processeur, un tirage par processus ; avec les autres bibliothèques, ils sont empilés dans une dimension de lot et traités ensemble sur la carte graphique. Lorsque le mémoire compare deux temps de calcul, il s’agit donc du même code exécuté sur deux matériels.</p>
+<h2 id="sec:simulations-rejouer">Ce que rejouer veut dire<a class="heading-anchor" href="#sec:simulations-rejouer" aria-label="Lien vers cette section">#</a></h2>
+<p>Rejouer une expérience ne garantit pas d’obtenir les mêmes chiffres au dernier bit, et il faut dire précisément ce qui est garanti. Avec la même bibliothèque, la même graine et les mêmes paramètres, les tirages aléatoires sont identiques, et les résultats ne diffèrent qu’à l’arrondi près, l’ordre des sommations pouvant varier d’une exécution à l’autre sur carte graphique. D’une bibliothèque à l’autre, en revanche, les tirages diffèrent : NumPy, PyTorch, CuPy et JAX ont chacun leur générateur pseudo-aléatoire, et une même graine n’y produit pas la même suite de nombres. Une simulation de Monte Carlo rejouée sur une carte graphique reproduit donc la loi des tirages d’une exécution sur processeur, sans en reproduire les valeurs. Toutes les courbes de Monte Carlo du mémoire portent un intervalle, moyenne plus ou moins un écart type, ou médiane et quantiles à <span class="math inline">\(95\,\%\)</span> : une exécution rejouée ailleurs doit retomber dans ces intervalles.</p>
+<p>Sur données réelles, rien n’est tiré au hasard, et seules l’arithmétique et la précision séparent deux exécutions. En simple précision, imposée sur les cartes graphiques Apple, les cartes de détection coïncident avec celles d’une carte <span class="smallcaps">nvidia</span> à <span class="math inline">\(10^{-6}\)</span> près en valeur relative. Ce qui doit se reproduire, en définitive, est la figure et les conclusions que le texte en tire, avec la tolérance que fixent ces intervalles et cette précision.</p>
+<h2 id="sec:simulations-tests">Les tests<a class="heading-anchor" href="#sec:simulations-tests" aria-label="Lien vers cette section">#</a></h2>
+<p>Le code est accompagné de 162 fonctions de test, chacune déclinée sur toutes les bibliothèques présentes sur la machine, ainsi que sur <code>array-api-strict</code>, une implémentation minimale du standard qui refuse toute opération qui n’en fait pas partie. Un appel propre à NumPy glissé dans un estimateur fonctionnerait avec NumPy et échouerait partout ailleurs, et l’implémentation stricte le fait échouer dès les tests, sur toute machine. Une partie des tests compare les résultats d’une même fonction d’une bibliothèque à l’autre, si bien qu’une erreur propre à une bibliothèque se manifeste par un désaccord. Ces comparaisons ont permis de porter le code de NumPy vers PyTorch sans changer un résultat.</p>
+<p>Les autres vérifient des propriétés qui doivent tenir quelles que soient les données : le résultat d’un pixel ne doit pas dépendre des autres pixels du lot, et une carte calculée par tuiles doit être identique à la carte calculée d’un seul tenant, pour toute grille et tout pas de fenêtre.</p>
+<h2 id="sec:simulations-temps">Mesure des temps de calcul<a class="heading-anchor" href="#sec:simulations-temps" aria-label="Lien vers cette section">#</a></h2>
+<p>Sauf mention contraire, les temps de calcul rapportés dans ce mémoire ont été mesurés sur ma machine de calcul : un processeur Intel Core i7-14700K (20 cœurs, 28 fils d’exécution), 128 Go de mémoire vive et une carte graphique NVIDIA RTX 4000 Ada (20 Go), sous Ubuntu 24.04, avec PyTorch 2.15 (CUDA 13.2) et NumPy 2.3. Une mesure porte sur l’exécution complète du programme, lancement et chargement des données compris, et suit toujours le même protocole : l’outil <code>hyperfine</code><span class="fnref" data-sn="8">8</span><span class="sidenote fn" id="sn8"><span class="sn-num">8</span><a href="https://github.com/sharkdp/hyperfine" class="uri">https://github.com/sharkdp/hyperfine</a>.</span> enchaîne 5 exécutions de chauffe, non comptées, qui amènent les caches disque, la compilation à la volée et les pilotes dans leur régime stationnaire, puis 10 exécutions mesurées, dont on rapporte la moyenne et l’écart type. Les scripts de mesure sont dans le dépôt de simulations<span class="fnref" data-sn="9">9</span><span class="sidenote fn" id="sn9"><span class="sn-num">9</span><a href="https://github.com/AmmarMian/simulations_hdr/tree/main/2-detection/sar_experiments/benchmarks" class="uri">https://github.com/AmmarMian/simulations_hdr/tree/main/2-detection/sar_experiments/benchmarks</a>.</span>.</p>
+<h2 id="sec:simulations-limites">Ce qui n’est pas rejouable<a class="heading-anchor" href="#sec:simulations-limites" aria-label="Lien vers cette section">#</a></h2>
+<p>Les données SONAR réelles et les données de radar à pénétration de sol n’ont pas pu être rendues publiques : les expériences correspondantes sont documentées sur le site, mais ne peuvent pas être rejouées à partir du dépôt. Les autres données réelles sont publiques et téléchargées par le dépôt lui-même : les images hyperspectrales, d’une trentaine de mégaoctets, à la première utilisation, et les cinq scènes <abbr class="acro" title="radar à synthèse d&#x27;ouverture aéroporté de la \textsc{nasa} (uninhabited aerial vehicle synthetic aperture radar)">uavsar</abbr><span class="fnref" data-sn="10">10</span><span class="sidenote fn" id="sn10"><span class="sn-num">10</span>Avec l’aimable autorisation de la NASA/JPL-Caltech.</span>, déposées sur Zenodo, par un script qui les met ensuite au format attendu.</p>
+<p>Le code LaTeX de ce mémoire est lui aussi versionné et disponible à l’adresse <a href="https://github.com/AmmarMian/hdr_dissertation" class="uri">https://github.com/AmmarMian/hdr_dissertation</a>.</p>
+    <section class="refs" id="references">
+      <h2>Références</h2>
+<ol class="references"><li id="ref-feuersanger_pgfplots">Feuersänger, Christian. 2026. <em><span>pgfplots</span>: Software for Drawing Normal and/or Logarithmic Plots in Two and Three Dimensions</em>. <a href="https://ctan.org/pkg/pgfplots">https://ctan.org/pkg/pgfplots</a>.</li>
+<li id="ref-SP24">Mian, Ammar, Guillaume Ginolhac, Florent Bouchard, et Arnaud Breloy. 2024. <span>« <span>Online change detection in SAR time-series with Kronecker product structured scaled Gaussian models</span> »</span>. <em><span>Signal Processing</span></em> 224: 109589. <a href="https://doi.org/10.1016/j.sigpro.2024.109589">https://doi.org/10.1016/j.sigpro.2024.109589</a>.</li></ol>
+    </section>
+<nav class="pager" aria-label="Chapitres"><a class="pnav prev" href="v1-conclusion.html"><span class="pnav-dir">Précédent</span><span class="pnav-t">Conclusion générale</span></a><a class="pnav map" href="index.html"><span class="pnav-dir">Sommaire du volume</span></a><a class="pnav next" href="v2-lire.html"><span class="pnav-dir">Suivant</span><span class="pnav-t">Comment lire ce volume</span></a></nav>
+    <footer class="colophon">
+      <p>Page produite par script à partir du source LaTeX du mémoire. La version imprimée fait foi pour la pagination ; les renvois vers l’autre volume ne sont pas des liens.</p>
+    </footer>
+  </article>
+</main>
+
+<div class="pop" id="pop" role="dialog" aria-modal="false" hidden></div>
+
+<script id="refdata" type="application/json">{"feuersanger_pgfplots": {"html": "Feuersänger, Christian. 2026. <em><span>pgfplots<\/span>: Software for Drawing Normal and/or Logarithmic Plots in Two and Three Dimensions<\/em>. <a href=\"https://ctan.org/pkg/pgfplots\">https://ctan.org/pkg/pgfplots<\/a>.", "link": "https://ctan.org/pkg/pgfplots"}, "SP24": {"html": "Mian, Ammar, Guillaume Ginolhac, Florent Bouchard, et Arnaud Breloy. 2024. <span>« <span>Online change detection in SAR time-series with Kronecker product structured scaled Gaussian models<\/span> »<\/span>. <em><span>Signal Processing<\/span><\/em> 224: 109589. <a href=\"https://doi.org/10.1016/j.sigpro.2024.109589\">https://doi.org/10.1016/j.sigpro.2024.109589<\/a>.", "link": "https://doi.org/10.1016/j.sigpro.2024.109589"}}</script>
+<script id="figstyles" type="application/json">{
+  "_doc": "Plotly traces of the experiment pages -> the line roles of the printed figure (gfx/tikZ/contexte/style.tex: cx ref, cx rouge, cx bleu, cx ocre, cx gris). Key: trace name, or 'name@x2' for one subplot. Roles are resolved against the page's colours by page.js, so the figure follows the theme.",
+  "roles": {
+    "ink":    {"color": "ink",   "width": 1.6},
+    "ref":    {"color": "ink",   "width": 1.2, "dash": "5px,2.6px"},
+    "red":    {"color": "red",   "width": 1.9},
+    "blue":   {"color": "blue",  "width": 1.6, "dash": "7px,2.2px,1.5px,2.2px"},
+    "bluedash": {"color": "blue", "width": 1.7, "dash": "6px,6px"},
+    "ocre":   {"color": "ocre",  "width": 1.6, "dash": "1.6px,2px"},
+    "green":  {"color": "green", "width": 1.6, "dash": "7.5px,2.2px,1.5px,2.2px"},
+    "gray":   {"color": "gray",  "width": 0.7},
+    "inkdot": {"marker": "ink"},
+    "reddot": {"marker": "red"}
+  },
+  "fallback": {"#b85c2a": "red", "#59bfa3": "blue", "#d4a535": "ocre", "#8c5a8c": "green", "#c49a2c": "green", "#9a8a75": "ref"},
+  "figures": {
+    "context_riemann_interpolation": {
+      "extrémités": "ref", "euclidienne": "ink", "affine invariante": "red", "log-euclidienne": "blue",
+      "log-euclidienne@x4": "bluedash"
+    },
+    "context_riemann_moyennes": {
+      "échantillon": "gray", "arithmétique": "ref", "harmonique": "ocre", "de Fréchet": "red",
+      "log-euclidienne": "bluedash", "GAH": "green"
+    },
+    "context_riemann_gconvexite": {
+      "segment euclidien": "ref", "géodésique": "red", "minima locaux@x": "inkdot", "minima locaux@x2": "reddot"
+    },
+    "context_riemann_convergence": {
+      "point fixe": "ref", "gradient riemannien": "red", "gradient euclidien projeté": "blue"
+    }
+  }
+}
+</script>
+<script src="assets/js/page.js?v=3f6d7ff9"></script>
+<script src="assets/js/mathjax-config.js?v=dc296b8e"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"
+        integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC"
+        crossorigin="anonymous" async></script>
+</body>
+</html>
