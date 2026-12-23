@@ -45,6 +45,7 @@
         /* let the party finish joining him (2.5 s more at most) */
         if (window.__sceneBusy && window.__sceneBusy() && performance.now() - t0 < 6000) { setTimeout(hold, 80); return; }
         ld.classList.add("done");
+        if (window.HdrSound) HdrSound.quiet();
         setTimeout(function () { if (window.__sceneStop) window.__sceneStop(); ld.remove(); }, 600);
       }, wait);
     };

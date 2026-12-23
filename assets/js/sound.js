@@ -77,7 +77,7 @@
     lydian: [0, 2, 4, 6, 7, 9, 11], mixo: [0, 2, 4, 5, 7, 9, 10], penta: [0, 2, 4, 7, 9, 12, 14]
   };
   var THEMES = {
-    map:         { mode: "major",  root: 62, bpm: 112, prog: [0, 5, 3, 4], drums: true,  lead: "square",   seed: 7 },
+    map:         { mode: "minor",  root: 57, bpm: 132, prog: [0, 5, 6, 4], drums: true, epic: true, lead: "sawtooth", seed: 7 },
     sea:         { mode: "mixo",   root: 60, bpm: 96,  prog: [0, 6, 3, 0], drums: false, lead: "triangle", seed: 3 },
     i0:          { mode: "major",  root: 60, bpm: 84,  prog: [0, 3, 4, 0], lead: "triangle", seed: 11 },
     i1:          { mode: "dorian", root: 62, bpm: 80,  prog: [0, 3, 6, 4], lead: "triangle", seed: 21 },
@@ -124,6 +124,7 @@
     while (tr.next < ahead) {
       var i = tr.i % tr.notes.length, n = tr.notes[i], t = tr.next, st = tr.step;
       var bar = Math.floor(i / 8) % 4, chord = th.prog[bar];
+      if (th.epic) { epic(tr, i, t, st, n, chord); tr.i++; tr.next += st; continue; }
       if (n) tone(t, tr.midi(n.d) + 12, st * n.len * 0.95, { wave: th.lead, gain: th.drums ? 0.09 : 0.08, release: 0.08 });
       if (i % 8 === 0) {                           /* bass, then a soft chord */
         tone(t, tr.midi(chord) - 12, st * 3.6, { wave: "triangle", gain: 0.16, lp: 900 });
@@ -138,6 +139,34 @@
       tr.i++; tr.next += st;
     }
   }
+  /* the map: a march. Brass (two detuned saws, filtered), the melody an octave
+     lower than the calm themes, bass in driving eighths, strings holding the
+     chord, timpani on 1 and 3, snare on 2 and 4, a cymbal at each phrase and a
+     drum roll to close it. */
+  function epic(tr, i, t, st, n, chord) {
+    var bar = Math.floor(i / 8), inBar = i % 8, phraseEnd = bar % 4 === 3, len = tr.notes.length;
+    if (n) {
+      var m = tr.midi(n.d), d = st * n.len * 0.92;
+      tone(t, m, d, { wave: "sawtooth", gain: 0.06, lp: 2400, release: 0.06, detune: -7 });
+      tone(t, m, d, { wave: "sawtooth", gain: 0.06, lp: 2400, release: 0.06, detune: 7 });
+      if (bar % 8 >= 4) tone(t, m - 12, d, { wave: "square", gain: 0.035, lp: 1500, release: 0.06 });   /* the second half doubled below */
+    }
+    var root = tr.midi(chord) - 24;
+    tone(t, root + (inBar % 4 === 3 ? 12 : 0), st * 0.9, { wave: "sawtooth", gain: 0.11, lp: 520, release: 0.05 });
+    if (inBar === 0) [0, 2, 4].forEach(function (k) {
+      tone(t, tr.midi(chord + k) - 12, st * 7.8, { wave: "sawtooth", gain: 0.022, lp: 1300, attack: 0.15, release: 0.4 });
+    });
+    if (inBar % 2 === 1) tone(t, tr.midi(chord + 4) + 12, st * 0.5, { wave: "triangle", gain: 0.035 });   /* a little arpeggio high up */
+    if (inBar === 0 || inBar === 4) tone(t, 0, 0.32, { wave: "sine", f: 110, to: 52, gain: 0.32 });      /* timpani */
+    if (inBar === 2 || inBar === 6) { noise(t, 0.16, { f: 1900, q: 0.7, gain: 0.11 }); tone(t, 0, 0.08, { wave: "triangle", f: 220, to: 160, gain: 0.08 }); }
+    if (inBar % 2 === 1) noise(t, 0.03, { type: "highpass", f: 8000, gain: 0.025 });
+    if (i % 32 === 0) noise(t, 1.4, { type: "highpass", f: 5000, gain: 0.07, attack: 0.002 });           /* cymbal */
+    if (phraseEnd && inBar >= 4) [0, 0.5].forEach(function (o) {                                          /* roll */
+      noise(t + o * st, 0.07, { f: 1500 + inBar * 120, q: 0.8, gain: 0.06 + (inBar - 4) * 0.012 });
+    });
+    if ((i + 1) % len === 0) tone(t + st, 0, 0.5, { wave: "sine", f: 98, to: 40, gain: 0.35 });
+  }
+
   function play(name) {
     place = name;
     if (!running()) return;
@@ -158,9 +187,9 @@
       schedule();
     }, 380);
   }
-  function stop() {
+  function stop(fade) {
     clearInterval(timer); timer = 0; track = null;
-    if (ctx) { var t = ctx.currentTime; musicBus.gain.cancelScheduledValues(t); musicBus.gain.setValueAtTime(musicBus.gain.value, t); musicBus.gain.linearRampToValueAtTime(0.0001, t + 0.25); }
+    if (ctx) { var t = ctx.currentTime; musicBus.gain.cancelScheduledValues(t); musicBus.gain.setValueAtTime(musicBus.gain.value, t); musicBus.gain.linearRampToValueAtTime(0.0001, t + (fade || 0.25)); }
   }
 
   /* ------------------------------------------------------------ effects */
@@ -223,6 +252,8 @@
 
   window.HdrSound = {
     page: function (name) { place = name; if (on) { audio(); if (ctx && ctx.state === "running") play(name); } },
+    /* the loading screen is gone: the music fades, the page is read in silence */
+    quiet: function () { place = null; stop(0.9); },
     sfx: sfx,
     toggle: function () { return set(!on); },
     isOn: function () { return on; },
