@@ -20,7 +20,7 @@
   <style>
     body.home { font-size: 19px; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .home-wrap { display: grid; grid-template-columns: minmax(0, 40em) minmax(300px, 480px); gap: clamp(32px, 6vw, 96px);
+    .home-wrap { display: grid; grid-template-columns: minmax(0, 46em); gap: clamp(22px, 4vh, 40px);
       padding: clamp(28px, 6vh, 72px) clamp(18px, 5vw, 88px) 48px; max-width: 1400px; }
     .h-tools { position: fixed; top: 14px; right: 16px; z-index: 5; }
     .h-tools button { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 4px; color: var(--ink-2); background: none; border: 0; cursor: pointer; }
@@ -70,7 +70,7 @@
     .h-sn { color: var(--ink-3); font-variant-numeric: lining-nums tabular-nums; }
 
     /* the way into the pixel map */
-    .h-side { position: sticky; top: 72px; align-self: start; }
+    .h-side { max-width: 760px; }     /* the map heads the page and scrolls with it */
     .h-game { display: block; text-decoration: none; color: var(--ink); }
     .h-game-pic { position: relative; display: block; line-height: 0; box-shadow: 0 0 0 2px var(--ink), 0 0 0 6px var(--paper), 0 0 0 7px var(--ink); }
     .h-game-pic img { width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
@@ -80,14 +80,8 @@
     .h-game:hover .h-game-btn { color: var(--accent); }
     .h-game:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; }
     .h-game-note { margin: .8rem 0 0; font-size: .82rem; font-style: italic; color: var(--ink-3); line-height: 1.45; }
-    .h-foot { grid-column: 1; margin-top: 1rem; font-size: .8rem; font-style: italic; color: var(--ink-3); }
-    .h-game-mini { display: none; text-decoration: none; margin: 0 1rem 1rem 2px; }
-    .h-game-mini:hover { color: var(--accent); }
-    @media (max-width: 980px) {
-      .h-game-mini { display: inline-block; }
-      .home-wrap { grid-template-columns: minmax(0, 1fr); }
-      .h-side { position: static; max-width: 520px; }
-    }
+    .h-foot { margin-top: 1rem; font-size: .8rem; font-style: italic; color: var(--ink-3); }
+    @media (max-width: 980px) { .home-wrap { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body class="home">
@@ -97,11 +91,16 @@
   </button>
 </div>
 <main class="home-wrap">
+  <aside class="h-side">
+    <a class="h-game" href="pixel.html">
+      <span class="h-game-pic"><img src="assets/img/world.png" width="760" height="250" alt=""><canvas id="h-hero" width="760" height="250"></canvas></span>
+      <span class="h-game-btn">Ouvrir la carte pixel</span>
+    </a>
+  </aside>
   <div class="h-col">
     <p class="h-book">Habilitation à diriger des recherches · Ammar Mian</p>
     <h1 class="h-title">Matrices de covariance : des statistiques multivariées à l’apprentissage profond</h1>
     <p class="h-intro">Ce manuscrit présente une synthèse des travaux de recherche menés avec mes collègues et étudiants depuis ma thèse, du traitement statistique du signal à l’apprentissage profond, pour des données issues de capteurs radar et sonar. L’amélioration de la résolution de ces capteurs engendre une augmentation de la dimension et de l’hétérogénéité des données, pour lesquelles l’hypothèse gaussienne, traditionnellement considérée, n’est plus valide. Dans ce contexte, la matrice de covariance, utilisée de longue date en détection, reste un descripteur pertinent, que l’on retrouve aujourd’hui jusque dans les réseaux de neurones profonds. Elle constitue le fil conducteur de ce manuscrit.</p>
-    <a class="h-game-btn h-game-mini" href="pixel.html">Ouvrir la carte pixel</a>
     <a class="h-resume" id="h-resume" href="#" hidden><b>Reprendre la lecture</b> <span id="h-resume-t"></span></a>
     <ol class="h-list">
 <li class="h-vol"><b>Volume I</b><span>Synthèse des travaux</span></li>
@@ -126,12 +125,6 @@
     </ol>
     <p class="h-foot">Pages produites par script à partir du source LaTeX du mémoire. La version imprimée fait foi pour la pagination.</p>
   </div>
-  <aside class="h-side">
-    <a class="h-game" href="pixel.html">
-      <span class="h-game-pic"><img src="assets/img/world.png" width="760" height="250" alt=""><canvas id="h-hero" width="760" height="250"></canvas></span>
-      <span class="h-game-btn">Ouvrir la carte pixel</span>
-    </a>
-  </aside>
 </main>
 <script src="assets/js/sprites.js?v=82f5ba16"></script>
 <script>

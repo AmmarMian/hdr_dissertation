@@ -92,6 +92,33 @@
     ch4:         { mode: "lydian", root: 58, bpm: 72,  prog: [0, 1, 5, 4], lead: "sine",     seed: 23 },
     articles:    { mode: "minor",  root: 60, bpm: 68,  prog: [0, 3, 5, 4], lead: "sine",     seed: 29 }
   };
+  /* the music of the map: five styles, each a pair (continent I, continent II);
+     the listener picks one (localStorage "hdr-music"), the ballad by default */
+  var MUSICS = [
+    { id: "ballade", name: "Ballade du chevalier",
+      o: { busy: 0.35, lead: { wave: "triangle", lp: 2600, det: 3, oct: 1, gain: 0.07 }, arp: true, bass: "drone", perc: ["cym"], pad: "triangle", padGain: 0.03 },
+      I: { mode: "major", root: 55, bpm: 70, prog: [0, 4, 5, 3], seed: 71 }, II: { mode: "minor", root: 52, bpm: 66, prog: [0, 6, 5, 4], seed: 73 } },
+    { id: "marche", name: "Marche lente",
+      o: { busy: 0.3, lead: { wave: "sawtooth", lp: 1700, det: 6 }, double: true, bass: "half", perc: ["timp1", "rollend", "cym"] },
+      I: { mode: "dorian", root: 57, bpm: 80, prog: [0, 3, 6, 4], seed: 41 }, II: { mode: "minor", root: 53, bpm: 76, prog: [0, 5, 3, 4], seed: 43 } },
+    { id: "choral", name: "Choral héroïque",
+      o: { busy: 0.2, lead: { wave: "sawtooth", lp: 1500, det: 5, attack: 0.09 }, chords: "block", bass: "drone", perc: ["swell", "timp1", "cym"] },
+      I: { mode: "mixo", root: 58, bpm: 66, prog: [0, 6, 3, 4], seed: 52 }, II: { mode: "harmonic", root: 55, bpm: 62, prog: [0, 3, 5, 4], seed: 57 } },
+    { id: "ostinato", name: "Ostinato de cordes",
+      o: { busy: 0.25, lead: { wave: "square", lp: 1300, det: 4, oct: 0, gain: 0.05 }, bass: "ost16", perc: ["taiko", "cym", "swell"], padGain: 0.014 },
+      I: { mode: "dorian", root: 57, bpm: 92, prog: [0, 6, 5, 6], seed: 61 }, II: { mode: "phrygian", root: 52, bpm: 88, prog: [0, 1, 0, 6], seed: 67 } },
+    { id: "rideau", name: "Lever de rideau",
+      o: { busy: 0.55, lead: { wave: "sawtooth", lp: 2200, det: 7 }, double: true, bass: "half", perc: ["timp13", "snarecad", "cym", "rollend"] },
+      I: { mode: "dorian", root: 57, bpm: 100, prog: [0, 3, 6, 4], seed: 81 }, II: { mode: "minor", root: 55, bpm: 96, prog: [0, 6, 3, 4], seed: 83 } }
+  ];
+  var music = "ballade";
+  try { music = localStorage.getItem("hdr-music") || "ballade"; } catch (e) {}
+  if (!MUSICS.some(function (m) { return m.id === music; })) music = "ballade";
+  function themeOf(name) {
+    var m = /^map([12])$/.exec(name);
+    if (m) { var set = MUSICS.filter(function (x) { return x.id === music; })[0]; return Object.assign({ o: set.o }, set[m[1] === "1" ? "I" : "II"]); }
+    return THEMES[name] || THEMES.commentlire;
+  }
   function rng(seed) { var s = seed * 9301 + 49297; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
   /* bar rhythms (in eighths) for the slow, orchestral themes */
   var RHYTHMS = [[4, 4], [2, 2, 4], [6, 2], [3, 1, 4], [2, 2, 2, 2], [8], [4, 2, 2], [3, 1, 2, 2]];
@@ -241,7 +268,7 @@
   function play(name) {
     place = name;
     if (!running()) return;
-    var th = THEMES[name] || THEMES.commentlire;
+    var th = themeOf(name);
     if (track && track.name === name) return;
     var now = ctx.currentTime;
     musicBus.gain.cancelScheduledValues(now);
@@ -250,7 +277,7 @@
     setTimeout(function () {
       if (!running() || place !== name) return;
       track = compose(th); track.name = name; track.i = 0; track.next = ctx.currentTime + 0.05;
-      var t = ctx.currentTime, vol = name === "map" || name === "sea" ? 0.9 : 0.6;   /* quieter while reading */
+      var t = ctx.currentTime, vol = /^map|^sea/.test(name) ? 0.9 : 0.6;   /* quieter while reading */
       musicBus.gain.cancelScheduledValues(t);
       musicBus.gain.setValueAtTime(0.0001, t);
       musicBus.gain.linearRampToValueAtTime(vol, t + 1.2);
@@ -333,6 +360,13 @@
       if (ctx.state === "running") go(); else ctx.resume().then(go);
     },
     stopAll: function () { place = null; stop(0.4); },
+    musics: MUSICS.map(function (m) { return { id: m.id, name: m.name }; }),
+    music: function () { return music; },
+    setMusic: function (id) {
+      music = id;
+      try { localStorage.setItem("hdr-music", id); } catch (e) {}
+      if (place && /^map/.test(place) && running()) { track = null; play(place); }
+    },
     sfx: sfx,
     toggle: function () { return set(!on); },
     isOn: function () { return on; },
