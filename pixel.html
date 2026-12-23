@@ -480,19 +480,19 @@
   HdrSound.bind(document.getElementById("btn-sound"));
   /* the music: one theme per continent, the style picked here */
   function continent() { return hero.x >= nodes[W.ports[2]].x - 30 ? 2 : 1; }
-  var pick = document.getElementById("music-pick");
+  var musicPick = document.getElementById("music-pick");
   HdrSound.musics.forEach(function (m) {
     var o = document.createElement("option"); o.value = m.id; o.textContent = "♫ " + m.name;
     if (m.id === HdrSound.music()) o.selected = true;
-    pick.appendChild(o);
+    musicPick.appendChild(o);
   });
-  pick.addEventListener("change", function () { HdrSound.setMusic(pick.value); });
+  musicPick.addEventListener("change", function () { HdrSound.setMusic(musicPick.value); });
   HdrSound.page("map" + continent());
   dAct.addEventListener("click", function (ev) { ev.preventDefault(); enter(nodes[hero.seg ? hero.seg.to : hero.at]); });
 
   var KEYS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
   addEventListener("keydown", function (ev) {
-    if (ev.target.closest && ev.target.closest("a, button, summary, input")) return;
+    if (ev.target.closest && ev.target.closest("a, button, summary, input, select")) return;
     if (KEYS[ev.key]) {
       ev.preventDefault();
       if (hero.seg) return;
