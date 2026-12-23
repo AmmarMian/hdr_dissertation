@@ -74,7 +74,8 @@
      seed (AABA over four chords) so that a chapter always sounds the same. */
   var MODES = {
     major: [0, 2, 4, 5, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10], minor: [0, 2, 3, 5, 7, 8, 10],
-    lydian: [0, 2, 4, 6, 7, 9, 11], mixo: [0, 2, 4, 5, 7, 9, 10], penta: [0, 2, 4, 7, 9, 12, 14]
+    lydian: [0, 2, 4, 6, 7, 9, 11], mixo: [0, 2, 4, 5, 7, 9, 10], penta: [0, 2, 4, 7, 9, 12, 14],
+    phrygian: [0, 1, 3, 5, 7, 8, 10], harmonic: [0, 2, 3, 5, 7, 8, 11]
   };
   var THEMES = {
     map:         { mode: "minor",  root: 57, bpm: 132, prog: [0, 5, 6, 4], drums: true, epic: true, lead: "sawtooth", seed: 7 },
@@ -92,7 +93,33 @@
     articles:    { mode: "minor",  root: 60, bpm: 68,  prog: [0, 3, 5, 4], lead: "sine",     seed: 29 }
   };
   function rng(seed) { var s = seed * 9301 + 49297; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+  /* bar rhythms (in eighths) for the slow, orchestral themes */
+  var RHYTHMS = [[4, 4], [2, 2, 4], [6, 2], [3, 1, 4], [2, 2, 2, 2], [8], [4, 2, 2], [3, 1, 2, 2]];
+  function composeSlow(th) {
+    var R = rng(th.seed), sc = MODES[th.mode], busy = th.o.busy || 0.4;
+    function phrase(last) {
+      var notes = [], deg = 2 + Math.floor(R() * 3);
+      for (var b = 0; b < 4; b++) {
+        var chord = th.prog[b], pool = busy > 0.5 ? RHYTHMS.slice(1) : RHYTHMS.filter(function (r) { return r.length <= 3; });
+        var rh = b === 3 && last ? [8] : pool[Math.floor(R() * pool.length)];
+        rh.forEach(function (len, k) {
+          if (k === 0) deg = chord + [0, 2, 4][Math.floor(R() * 3)];
+          else deg += [-2, -1, 1, 1, 2, -1][Math.floor(R() * 6)];
+          deg = Math.max(-1, Math.min(9, deg));
+          if (b === 3 && last) deg = 0;
+          notes.push({ d: deg, len: len });
+          for (var q = 1; q < len; q++) notes.push(null);
+        });
+      }
+      return notes;
+    }
+    var A = phrase(true), B = phrase(false), all = [];
+    [A, B, A, phrase(true)].forEach(function (p) { all = all.concat(p); });
+    function midi(d) { var o = Math.floor(d / sc.length), i = ((d % sc.length) + sc.length) % sc.length; return th.root + 12 * o + sc[i]; }
+    return { th: th, notes: all, midi: midi, step: 60 / th.bpm / 2 };
+  }
   function compose(th) {
+    if (th.o) return composeSlow(th);
     var R = rng(th.seed), sc = MODES[th.mode], bars = [];
     function phrase() {
       var notes = [], deg = 2 + Math.floor(R() * 3);
@@ -124,6 +151,7 @@
     while (tr.next < ahead) {
       var i = tr.i % tr.notes.length, n = tr.notes[i], t = tr.next, st = tr.step;
       var bar = Math.floor(i / 8) % 4, chord = th.prog[bar];
+      if (th.o) { orch(tr, i, t, st, n, chord); tr.i++; tr.next += st; continue; }
       if (th.epic) { epic(tr, i, t, st, n, chord); tr.i++; tr.next += st; continue; }
       if (n) tone(t, tr.midi(n.d) + 12, st * n.len * 0.95, { wave: th.lead, gain: th.drums ? 0.09 : 0.08, release: 0.08 });
       if (i % 8 === 0) {                           /* bass, then a soft chord */
@@ -165,6 +193,49 @@
       noise(t + o * st, 0.07, { f: 1500 + inBar * 120, q: 0.8, gain: 0.06 + (inBar - 4) * 0.012 });
     });
     if ((i + 1) % len === 0) tone(t + st, 0, 0.5, { wave: "sine", f: 98, to: 40, gain: 0.35 });
+  }
+
+  /* the orchestral themes: one function, many dresses (th.o) */
+  function brass(t, m, d, o, g) {
+    var w = o.wave || "sawtooth", lp = o.lp || 1800, det = o.det || 6;
+    tone(t, m, d, { wave: w, gain: g, lp: lp, attack: o.attack || 0.05, release: Math.min(0.25, d * 0.4), detune: -det });
+    tone(t, m, d, { wave: w, gain: g, lp: lp, attack: o.attack || 0.05, release: Math.min(0.25, d * 0.4), detune: det });
+  }
+  function orch(tr, i, t, st, n, chord) {
+    var o = tr.th.o, inBar = i % 8, bar = Math.floor(i / 8), len = tr.notes.length, M = tr.midi;
+    var lead = o.lead || {}, oct = (lead.oct || 0) * 12;
+    if (n) {
+      var d = st * n.len * 0.97;
+      brass(t, M(n.d) + oct, d, lead, lead.gain || 0.055);
+      if (o.double && bar % 8 >= 4) brass(t, M(n.d) + oct - 12, d, lead, 0.03);
+      if (o.chords === "block") [2, 4].forEach(function (k) { brass(t, M(n.d - k) + oct - 12, d, { lp: 1200, det: 4 }, 0.022); });
+    }
+    if (inBar === 0) {
+      if (o.chords !== "block") [0, 2, 4].forEach(function (k) {
+        tone(t, M(chord + k) - 12, st * 7.9, { wave: o.pad || "sawtooth", gain: o.padGain || 0.02, lp: 1100, attack: 0.35, release: 0.6 });
+      });
+    }
+    var root = M(chord) - 24;
+    if (o.bass === "drone" && inBar === 0) tone(t, root, st * 7.9, { wave: "triangle", gain: 0.17, lp: 400, attack: 0.2, release: 0.5 });
+    if (o.bass === "half" && inBar % 4 === 0) tone(t, root, st * 3.8, { wave: "triangle", gain: 0.17, lp: 500, release: 0.2 });
+    if (o.bass === "ost16") [0, 0.5].forEach(function (h, k) {
+      tone(t + h * st, root + 12 + ((inBar * 2 + k) % 4 === 3 ? 7 : 0), st * 0.45, { wave: "sawtooth", gain: 0.06, lp: 700, release: 0.04 });
+      if (inBar % 4 === 0 && k === 0) tone(t, root, st * 3.8, { wave: "triangle", gain: 0.14, lp: 400, release: 0.2 });
+    });
+    if (o.arp) { var ak = [0, 2, 4, 7, 9, 7, 4, 2][inBar]; tone(t, M(chord + ak), st * 1.6, { wave: "triangle", gain: 0.045, release: 0.25 }); }
+    var P = o.perc || [];
+    function timp(g) { tone(t, 0, 0.6, { wave: "sine", f: 92, to: 46, gain: g }); noise(t, 0.08, { type: "lowpass", f: 400, gain: g * 0.3 }); }
+    if (P.indexOf("timp1") >= 0 && inBar === 0) timp(0.34);
+    if (P.indexOf("timp13") >= 0 && (inBar === 0 || inBar === 4)) timp(inBar ? 0.22 : 0.34);
+    if (P.indexOf("taiko") >= 0 && (inBar === 0 || inBar === 3 || inBar === 4)) { tone(t, 0, 0.45, { wave: "sine", f: 70, to: 38, gain: inBar === 3 ? 0.22 : 0.36 }); noise(t, 0.12, { type: "lowpass", f: 600, gain: 0.08 }); }
+    if (P.indexOf("swell") >= 0 && bar % 4 === 3 && inBar === 0) noise(t, st * 8, { type: "lowpass", f: 300, to: 2400, gain: 0.07, attack: st * 7.5 });
+    if (P.indexOf("rollend") >= 0 && bar % 4 === 3 && inBar >= 4) for (var r = 0; r < 4; r++) noise(t + r * st / 4, 0.05, { f: 1700, q: 0.8, gain: 0.03 + (inBar - 4) * 0.012 });
+    if (P.indexOf("snarecad") >= 0) {
+      if (inBar === 2 || inBar === 6) noise(t, 0.13, { f: 1900, q: 0.7, gain: 0.08 });
+      if (inBar === 7) { noise(t, 0.06, { f: 1900, q: 0.7, gain: 0.05 }); noise(t + st / 2, 0.06, { f: 1900, q: 0.7, gain: 0.06 }); }
+    }
+    if (P.indexOf("cym") >= 0 && i % 32 === 0) noise(t, 2.2, { type: "highpass", f: 4500, gain: 0.06, attack: 0.002 });
+    if ((i + 1) % len === 0 && P.length) tone(t + st, 0, 0.8, { wave: "sine", f: 88, to: 40, gain: 0.3 });
   }
 
   function play(name) {
@@ -254,6 +325,14 @@
     page: function (name) { place = name; if (on) { audio(); if (ctx && ctx.state === "running") play(name); } },
     /* the loading screen is gone: the music fades, the page is read in silence */
     quiet: function () { place = null; stop(0.9); },
+    /* the listening page: play any theme, under a name */
+    audition: function (th, key) {
+      on = true; if (!audio()) return;
+      THEMES[key] = th; track = null;
+      var go = function () { place = key; play(key); };
+      if (ctx.state === "running") go(); else ctx.resume().then(go);
+    },
+    stopAll: function () { place = null; stop(0.4); },
     sfx: sfx,
     toggle: function () { return set(!on); },
     isOn: function () { return on; },
