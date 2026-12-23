@@ -350,6 +350,7 @@
       function teleport(toY) {
         if (reduce) { root.style.scrollBehavior = "auto"; scrollTo(0, toY); root.style.scrollBehavior = ""; return; }
         H.tp = { phase: "out", t: 0, toY: toY, sparks: sparks(10) };
+        if (window.HdrSound) HdrSound.sfx("teleport");
         H.moving = 0; H.dir = "down";
         kick();
       }

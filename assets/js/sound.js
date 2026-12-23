@@ -314,7 +314,12 @@
     },
     join: function (t) { [72, 76, 79, 84].forEach(function (m, k) { tone(t + k * 0.07, m, 0.1, { gain: 0.09, bus: sfxBus }); }); }
   };
-  function sfx(name) { if (!running() || !SFX[name]) return; SFX[name](ctx.currentTime + 0.01); }
+  function sfx(name) {
+    if (!on || !SFX[name]) return;
+    if (running()) { SFX[name](ctx.currentTime + 0.01); return; }
+    /* the first click of the page: audio is waking up, play as soon as it is */
+    if (audio() && ctx.state !== "closed") ctx.resume().then(function () { if (running()) SFX[name](ctx.currentTime + 0.01); });
+  }
 
   /* ------------------------------------------------------------ switch */
   function paint() {
