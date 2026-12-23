@@ -1,0 +1,231 @@
+/* Music and sound effects, synthesised in the browser (Web Audio): no audio
+   file, nothing to license. Off by default; a button turns it on and the
+   choice is kept (localStorage "hdr-sound").
+
+   HdrSound.page(name)   the loop of a place: "map", or a chapter scene key
+   HdrSound.sfx(name)    teleport, boat, arrive, enter, join, step, blip
+   HdrSound.toggle()     on / off; returns the new state
+   HdrSound.bind(button) keeps a button's aria-pressed and title in step
+
+   Browsers start audio only after a click or a key on the page: when the
+   sound is on, the music of a chapter starts at the first one. */
+(function () {
+  "use strict";
+  var KEY = "hdr-sound", on = false;
+  try { on = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var ctx = null, master, musicBus, sfxBus, track = null, place = null, timer = 0, buttons = [];
+
+  function audio() {
+    if (!AC) return null;
+    if (!ctx) {
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0.8; master.connect(ctx.destination);
+      var comp = ctx.createDynamicsCompressor(); comp.connect(master);
+      musicBus = ctx.createGain(); musicBus.gain.value = 0; musicBus.connect(comp);
+      sfxBus = ctx.createGain(); sfxBus.gain.value = 0.32; sfxBus.connect(comp);
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  function running() { return on && ctx && ctx.state === "running"; }
+
+  /* ------------------------------------------------------------ voices */
+  function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function tone(t, midi, dur, o) {
+    o = o || {};
+    var osc = ctx.createOscillator(), g = ctx.createGain(), peak = o.gain || 0.2;
+    osc.type = o.wave || "square";
+    osc.frequency.setValueAtTime(o.f || hz(midi), t);
+    if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t + dur);
+    if (o.detune) osc.detune.value = o.detune;
+    var a = o.attack || 0.008, r = o.release || Math.min(0.12, dur * 0.6);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + a);
+    g.gain.setValueAtTime(peak, t + Math.max(a, dur - r));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    var out = g;
+    if (o.lp) { var f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = o.lp; g.connect(f); out = f; }
+    osc.connect(g); out.connect(o.bus || musicBus);
+    osc.start(t); osc.stop(t + dur + 0.02);
+  }
+  var noiseBuf = null;
+  function noise(t, dur, o) {
+    o = o || {};
+    if (!noiseBuf) {
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    var src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = noiseBuf; src.loop = true;
+    f.type = o.type || "bandpass"; f.frequency.setValueAtTime(o.f || 2000, t); f.Q.value = o.q || 1;
+    if (o.to) f.frequency.exponentialRampToValueAtTime(o.to, t + dur);
+    var peak = o.gain || 0.1;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + (o.attack || 0.005));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(o.bus || musicBus);
+    src.start(t); src.stop(t + dur + 0.02);
+  }
+
+  /* ------------------------------------------------------------ themes
+     Each place has a mode, a tempo and a seed; its melody is drawn from the
+     seed (AABA over four chords) so that a chapter always sounds the same. */
+  var MODES = {
+    major: [0, 2, 4, 5, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10], minor: [0, 2, 3, 5, 7, 8, 10],
+    lydian: [0, 2, 4, 6, 7, 9, 11], mixo: [0, 2, 4, 5, 7, 9, 10], penta: [0, 2, 4, 7, 9, 12, 14]
+  };
+  var THEMES = {
+    map:         { mode: "major",  root: 62, bpm: 112, prog: [0, 5, 3, 4], drums: true,  lead: "square",   seed: 7 },
+    sea:         { mode: "mixo",   root: 60, bpm: 96,  prog: [0, 6, 3, 0], drums: false, lead: "triangle", seed: 3 },
+    i0:          { mode: "major",  root: 60, bpm: 84,  prog: [0, 3, 4, 0], lead: "triangle", seed: 11 },
+    i1:          { mode: "dorian", root: 62, bpm: 80,  prog: [0, 3, 6, 4], lead: "triangle", seed: 21 },
+    i2:          { mode: "mixo",   root: 57, bpm: 78,  prog: [0, 6, 3, 4], lead: "triangle", seed: 34 },
+    i3:          { mode: "lydian", root: 60, bpm: 76,  prog: [0, 1, 0, 4], lead: "triangle", seed: 55 },
+    i4:          { mode: "major",  root: 65, bpm: 82,  prog: [0, 5, 3, 4], lead: "triangle", seed: 89 },
+    commentlire: { mode: "penta",  root: 60, bpm: 74,  prog: [0, 3, 0, 4], lead: "triangle", seed: 5 },
+    ch1:         { mode: "minor",  root: 57, bpm: 72,  prog: [0, 5, 2, 6], lead: "sine",     seed: 13 },
+    ch2:         { mode: "dorian", root: 59, bpm: 74,  prog: [0, 3, 0, 6], lead: "sine",     seed: 17 },
+    ch3:         { mode: "minor",  root: 55, bpm: 70,  prog: [0, 5, 3, 4], lead: "sine",     seed: 19 },
+    ch4:         { mode: "lydian", root: 58, bpm: 72,  prog: [0, 1, 5, 4], lead: "sine",     seed: 23 },
+    articles:    { mode: "minor",  root: 60, bpm: 68,  prog: [0, 3, 5, 4], lead: "sine",     seed: 29 }
+  };
+  function rng(seed) { var s = seed * 9301 + 49297; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+  function compose(th) {
+    var R = rng(th.seed), sc = MODES[th.mode], bars = [];
+    function phrase() {
+      var notes = [], deg = 2 + Math.floor(R() * 3);
+      for (var b = 0; b < 4; b++) {
+        var chord = th.prog[b];
+        for (var s = 0; s < 8; s++) {              /* eighth notes */
+          if (s % 2 && R() < 0.42) { notes.push(null); continue; }
+          if (s === 0) deg = chord + [0, 2, 4][Math.floor(R() * 3)];   /* a chord tone on the beat */
+          else deg += [-2, -1, -1, 1, 1, 2, 0][Math.floor(R() * 7)];
+          deg = Math.max(-2, Math.min(9, deg));
+          var long = s % 2 === 0 && R() < 0.3;
+          notes.push({ d: deg, len: long ? 2 : 1 });
+          if (long) { notes.push(null); s++; }
+        }
+      }
+      return notes;
+    }
+    var A = phrase(), B = phrase();
+    /* the A phrase ends on the root */
+    A[A.length - 2] = { d: 0, len: 2 }; A[A.length - 1] = null;
+    [A, A, B, A].forEach(function (p) { bars = bars.concat(p); });
+    function midi(d) { var o = Math.floor(d / sc.length), i = ((d % sc.length) + sc.length) % sc.length; return th.root + 12 * o + sc[i]; }
+    return { th: th, notes: bars, midi: midi, step: 60 / th.bpm / 2 };
+  }
+
+  function schedule() {
+    if (!track || !ctx) return;
+    var tr = track, th = tr.th, ahead = ctx.currentTime + 0.25;
+    while (tr.next < ahead) {
+      var i = tr.i % tr.notes.length, n = tr.notes[i], t = tr.next, st = tr.step;
+      var bar = Math.floor(i / 8) % 4, chord = th.prog[bar];
+      if (n) tone(t, tr.midi(n.d) + 12, st * n.len * 0.95, { wave: th.lead, gain: th.drums ? 0.09 : 0.08, release: 0.08 });
+      if (i % 8 === 0) {                           /* bass, then a soft chord */
+        tone(t, tr.midi(chord) - 12, st * 3.6, { wave: "triangle", gain: 0.16, lp: 900 });
+        tone(t + st * 4, tr.midi(chord + 4) - 12, st * 3.4, { wave: "triangle", gain: 0.12, lp: 900 });
+        [0, 2, 4].forEach(function (k) { tone(t, tr.midi(chord + k), st * 7.5, { wave: "sine", gain: 0.03, attack: 0.25, release: 0.6 }); });
+      }
+      if (th.drums) {
+        if (i % 4 === 0) tone(t, 0, 0.12, { wave: "sine", f: 120, to: 45, gain: 0.25 });
+        if (i % 2 === 1) noise(t, 0.04, { type: "highpass", f: 7000, gain: 0.035 });
+        if (i % 8 === 4) noise(t, 0.1, { f: 1800, q: 0.8, gain: 0.07 });
+      }
+      tr.i++; tr.next += st;
+    }
+  }
+  function play(name) {
+    place = name;
+    if (!running()) return;
+    var th = THEMES[name] || THEMES.commentlire;
+    if (track && track.name === name) return;
+    var now = ctx.currentTime;
+    musicBus.gain.cancelScheduledValues(now);
+    musicBus.gain.setValueAtTime(musicBus.gain.value, now);
+    musicBus.gain.linearRampToValueAtTime(0.0001, now + 0.35);
+    setTimeout(function () {
+      if (!running() || place !== name) return;
+      track = compose(th); track.name = name; track.i = 0; track.next = ctx.currentTime + 0.05;
+      var t = ctx.currentTime, vol = name === "map" || name === "sea" ? 0.9 : 0.6;   /* quieter while reading */
+      musicBus.gain.cancelScheduledValues(t);
+      musicBus.gain.setValueAtTime(0.0001, t);
+      musicBus.gain.linearRampToValueAtTime(vol, t + 1.2);
+      clearInterval(timer); timer = setInterval(schedule, 60);
+      schedule();
+    }, 380);
+  }
+  function stop() {
+    clearInterval(timer); timer = 0; track = null;
+    if (ctx) { var t = ctx.currentTime; musicBus.gain.cancelScheduledValues(t); musicBus.gain.setValueAtTime(musicBus.gain.value, t); musicBus.gain.linearRampToValueAtTime(0.0001, t + 0.25); }
+  }
+
+  /* ------------------------------------------------------------ effects */
+  var lastStep = 0;
+  var SFX = {
+    blip: function (t) { tone(t, 84, 0.06, { gain: 0.12, bus: sfxBus }); },
+    arrive: function (t) { tone(t, 76, 0.07, { gain: 0.12, bus: sfxBus }); tone(t + 0.07, 83, 0.1, { gain: 0.12, bus: sfxBus }); },
+    step: function (t) {
+      if (t - lastStep < 0.16) return; lastStep = t;
+      noise(t, 0.035, { type: "lowpass", f: 900, gain: 0.05, bus: sfxBus });
+    },
+    teleport: function (t) {
+      tone(t, 0, 0.5, { wave: "sine", f: 320, to: 1900, gain: 0.12, bus: sfxBus, release: 0.2 });
+      [79, 83, 86, 91, 95].forEach(function (m, k) { tone(t + 0.08 + k * 0.06, m, 0.12, { wave: "triangle", gain: 0.08, bus: sfxBus }); });
+    },
+    boat: function (t) {
+      noise(t, 1.6, { type: "lowpass", f: 300, to: 1400, q: 0.7, gain: 0.12, attack: 0.5, bus: sfxBus });
+      noise(t + 0.9, 1.4, { type: "lowpass", f: 1200, to: 250, q: 0.7, gain: 0.1, attack: 0.4, bus: sfxBus });
+      tone(t + 0.3, 72, 0.18, { wave: "triangle", gain: 0.07, bus: sfxBus }); tone(t + 0.5, 79, 0.25, { wave: "triangle", gain: 0.07, bus: sfxBus });
+    },
+    enter: function (t) {
+      tone(t, 0, 0.55, { wave: "triangle", f: 900, to: 140, gain: 0.12, bus: sfxBus });
+      [67, 71, 74].forEach(function (m) { tone(t + 0.12, m, 0.5, { wave: "square", gain: 0.05, bus: sfxBus, attack: 0.02 }); });
+    },
+    join: function (t) { [72, 76, 79, 84].forEach(function (m, k) { tone(t + k * 0.07, m, 0.1, { gain: 0.09, bus: sfxBus }); }); }
+  };
+  function sfx(name) { if (!running() || !SFX[name]) return; SFX[name](ctx.currentTime + 0.01); }
+
+  /* ------------------------------------------------------------ switch */
+  function paint() {
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.title = on ? "Couper la musique et les sons" : "Musique et sons";
+      b.classList.toggle("on", on);
+    });
+  }
+  function set(v) {
+    on = v;
+    try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {}
+    if (v) {
+      if (!audio()) return false;
+      var go = function () { if (place) play(place); sfx("blip"); };
+      if (ctx.state === "running") go(); else ctx.resume().then(go);
+    } else stop();
+    paint();
+    return on;
+  }
+  /* the first click or key of the page lets the browser start audio */
+  function wake() {
+    if (!on) return;
+    audio();
+    if (ctx && ctx.state !== "running") ctx.resume().then(function () { if (place) play(place); });
+    else if (place && !track) play(place);
+  }
+  ["pointerdown", "keydown", "touchend"].forEach(function (ev) { addEventListener(ev, wake, { capture: true, passive: true }); });
+  document.addEventListener("visibilitychange", function () {
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend(); else if (on) ctx.resume();
+  });
+
+  window.HdrSound = {
+    page: function (name) { place = name; if (on) { audio(); if (ctx && ctx.state === "running") play(name); } },
+    sfx: sfx,
+    toggle: function () { return set(!on); },
+    isOn: function () { return on; },
+    bind: function (b) { if (!AC) { b.hidden = true; return; } buttons.push(b); b.addEventListener("click", function (e) { e.stopPropagation(); set(!on); }); paint(); }
+  };
+})();

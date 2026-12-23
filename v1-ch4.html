@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/chapter.css?v=d13def8d">
+  <link rel="stylesheet" href="assets/css/chapter.css?v=5e9a26d4">
   <script>
     (function () {
       var d = document.documentElement, t;
@@ -28,8 +28,10 @@
   </div>
 </div>
 <script src="assets/js/sprites.js?v=82f5ba16"></script>
-<script src="assets/js/scene.js?v=568f3880"></script>
-<script>window.__sceneStop = LoadScene.start(document.getElementById("ld-scene"), "i4", []);</script>
+<script src="assets/js/sound.js?v=e2c975a7"></script>
+<script src="assets/js/scene.js?v=a49c89be"></script>
+<script>HdrSound.page("i4");
+window.__sceneStop = LoadScene.start(document.getElementById("ld-scene"), "i4", []);</script>
 <a class="skip-link" href="#content">Aller au texte</a>
 
 <nav class="spine" id="spine" aria-label="Position dans le chapitre">
@@ -54,6 +56,10 @@
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14.5 4.5h-9l5 5.5-5 5.5h9"/></svg>
     <span class="sr">Table des notations et des sigles</span>
   </button>
+  <button class="spine-btn spine-sound" id="btn-sound" aria-pressed="false" title="Musique et sons">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h3l4-3.5v12l-4-3.5h-3z"/><path class="snd-w" d="M13.5 7.2a4 4 0 0 1 0 5.6M15.6 5a7 7 0 0 1 0 10"/><path class="snd-x" d="M13.5 8l4 4M17.5 8l-4 4"/></svg>
+    <span class="sr">Musique et sons</span>
+  </button>
   <button class="spine-btn spine-top" id="btn-top" title="Haut de page (touche Début)">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9l5-5 5 5M10 4v12"/></svg>
     <span class="sr">Revenir en haut de la page</span>
@@ -66,7 +72,7 @@
 </nav>
 <div class="spine-tip" id="spine-tip" aria-hidden="true"></div>
 <nav class="chap-menu" id="chap-menu" aria-label="Chapitres du volume" hidden>
-  <div class="cm-maps"><a href="index.html">Sommaire du volume</a><a href="pixel.html">Carte pixel</a></div>
+  <div class="cm-maps"><a href="index.html">Sommaire du volume</a><a href="pixel.html">Carte pixel</a><button type="button" class="cm-sound" id="btn-sound-m" aria-pressed="false">♪ Son</button></div>
   <ol>
 <li class="cm-vol">Volume I</li><li><a href="v1-resume.html"><span class="cmn">¶</span><span class="cmt">Résumé</span></a></li>
 <li><a href="v1-intro.html"><span class="cmn">¶</span><span class="cmt">Introduction générale</span></a></li>
@@ -1010,7 +1016,7 @@
   }
 }
 </script>
-<script src="assets/js/page.js?v=50d54de5"></script>
+<script src="assets/js/page.js?v=4c094ece"></script>
 <script src="assets/js/notation-index.js?v=3a6b7129"></script>
 <script src="assets/js/aux.js?v=6de35844"></script>
 <script src="assets/js/mathjax-config.js?v=86b9b73d"></script>

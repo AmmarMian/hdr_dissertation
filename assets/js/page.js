@@ -14,6 +14,9 @@
   function escapeHtml(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var narrow = matchMedia("(max-width: 860px)");
 
+  /* music and sounds (assets/sound.js) */
+  if (window.HdrSound) { [$("#btn-sound"), $("#btn-sound-m")].forEach(function (b) { if (b) HdrSound.bind(b); }); }
+
   /* phones: the button pill steps aside while reading down, comes back on the way up */
   (function () {
     var lastY = scrollY, acc = 0;

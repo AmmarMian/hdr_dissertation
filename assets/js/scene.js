@@ -233,7 +233,7 @@
     window.__sceneMin = Math.round(meetEnd * 1000);
     /* the scene runs on its own clock: a late frame (the page is busy setting
        formulas) slows it down for a moment instead of making everyone jump */
-    var clock = 0, lastNow = 0;
+    var clock = 0, lastNow = 0, steady = 0;
     window.__sceneBusy = function () { return clock < meetEnd; };
     party.forEach(function (p) { Sprites.companionFrames(p.cls); });
     function drawParty(t) {
@@ -243,6 +243,7 @@
         if (reduce || t >= meet + HOP) { x = slot; joined++; }
         else if (t < meet) { x = START + i * GAP - SPEED * t; flip = true; }
         else {
+          if (!p.chimed) { p.chimed = 1; if (window.HdrSound) HdrSound.sfx("join"); }
           var k = (t - meet) / HOP; x = MEET + (slot - MEET) * k; y = 64 - Math.round(Math.sin(Math.PI * k) * 8); f = 1;
           fx.fillStyle = "#fff6c8";
           for (var q = 0; q < 5; q++) fx.fillRect(Math.round(MEET + Math.cos(q * 1.26 + k * 8) * 8 * k), Math.round(54 + Math.sin(q * 1.26 + k * 8) * 8 * k), 1, 1);
@@ -256,8 +257,13 @@
       }
     }
     function frame(now) {
-      var dt = lastNow ? Math.min(1 / 30, Math.max(0, now - lastNow) / 1000) : 0;
-      lastNow = now; clock += dt;
+      var raw = lastNow ? Math.max(0, now - lastNow) / 1000 : 1;
+      var dt = lastNow ? Math.min(1 / 30, raw) : 0;
+      lastNow = now;
+      /* while the page is still being read the first frames come in fits: the
+         scholar stands still until three frames in a row arrive on time */
+      if (steady < 3) { steady = raw < 0.03 ? steady + 1 : 0; dt = 0; }
+      clock += dt;
       var t = clock, night = document.documentElement.dataset.theme === "dark";
       /* sky */
       ctx.globalCompositeOperation = "source-over";

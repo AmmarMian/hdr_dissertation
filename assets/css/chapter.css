@@ -724,3 +724,18 @@ mjx-container .nt.nt-hot { background: color-mix(in srgb, var(--accent) 13%, tra
 .nt-mean { flex: 1; }
 .nt-card p { margin: 0; }
 @media print { .nt-tip { display: none; } }
+/* the footnotes of a table, under it */
+.tabnote { margin: .35em 0 0; font-size: .82rem; line-height: 1.4; color: var(--ink-3); }
+.tabnote .sn-num { color: var(--accent); margin-right: .4em; font-variant-numeric: lining-nums; }
+/* hover cards: a long equation scrolls sideways instead of being cut */
+.pop .eq, .pop mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+
+/* music and sounds */
+.spine-sound .snd-w { display: none; }
+.spine-sound.on .snd-w { display: inline; }
+.spine-sound.on .snd-x { display: none; }
+.spine-sound.on { color: var(--accent); }
+.cm-sound { font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; }
+.cm-sound.on { color: var(--accent); }
+@media (min-width: 861px) { .cm-sound { display: none; } }
+@media (max-width: 860px) { .spine-sound { display: none !important; } }
