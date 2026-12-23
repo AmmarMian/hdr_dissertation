@@ -703,3 +703,24 @@ figure.pictures { max-width: calc(var(--col) + var(--mgap) + var(--mcol)); }
   .spine-track { top: auto !important; bottom: 0; bottom: env(safe-area-inset-bottom); height: 3px; }
   .spine-fill { inset: auto auto 0 0; }
 }
+
+/* assets/panel.html: the panel alone, in the frame of the experiments docs */
+.embed, .embed-body { height: 100%; overflow: hidden; background: var(--paper); }
+.embed .aux-panel { position: static; height: 100%; width: 100%; transform: none; visibility: visible; border: 0; box-shadow: none; transition: none; }
+.embed .aux-head { padding-top: 12px; }
+
+/* a symbol of a formula, hovered: its line of the table of notations */
+mjx-container .nt { cursor: help; }
+mjx-container .nt.nt-hot { background: color-mix(in srgb, var(--accent) 13%, transparent); border-radius: 2px; }
+.nt-tip {
+  position: fixed; z-index: 70; left: 0; top: 0; max-width: 340px; pointer-events: none;
+  padding: .5em .75em .55em; background: var(--paper); color: var(--ink-2);
+  border: 1px solid var(--rule-2); border-radius: 3px; box-shadow: var(--shadow);
+  font-size: .84rem; line-height: 1.4; opacity: 0; transition: opacity .12s;
+}
+.nt-tip.show { opacity: 1; }
+.nt-card { display: flex; gap: .9em; align-items: baseline; }
+.nt-sym { flex: 0 0 auto; color: var(--ink); max-width: 45%; }
+.nt-mean { flex: 1; }
+.nt-card p { margin: 0; }
+@media print { .nt-tip { display: none; } }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/chapter.css?v=46e86ee9">
+  <link rel="stylesheet" href="assets/css/chapter.css?v=d13def8d">
   <script>
     (function () {
       var d = document.documentElement, t;
@@ -464,7 +464,7 @@
 </dd>
 <dt><span><span class="math inline">\(\statGLRT\)</span>, <span class="math inline">\(\statRao\)</span></span></dt>
 <dd>
-<p>statistiques du <abbr class="acro" title="test du rapport de vraisemblance généralisé (generalized likelihood ratio test, \textsc{glrt})">trvg</abbr> et du test de Rao</p>
+<p>statistiques du <abbr class="acro" title="test du rapport de vraisemblance généralisé (generalized likelihood ratio test, {\small\text{GLRT}})">trvg</abbr> et du test de Rao</p>
 </dd>
 <dt><span><span class="math inline">\(\statWald\)</span>, <span class="math inline">\(\statANMF\)</span></span></dt>
 <dd>
@@ -829,7 +829,7 @@
 <h3 id="sec:spdnet-reduction"><span class="hnum">3.2.3</span> <span class="smallcaps">bimap</span> : une projection apprise<a class="heading-anchor" href="#sec:spdnet-reduction" aria-label="Lien vers cette section">#</a></h3>
 <p>Réduire le nombre de canaux avant de comparer des covariances est une étape que l’on a déjà rencontrée : au <span class="cref">chapitre <a class="xref other" href="v1-ch2.html">2</a></span>, les <span class="math inline">\(204\)</span> bandes de <code>Salinas</code> étaient ramenées à quelques composantes par une analyse en composantes principales (<abbr class="acro" title="analyse en composantes principales">acp</abbr>). Rappelons ce qu’elle fait. Soit <span class="math inline">\(\x\in\R^{\dlayer{0}}\)</span> un pixel centré, de covariance <span class="math inline">\(\MCov\)</span>. Une direction de l’espace des canaux est un vecteur unitaire <span class="math inline">\(\vector{u}\)</span>, et projeter le pixel sur cette direction donne la combinaison de bandes <span class="math inline">\(\vector{u}^\T\x\)</span>, dont la variance est <span class="math inline">\(\vector{u}^\T\MCov\vector{u}\)</span>. Les vecteurs propres de <span class="math inline">\(\MCov\)</span>, rangés par valeurs propres décroissantes, sont les directions orthogonales qui maximisent tour à tour cette variance, et la valeur propre est la variance obtenue. Garder <span class="math inline">\(\dlayer{1}\)</span> directions revient à remplacer <span class="math inline">\(\x\)</span> par <span class="math inline">\(\Wlayer^\T\x\)</span>, où les colonnes de <span class="math inline">\(\Wlayer\in\Stiefel{\dlayer{0}}{\dlayer{1}}\)</span> sont les directions choisies, et l’<abbr class="acro" title="analyse en composantes principales">acp</abbr> retient</p>
 <div class="eq" id="eq:spdnet-acp">
-<p><span class="math display">\[\Wlayer_{\textsc{acp}}
+<p><span class="math display">\[\Wlayer_{{\small\text{ACP}}}
   \in
   \argmax_{\Wlayer\in\Stiefel{\dlayer{0}}{\dlayer{1}}}
   \trace{\Wlayer^\T\MCov\,\Wlayer}, \tag{3.6}\]</span></p>
@@ -1583,8 +1583,10 @@
   }
 }
 </script>
-<script src="assets/js/page.js?v=9a8cf392"></script>
-<script src="assets/js/mathjax-config.js?v=dc296b8e"></script>
+<script src="assets/js/page.js?v=50d54de5"></script>
+<script src="assets/js/notation-index.js?v=3a6b7129"></script>
+<script src="assets/js/aux.js?v=6de35844"></script>
+<script src="assets/js/mathjax-config.js?v=86b9b73d"></script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"
         integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC"
         crossorigin="anonymous" async></script>
